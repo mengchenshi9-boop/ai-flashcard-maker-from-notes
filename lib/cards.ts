@@ -147,20 +147,36 @@ function clozeCard(text: string, line: SourceLine, anchor: AnchorFn): Flashcard 
 
 /** Extract cards from ordered source lines. One card per line at most, the
  * first rule that fits wins, duplicates are dropped, and the deck is capped
- * so a whole textbook cannot freeze the tab. */
+ * so a whole textbook cannot freeze the tab. A line no rule fits and that is
+ * longer than one card can hold (a pasted prose paragraph) is split into its
+ * sentences and each sentence tried on its own, each sentence keeping the
+ * paragraph's own line number so the anchor still points where the
+ * visitor's text has it. */
 export function extractCards(lines: SourceLine[], anchor: AnchorFn): Flashcard[] {
   const cards: Flashcard[] = [];
   const seen = new Set<string>();
-  for (const line of lines) {
-    if (cards.length >= MAX_CARDS) break;
+  const tryLine = (line: SourceLine): boolean => {
     const text = cleanLine(line.text);
-    if (!usable(text)) continue;
+    if (!usable(text)) return false;
     const card = questionCard(text, line, anchor) ?? definitionCard(text, line, anchor) ?? clozeCard(text, line, anchor);
-    if (!card) continue;
+    if (!card) return false;
     const key = `${card.front}\u0000${card.back}`.toLowerCase();
-    if (seen.has(key)) continue;
+    if (seen.has(key)) return true;
     seen.add(key);
     cards.push(card);
+    return true;
+  };
+  for (const line of lines) {
+    if (cards.length >= MAX_CARDS) break;
+    if (tryLine(line)) continue;
+    // Prose fallback: a paragraph over the cloze ceiling yields nothing on
+    // its own — split it into sentences and try each sentence, still on the
+    // paragraph's line number.
+    if (line.text.trim().split(/\s+/).length <= 60) continue;
+    for (const sentence of sentencesFromText(line.text)) {
+      if (cards.length >= MAX_CARDS) break;
+      tryLine({ text: sentence.text, number: line.number });
+    }
   }
   return cards;
 }
