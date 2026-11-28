@@ -1,0 +1,24 @@
+{
+  "title": "Terms of Use",
+  "description": "The terms of use for AI Flashcard Maker From Notes.",
+  "h1": "Terms of use",
+  "heroText": "Use the site to turn material you have the right to use into flashcards for your own study. That is the whole deal, plus the details below.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "use",
+      "title": "Using the site",
+      "body": "Convert only notes, slides, recordings and images you have the right to use. The tool is for your own studying; reselling or redistributing exported decks is not covered. Students under 18 use the site with a parent's or guardian's permission."
+    },
+    {
+      "id": "independence",
+      "title": "Independence and honesty",
+      "body": "This site is independent and not affiliated with, sponsored or endorsed by Anki, Quizlet, Knowt or RemNote. \"Anki format\" names the deck file the export produces; it claims no endorsement. The site is provided as is — check cards against their source anchors before an exam, which is exactly what the anchors are for."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Refund and Cancellation Policy",
+  "description": "Cancelling and refunds for the paid plans of AI Flashcard Maker From Notes.",
+  "h1": "Refunds and cancellation",
+  "heroText": "Paid plans open at launch. Until then nothing is charged, and this page states in advance how cancelling and refunds will work.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "You can cancel any time, and cancelling stops all future charges; your plan keeps working to the end of the period you paid for."
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "If a charge went through in error, or a purchase does not work as described, contact the owner through the contact page within 14 days of the charge and it is refunded.",
+      "items": [
+        {
+          "title": "Allowance questions",
+          "body": "A partial month's unused AI generations are not refundable by themselves; refunds are for errors and failures, not for quota left over at cancellation."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund and Cancellation Policy"
+  }
+}

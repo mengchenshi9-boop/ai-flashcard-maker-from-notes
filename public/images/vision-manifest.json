@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-28T12:20:47.904Z",
+  "assets": {
+    "/images/contact-desk.png": {
+      "path": "/images/contact-desk.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Overhead shot of a person in a blue sweater typing on a laptop keyboard at a dark desk, with a spiral notebook, a smartphone, and an open math textbook page visible.",
+      "subjectTags": [
+        "laptop",
+        "typing",
+        "desk",
+        "notebook",
+        "textbook",
+        "overhead"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T12:20:47.904Z",
+      "sourceEtag": "815289f5acb5cb4e355e4d6dd6513b6c"
+    },
+    "/images/lecture-hall.png": {
+      "path": "/images/lecture-hall.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A smiling male student in a red jacket and glasses writes at a desk in a tiered lecture hall, with other students and wooden seating behind him.",
+      "subjectTags": [
+        "students",
+        "lecture-hall",
+        "classroom",
+        "writing",
+        "portrait"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T12:20:47.904Z",
+      "sourceEtag": "a13bbf35b880a49ea64351d5a305400b"
+    },
+    "/images/notes-hero.png": {
+      "path": "/images/notes-hero.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A blue marker pen with its cap off lies beside a light green sticky note reading POLITICS with an underline, on a plain white desk surface.",
+      "subjectTags": [
+        "stationery",
+        "marker",
+        "sticky-note",
+        "desk",
+        "minimal"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T12:20:47.904Z",
+      "sourceEtag": "791089462b2976148018b1b31cc1fc8b"
+    },
+    "/images/notes-to-cards.png": {
+      "path": "/images/notes-to-cards.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Two hands arrange white index cards with printed scene text on a wooden board covered with a grid of similar cards.",
+      "subjectTags": [
+        "index-cards",
+        "hands",
+        "planning",
+        "wood",
+        "notes"
+      ],
+      "composition": "full-scene",
+      "textDensity": "heavy",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "reference-only",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T12:20:47.904Z",
+      "sourceEtag": "b81422277884ff1965605e3269588d91"
+    },
+    "/images/plan-choice.png": {
+      "path": "/images/plan-choice.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A student seen from behind in a classroom holds a smartphone showing a social app contact list in one hand and an open printed handout in the other; desks and other students are blurred in the backgro",
+      "subjectTags": [
+        "student",
+        "smartphone",
+        "handout",
+        "classroom",
+        "mobile-app"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T12:20:47.904Z",
+      "sourceEtag": "b817ce01d180aba31534bcfe48f77999"
+    },
+    "/images/study-night.png": {
+      "path": "/images/study-night.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A woman studies at night at a desk with a laptop, stacked books, papers, a coffee cup and a lit lamp, with bookshelves and a plant in the background.",
+      "subjectTags": [
+        "student",
+        "laptop",
+        "night",
+        "desk",
+        "books",
+        "studying"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T12:20:47.904Z",
+      "sourceEtag": "55e7ba8a8a4d241ebc475c4f35560167"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-28T12:20:47.904Z"
+  }
+}

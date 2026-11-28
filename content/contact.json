@@ -1,0 +1,45 @@
+{
+  "title": "Contact AI Flashcard Maker From Notes",
+  "description": "Write to the owner of AI Flashcard Maker From Notes: a card that looks wrong, a file that fails, or a privacy or billing question.",
+  "h1": "Contact",
+  "heroText": "The site's message form below reaches its owner directly, and every message is read. Tell me what you were doing, and for a wrong result paste the note the card came from plus the card you expected.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Three kinds of message are most useful. Whichever you send, include what you put in and what you saw.",
+      "items": [
+        {
+          "title": "A card that looks wrong",
+          "body": "Paste the line of notes it came from and say what the card should say. I fix extraction problems by hand where the rule was at fault."
+        },
+        {
+          "title": "A file that fails",
+          "body": "Say the file type and what happened on screen. Text-based PDFs, PPTX and common images are supported; scans and exotic formats are the usual suspects."
+        },
+        {
+          "title": "Privacy or billing",
+          "body": "Ask for details or deletion of anything the site holds about you. Once paid plans are live, include the email on your receipt for anything about a charge."
+        }
+      ],
+      "image": {
+        "src": "/images/contact-desk.png",
+        "alt": "Woman typing on a laptop at a workspace",
+        "caption": "Messages go straight to the site's owner.",
+        "credit": "Monstera Production via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/woman-typing-on-laptop-keyboard-at-workspace-6282022/"
+      }
+    },
+    {
+      "id": "limits",
+      "title": "What I cannot help with",
+      "body": "Your decks live only on your device — nothing is stored on the site's servers — so a deck you deleted is gone and cannot be recovered. I also don't write essays or coursework for anyone."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact AI Flashcard Maker From Notes"
+  }
+}

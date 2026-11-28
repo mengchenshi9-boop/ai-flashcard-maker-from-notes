@@ -1,0 +1,16 @@
+{
+  "name": "AI Flashcard Maker From Notes",
+  "short_name": "AI Flashcard Maker From ",
+  "description": "Turn notes, PDFs, slides, photos and recordings into flashcards in your browser — no sign-up, files never leave your device. Export to CSV or Anki-compatible .apkg.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f1f4ec",
+  "theme_color": "#f1f4ec",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
