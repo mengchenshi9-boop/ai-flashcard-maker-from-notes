@@ -1,5 +1,6 @@
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
-import { SitePicture, inlineMd } from "../site/media";
+import { SitePicture } from "../site/media";
+import { renderCopy } from "../../lib/copy-render";
 import { PricingPlans } from "./PricingPlans";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
@@ -22,8 +23,8 @@ export default function PricingPage({ content, config }: { content: PageContent;
         <main id="main">
           <div className="stage-pad">
             <div className="container doc-head">
-              <h1 className="doc-h1">{content.h1}</h1>
-              <p className="lede lede--doc">{content.heroText}</p>
+              <h1 className="doc-h1">{renderCopy(content.h1)}</h1>
+              <p className="lede lede--doc">{renderCopy(content.heroText)}</p>
             </div>
           </div>
           <div className="page-body">
@@ -31,8 +32,8 @@ export default function PricingPage({ content, config }: { content: PageContent;
               <section className="section" id={plans.id}>
                 <div className="container">
                   <div className="section-copy">
-                    <h2>{plans.title}</h2>
-                    {plans.body && <p className="section-body">{inlineMd(plans.body)}</p>}
+                    <h2>{renderCopy(plans.title)}</h2>
+                    {plans.body && <p className="section-body">{renderCopy(plans.body)}</p>}
                   </div>
                   <PricingPlans
                     items={plans.items ?? []}
@@ -44,8 +45,8 @@ export default function PricingPage({ content, config }: { content: PageContent;
                     <figure className="figure figure--43 figure-plan">
                       <SitePicture src={plans.image.src} alt={plans.image.alt} sizes="480px" />
                       <figcaption>
-                        {plans.image.caption}
-                        {plans.image.credit && <span className="figure-credit"> {plans.image.credit}</span>}
+                        {renderCopy(plans.image.caption ?? "")}
+                        {plans.image.credit && <span className="figure-credit"> {renderCopy(plans.image.credit ?? "")}</span>}
                       </figcaption>
                     </figure>
                   )}
@@ -57,19 +58,19 @@ export default function PricingPage({ content, config }: { content: PageContent;
               <section className="section" id={comparison.id}>
                 <div className="container">
                   <div className="section-copy">
-                    <h2>{comparison.title}</h2>
-                    {comparison.body && <p className="section-body">{inlineMd(comparison.body)}</p>}
+                    <h2>{renderCopy(comparison.title)}</h2>
+                    {comparison.body && <p className="section-body">{renderCopy(comparison.body)}</p>}
                   </div>
                   {table && (
                     <div className="table-wrap">
                       <table className="compare-table">
-                        <caption>{table.caption}</caption>
+                        <caption>{renderCopy(table.caption ?? "")}</caption>
                         <thead>
                           <tr>
                             <th scope="col">{strings.compareFeatureLabel}</th>
                             {table.columns.map((column) => (
                               <th scope="col" key={column}>
-                                {column}
+                                {renderCopy(column)}
                               </th>
                             ))}
                           </tr>
@@ -79,9 +80,9 @@ export default function PricingPage({ content, config }: { content: PageContent;
                             const values = row.cells.slice(1);
                             return (
                               <tr key={row.cells[0]}>
-                                <th scope="row">{row.cells[0]}</th>
+                                <th scope="row">{renderCopy(row.cells[0])}</th>
                                 {table.columns.map((column, index) => (
-                                  <td key={column}>{values[Math.min(index, values.length - 1)]}</td>
+                                  <td key={column}>{renderCopy(values[Math.min(index, values.length - 1)])}</td>
                                 ))}
                               </tr>
                             );
@@ -98,8 +99,8 @@ export default function PricingPage({ content, config }: { content: PageContent;
               <section className="section" id={notes.id}>
                 <div className="container">
                   <div className="section-copy">
-                    <h2>{notes.title}</h2>
-                    {notes.body && <p className="section-body">{inlineMd(notes.body)}</p>}
+                    <h2>{renderCopy(notes.title)}</h2>
+                    {notes.body && <p className="section-body">{renderCopy(notes.body)}</p>}
                   </div>
                 </div>
               </section>
@@ -113,8 +114,8 @@ export default function PricingPage({ content, config }: { content: PageContent;
                     <div className="faq">
                       {(content.faq ?? []).map((item) => (
                         <div className="faq-item" key={item.question}>
-                          <h3>{item.question}</h3>
-                          <p>{inlineMd(item.answer)}</p>
+                          <h3>{renderCopy(item.question)}</h3>
+                          <p>{renderCopy(item.answer)}</p>
                         </div>
                       ))}
                     </div>
@@ -127,7 +128,7 @@ export default function PricingPage({ content, config }: { content: PageContent;
               <div className="container cta-row">
                 {quietCtas.map((cta) => (
                   <a className="link-quiet" key={cta.href} href={cta.href}>
-                    {cta.label}
+                    {renderCopy(cta.label)}
                   </a>
                 ))}
               </div>

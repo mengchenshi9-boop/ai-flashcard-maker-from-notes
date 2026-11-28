@@ -1,4 +1,5 @@
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
+import { renderCopy } from "../../lib/copy-render";
 import { formatDateLong } from "../../lib/dates";
 import { formatMessage, uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
@@ -27,8 +28,8 @@ export function LegalDocument({
         <main id="main">
           <div className="stage-pad">
             <div className="container doc-head">
-              <h1 className="doc-h1">{content.h1}</h1>
-              <p className="lede lede--doc">{content.heroText}</p>
+              <h1 className="doc-h1">{renderCopy(content.h1)}</h1>
+              <p className="lede lede--doc">{renderCopy(content.heroText)}</p>
               {modified && (
                 <p className="doc-date">
                   {formatMessage(strings.legalLastUpdated, { date: formatDateLong(modified, config.language) })}
@@ -40,12 +41,12 @@ export function LegalDocument({
             <article className="container doc">
               {content.sections.map((section) => (
                 <section className="doc-section" key={section.id} id={section.id}>
-                  <h2>{section.title}</h2>
-                  {section.body && <p>{section.body}</p>}
+                  <h2>{renderCopy(section.title)}</h2>
+                  {section.body && <p>{renderCopy(section.body)}</p>}
                   {section.items?.map((item) => (
                     <div className="doc-item" key={item.title}>
-                      <h3>{item.title}</h3>
-                      {item.body && <p>{item.body}</p>}
+                      <h3>{renderCopy(item.title)}</h3>
+                      {item.body && <p>{renderCopy(item.body)}</p>}
                     </div>
                   ))}
                 </section>

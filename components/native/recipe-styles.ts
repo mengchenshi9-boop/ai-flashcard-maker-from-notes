@@ -226,6 +226,7 @@ table.compare-table td{padding:13px 16px;border-top:1px solid var(--sunk);vertic
 .footer-group ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .footer-group a{display:inline-block;min-height:44px;padding:11px 2px;text-decoration:none;font-size:15px}
 .footer-group a:hover{text-decoration:underline;color:var(--accent-ink)}
+.footer-brand .brand{flex-direction:column;align-items:flex-start;gap:6px;min-height:0}
 .footer-small{margin:36px 0 0;font-size:13px;line-height:1.6;color:rgba(255,255,255,.85);max-width:none}
 
 @media (max-width:1024px){

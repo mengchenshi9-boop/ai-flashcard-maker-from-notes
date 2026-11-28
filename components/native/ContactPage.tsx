@@ -1,5 +1,6 @@
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
-import { SitePicture, inlineMd } from "../site/media";
+import { SitePicture } from "../site/media";
+import { renderCopy } from "../../lib/copy-render";
 import { ContactForm } from "./ContactForm";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
@@ -18,8 +19,8 @@ export default function ContactPage({ content, config }: { content: PageContent;
         <main id="main">
           <div className="stage-pad">
             <div className="container doc-head">
-              <h1 className="doc-h1">{content.h1}</h1>
-              <p className="lede lede--doc">{content.heroText}</p>
+              <h1 className="doc-h1">{renderCopy(content.h1)}</h1>
+              <p className="lede lede--doc">{renderCopy(content.heroText)}</p>
             </div>
           </div>
           <div className="page-body">
@@ -31,9 +32,9 @@ export default function ContactPage({ content, config }: { content: PageContent;
                   <figure className="figure">
                     <SitePicture src={content.sections[0].image.src} alt={content.sections[0].image.alt} sizes="420px" />
                     <figcaption>
-                      {content.sections[0].image.caption}
+                      {renderCopy(content.sections[0].image.caption ?? "")}
                       {content.sections[0].image.credit && (
-                        <span className="figure-credit"> {content.sections[0].image.credit}</span>
+                        <span className="figure-credit"> {renderCopy(content.sections[0].image.credit ?? "")}</span>
                       )}
                     </figcaption>
                   </figure>
@@ -45,15 +46,15 @@ export default function ContactPage({ content, config }: { content: PageContent;
               <section className="section" id={topics.id}>
                 <div className="container">
                   <div className="section-copy">
-                    <h2>{topics.title}</h2>
-                    {topics.body && <p className="section-body">{inlineMd(topics.body)}</p>}
+                    <h2>{renderCopy(topics.title)}</h2>
+                    {topics.body && <p className="section-body">{renderCopy(topics.body)}</p>}
                   </div>
                   {topics.items && (
                     <div className="contact-topics">
                       {topics.items.map((item) => (
                         <div className="format-panel" key={item.title}>
-                          <h3>{item.title}</h3>
-                          <p>{item.body}</p>
+                          <h3>{renderCopy(item.title)}</h3>
+                          <p>{renderCopy(item.body)}</p>
                         </div>
                       ))}
                     </div>
@@ -66,8 +67,8 @@ export default function ContactPage({ content, config }: { content: PageContent;
               <section className="section" id={limits.id}>
                 <div className="container">
                   <div className="section-copy">
-                    <h2>{limits.title}</h2>
-                    {limits.body && <p className="section-body">{inlineMd(limits.body)}</p>}
+                    <h2>{renderCopy(limits.title)}</h2>
+                    {limits.body && <p className="section-body">{renderCopy(limits.body)}</p>}
                   </div>
                 </div>
               </section>

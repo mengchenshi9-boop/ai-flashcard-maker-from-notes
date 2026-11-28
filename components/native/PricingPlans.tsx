@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+import { renderCopy } from "../../lib/copy-render";
 import { track } from "../../lib/events";
 
 const PRO_MONTHLY = 8;
@@ -61,7 +62,7 @@ export function PricingPlans({
           <p className="plan-price">
             <span className="price-big">$0</span> <span className="price-note">forever</span>
           </p>
-          <p className="plan-body">{free?.body}</p>
+          <p className="plan-body">{renderCopy(free?.body ?? "")}</p>
           <a className="btn btn--primary plan-cta" href={freeHref}>
             {freeLabel}
           </a>
@@ -80,7 +81,7 @@ export function PricingPlans({
               {formatMessage(strings.planSave, { percent: PRO_SAVE })}, {proYearly}
             </p>
           )}
-          <p className="plan-body">{pro?.body}</p>
+          <p className="plan-body">{renderCopy(pro?.body ?? "")}</p>
           <button
             type="button"
             className="btn btn--primary plan-cta"
@@ -102,7 +103,7 @@ export function PricingPlans({
               {formatMessage(strings.planSave, { percent: STUDIO_SAVE })}, {studioYearly}
             </p>
           )}
-          <p className="plan-body">{studio?.body}</p>
+          <p className="plan-body">{renderCopy(studio?.body ?? "")}</p>
           <button
             type="button"
             className="btn btn--primary plan-cta"

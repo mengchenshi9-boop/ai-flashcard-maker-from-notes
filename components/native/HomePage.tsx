@@ -1,5 +1,6 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { inlineMd, SitePicture } from "../site/media";
+import { SitePicture } from "../site/media";
+import { renderCopy } from "../../lib/copy-render";
 import { NotesToDeckTool } from "./NotesToDeckTool";
 import { LectureAudioToDeckTool } from "./LectureAudioToDeckTool";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -15,10 +16,10 @@ function CaptionedImage({ image, aspect }: { image: PageImage; aspect?: "43" }) 
       <SitePicture src={image.src} alt={image.alt} />
       {(image.caption || image.credit) && (
         <figcaption className="figure-caption">
-          {image.caption}
+          {image.caption ? renderCopy(image.caption) : null}
           {image.credit && (
             <span className="figure-credit">
-              {image.sourceUrl ? <a href={image.sourceUrl}>{image.credit}</a> : image.credit}
+              {image.sourceUrl ? <a href={image.sourceUrl}>{renderCopy(image.credit)}</a> : renderCopy(image.credit)}
             </span>
           )}
         </figcaption>
@@ -44,7 +45,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
         <main id="main">
           <div className="stage">
             <div className="container">
-              <h1 className="hero-h1">{h1}</h1>
+              <h1 className="hero-h1">{renderCopy(h1)}</h1>
               <p className="lede">{strings.homeLede}</p>
             </div>
             <div className="container hero-row">
@@ -53,14 +54,14 @@ export default function HomePage({ content, config }: { content: PageContent; co
                 <figure className="hero-figure">
                   <SitePicture src={heroImage.src} alt={heroImage.alt} eager />
                   {heroImage.caption && (
-                    <figcaption className="figure-caption">{heroImage.caption}</figcaption>
+                    <figcaption className="figure-caption">{renderCopy(heroImage.caption)}</figcaption>
                   )}
                   {heroImage.credit && (
                     <figcaption className="figure-credit">
                       {heroImage.sourceUrl ? (
-                        <a href={heroImage.sourceUrl}>{heroImage.credit}</a>
+                        <a href={heroImage.sourceUrl}>{renderCopy(heroImage.credit)}</a>
                       ) : (
-                        heroImage.credit
+                        renderCopy(heroImage.credit)
                       )}
                     </figcaption>
                   )}
@@ -75,16 +76,16 @@ export default function HomePage({ content, config }: { content: PageContent; co
                   <section className="section" id="how-it-works" key={section.id}>
                     <div className="container row-6-6">
                       <div>
-                        <h2>{section.title}</h2>
-                        <p className="section-lead">{content.heroText ?? section.body}</p>
+                        <h2>{renderCopy(section.title)}</h2>
+                        <p className="section-lead">{renderCopy(content.heroText ?? section.body ?? "")}</p>
                         {content.heroText && section.body && (
-                          <p className="section-body">{section.body}</p>
+                          <p className="section-body">{renderCopy(section.body)}</p>
                         )}
                         <ol className="steps">
                           {(section.steps ?? []).map((step) => (
                             <li key={step.title}>
-                              <h3>{step.title}</h3>
-                              <p>{step.body}</p>
+                              <h3>{renderCopy(step.title)}</h3>
+                              <p>{renderCopy(step.body)}</p>
                             </li>
                           ))}
                         </ol>
@@ -99,13 +100,13 @@ export default function HomePage({ content, config }: { content: PageContent; co
                   <section className="section" id="formats" key={section.id}>
                     <div className="container row-7-5">
                       <div>
-                        <h2>{section.title}</h2>
-                        <p className="section-body">{section.body}</p>
+                        <h2>{renderCopy(section.title)}</h2>
+                        <p className="section-body">{renderCopy(section.body ?? "")}</p>
                         <div className="format-grid">
                           {(section.items ?? []).map((item) => (
                             <div className="format-panel" key={item.title}>
-                              <h3>{item.title}</h3>
-                              <p>{item.body}</p>
+                              <h3>{renderCopy(item.title)}</h3>
+                              <p>{renderCopy(item.body)}</p>
                             </div>
                           ))}
                         </div>
@@ -123,8 +124,8 @@ export default function HomePage({ content, config }: { content: PageContent; co
                   <section className="section" id="why-free" key={section.id}>
                     <div className="container row-7-5">
                       <div>
-                        <h2>{section.title}</h2>
-                        <p className="section-body">{inlineMd(section.body ?? "")}</p>
+                        <h2>{renderCopy(section.title)}</h2>
+                        <p className="section-body">{renderCopy(section.body ?? "")}</p>
                       </div>
                       {section.image && <CaptionedImage image={section.image} aspect="43" />}
                     </div>
@@ -135,8 +136,8 @@ export default function HomePage({ content, config }: { content: PageContent; co
                 <section className="section" id={section.id} key={section.id}>
                   <div className="container">
                     <div className="section-copy">
-                      <h2>{section.title}</h2>
-                      {section.body && <p className="section-body">{inlineMd(section.body)}</p>}
+                      <h2>{renderCopy(section.title)}</h2>
+                      {section.body && <p className="section-body">{renderCopy(section.body)}</p>}
                     </div>
                   </div>
                 </section>
@@ -149,8 +150,8 @@ export default function HomePage({ content, config }: { content: PageContent; co
                   <div className="faq">
                   {faq.map((item) => (
                     <div className="faq-item" key={item.question}>
-                      <h3>{item.question}</h3>
-                      <p>{item.answer}</p>
+                      <h3>{renderCopy(item.question)}</h3>
+                      <p>{renderCopy(item.answer)}</p>
                     </div>
                   ))}
                 </div>
@@ -161,12 +162,12 @@ export default function HomePage({ content, config }: { content: PageContent; co
               <div className="container cta-row">
                 {primaryCta && (
                   <a className="btn btn--primary" href={primaryCta.href}>
-                    {primaryCta.label}
+                    {renderCopy(primaryCta.label)}
                   </a>
                 )}
                 {quietCtas.map((cta) => (
                   <a className="link-quiet" href={cta.href} key={cta.href}>
-                    {cta.label}
+                    {renderCopy(cta.label)}
                   </a>
                 ))}
               </div>
