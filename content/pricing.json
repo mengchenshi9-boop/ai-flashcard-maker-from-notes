@@ -105,8 +105,8 @@
       "answer": "One AI generation is one card-writing job for one set of notes — however many cards it produces. A monthly allowance of 80 generations covers roughly a deck per course session in a heavy term."
     },
     {
-      "question": "When can I buy a paid plan?",
-      "answer": "Not yet — the paid plans switch on together with the site's launch. Until then the free converter works in full and nothing is charged. Want a nudge when plans open? The contact link above is the way."
+      "question": "What are the free converter's limits?",
+      "answer": "Only the ones of your hardware: a file can be 25 MB at most, a recording five minutes at most, and the PDF path needs a text layer — a scanned page is refused with the reason rather than half-processed. Deck size, deck count and exports are uncapped."
     },
     {
       "question": "Can I cancel a paid plan?",
@@ -114,11 +114,11 @@
     },
     {
       "question": "Do I need an account?",
-      "answer": "Not to use the converter — it runs without any sign-in. An account comes only with buying a paid plan at launch, because the AI allowance is metered per purchase."
+      "answer": "Not to use the converter — it runs without any sign-in, and no deck is ever attached to an identity. An account exists for one thing: metering a paid AI allowance against the customer who bought it."
     },
     {
       "question": "Is checkout secure?",
-      "answer": "At launch, payments run through Stripe's hosted checkout, so your card details never touch this site."
+      "answer": "Payments run through Stripe's hosted checkout: your card details go to Stripe and never touch this site."
     }
   ],
   "schema": {

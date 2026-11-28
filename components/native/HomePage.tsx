@@ -1,6 +1,7 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { SitePicture } from "../site/media";
 import { renderCopy } from "../../lib/copy-render";
+import { formatDateLong, SITE_LAST_UPDATED } from "../../lib/dates";
 import { NotesToDeckTool } from "./NotesToDeckTool";
 import { LectureAudioToDeckTool } from "./LectureAudioToDeckTool";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -159,17 +160,23 @@ export default function HomePage({ content, config }: { content: PageContent; co
               </div>
             </section>
             <section className="section section--cta">
-              <div className="container cta-row">
-                {primaryCta && (
-                  <a className="btn btn--primary" href={primaryCta.href}>
-                    {renderCopy(primaryCta.label)}
-                  </a>
-                )}
-                {quietCtas.map((cta) => (
-                  <a className="link-quiet" href={cta.href} key={cta.href}>
-                    {renderCopy(cta.label)}
-                  </a>
-                ))}
+              <div className="container">
+                <div className="cta-row">
+                  {primaryCta && (
+                    <a className="btn btn--primary" href={primaryCta.href}>
+                      {renderCopy(primaryCta.label)}
+                    </a>
+                  )}
+                  {quietCtas.map((cta) => (
+                    <a className="link-quiet" href={cta.href} key={cta.href}>
+                      {renderCopy(cta.label)}
+                    </a>
+                  ))}
+                </div>
+                <p className="page-updated">
+                  {strings.pageUpdatedLabel}{" "}
+                  <time dateTime={SITE_LAST_UPDATED}>{formatDateLong(SITE_LAST_UPDATED)}</time>
+                </p>
               </div>
             </section>
           </div>

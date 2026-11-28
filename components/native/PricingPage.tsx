@@ -2,7 +2,8 @@ import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { SitePicture } from "../site/media";
 import { renderCopy } from "../../lib/copy-render";
 import { PricingPlans } from "./PricingPlans";
-import { uiStringsFor } from "../../lib/ui-strings";
+import { formatDateLong, SITE_LAST_UPDATED } from "../../lib/dates";
+import { formatMessage, uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 
@@ -25,6 +26,10 @@ export default function PricingPage({ content, config }: { content: PageContent;
             <div className="container doc-head">
               <h1 className="doc-h1">{renderCopy(content.h1)}</h1>
               <p className="lede lede--doc">{renderCopy(content.heroText)}</p>
+              <p className="page-updated">
+                {strings.pricingUpdatedLabel}{" "}
+                <time dateTime={SITE_LAST_UPDATED}>{formatDateLong(SITE_LAST_UPDATED)}</time>
+              </p>
             </div>
           </div>
           <div className="page-body">
@@ -62,7 +67,15 @@ export default function PricingPage({ content, config }: { content: PageContent;
                     {comparison.body && <p className="section-body">{renderCopy(comparison.body)}</p>}
                   </div>
                   {table && (
-                    <div className="table-wrap">
+                    <>
+                      {table.lastCheckedAt && (
+                        <p className="table-checked">
+                          {formatMessage(strings.tableChecked, {
+                            date: formatDateLong(table.lastCheckedAt),
+                          })}
+                        </p>
+                      )}
+                      <div className="table-wrap">
                       <table className="compare-table">
                         <caption>{renderCopy(table.caption ?? "")}</caption>
                         <thead>
@@ -89,7 +102,8 @@ export default function PricingPage({ content, config }: { content: PageContent;
                           })}
                         </tbody>
                       </table>
-                    </div>
+                      </div>
+                    </>
                   )}
                 </div>
               </section>

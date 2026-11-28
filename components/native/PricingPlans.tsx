@@ -90,7 +90,6 @@ export function PricingPlans({
           >
             {strings.planComingSoon}
           </button>
-          <p className="plan-note">{strings.planComingSoonNote}</p>
         </article>
 
         <article className="plan-card">
@@ -112,7 +111,6 @@ export function PricingPlans({
           >
             {strings.planComingSoon}
           </button>
-          <p className="plan-note">{strings.planComingSoonNote}</p>
         </article>
       </div>
     </>
