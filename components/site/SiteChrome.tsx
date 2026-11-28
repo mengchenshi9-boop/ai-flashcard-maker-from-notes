@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import type { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { PageViewTracker } from "./PageViewTracker";
+import { AnalyticsTags } from "./AnalyticsTags";
 
 // The shared chrome: the header every page opens under (transparent, because
 // every page opens on the ink-blue stage) and the ink-blue footer. This module
@@ -14,41 +15,6 @@ import { PageViewTracker } from "./PageViewTracker";
 // come from lib/ui-strings.ts.
 
 type SiteConfig = typeof siteConfig;
-
-/**
- * The owner's analytics tags (lib/site-config.json analyticsTags, passed in as
- * config). The tags load only on the production build — the preview measures
- * nothing — and the event code mirrors to whichever platforms this loads.
- */
-function AnalyticsTags({ config }: { config: SiteConfig }) {
-  if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return null;
-  const tags = (config as unknown as { analyticsTags?: Record<string, string> }).analyticsTags ?? {};
-  const ga4 = tags.ga4;
-  const plausible = tags.plausible;
-  const clarity = tags.clarity;
-  return (
-    <>
-      {ga4 ? (
-        <>
-          <script async src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4)}`} />
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${ga4}");`,
-            }}
-          />
-        </>
-      ) : null}
-      {plausible ? <script defer data-domain={plausible} src="https://plausible.io/js/script.js" /> : null}
-      {clarity ? (
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${clarity}");`,
-          }}
-        />
-      ) : null}
-    </>
-  );
-}
 
 export function SkipLink({ label }: { label?: string }) {
   const text = label ?? uiStringsFor("en").skipToContent;
@@ -137,7 +103,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         <p className="footer-small">{config.footerNote}</p>
       </div>
       <PageViewTracker />
-      <AnalyticsTags config={config} />
+      <AnalyticsTags analyticsTags={(config as unknown as { analyticsTags?: Record<string, string> }).analyticsTags} />
     </footer>
   );
 }
