@@ -91,6 +91,8 @@ img{max-width:100%;height:auto}
 .link-quiet{display:inline-flex;align-items:center;min-height:24px;padding:6px 2px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;background:none;border:0;font:inherit;font-size:14px;cursor:pointer}
 .link-quiet:hover{color:var(--accent)}
 .link-quiet--ink{color:var(--text)}
+.tool-example{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 0;font-size:13px;line-height:1.3}
+.tool-example__credit{color:var(--soft);font-size:13px}
 .capability-actions{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .capability-actions>*{min-width:0;max-width:100%}
 .field{display:block;margin-top:14px}

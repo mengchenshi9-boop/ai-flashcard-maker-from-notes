@@ -207,7 +207,6 @@ export async function buildApkg(cards: ApkgCard[]): Promise<Uint8Array> {
     [1, nowSeconds, nowSeconds, nowMillis, 11, 0, 0, 0, conf, MODEL_JSON, DECKS_JSON, DCONF_JSON, ""],
   );
 
-  const insertNote = db.run;
   db.run("BEGIN");
   try {
     for (let i = 0; i < cards.length; i += 1) {
@@ -220,11 +219,11 @@ export async function buildApkg(cards: ApkgCard[]): Promise<Uint8Array> {
       const noteId = nowMillis + i * 2;
       const cardId = nowMillis + i * 2 + 1;
       const guid = guidFor(`${card.front}\u001f${card.back}`);
-      insertNote(
+      db.run(
         "INSERT INTO notes (id, guid, mid, mod, usn, tags, flds, sfld, csum, flags, data) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
         [noteId, guid, MODEL_ID, nowSeconds, -1, "", [front, back, source].join("\u001f"), sfld, csum, 0, ""],
       );
-      insertNote(
+      db.run(
         "INSERT INTO cards (id, nid, did, ord, mod, usn, type, queue, due, ivl, factor, reps, lapses, left, odue, odid, flags, data) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
         [cardId, noteId, DECK_ID, 0, nowSeconds, -1, 0, 0, i + 1, 0, 0, 0, 0, 0, 0, 0, 0, ""],
       );

@@ -71,7 +71,8 @@ const primary = {
   toolErrorTooBig: "That recording is larger than 10 MB. Trim it or use a lower-bitrate export.",
   toolErrorTooLong: "This recording is about {minutes} min — above your {limit}-minute limit for on-device transcription. Trim the recording or raise the limit.",
   toolErrorDecode: "Couldn't read this recording in this browser. Try MP3, M4A or WAV.",
-  toolErrorRuntime: "The on-device speech model could not start in this browser. Try Chrome, Edge or Firefox.",
+  toolErrorRuntime:
+    "On-device transcription did not finish this time. Please try again — and if it keeps failing, try Chrome, Edge or Firefox.",
   stageReading: "Reading the audio",
   stageDownloading: "Downloading the model",
   stageListening: "Listening",
@@ -80,6 +81,12 @@ const primary = {
   modelNote: "The tiny speech model (about 70 MB) downloads once, from this site, into the browser tab. The audio itself is never uploaded.",
   transcriptHeading: "Transcript",
   transcriptEmpty: "No speech was detected in this recording.",
+
+  // Real, credited example inputs (sample material a visitor can run in one click)
+  toolExampleNotesLabel: "Try a real example — the opening of “The Gift of the Magi”",
+  toolExampleNotesCredit: "Excerpt from “The Gift of the Magi” by O. Henry (1905), public domain. Text: Project Gutenberg, gutenberg.org.",
+  toolExampleAudioLabel: "Try a real example — Lincoln’s Gettysburg Address",
+  toolExampleAudioCredit: "“The Gettysburg Address”, Abraham Lincoln (1863). Read by Mark F. Smith for LibriVox, librivox.org. Public domain.",
 
   // Contact form
   contactMessageLabel: "Your message",

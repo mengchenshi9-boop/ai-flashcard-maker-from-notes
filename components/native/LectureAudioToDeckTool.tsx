@@ -7,6 +7,7 @@
 // half-processed; a silent or empty recording comes back as an empty
 // transcript, said plainly.
 import { useEffect, useRef, useState } from "react";
+import { GETTYSBURG_EXAMPLE } from "../../lib/examples";
 import {
   createMediaTranscriber,
   MediaTranscriptionError,
@@ -76,7 +77,10 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
       case "too_big":
         return strings.toolErrorRecordingTooBig;
       case "too_long":
-        return strings.toolErrorTooLong;
+        return formatMessage(strings.toolErrorTooLong, {
+          minutes: ((refusedSecondsRef.current ?? 0) / 60).toFixed(1),
+          limit: maxMinutes,
+        });
       case "decode":
         return strings.toolErrorDecode;
       default:
@@ -96,6 +100,31 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
     track("task_complete", { tool: "lecture-audio-to-deck", cards: cards.length });
   };
 
+  // The measured length of the recording the too-long refusal turned away, so the
+  // refusal can quote real numbers and re-check when the visitor changes the limit.
+  const refusedSecondsRef = useRef<number | null>(null);
+
+  // One click on the example line loads a real, credited recording and runs it
+  // (with the limit the example needs), exactly as the tool's own path would.
+  const runExample = async () => {
+    if (state === "working") return;
+    try {
+      const response = await fetch(GETTYSBURG_EXAMPLE.url);
+      if (!response.ok) throw new Error(String(response.status));
+      const blob = await response.blob();
+      const exampleFile = new File([blob], GETTYSBURG_EXAMPLE.name, {
+        type: blob.type || "audio/mpeg",
+      });
+      setFile(exampleFile);
+      setMaxMinutes(GETTYSBURG_EXAMPLE.maxMinutes);
+      setErrorCode(null);
+      void runWith(exampleFile, GETTYSBURG_EXAMPLE.maxMinutes);
+    } catch {
+      setErrorCode("decode");
+      setState("error");
+    }
+  };
+
   const run = async () => {
     if (state === "working") return;
     if (!file) {
@@ -103,6 +132,10 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
       setState("error");
       return;
     }
+    void runWith(file, maxMinutes);
+  };
+
+  const runWith = async (file: File, maxMinutes: string) => {
     if (file.size > MAX_BYTES) {
       setErrorCode("too_big");
       setState("error");
@@ -137,6 +170,7 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
       return;
     }
     if (duration > limitSeconds + 1.5) {
+      refusedSecondsRef.current = duration;
       setErrorCode("too_long");
       setState("error");
       return;
@@ -250,7 +284,18 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
             <select
               data-tool-input="max-minutes"
               value={maxMinutes}
-              onChange={(event) => setMaxMinutes(event.target.value)}
+              onChange={(event) => {
+                const nextLimit = event.target.value;
+                setMaxMinutes(nextLimit);
+                // Re-check the refused recording right away: the stale refusal
+                // must not linger once the recording now fits the new limit.
+                if (errorCode === "too_long" && refusedSecondsRef.current != null) {
+                  if (refusedSecondsRef.current <= Number(nextLimit) * 60 + 1.5) {
+                    setErrorCode(null);
+                    setState("idle");
+                  }
+                }
+              }}
             >
               <option value="1">1</option>
               <option value="3">3</option>
@@ -260,6 +305,19 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
         </label>
       </div>
 
+        <div className="tool-example">
+          <button
+            type="button"
+            className="link-quiet link-quiet--ink"
+            data-shipsite-example
+            onClick={runExample}
+          >
+            {strings.toolExampleAudioLabel}
+          </button>{" "}
+          <span className="tool-example__credit" data-shipsite-example-credit>
+            {strings.toolExampleAudioCredit}
+          </span>
+        </div>
       <div className="capability-actions">
         <button
           type="button"

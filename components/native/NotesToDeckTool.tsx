@@ -4,6 +4,7 @@
 // (PDF, PPTX, TXT, MD, photo), press Extract cards, get a deck whose every
 // card names the line it came from. Everything runs on the device.
 import { useRef, useState } from "react";
+import { GIFT_OF_THE_MAGI_EXCERPT } from "../../lib/examples";
 import {
   capabilityById,
   capabilityRunners,
@@ -65,6 +66,21 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
       setState("error");
       return;
     }
+    void runWith(file, notes);
+  };
+
+  // One click on the example line pastes a real, credited public-domain excerpt
+  // and runs the tool on it, exactly as the visitor's own notes would run.
+  const runExample = async () => {
+    if (state === "working") return;
+    setFile(null);
+    if (fileRef.current) fileRef.current.value = "";
+    setNotes(GIFT_OF_THE_MAGI_EXCERPT);
+    setErrorCode(null);
+    void runWith(null, GIFT_OF_THE_MAGI_EXCERPT);
+  };
+
+  const runWith = async (file: File | null, notes: string) => {
     setState("working");
     track("task_start", { tool: "notes-to-deck", input: file ? "file" : "pasted" });
     setErrorCode(null);
@@ -215,6 +231,19 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
         />
       </label>
 
+        <div className="tool-example">
+          <button
+            type="button"
+            className="link-quiet link-quiet--ink"
+            data-shipsite-example
+            onClick={runExample}
+          >
+            {strings.toolExampleNotesLabel}
+          </button>{" "}
+          <span className="tool-example__credit" data-shipsite-example-credit>
+            {strings.toolExampleNotesCredit}
+          </span>
+        </div>
       <div className="capability-actions">
         <button
           type="button"

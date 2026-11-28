@@ -41,7 +41,11 @@ self.onmessage=async ({data})=>{
    self.postMessage({id:data.id,ok:true,type:'loaded',durationMs:performance.now()-start});return;
   }
   if(!transcriber)throw Error('Model is not loaded');
-  if(!(data.audio instanceof Float32Array)||!data.audio.length||data.audio.length>16000*120||data.audio.some(x=>!Number.isFinite(x)))throw Error('Invalid or oversized decoded audio');
+  // Matches the transcription library's 5-minute contract (MAX_SECONDS 300) plus
+// headroom for resampling edge cases; the visitor-facing limit select never
+// offers more than this, so nothing that passes the honest length check is
+// rejected here.
+if(!(data.audio instanceof Float32Array)||!data.audio.length||data.audio.length>16000*305||data.audio.some(x=>!Number.isFinite(x)))throw Error('Invalid or oversized decoded audio');
   const speech=await speechEvidence(data.audio);
   if(!speech.detected){self.postMessage({id:data.id,ok:false,error:'No speech detected',speech,durationMs:performance.now()-start});return;}
   self.postMessage({id:data.id,type:'progress',phase:'transcribing'});
