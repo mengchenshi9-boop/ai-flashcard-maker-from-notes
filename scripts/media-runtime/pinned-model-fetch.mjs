@@ -1,6 +1,6 @@
 const MAX_TOTAL = 64 * 1024 * 1024;
 const MAX_PART = 16 * 1024 * 1024;
-const validPath = path => typeof path === 'string' && /^\/__shipsite\/media\/models\/[a-zA-Z0-9_./-]+$/.test(path) && !path.split('/').some(p=>p==='.'||p==='..');
+const validPath = path => typeof path === 'string' && /^\/runtime\/models\/[a-zA-Z0-9_./-]+$/.test(path) && !path.split('/').some(p=>p==='.'||p==='..');
 const digest = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),n=>n.toString(16).padStart(2,'0')).join('');
 
 // Receives the manifest emitted by the trusted media resource build step.

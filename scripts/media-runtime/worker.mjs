@@ -5,12 +5,12 @@ import modelParts from './model-parts.mjs';
 import {buildTranscriptHighlights} from './transcript-highlights.mjs';
 import {createPinnedAssetsFetch} from './pinned-assets-fetch.mjs';
 import compressedAssets from './compressed-assets.mjs';
-env.allowRemoteModels=false;env.allowLocalModels=true;env.localModelPath='/__shipsite/media/models/';
+env.allowRemoteModels=false;env.allowLocalModels=true;env.localModelPath='/runtime/models/';
 env.useBrowserCache=false;env.useWasmCache=false;
 const assetFetch=createPinnedAssetsFetch(compressedAssets,{origin:self.location.origin,fetchImpl:fetch});
 env.fetch=createPinnedModelFetch(modelParts,{origin:self.location.origin,fetchImpl:assetFetch});
 env.backends.onnx.wasm.numThreads=1;
-env.backends.onnx.wasm.wasmPaths={mjs:'/__shipsite/media/ort-wasm-simd-threaded.asyncify.mjs',wasm:'/__shipsite/media/ort-wasm-simd-threaded.asyncify.wasm'};
+env.backends.onnx.wasm.wasmPaths={mjs:'/runtime/ort-wasm-simd-threaded.asyncify.mjs',wasm:'/runtime/ort-wasm-simd-threaded.asyncify.wasm'};
 let transcriber, vad;
 // Tensor interface from the pinned Silero MIT-licensed wrapper; LICENSE is
 // retained in the prepared assets. No filename/expected text enters detection.
@@ -34,9 +34,9 @@ self.onmessage=async ({data})=>{
  let partialTranscript;
  try {
   if(data.type==='load') {
-   env.backends.onnx.wasm.wasmBinary=new Uint8Array(await (await assetFetch('/__shipsite/media/ort-wasm-simd-threaded.asyncify.wasm')).arrayBuffer());
+   env.backends.onnx.wasm.wasmBinary=new Uint8Array(await (await assetFetch('/runtime/ort-wasm-simd-threaded.asyncify.wasm')).arrayBuffer());
    transcriber=await pipeline('automatic-speech-recognition','whisper-tiny',{device:'wasm',dtype:'q8',local_files_only:true,session_options:{graphOptimizationLevel:'disabled'}});
-   const vadBytes=new Uint8Array(await (await assetFetch('/__shipsite/media/models/vad/silero_vad.onnx')).arrayBuffer());
+   const vadBytes=new Uint8Array(await (await assetFetch('/runtime/models/vad/silero_vad.onnx')).arrayBuffer());
    vad=await ort.InferenceSession.create(vadBytes,{executionProviders:['wasm'],graphOptimizationLevel:'disabled'});
    self.postMessage({id:data.id,ok:true,type:'loaded',durationMs:performance.now()-start});return;
   }

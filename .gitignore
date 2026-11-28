@@ -1,0 +1,17 @@
+node_modules/
+.next/
+dist/
+.cache/
+shots/
+.dev.vars
+.wrangler/
+
+# Build-produced runtime assets: every build re-fetches or re-copies these
+# from pinned sources (scripts/prepare-media-assets.mjs downloads the whisper
+# runtime with sha256 pinned; scripts/copy-pdf-assets.mjs and
+# scripts/copy-tool-assets.mjs copy from node_modules), so they are never
+# part of the repository source.
+public/__shipsite/
+public/pdfjs/
+public/vendor/
+public/images/derived/
