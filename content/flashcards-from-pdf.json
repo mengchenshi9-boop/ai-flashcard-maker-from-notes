@@ -1,0 +1,102 @@
+{
+  "title": "Flashcard Maker From PDF — Free, Works in Your Browser",
+  "description": "Turn a text-based PDF lecture or handout into flashcards free, right in your browser. No sign-up, every card cites its source, export to CSV or Anki.",
+  "h1": "Flashcard Maker From PDF — Free, Works in Your Browser",
+  "heroText": "Drag a text-based PDF lecture note or textbook chapter into the tool on this page and it becomes an editable flashcard deck. It runs free, with no sign-up, and nothing is uploaded to a server — the whole conversion happens in your browser, on your own device.",
+  "ctas": [
+    {
+      "label": "See AI plans",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "From PDF to deck in five steps",
+      "body": "There is no account to create and no file to email to yourself first. The PDF you already have on your computer or phone is the only input, and the deck you get out is yours to edit before you study or export it. Here is exactly what happens between the drop and the deck:",
+      "items": [
+        {
+          "title": "Drop the PDF in",
+          "body": "Drag your lecture note, handout or textbook chapter onto the tool above, or pick the file from your device."
+        },
+        {
+          "title": "The page parses it on your device",
+          "body": "The text is extracted with pdf.js, which runs right here in your browser tab — the file is never sent anywhere."
+        },
+        {
+          "title": "Cards are generated",
+          "body": "The parsed text is turned into a deck of question-and-answer cards covering the material."
+        },
+        {
+          "title": "You review and edit",
+          "body": "Read through the deck, rewrite any card, delete the ones you don't want, add the ones that are missing."
+        },
+        {
+          "title": "Export or study",
+          "body": "Download the finished deck, or review it on the spot with the site's study loop."
+        }
+      ]
+    },
+    {
+      "id": "source-anchors",
+      "title": "Every card shows where it came from",
+      "body": "A flashcard you can't verify is a flashcard you shouldn't trust. Each card this tool produces carries the page number and the exact quote from your PDF that it was built from, so checking an answer against the original takes one glance instead of a hunt through forty pages. That's what the anchors look like on a real deck:",
+      "items": [
+        {
+          "title": "What does an enzyme's active site do?",
+          "body": "It binds the substrate and lowers the activation energy of the reaction. — page 6: \"the active site lowers the activation energy\""
+        },
+        {
+          "title": "Define facilitated diffusion.",
+          "body": "Movement of molecules across a membrane through a transport protein, down their concentration gradient, with no energy spent. — page 8: \"passive transport via membrane proteins\""
+        },
+        {
+          "title": "What happens in the G1 checkpoint?",
+          "body": "The cell checks size, nutrients and DNA integrity before committing to division. — page 12: \"G1 checkpoint: cell size, nutrients, growth factors\""
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What it does well — and what it doesn't",
+      "body": "Text-based PDFs give the best results: a lecture export, a digital handout, a chapter with a real text layer. Scanned or image-only PDFs still work — they go through on-device OCR with tesseract.js — but OCR reads printed text far better than handwriting or complex multi-column layouts, so a photographed page of scribbled notes will come out rougher than a clean scan. And one thing said plainly: the basic mode on this page promises no speed. The page shows progress while it works; how fast it finishes depends on your device, not on a queue you can pay to skip."
+    },
+    {
+      "id": "export",
+      "title": "Take the deck with you",
+      "body": "Download the deck as CSV or as an Anki (.apkg) file. Both are ordinary formats that Anki and any tool importing them will open — so the deck keeps working whether you stay on this site or move it into the study app you already use. Nothing about the deck is locked to this page."
+    },
+    {
+      "id": "privacy-and-cost",
+      "title": "Private by construction, free by design",
+      "body": "The entire conversion — parsing, card generation, OCR if it's needed — runs on your device. Your file never leaves the browser, which is why there is nothing to sign up for and nothing to pay on this page: there is no server doing the work, so there is no cost to pass on to you."
+    },
+    {
+      "id": "other-inputs",
+      "title": "The same tool takes more than PDFs",
+      "body": "This page is set up for PDFs, but the tool on the homepage also turns pasted notes, slides, photos of a whiteboard and lecture recordings into decks, on the same free terms. When you want AI-written cards that read your whole text and cite it — instead of the local basic cards this page makes — that's what the paid tier on /pricing/ is for."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What kinds of PDF work best?",
+      "answer": "Any PDF with a real text layer: lecture exports, digital handouts, textbook chapters saved from a publisher or course site. If you can select and copy the text with your cursor, the tool will read it cleanly."
+    },
+    {
+      "question": "Can I use a scanned PDF?",
+      "answer": "Yes. Scanned pages are read with on-device OCR instead of direct text extraction, which works well on clean printed pages and less well on handwriting or unusual layouts — expect to do more editing on those decks."
+    },
+    {
+      "question": "Is it really free, with no sign-up?",
+      "answer": "Yes. No account, no email, no card, no trial that expires into a paywall — drop a PDF in and use the deck."
+    },
+    {
+      "question": "Where is my file processed?",
+      "answer": "In your browser, on your device. The upload you're imagining doesn't happen: no copy of the file exists anywhere but your own machine."
+    },
+    {
+      "question": "What can I export to?",
+      "answer": "CSV, for anything that reads spreadsheets or plain card lists, and Anki (.apkg), for Anki and tools that import Anki decks. The export page section above covers what each format is good for."
+    }
+  ]
+}

@@ -146,6 +146,9 @@ export default function PricingPage({ content, config }: { content: PageContent;
                     {renderCopy(cta.label)}
                   </a>
                 ))}
+                <a className="link-quiet" href="/flashcards-from-pdf/">
+                  Related: Flashcard Maker From PDF — free, works in your browser
+                </a>
               </div>
             </section>
           </div>

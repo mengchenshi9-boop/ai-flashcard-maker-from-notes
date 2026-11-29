@@ -180,9 +180,24 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/flashcards-from-pdf/",
+      "contentKey": "flashcards-from-pdf",
+      "role": "tool_variant",
+      "title": "Flashcard Maker From PDF — Free, Works in Your Browser",
+      "description": "Turn a text-based PDF lecture or handout into flashcards free, right in your browser. No sign-up, every card cites its source, export to CSV or Anki.",
+      "index": true,
+      "navLabel": "PDF to flashcards",
+      "lastModified": "2026-11-29",
+      "canonical": "/flashcards-from-pdf/"
     }
   ],
   "nav": [
+    {
+      "label": "PDF to flashcards",
+      "href": "/flashcards-from-pdf/"
+    },
     {
       "label": "Pricing",
       "href": "/pricing/"
@@ -1379,6 +1394,10 @@
           "href": "/"
         },
         {
+          "label": "PDF to flashcards",
+          "href": "/flashcards-from-pdf/"
+        },
+        {
           "label": "Pricing",
           "href": "/pricing/"
         }
@@ -1412,6 +1431,7 @@
     }
   ],
   "footerNote": "The free converter runs in your browser and your files stay on your device. This site is independent and not affiliated with, sponsored or endorsed by Anki, Quizlet, Knowt or RemNote.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1420,7 +1440,6 @@
       "payment_platform"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-ZMVHF3DRX5"
   }

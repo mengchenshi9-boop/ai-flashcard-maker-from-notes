@@ -17,7 +17,7 @@ h3{font-size:20px;line-height:1.25}
 h4{font-size:17px;line-height:1.3;margin:0}
 p{margin:0 0 var(--s-related)}
 a{color:var(--accent);text-underline-offset:3px}
-.section-body a,.doc a,.figure-credit a{text-decoration:underline}
+.section-body a,.doc a,.figure-credit a,.faq-item a{text-decoration:underline}
 img{max-width:100%;height:auto}
 .container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
 .skip-link{position:fixed;top:8px;left:8px;z-index:60;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);background:var(--surface);color:var(--accent);padding:10px 18px;border-radius:0 0 var(--r-control) 0;font-weight:600}
