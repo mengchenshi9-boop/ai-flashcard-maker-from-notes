@@ -65,19 +65,21 @@
         ],
         "rows": [
           {
+            "label": "AI cards that cite your notes",
             "cells": [
-              "AI cards that cite your notes",
               "Not included",
-              "Included"
+              "Included (80 AI card generations per month)",
+              "Included (400 AI card generations per month)"
             ],
             "status": "working",
             "recordKey": "ai-cards-that-cite-your-notes",
             "observedAt": "2026-11-28T09:18:19.968Z"
           },
           {
+            "label": "Recordings processed sooner",
             "cells": [
-              "Recordings processed sooner",
               "Not included",
+              "Included",
               "Included"
             ],
             "status": "working",
@@ -85,8 +87,9 @@
             "observedAt": "2026-11-28T09:18:19.968Z"
           },
           {
+            "label": "Device converter, review loop, CSV and Anki export",
             "cells": [
-              "Device converter, review loop, CSV and Anki export",
+              "Included",
               "Included",
               "Included"
             ],

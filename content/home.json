@@ -110,7 +110,7 @@
     },
     {
       "question": "Will I have to pay?",
-      "answer": "Not for the basic converter: no account, no daily count, no card limit on your device. The only paid thing, once plans open at launch, is AI card writing; its prices sit on the pricing page and its refund terms on the refunds page."
+      "answer": "Not for the basic converter: no account, no daily count, no card limit on your device. The paid plans, once they open at launch, buy AI card writing and sooner recording processing; their prices sit on the pricing page and their refund terms on the refunds page."
     }
   ],
   "schema": {
@@ -170,7 +170,7 @@
             "name": "Will I have to pay?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not for the basic converter: no account, no daily count, no card limit on your device. The only paid thing, once plans open at launch, is AI card writing."
+              "text": "Not for the basic converter: no account, no daily count, no card limit on your device. The paid plans, once they open at launch, buy AI card writing and sooner recording processing."
             }
           }
         ]

@@ -90,10 +90,11 @@ export default function PricingPage({ content, config }: { content: PageContent;
                         </thead>
                         <tbody>
                           {table.rows.map((row) => {
-                            const values = row.cells.slice(1);
+                            const label = row.label ?? row.cells[0];
+                            const values = row.label ? row.cells : row.cells.slice(1);
                             return (
-                              <tr key={row.cells[0]}>
-                                <th scope="row">{renderCopy(row.cells[0])}</th>
+                              <tr key={label}>
+                                <th scope="row">{renderCopy(label)}</th>
                                 {table.columns.map((column, index) => (
                                   <td key={column}>{renderCopy(values[Math.min(index, values.length - 1)])}</td>
                                 ))}
