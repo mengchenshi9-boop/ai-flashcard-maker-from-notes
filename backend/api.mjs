@@ -303,11 +303,62 @@ async function handleContact(request, env) {
   const email = typeof body?.email === "string" ? body.email.trim() : "";
   if (!message) return json({ ok: false, error: "message_required" }, 400);
   if (message.length > 5000 || email.length > 200) return json({ ok: false, error: "too_long" }, 400);
-  if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
-  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, message, email, created_at) VALUES (?, ?, ?, ?)")
-    .bind(crypto.randomUUID(), message, email || null, Date.now())
-    .run();
+  if (!env.DB) {
+    return json(
+      { ok: false, error: "storage_unavailable", detail: "The contact form has no database binding (DB) in this environment." },
+      503,
+    );
+  }
+  const id = crypto.randomUUID();
+  try {
+    const result = await env.DB.prepare(
+      "INSERT INTO shipsite_contact_messages (id, message, email, created_at) VALUES (?, ?, ?, ?)",
+    )
+      .bind(id, message, email || null, Date.now())
+      .run();
+    if (Number(result?.meta?.changes ?? 0) < 1) {
+      return json({ ok: false, error: "contact_store_failed", detail: "The INSERT reported no written row." }, 503);
+    }
+    // Answer ok:true only once the row reads back from the store.
+    const stored = await env.DB.prepare("SELECT id FROM shipsite_contact_messages WHERE id = ?").bind(id).first();
+    if (!stored) {
+      return json(
+        { ok: false, error: "contact_store_failed", detail: "The message was not readable after the INSERT." },
+        503,
+      );
+    }
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : String(err);
+    const missing = /no such table/i.test(detail);
+    console.error("contact_store_failed", missing ? "missing_table" : "", detail);
+    return json({ ok: false, error: missing ? "storage_unavailable" : "contact_store_failed", detail }, 503);
+  }
   return json({ ok: true });
+}
+
+/**
+ * Same-origin read for checks/verify-live.mjs: how many stored messages carry the
+ * caller's own fresh test marker. It answers with a count and nothing else — no
+ * message text, address or id — so a submission can be proved stored without
+ * exposing anyone's message.
+ */
+async function handleContactVerify(request, env) {
+  const marker = (new URL(request.url).searchParams.get("marker") || "").trim();
+  if (!/^[A-Za-z0-9._:-]{6,80}$/.test(marker)) return json({ ok: false, error: "marker_required" }, 400);
+  if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
+  try {
+    const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE message LIKE ?")
+      .bind(`%${marker}%`)
+      .first();
+    return json({ ok: true, marker, count: Number(row?.n ?? 0) });
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : String(err);
+    console.error("contact_verify_failed", detail);
+    return json(
+      { ok: false, error: /no such table/i.test(detail) ? "storage_unavailable" : "contact_verify_failed", detail },
+      503,
+    );
+  }
 }
 
 // --- visitor events (measurement) ------------------------------------------------
@@ -361,6 +412,7 @@ export async function handleApi(request, env) {
   const method = request.method;
   try {
     if (path === "/api/health" && method === "GET") return json({ ok: true });
+    if (path === "/api/_site/contact" && method === "GET") return await handleContactVerify(request, env);
     if (path === "/api/_site/contact" && method === "POST") return await handleContact(request, env);
     if (path === "/api/_site/events" && method === "POST") return await handleEvent(request, env);
     if (path === "/api/auth/google/start" && method === "GET") return await handleAuthStart(request, env);

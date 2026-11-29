@@ -25,14 +25,16 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ message, email }),
       });
-      const json = (await response.json().catch(() => ({}))) as { ok?: boolean };
+      const json = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (response.ok && json.ok) {
         setStatus(strings.contactStatusOk);
         form.reset();
       } else if (response.status === 429) {
         setStatus(strings.contactStatusRate);
       } else {
-        setStatus(strings.contactStatusErr);
+        // Say plainly that nothing was stored, and name the Worker's code so the
+        // failure can be reported and found in the logs.
+        setStatus(json.error ? `${strings.contactStatusErr} (${json.error})` : strings.contactStatusErr);
       }
     } catch {
       setStatus(strings.contactStatusErr);

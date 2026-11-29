@@ -36,7 +36,6 @@ export function DeckPanel({
   const [editing, setEditing] = useState<number | null>(null);
   const [draftFront, setDraftFront] = useState("");
   const [draftBack, setDraftBack] = useState("");
-  const [aiNote, setAiNote] = useState(false);
   const [drill, setDrill] = useState<null | { queue: number[]; seen: number[]; again: number }>(
     null
   );
@@ -171,13 +170,8 @@ export function DeckPanel({
     onClear();
   }
 
-  function openAiLane() {
-    track("ai_lane_click", { lane, source_step: "result" });
-    setAiNote(true);
-  }
-
   return (
-    <div className="deck">
+    <div className="deck" data-lane={lane}>
       {drill ? (
         drill.queue.length === 0 ? (
           <div className="drill">
@@ -240,9 +234,7 @@ export function DeckPanel({
           <p className="deck-count">
             <span>{countLine}</span>
             <span className="deck-count__links">
-              <button type="button" className="link-quiet" onClick={openAiLane}>
-                {strings.aiLane}
-              </button>
+              <span className="deck-count__plan">{strings.aiLane}</span>
               <button type="button" className="link-quiet" onClick={handleClear}>
                 {strings.deckClear}
               </button>
@@ -331,11 +323,6 @@ export function DeckPanel({
               {strings.deckAdd}
             </button>
           </div>
-          {aiNote && (
-            <p className="deck-note-line" role="status">
-              {strings.aiLaneNote}
-            </p>
-          )}
           {apkgError && (
             <p className="tool-error-line" role="status">
               {strings.downloadApkgFail}

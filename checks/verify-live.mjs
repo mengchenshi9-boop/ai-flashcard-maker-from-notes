@@ -40,13 +40,34 @@ const rec = (name, ok, detail = "") => {
 // ---- fixtures ----------------------------------------------------------
 let manifest = null;
 try { manifest = JSON.parse(process.env.SHIPSITE_FIXTURES || "null"); } catch { /* none */ }
+// The manifest keys its entries by role id ("text-gift-of-the-magi") and each
+// entry names its file, so a lookup made with either the role id or the file
+// name finds the same entry — no real-input control reports "not in the manifest"
+// for a fixture that is right there.
+const fixtureEntry = (id) => {
+  const fixtures = manifest?.fixtures;
+  if (!fixtures || !id) return null;
+  if (fixtures[id]) return { key: id, ...fixtures[id] };
+  const wanted = String(id).split("/").pop();
+  for (const [key, meta] of Object.entries(fixtures)) {
+    if (!meta) continue;
+    const file = String(meta.file || "").split("/").pop();
+    if (file === wanted || file === id) return { key, ...meta };
+    for (const field of ["roles", "tools", "role", "tool"]) {
+      const list = Array.isArray(meta[field]) ? meta[field].map(String) : meta[field] ? [String(meta[field])] : [];
+      if (list.includes(id)) return { key, ...meta };
+    }
+  }
+  return null;
+};
 const fixturePath = (id) => {
-  const meta = manifest?.fixtures?.[id];
-  if (!meta) return null;
-  return path.join(process.cwd(), manifest.dir, meta.file);
+  const meta = fixtureEntry(id);
+  if (!meta?.file) return null;
+  if (path.isAbsolute(meta.file)) return meta.file;
+  return path.join(process.cwd(), manifest?.dir || "", meta.file);
 };
 const truthContains = (id) => {
-  const t = manifest?.fixtures?.[id]?.truth;
+  const t = fixtureEntry(id)?.truth;
   return Array.isArray(t?.contains) && t.contains.length ? t.contains.map(String) : null;
 };
 
@@ -73,7 +94,9 @@ const NOTES_SECTION = 'section:has(textarea[data-tool-input="notes"])';
 const AUDIO_SECTION = 'section:has(input[data-tool-input="recording"])';
 const deckCountOf = async (page) => {
   const t = (await page.locator(".deck-count").first().textContent({ timeout: 10000 }).catch(() => "")) || "";
-  return parseInt(t.replace(/[^\d]/g, ""), 10) || 0;
+  // "400 cards — 71 definitions, 329 clozes" is one count: read the leading number.
+  const m = t.trim().match(/^(\d[\d,]*)/);
+  return m ? parseInt(m[1].replace(/[^\d]/g, ""), 10) || 0 : 0;
 };
 async function waitForDeckOrError(page, scope, timeoutMs, what) {
   const deck = page.locator(`${scope} .deck-count`).first();
@@ -264,20 +287,24 @@ async function chromiumRun() {
     const exit = page.getByText(/Back to the deck/).first();
     if (await exit.count()) await exit.click();
 
-    // AI lane line (the paid plan's one benefit line, nothing to buy yet)
-    const ai = page.getByText(/Generate with AI/i).first();
-    if (await ai.count()) {
-      await ai.click();
-      const note = page.getByText(/paid plans at launch/i).first();
-      rec("deck: AI lane link answers with its note", (await note.count()) > 0, (await note.count()) ? "the one-line plan note appears" : "no note after click");
-    }
+    // AI lane: one honest line about the paid plans, never a button that looks
+    // like it runs and does nothing.
+    const aiButton = page.getByRole("button", { name: /Generate with AI|AI-written cards/i });
+    const aiLine = page.getByText(/AI-written cards/i).first();
+    const aiLineText = (await aiLine.count()) ? (((await aiLine.textContent()) || "").trim()) : "";
+    const noAiButton = (await aiButton.count()) === 0;
+    rec(
+      "deck: AI cards stated as a plan line, not a dead button",
+      noAiButton && /paid plans/i.test(aiLineText) && /coming soon|not open|aren't open|not yet/i.test(aiLineText),
+      noAiButton ? `"${aiLineText.slice(0, 90)}"` : "a Generate with AI control is still on the page",
+    );
 
     // first screen after a run: input, button and the result's head in view
     const firstScreen = await page.evaluate(() => {
       const bottom = (sel) => { const el = document.querySelector(sel); return el ? Math.round(el.getBoundingClientRect().bottom) : null; };
       return {
         notes: bottom('textarea[data-tool-input="notes"]'),
-        primary: bottom(`${NOTES_SELECTOR_PLACEHOLDER} button.primary`.replace("NOTES_SELECTOR_PLACEHOLDER", 'section:has(textarea[data-tool-input="notes"])')),
+        primary: bottom('section:has(textarea[data-tool-input="notes"]) button.primary'),
         deckHead: bottom(".deck-count"),
         firstCard: bottom(".deck-cards > *"),
         inner: window.innerHeight,
@@ -294,15 +321,50 @@ async function chromiumRun() {
     rec("deck controls", false, String(e).slice(0, 200));
   }
 
-  // --- contact form ------------------------------------------------------
+  // --- contact form: a real round-trip (submitted AND stored) ------------
   await page.goto(BASE + "/contact/", { waitUntil: "load", timeout: 60000 });
-  await page.fill('textarea[name="message"]', "verify-live: checking that the contact form stores a message.");
+  const marker = `verify-live-${Date.now().toString(36)}`;
+  await page.fill('textarea[name="message"]', `verify-live test message ${marker}: checking that the contact form stores what a visitor sends.`);
   await page.fill('input[name="email"]', "verify-live@example.com");
   await page.locator('form[data-shipsite-contact] button[type="submit"]').first().click();
-  const status = ((await page.locator('[data-shipsite-status]').first().textContent({ timeout: 25000 }).catch(() => "")) || "").trim();
+  // The status line starts at "Sending…" while the POST is in flight; judge only
+  // the settled text, or a working form reads as a failure.
+  const status = await page
+    .waitForFunction(
+      () => {
+        const el = document.querySelector("[data-shipsite-status]");
+        const text = (el?.textContent || "").trim();
+        return text && !/^sending/i.test(text) ? text : false;
+      },
+      null,
+      { timeout: 45000 },
+    )
+    .then((h) => h.jsonValue())
+    .catch(() => "");
   const storedOk = /stored|sent|received/i.test(status);
   const rateOk = !storedOk && /too many|try again|later/i.test(status);
-  rec("contact form stores a message", storedOk || rateOk, storedOk ? status.slice(0, 80) : rateOk ? `rate-limited (Worker answered): ${status.slice(0, 60)}` : `no confirming status: "${status.slice(0, 80)}"`);
+  // The Worker's own read: how many stored messages carry this run's fresh marker.
+  const verify = await page
+    .evaluate(async (m) => {
+      try {
+        const res = await fetch(`/api/_site/contact?marker=${encodeURIComponent(m)}`, { headers: { accept: "application/json" } });
+        return { status: res.status, body: await res.json().catch(() => null) };
+      } catch (e) {
+        return { status: 0, body: String(e) };
+      }
+    }, marker)
+    .catch((e) => ({ status: 0, body: String(e) }));
+  const rows = Number(verify?.body?.count ?? 0);
+  const persisted = storedOk && verify?.body?.ok === true && rows > 0;
+  rec(
+    "contact form stores a message",
+    persisted || rateOk,
+    persisted
+      ? `status "${status.slice(0, 60)}"; ${rows} stored row(s) carry the marker`
+      : rateOk
+        ? `rate-limited (the Worker answered): ${status.slice(0, 60)}`
+        : `not stored: status "${status.slice(0, 70)}", read back ${verify.status} ${JSON.stringify(verify.body).slice(0, 120)}`,
+  );
 
   // --- pricing billing toggle -------------------------------------------
   await page.goto(BASE + "/pricing/", { waitUntil: "load", timeout: 60000 });

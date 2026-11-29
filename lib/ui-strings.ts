@@ -148,8 +148,7 @@ const primary = {
   deckEditFrontLabel: "Front of the card",
   deckEditBackLabel: "Back of the card",
   deckAnchorAdded: "Added by you",
-  aiLane: "Generate with AI — Coming soon",
-  aiLaneNote: "AI card writing opens with the paid plans at launch. Nothing is sent or charged now — the plans are on the pricing page.",
+  aiLane: "AI-written cards come with the paid plans — coming soon",
 
   // Legal pages
   backToTool: "Back to the flashcard maker",
