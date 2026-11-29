@@ -1,0 +1,187 @@
+{
+  "title": "AI Flashcard Maker From Notes — Free, No Sign-Up",
+  "description": "An AI flashcard maker from notes: turn PDFs, slides, photos or pasted notes into flashcards in your browser. Free, no sign-up, export to CSV or Anki format.",
+  "h1": "AI Flashcard Maker From Notes",
+  "heroText": "Turn this week's lecture notes into flashcards before the material fades. Drop in a text PDF, a slide deck, a photo of the board or your own pasted notes, and this free flashcard maker builds a review deck right in your browser — no sign-up, nothing to install. Export the deck as CSV or in Anki's own deck format and start reviewing the same day.",
+  "ctas": [
+    {
+      "label": "Make flashcards from my notes",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what the paid plans add",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "Refunds",
+      "href": "/refunds/",
+      "primary": false
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/",
+      "primary": false
+    },
+    {
+      "label": "Privacy",
+      "href": "/privacy/",
+      "primary": false
+    },
+    {
+      "label": "Terms",
+      "href": "/terms/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "From notes to deck in four steps",
+      "body": "The whole conversion runs on your device, so it works the moment the page opens. Each step below is what you actually do.",
+      "steps": [
+        {
+          "title": "Add your material",
+          "body": "Paste your notes into the box or open a file from your computer. It is read where it sits, on the device you are using."
+        },
+        {
+          "title": "Get a first deck in minutes",
+          "body": "The parser pulls out question cards, definition cards and fill-in-the-blank cards from your text. Every card carries a source anchor back to the line of notes it came from, so you can check it against the original."
+        },
+        {
+          "title": "Edit and review",
+          "body": "Fix any wording that missed the point, then run the built-in spaced repetition loop to drill the deck. Cards you find weak come back sooner than cards you know."
+        },
+        {
+          "title": "Take the deck with you",
+          "body": "Export as CSV for spreadsheet apps or Quizlet's import, or in Anki's deck format for Anki users. The export uses exactly the deck you edited, not a fixed template."
+        }
+      ],
+      "image": {
+        "src": "/images/notes-to-cards.png",
+        "alt": "Student at a desk studying with cards",
+        "caption": "A deck from your notes, ready to drill.",
+        "credit": "Ron Lach via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/close-up-of-person-sitting-at-desk-studying-with-cards-8035282/"
+      }
+    },
+    {
+      "id": "formats",
+      "title": "What you can convert",
+      "body": "Four kinds of course material work today, each turned into flashcards on your device.",
+      "items": [
+        {
+          "title": "PDF to flashcards",
+          "body": "Text-based PDFs: lecture handouts, chapters, papers. Scanned-image-only PDFs are the limit of this path."
+        },
+        {
+          "title": "PowerPoint to flashcards",
+          "body": "PPTX decks become cards straight from the slides, so a full lecture deck needs no retyping."
+        },
+        {
+          "title": "Photo to flashcards",
+          "body": "Photos of slides, the board or handwritten notes are read by on-device text recognition before cards are made."
+        },
+        {
+          "title": "Lecture recordings",
+          "body": "A short recording is transcribed on your device and turned into basic cards. A recording too long for on-device transcription is declined, with the honest reason, rather than half-processed."
+        }
+      ]
+    },
+    {
+      "id": "why-free",
+      "title": "Why the full converter is free",
+      "body": "The established flashcard sites put their best tools behind a paywall: [Knowt's free tier locks all AI features behind its Ultra plan](https://www.knowt.com/plans) (read 28 Nov 2026), and [RemNote's free tier caps annotatable PDFs at 3](https://www.remnote.com/pricing) (read 28 Nov 2026). [Turbolearn's free tier includes notes, flashcards and quizzes with advanced AI behind a subscription](https://www.turbolearn.ai/) (read 28 Nov 2026). Here the basic converter — parsing, cards, review, export — runs on your device, so it costs nothing to give away. What stays paid is AI-written card quality, at launch: see the pricing page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do my notes or files get uploaded?",
+      "answer": "No. Parsing, card extraction, review and export all run in your browser, so your material stays with you. When paid AI card-writing opens at launch, that one step sends your note text to a cloud model; the privacy page explains exactly what is sent and what is kept."
+    },
+    {
+      "question": "Can I edit the cards it makes?",
+      "answer": "Yes. Before you export you can reword, delete or add cards, and the exported file reflects your edits. The source anchor on each card tells you which line of your notes a card came from, so checking a doubtful card takes seconds."
+    },
+    {
+      "question": "Who can use the site?",
+      "answer": "Students from age 13; if you are under 18, use it with a parent's or guardian's permission. Only convert material you have the right to use. The terms page spells this out."
+    },
+    {
+      "question": "Will I have to pay?",
+      "answer": "Not for the basic converter: no account, no daily count, no card limit on your device. The paid plans, once they open at launch, buy AI card writing and sooner recording processing; their prices sit on the pricing page and their refund terms on the refunds page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Flashcard Maker From Notes",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Turns text PDFs, PPTX decks, photos and pasted notes into flashcards in the browser, with CSV and Anki deck export."
+      },
+      {
+        "@type": "WebSite",
+        "name": "AI Flashcard Maker From Notes",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "Organization",
+        "name": "AI Flashcard Maker From Notes",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do my notes or files get uploaded?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Parsing, card extraction, review and export all run in your browser, so your material stays with you. When paid AI card-writing opens at launch, that one step sends your note text to a cloud model; the privacy page explains exactly what is sent and what is kept."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I edit the cards it makes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Before you export you can reword, delete or add cards, and the exported file reflects your edits. The source anchor on each card tells you which line of your notes a card came from."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who can use the site?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Students from age 13; if you are under 18, use it with a parent's or guardian's permission. Only convert material you have the right to use."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will I have to pay?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not for the basic converter: no account, no daily count, no card limit on your device. The paid plans, once they open at launch, buy AI card writing and sooner recording processing."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "src": "/images/notes-hero.png",
+    "alt": "Blue pen beside a sticky note on a desk",
+    "caption": "Notes ready to become a deck.",
+    "credit": "Tara Winstead via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/blue-pen-beside-blue-sticky-note-8850711/"
+  }
+}

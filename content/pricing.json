@@ -1,0 +1,158 @@
+{
+  "title": "AI Flashcard Maker Pricing — Free Now, AI Plans at Launch",
+  "description": "The converter is free and runs in your browser. At launch: Pro at $8/month for 80 AI card generations, Studio at $18/month for 400. Cancel anytime.",
+  "h1": "Pricing: free now, AI plans at launch",
+  "heroText": "These plans are for students who turn each week's course material into a deck. The converter is free to every visitor, on your device, with no account. The paid plans buy the one thing your device cannot do: AI-written cards that read your whole text and cite it.",
+  "ctas": [
+    {
+      "label": "Use the free converter now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Refunds",
+      "href": "/refunds/",
+      "primary": false
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/",
+      "primary": false
+    },
+    {
+      "label": "Privacy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "The plans",
+      "body": "Checkout opens only when the site's own domain goes live; until then nothing on this page charges anyone. Every price below is flat — no intro discount is offered.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. The full converter in your browser: files, photos, pasted notes, review loop, CSV and Anki export. No account, no daily count."
+        },
+        {
+          "title": "Pro",
+          "body": "$8 a month. 80 AI card generations per month, where one generation writes cards for one set of notes. AI cards cite the exact line of your notes, and your recordings are processed sooner than on the free path. Yearly billing: $6.67 a month, save 17%, billed $80 yearly."
+        },
+        {
+          "title": "Studio",
+          "body": "$18 a month. 400 AI card generations per month for the heaviest term load, with the same source-cited cards and sooner recording processing. Yearly billing: $15 a month, save 17%, billed $180 yearly."
+        }
+      ],
+      "image": {
+        "src": "/images/plan-choice.png",
+        "alt": "Person holding a phone while reading a book",
+        "caption": "Choosing a plan during a study session.",
+        "credit": "RDNE Stock project via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/person-holding-black-mobile-phone-while-reading-a-book-8500276/"
+      }
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "Only these rows differ between the tiers.",
+      "table": {
+        "caption": "Plan differences",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "label": "AI cards that cite your notes",
+            "cells": [
+              "Not included",
+              "Included (80 AI card generations per month)",
+              "Included (400 AI card generations per month)"
+            ],
+            "status": "working",
+            "recordKey": "ai-cards-that-cite-your-notes",
+            "observedAt": "2026-11-28T09:18:19.968Z"
+          },
+          {
+            "label": "Recordings processed sooner",
+            "cells": [
+              "Not included",
+              "Included",
+              "Included"
+            ],
+            "status": "working",
+            "recordKey": "faster-lane-for-recordings",
+            "observedAt": "2026-11-28T09:18:19.968Z"
+          },
+          {
+            "label": "Device converter, review loop, CSV and Anki export",
+            "cells": [
+              "Included",
+              "Included",
+              "Included"
+            ],
+            "status": "working",
+            "recordKey": "device-converter-review-loop-csv-and-anki-export",
+            "observedAt": "2026-11-28T09:18:19.968Z"
+          }
+        ]
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "What counts as one AI generation?",
+      "answer": "One AI generation is one card-writing job for one set of notes — however many cards it produces. A monthly allowance of 80 generations covers roughly a deck per course session in a heavy term."
+    },
+    {
+      "question": "What are the free converter's limits?",
+      "answer": "Only the ones of your hardware: a file can be 25 MB at most, a recording five minutes at most, and the PDF path needs a text layer — a scanned page is refused with the reason rather than half-processed. Deck size, deck count and exports are uncapped."
+    },
+    {
+      "question": "Can I cancel a paid plan?",
+      "answer": "Yes, cancel anytime. Cancelling stops future charges and your plan runs to the end of the period already paid for; the refund terms sit on the refunds page."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "Not to use the converter — it runs without any sign-in, and no deck is ever attached to an identity. An account exists for one thing: metering a paid AI allowance against the customer who bought it."
+    },
+    {
+      "question": "Is checkout secure?",
+      "answer": "Payments run through Stripe's hosted checkout: your card details go to Stripe and never touch this site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "AI Flashcard Maker From Notes — Pro",
+        "description": "80 AI flashcard generations per month with source-referenced cards.",
+        "offers": {
+          "@type": "Offer",
+          "price": "8.00",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      }
+    ]
+  }
+}

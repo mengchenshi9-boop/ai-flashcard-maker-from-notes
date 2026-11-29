@@ -1,0 +1,15 @@
+{
+  "available": [
+    "/images/contact-desk.png",
+    "/images/lecture-hall.png",
+    "/images/notes-hero.png",
+    "/images/notes-to-cards.png",
+    "/images/plan-choice.png",
+    "/images/study-night.png",
+    "/images/vision-manifest.json",
+    "/images/entities/ai-cards-that-cite-your-notes.svg",
+    "/images/entities/faster-lane-for-recordings.svg",
+    "/images/entities/device-converter-review-loop-csv-and-anki-export.svg"
+  ],
+  "missing": []
+}

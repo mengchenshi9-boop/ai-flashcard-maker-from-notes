@@ -1,0 +1,381 @@
+// AI Flashcard Maker From Notes — the site's own backend routes.
+//
+// Every route answers JSON for scripts and a human-readable page when a
+// browser opens it directly (no raw JSON or stack traces for visitors).
+// Data lives in D1 (binding DB): sessions, usage_counts,
+// shipsite_contact_messages, subscription_status (see migrations/0001_init.sql).
+
+const SESSION_COOKIE = "shipsite_session";
+const STATE_COOKIE = "shipsite_oauth_state";
+const SESSION_DAYS = 30;
+
+// The tiers the pricing contract sells. Free works today; paid plans open at
+// launch (publicSalesAllowed is false until the owner connects payments).
+const TIER_LIMITS = {
+  free: { generations: 0, transcription_minutes: 0 },
+  pro: { generations: 80, transcription_minutes: 60 },
+  studio: { generations: 400, transcription_minutes: 300 },
+};
+const PRICES = { pro: { month: 8, year: 80 }, studio: { month: 18, year: 180 } };
+
+function json(data, status = 200, headers = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers },
+  });
+}
+
+function wantsHtml(request) {
+  const accept = request.headers.get("accept") ?? "";
+  return accept.includes("text/html");
+}
+
+function htmlPage(title, body, status = 200) {
+  const page = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>body{margin:0;background:#F1F4EC;color:#0E1A3C;font-family:system-ui,-apple-system,sans-serif}main{max-width:36rem;margin:14vh auto;padding:0 24px}h1{font-size:1.5rem;line-height:1.25}p{line-height:1.6;font-size:17px}a{color:#2447E0}</style></head><body><main>${body}</main></body></html>`;
+  return new Response(page, {
+    status,
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" },
+  });
+}
+
+// --- rate limiting (per isolate; generous, cheap backstop) -------------------
+const rateBuckets = new Map();
+function rateLimit(key, limit, windowMs) {
+  const now = Date.now();
+  const entry = rateBuckets.get(key);
+  if (!entry || now > entry.reset) {
+    rateBuckets.set(key, { count: 1, reset: now + windowMs });
+    return true;
+  }
+  entry.count += 1;
+  return entry.count <= limit;
+}
+function ipKey(request) {
+  return request.headers.get("cf-connecting-ip") ?? "unknown";
+}
+
+// --- cookies and sessions ----------------------------------------------------
+function getCookie(request, name) {
+  const header = request.headers.get("cookie") ?? "";
+  for (const part of header.split(";")) {
+    const [key, ...rest] = part.trim().split("=");
+    if (key === name) return decodeURIComponent(rest.join("="));
+  }
+  return null;
+}
+function cookieFor(name, value, maxAge) {
+  return `${name}=${encodeURIComponent(value)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+}
+function newToken() {
+  return crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
+}
+
+async function currentSession(request, env) {
+  const token = getCookie(request, SESSION_COOKIE);
+  if (!token || !env.DB) return null;
+  const row = await env.DB.prepare("SELECT id, account_email, expires_at FROM sessions WHERE id = ?").bind(token).first();
+  if (!row || row.expires_at < Date.now()) return null;
+  return row;
+}
+async function tierFor(env, email) {
+  if (!env.DB || !email) return "free";
+  const row = await env.DB.prepare("SELECT tier FROM subscription_status WHERE account_email = ?").bind(email).first();
+  return row?.tier ?? "free";
+}
+
+// --- Google sign-in -----------------------------------------------------------
+async function handleAuthStart(request, env) {
+  const origin = new URL(request.url).origin;
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+    const body = "<h1>Sign-in is not set up yet</h1><p>Sign-in comes with the paid plans, which open at launch. The free converter needs no account — <a href=\"/\">start making flashcards</a>.</p>";
+    return wantsHtml(request) ? htmlPage("Sign in — AI Flashcard Maker From Notes", body, 501) : json({ error: "google_auth_not_configured", detail: "The site owner has not saved the Google client yet." }, 501);
+  }
+  const state = newToken();
+  const params = new URLSearchParams({
+    client_id: env.GOOGLE_CLIENT_ID,
+    redirect_uri: `${origin}/api/auth/google/callback`,
+    response_type: "code",
+    scope: "openid email profile",
+    state,
+    prompt: "select_account",
+  });
+  return new Response(null, {
+    status: 302,
+    headers: {
+      location: `https://accounts.google.com/o/oauth2/v2/auth?${params}`,
+      "set-cookie": cookieFor(STATE_COOKIE, state, 600),
+      "cache-control": "no-store",
+    },
+  });
+}
+
+async function handleAuthCallback(request, env) {
+  const url = new URL(request.url);
+  const origin = url.origin;
+  const notConfigured = () => json({ error: "google_auth_not_configured" }, 501);
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return notConfigured();
+  const code = url.searchParams.get("code");
+  const state = url.searchParams.get("state");
+  const expected = getCookie(request, STATE_COOKIE);
+  if (!code || !state || state !== expected) {
+    const body = "<h1>That sign-in link expired</h1><p>Go back and choose Sign in again.</p>";
+    return wantsHtml(request) ? htmlPage("Sign-in failed", body, 401) : json({ error: "invalid_state" }, 401);
+  }
+  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      code,
+      client_id: env.GOOGLE_CLIENT_ID,
+      client_secret: env.GOOGLE_CLIENT_SECRET,
+      redirect_uri: `${origin}/api/auth/google/callback`,
+      grant_type: "authorization_code",
+    }),
+  });
+  if (!tokenRes.ok) {
+    const body = "<h1>Google refused the sign-in</h1><p>Try again in a moment.</p>";
+    return wantsHtml(request) ? htmlPage("Sign-in failed", body, 401) : json({ error: "invalid_code" }, 401);
+  }
+  const tokens = await tokenRes.json();
+  let email = "";
+  try {
+    const payload = String(tokens.id_token ?? "").split(".")[1] ?? "";
+    const decoded = JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/")));
+    email = typeof decoded.email === "string" ? decoded.email : "";
+  } catch {
+    email = "";
+  }
+  if (!email) return json({ error: "invalid_id_token" }, 401);
+  const token = newToken();
+  const expiresAt = Date.now() + SESSION_DAYS * 86_400_000;
+  if (env.DB) {
+    await env.DB.prepare("INSERT INTO sessions (id, account_email, expires_at) VALUES (?, ?, ?)").bind(token, email, expiresAt).run();
+  }
+  const headers = new Headers({ location: `${origin}/`, "cache-control": "no-store" });
+  headers.append("set-cookie", cookieFor(SESSION_COOKIE, token, SESSION_DAYS * 86_400));
+  headers.append("set-cookie", cookieFor(STATE_COOKIE, "", 0));
+  return new Response(null, { status: 302, headers });
+}
+
+async function handleAuthMe(request, env) {
+  if (!rateLimit(`me:${ipKey(request)}`, 60, 60_000)) return json({ error: "rate_limited" }, 429);
+  const session = await currentSession(request, env);
+  if (!session) return json({ signed_in: false, email: null, tier: "free" });
+  const tier = await tierFor(env, session.account_email);
+  const limits = TIER_LIMITS[tier] ?? TIER_LIMITS.free;
+  return json({ signed_in: true, email: session.account_email, tier, generations_remaining: limits.generations });
+}
+
+async function handleLogout(request, env) {
+  const token = getCookie(request, SESSION_COOKIE);
+  if (token && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(token).run();
+  const headers = new Headers({ "cache-control": "no-store" });
+  headers.append("set-cookie", cookieFor(SESSION_COOKIE, "", 0));
+  if (wantsHtml(request)) {
+    headers.set("location", new URL(request.url).origin + "/");
+    return new Response(null, { status: 302, headers });
+  }
+  return new Response(JSON.stringify({ signed_in: false }), { status: 200, headers: { ...Object.fromEntries(headers), "content-type": "application/json; charset=utf-8" } });
+}
+
+// --- plan entitlements ---------------------------------------------------------
+function handlePayPlan() {
+  const plans = {};
+  for (const [tier, limits] of Object.entries(TIER_LIMITS)) {
+    plans[tier] = { limits, prices: PRICES[tier] ?? { month: 0, year: 0 } };
+  }
+  return json({
+    paid: false,
+    plan: "free",
+    tier: "free",
+    limits: { generations: 0, transcription_minutes: 0 },
+    used: { generations: 0, transcription_minutes: 0 },
+    generations: { allowance: 0, used: 0, remaining: 0 },
+    transcription_minutes: { allowance: 0, used: 0, remaining: 0 },
+    plans,
+  });
+}
+
+// --- paid generation + transcription (metered on D1) ---------------------------
+function currentPeriod() {
+  const now = new Date();
+  return `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
+}
+
+async function metered(request, env, route, fn) {
+  const session = await currentSession(request, env);
+  const tier = session ? await tierFor(env, session.account_email) : "free";
+  if (!session || tier === "free") {
+    return json({
+      error: "upgrade_required",
+      detail: `${route === "generate" ? "AI card writing" : "Cloud transcription"} is part of the paid plans, which open at launch. The free tools on this site already work without an account.`,
+    }, 402);
+  }
+  const limits = TIER_LIMITS[tier] ?? TIER_LIMITS.free;
+  const allowance = route === "generate" ? limits.generations : limits.transcription_minutes;
+  const period = currentPeriod();
+  const key = request.headers.get("idempotency-key");
+  const meterId = key ? `${session.account_email}:${route}:${period}:${key}` : `${session.account_email}:${route}:${period}`;
+  if (env.DB) {
+    const row = await env.DB.prepare("SELECT used FROM usage_counts WHERE id = ?").bind(meterId).first();
+    if (row && row.used >= allowance) return json({ error: "allowance_used", detail: "This period's allowance is used up." }, 429);
+    if (key && row) {
+      return json({ ok: true, replay: true, used: row.used, remaining: Math.max(0, allowance - row.used) });
+    }
+  }
+  if (!env.LLM_API_KEY && route === "generate") {
+    return json({ error: "llm_not_connected", detail: "The site owner has not added the model key yet." }, 503);
+  }
+  if (!env.OPENAI_API_KEY && route === "transcribe") {
+    return json({ error: "openai_not_connected", detail: "The site owner has not added the transcription key yet." }, 503);
+  }
+  const result = await fn({ env, email: session.account_email, tier });
+  if (result.ok && env.DB) {
+    await env.DB.prepare(
+      "INSERT INTO usage_counts (id, account_email, visitor_id, route, period, used) VALUES (?, ?, NULL, ?, ?, 1) ON CONFLICT(id) DO UPDATE SET used = used + 1"
+    ).bind(meterId, session.account_email, route, period).run();
+  }
+  return result.response;
+}
+
+async function handleGenerate(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  if (!rateLimit(`generate:${ipKey(request)}`, 30, 60_000)) return json({ error: "rate_limited" }, 429);
+  return metered(request, env, "generate", async ({ env: e }) => {
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return { ok: false, response: json({ error: "invalid_json" }, 400) };
+    }
+    const notes = typeof body?.notes === "string" ? body.notes.slice(0, 20_000) : "";
+    if (!notes.trim()) return { ok: false, response: json({ error: "notes_required" }, 400) };
+    const prompt = `Turn the student notes below into flashcards. Answer ONLY with a JSON array of objects {"front","back","source_line"}. Notes:\n${notes}`;
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(e.LLM_API_KEY)}`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
+    });
+    if (!res.ok) return { ok: false, response: json({ error: "llm_error" }, 502) };
+    const data = await res.json();
+    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
+    return { ok: Boolean(text), response: json({ ok: Boolean(text), cards_text: text }) };
+  });
+}
+
+async function handleTranscribe(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  if (!rateLimit(`transcribe:${ipKey(request)}`, 30, 60_000)) return json({ error: "rate_limited" }, 429);
+  return metered(request, env, "transcribe", async () => {
+    const form = await request.formData();
+    const file = form.get("file");
+    if (!(file instanceof File)) return { ok: false, response: json({ error: "file_required" }, 400) };
+    const maxMinutes = Number(form.get("max_minutes") ?? 5);
+    const upstream = new FormData();
+    upstream.set("file", file, file.name || "recording.mp3");
+    upstream.set("model", "whisper-1");
+    upstream.set("response_format", "json");
+    const res = await fetch("https://api.openai.com/v1/audio/transcriptions", {
+      method: "POST",
+      headers: { authorization: `Bearer ${env.OPENAI_API_KEY}` },
+      body: upstream,
+    });
+    if (!res.ok) return { ok: false, response: json({ error: "transcription_error" }, 502) };
+    const data = await res.json();
+    const text = typeof data?.text === "string" ? data.text : "";
+    return { ok: Boolean(text), response: json({ ok: Boolean(text), transcript: text, max_minutes: maxMinutes }) };
+  });
+}
+
+// --- contact form ---------------------------------------------------------------
+async function handleContact(request, env) {
+  if (request.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
+  if (!rateLimit(`contact:${ipKey(request)}`, 5, 3_600_000)) {
+    return json({ ok: false, error: "rate_limited", detail: "Too many messages from this address in one hour." }, 429);
+  }
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ ok: false, error: "invalid_json" }, 400);
+  }
+  const message = typeof body?.message === "string" ? body.message.trim() : "";
+  const email = typeof body?.email === "string" ? body.email.trim() : "";
+  if (!message) return json({ ok: false, error: "message_required" }, 400);
+  if (message.length > 5000 || email.length > 200) return json({ ok: false, error: "too_long" }, 400);
+  if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
+  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, message, email, created_at) VALUES (?, ?, ?, ?)")
+    .bind(crypto.randomUUID(), message, email || null, Date.now())
+    .run();
+  return json({ ok: true });
+}
+
+// --- visitor events (measurement) ------------------------------------------------
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+
+async function handleEvent(request, env) {
+  if (request.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
+  if (!rateLimit(`events:${ipKey(request)}`, 600, 60_000)) {
+    return json({ ok: false, error: "rate_limited" }, 429);
+  }
+  let body;
+  try {
+    body = JSON.parse(await request.text());
+  } catch {
+    return json({ ok: false, error: "invalid_json" }, 400);
+  }
+  const name = typeof body?.name === "string" ? body.name : "";
+  if (!EVENT_NAME.test(name)) return json({ ok: false, error: "invalid_name" }, 400);
+  const path = typeof body?.path === "string" && body.path ? body.path.slice(0, 300) : "/";
+  const props =
+    body?.props && typeof body.props === "object" && !Array.isArray(body.props)
+      ? JSON.stringify(body.props).slice(0, 4000)
+      : "{}";
+  if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
+  const id = "evt_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+  try {
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(id, name, path, props, new Date().toISOString())
+      .run();
+  } catch (err) {
+    // Analytics must never break the page the event came from. An environment
+    // whose migrations have not been applied yet simply drops the event.
+    const message = err instanceof Error ? err.message : String(err);
+    if (/no such table/i.test(message)) return json({ ok: true, stored: false }, 202);
+    return json({ ok: false, error: "storage_unavailable" }, 503);
+  }
+  return json({ ok: true });
+}
+
+// --- payments (not live yet) -----------------------------------------------------
+function payBrowser(request, what) {
+  if (wantsHtml(request)) {
+    return new Response(null, { status: 307, headers: { location: new URL(request.url).origin + "/pricing/", "cache-control": "no-store" } });
+  }
+  return json({ error: "payments_not_ready", detail: `${what} opens when the paid plans go live.` }, 503);
+}
+
+export async function handleApi(request, env) {
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/\/+$/, "") || url.pathname;
+  const method = request.method;
+  try {
+    if (path === "/api/health" && method === "GET") return json({ ok: true });
+    if (path === "/api/_site/contact" && method === "POST") return await handleContact(request, env);
+    if (path === "/api/_site/events" && method === "POST") return await handleEvent(request, env);
+    if (path === "/api/auth/google/start" && method === "GET") return await handleAuthStart(request, env);
+    if (path === "/api/auth/google/callback" && method === "GET") return await handleAuthCallback(request, env);
+    if (path === "/api/auth/me" && method === "GET") return await handleAuthMe(request, env);
+    if (path === "/api/auth/logout" && method === "POST") return await handleLogout(request, env);
+    if (path === "/api/pay/plan" && method === "GET") return handlePayPlan();
+    if (path === "/api/pay/checkout" && method === "GET") return payBrowser(request, "Checkout");
+    if (path === "/api/pay/return" && method === "GET") return payBrowser(request, "Checkout return");
+    if (path === "/api/pay/portal" && method === "GET") return payBrowser(request, "Billing");
+    if (path === "/api/pay/webhook" && method === "POST") return json({ error: "payments_not_ready" }, 400);
+    if (path === "/api/generate" && method === "POST") return await handleGenerate(request, env);
+    if (path === "/api/transcribe" && method === "POST") return await handleTranscribe(request, env);
+    return json({ error: "not_found" }, 404);
+  } catch (err) {
+    return json({ error: "internal_error", detail: String(err?.message ?? err) }, 500);
+  }
+}
