@@ -69,13 +69,11 @@ export const capabilityContracts: CapabilityContract[] = [
   {
     "id": "notes-cleanup",
     "title": "Tidy pasted notes",
-    "summary": "Trim, collapse whitespace and drop duplicate lines from pasted notes before extraction so the same sentence never yields two cards.",
+    "summary": "Collapse whitespace in pasted notes before extraction. Extraction numbers each paragraph by the pasted line it sits on and drops duplicate cards, so the same sentence never yields two cards.",
     "operation": "text-transform",
     "params": {
       "pipeline": [
-        "trim",
-        "collapse-whitespace",
-        "dedupe-lines"
+        "collapse-whitespace"
       ],
       "sourceInput": "notes"
     },

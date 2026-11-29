@@ -28,8 +28,9 @@ export type StageLabels = { pdf: string; pptx: string; photo: string; photoNote:
 
 export function textLines(raw: string, markdown: boolean): SourceLine[] {
   const lines: SourceLine[] = [];
-  for (const rawLine of raw.split(/\r\n|\r|\n/)) {
-    let line = rawLine;
+  const sourceLines = raw.split(/\r\n|\r|\n/);
+  for (let index = 0; index < sourceLines.length; index += 1) {
+    let line = sourceLines[index];
     if (markdown) {
       line = line.replace(/^\s{0,3}#{1,6}\s+/, "");
       line = line.replace(/\*\*(.+?)\*\*/g, "$1").replace(/__(.+?)__/g, "$1");
@@ -37,7 +38,9 @@ export function textLines(raw: string, markdown: boolean): SourceLine[] {
       line = line.replace(/\[\[([^\]]+)\]\]/g, "$1").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
     }
     if (!line.trim()) continue;
-    lines.push({ text: line.trim(), number: lines.length + 1 });
+    // The number is the card's anchor: it must be the line the visitor sees in
+    // their own text, so blank lines are skipped but still counted.
+    lines.push({ text: line.trim(), number: index + 1 });
     if (lines.length >= MAX_LINES) break;
   }
   return lines;

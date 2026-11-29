@@ -52,7 +52,7 @@ async function probeDuration(file: File): Promise<number> {
 
 export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
   const [file, setFile] = useState<File | null>(null);
-  const [maxMinutes, setMaxMinutes] = useState("1");
+  const [maxMinutes, setMaxMinutes] = useState("3");
   const [state, setState] = useState<ToolState>("idle");
   const [stageLabel, setStageLabel] = useState("");
   const [progress, setProgress] = useState(0);

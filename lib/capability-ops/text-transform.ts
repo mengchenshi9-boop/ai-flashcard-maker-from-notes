@@ -45,7 +45,12 @@ function filenameAltCsv(value: string): string {
 
 const STEPS: Record<string, Step> = {
   trim: (value) => value.trim(),
-  "collapse-whitespace": (value) => value.replace(/\s+/g, " ").trim(),
+  // Normalizes line endings and runs of spaces/tabs inside each line and trims
+  // each line's own edges. It never adds or removes a line: cleaned line N is
+  // pasted line N, so a card's "From line N" anchor keeps pointing at the line
+  // the visitor sees in their own notes.
+  "collapse-whitespace": (value) =>
+    value.replace(/\r\n?/g, "\n").replace(/[^\S\n]+/g, " ").replace(/^ | $/gm, ""),
   lowercase: (value) => value.toLowerCase(),
   uppercase: (value) => value.toUpperCase(),
   "title-case": (value) => value.replace(/\b\p{L}[\p{L}']*/gu, (word) => word[0].toUpperCase() + word.slice(1).toLowerCase()),

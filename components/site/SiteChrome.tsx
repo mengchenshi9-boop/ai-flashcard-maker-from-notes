@@ -101,6 +101,12 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
           </nav>
         </div>
         <p className="footer-small">{config.footerNote}</p>
+        <p className="footer-small footer-attrib">
+          Made with{" "}
+          <a href="https://shipsite.ai" rel="noopener noreferrer">
+            ShipSite.ai
+          </a>
+        </p>
       </div>
       <PageViewTracker />
       <AnalyticsTags analyticsTags={(config as unknown as { analyticsTags?: Record<string, string> }).analyticsTags} />

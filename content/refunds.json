@@ -13,12 +13,12 @@
     {
       "id": "annual-plan-mid-term-cancellation",
       "title": "Annual Plan Mid-Term Cancellation",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "body": "An annual plan is billed once, in advance, for twelve months. Cancelling an annual plan stops the next renewal; the plan stays active until the end of the year already paid, and no further charge is made. The remaining months of a cancelled annual year are not refunded by default. If you cancel within 14 days of the annual charge and have not used the paid allowance it covers, ask through the site's contact options for a full refund."
     },
     {
       "id": "app-store-iap-refunds-handled-by-apple-google-if",
       "title": "App-Store IAP Refunds Handled By Apple/Google If A Mobile App Ships",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "body": "If a purchase is made as an in-app purchase inside a mobile app, the charge is taken by Apple or Google and their store terms govern it. Refunds for those purchases follow the store's own process: ask the store where you bought, since this site cannot reverse a charge the store holds."
     },
     {
       "id": "contact-path",

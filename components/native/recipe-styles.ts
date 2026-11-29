@@ -93,14 +93,14 @@ img{max-width:100%;height:auto}
 .link-quiet--ink{color:var(--text)}
 .tool-example{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 0;font-size:13px;line-height:1.3}
 .tool-example__credit{color:var(--soft);font-size:13px}
-.capability-actions{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.capability-actions{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .capability-actions>*{min-width:0;max-width:100%}
 .field{display:block;margin-top:14px}
 .field>span,.field-label{display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px}
 .field--inline{display:flex;align-items:center;gap:8px;margin-top:0}
 .field--inline .field-label{margin-bottom:0;white-space:nowrap}
 .field textarea,.field input,.field select{width:100%;min-height:48px;padding:11px 13px;border:2px solid var(--edge);border-radius:var(--r-control);background:var(--surface);color:var(--text);font:400 16px/1.5 var(--font-text)}
-.field textarea{min-height:84px;resize:vertical}
+.field textarea{min-height:64px;resize:vertical}
 .select-wrap{display:inline-flex;min-width:96px}
 .field select{appearance:none;padding-right:40px;background-image:linear-gradient(45deg,transparent 49%,var(--text) 49%,var(--text) 55%,transparent 55%),linear-gradient(-45deg,transparent 49%,var(--text) 49%,var(--text) 55%,transparent 55%);background-position:calc(100% - 26px) 55%,calc(100% - 19px) 55%;background-size:8px 8px;background-repeat:no-repeat}
 .field input[type='range']{min-height:44px;accent-color:var(--accent)}
@@ -126,9 +126,11 @@ img{max-width:100%;height:auto}
 .transcript-block{margin-top:14px;display:grid;gap:12px}
 
 /* The finished deck. */
-.deck{margin-top:14px;background:var(--result);border-radius:var(--r-card);padding:16px 18px}
+.deck{margin-top:14px;background:var(--result);border-radius:var(--r-card);padding:12px 16px}
+.deck-count{margin:0;font-size:15px;font-weight:600;color:var(--text);display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline}
+.deck-count__links{margin-left:auto;display:inline-flex;gap:14px;align-items:baseline}
 .deck-meta{font-size:18px;font-weight:600;margin:0}
-.deck-scroll{max-height:160px;overflow-y:auto;margin-top:12px;padding-right:4px;scrollbar-width:thin}
+.deck-scroll{max-height:160px;overflow-y:auto;margin-top:8px;padding-right:4px;scrollbar-width:thin}
 .deck-scroll::-webkit-scrollbar{width:8px}
 .deck-scroll::-webkit-scrollbar-thumb{background:var(--wash-deep);border-radius:4px}
 .deck-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -244,27 +246,32 @@ table.compare-table td{padding:13px 16px;border-top:1px solid var(--sunk);vertic
 .footer-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:700px){
-.stage{padding:6px 0 20px}
+.stage{padding:4px 0 20px}
 .stage-pad{padding:24px 0 22px}
 .site-header-row{min-height:52px;gap:12px}
+.brand{font-size:12.5px;letter-spacing:0;padding:8px 0}
 .site-nav{gap:4px}
-.site-nav a{padding:12px 8px;font-size:15px}
+.site-nav a{padding:10px 6px;font-size:13px}
 .brand{font-size:16px;padding:8px 0}
 h1{font-size:clamp(25px,7vw,30px)}
 .lede{font-size:14px;line-height:1.5;max-width:46ch}
 .doc-h1{font-size:clamp(24px,6.4vw,30px)}
-.hero-row{margin-top:12px;gap:20px}
+.hero-row{margin-top:8px;gap:20px}
 .hero-figure{max-width:none}
-.tool-card{padding:14px}
-.tool-card--compact{padding:14px}
-.dropzone{min-height:64px;padding:8px;gap:8px;flex-wrap:nowrap}
-.dropzone-line1{font-size:15px;overflow-wrap:anywhere}
+.tool-card{padding:12px 14px}
+.tool-card--compact{padding:12px 14px}
+.dropzone{min-height:46px;padding:6px 8px;gap:8px;flex-wrap:nowrap}
+.dropzone .btn{padding:8px 10px;font-size:14px}
+.dropzone-line1{font-size:14px;overflow-wrap:anywhere}
 .dropzone-line2{font-size:12px}
 .field{margin-top:8px}
 .field-label{font-size:13px;margin-bottom:4px}
-.field textarea{height:56px;min-height:56px}
+.field textarea{height:38px;min-height:38px}
 .field--notes .field-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.capability-actions{margin-top:10px}
+.tool-example{gap:4px;margin:0;font-size:12px;line-height:1.25}
+.tool-example .btn{padding:6px 10px;font-size:12px;line-height:1.3}
+.tool-example__credit{font-size:12px;line-height:1.3}
+.capability-actions{margin-top:6px}
 .deck-cards{grid-template-columns:minmax(0,1fr)}
 .deck-scroll{max-height:200px}
 .section{padding:40px 0 0}
@@ -277,7 +284,7 @@ h1{font-size:clamp(25px,7vw,30px)}
 }
 /* Deck result: the actions under the cards, the AI lane, the review drill and
    the per-card edit controls. */
-.deck-side{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-top:12px}
+.deck-note-line{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--soft)}
 .ai-lane{display:flex;flex-direction:column;gap:2px;min-width:0}
 .ai-note{font-size:13px;line-height:1.5;color:#40506e;margin:0;max-width:52ch}
 .link-quiet{background:none;border:none;padding:6px 2px;color:var(--accent);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer;min-height:28px}

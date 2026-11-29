@@ -237,8 +237,22 @@ export function DeckPanel({
         )
       ) : (
         <>
-          <p className="deck-count">{countLine}</p>
-          <ul className="deck-cards" aria-label={strings.deckCardsLabel}>
+          <p className="deck-count">
+            <span>{countLine}</span>
+            <span className="deck-count__links">
+              <button type="button" className="link-quiet" onClick={openAiLane}>
+                {strings.aiLane}
+              </button>
+              <button type="button" className="link-quiet" onClick={handleClear}>
+                {strings.deckClear}
+              </button>
+            </span>
+          </p>
+          {/* The deck scrolls inside a capped box so the whole tool loop
+              (input → extract → result) stays in one desktop screen
+              (budget: deepest point 871/900, memory mpifn7). */}
+          <div className="deck-scroll">
+            <ul className="deck-cards" aria-label={strings.deckCardsLabel}>
             {cards.map((card, index) => (
               <li
                 key={`${index}-${card.front.slice(0, 24)}`}
@@ -296,7 +310,8 @@ export function DeckPanel({
                 )}
               </li>
             ))}
-          </ul>
+            </ul>
+          </div>
           <div className="capability-actions">
             <button type="button" className="btn btn--outline btn--sm" onClick={downloadCsv}>
               {strings.downloadCsv}
@@ -316,21 +331,11 @@ export function DeckPanel({
               {strings.deckAdd}
             </button>
           </div>
-          <div className="deck-side">
-            <div className="ai-lane">
-              <button type="button" className="link-quiet" onClick={openAiLane}>
-                {strings.aiLane}
-              </button>
-              {aiNote && (
-                <p className="ai-note" role="status">
-                  {strings.aiLaneNote}
-                </p>
-              )}
-            </div>
-            <button type="button" className="link-quiet" onClick={handleClear}>
-              {strings.deckClear}
-            </button>
-          </div>
+          {aiNote && (
+            <p className="deck-note-line" role="status">
+              {strings.aiLaneNote}
+            </p>
+          )}
           {apkgError && (
             <p className="tool-error-line" role="status">
               {strings.downloadApkgFail}

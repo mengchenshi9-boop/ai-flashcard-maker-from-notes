@@ -9,7 +9,7 @@
 const primary = {
   // Chrome
   skipToContent: "Skip to content",
-  brandWordmark: "Flashcard Maker",
+  brandWordmark: "AI Flashcard Maker From Notes",
   headerNavLabel: "Site",
   footerNavLabel: "Footer",
   signIn: "Sign in",

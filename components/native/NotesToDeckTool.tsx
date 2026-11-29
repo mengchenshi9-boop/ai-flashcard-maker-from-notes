@@ -216,7 +216,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
         <span className="field-label">{strings.toolNotesField}</span>
         <textarea
           data-tool-input="notes"
-          rows={3}
+          rows={2}
           value={notes}
           placeholder={strings.toolNotesPlaceholder}
           aria-invalid={invalid ? true : undefined}
