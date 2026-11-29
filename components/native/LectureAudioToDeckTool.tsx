@@ -105,7 +105,9 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
   const refusedSecondsRef = useRef<number | null>(null);
 
   // One click on the example line loads a real, credited recording and runs it
-  // (with the limit the example needs), exactly as the tool's own path would.
+  // with the limit the visitor has already chosen — the same path an uploaded
+  // file takes. The visitor's select is never overridden: a recording longer
+  // than their limit is refused, exactly as their own file would be.
   const runExample = async () => {
     if (state === "working") return;
     try {
@@ -116,9 +118,8 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
         type: blob.type || "audio/mpeg",
       });
       setFile(exampleFile);
-      setMaxMinutes(GETTYSBURG_EXAMPLE.maxMinutes);
       setErrorCode(null);
-      void runWith(exampleFile, GETTYSBURG_EXAMPLE.maxMinutes);
+      void runWith(exampleFile, maxMinutes);
     } catch {
       setErrorCode("decode");
       setState("error");
