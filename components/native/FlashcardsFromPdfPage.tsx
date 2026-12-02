@@ -144,6 +144,9 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
                       {renderCopy(cta.label)}
                     </a>
                   ))}
+                  <a className="link-quiet" href="/how-to-make-flashcards-from-notes/">
+                    Related: How to make flashcards from notes — the step-by-step guide
+                  </a>
                 </div>
                 <p className="page-updated">
                   {strings.pageUpdatedLabel}{" "}
