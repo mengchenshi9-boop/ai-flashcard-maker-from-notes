@@ -9,7 +9,7 @@ import { capabilityById, capabilityRunners } from "./capabilities";
 import type { SourceLine } from "./cards";
 
 /** Error codes the tool maps to its own honest messages. */
-export type ExtractErrorCode = "unsupported" | "too_big" | "pdf" | "pptx" | "photo" | "decode";
+export type ExtractErrorCode = "unsupported" | "too_big" | "pdf" | "pptx" | "photo" | "decode" | "pdf_scan";
 
 export class ExtractError extends Error {
   code: ExtractErrorCode;
@@ -77,6 +77,12 @@ async function pdfLines(file: File, report: StageReporter, labels: StageLabels):
       if (lines.length >= MAX_LINES) break;
     }
     await loadingTask.destroy();
+    if (lines.length === 0) {
+      // No selectable text on any page: this is a scan or image-only export.
+      // There is nothing to extract, so refuse it honestly rather than ending
+      // in a generic "no cards" error (the tool maps this to toolErrorPdfScan).
+      throw new ExtractError("pdf_scan");
+    }
     return lines;
   } catch (error) {
     if (error instanceof ExtractError) throw error;

@@ -4,7 +4,7 @@
 // headings, Instrument Sans text. Prose runs in one 726px measure.
 // PageRenderer links this file in every page's head (cached, hashed).
 export const recipeStyles: string = `
-:root{--background:#F1F4EC;--surface:#FFFFFF;--sunk:#E9EEDF;--wash:#EDF1FB;--wash-deep:#DDE5FB;--text:#0E1A3C;--soft:#43536F;--accent:#2447E0;--accent-hover:#1B37B8;--accent-press:#152C99;--on-accent:#FFFFFF;--secondary:#E4F27A;--result:#F5FAD9;--edge:#6E7C9E;--notready:#5B6AA8;--notready-ink:#F5F7FF;--r-card:12px;--r-control:8px;--s-related:9px;--s-group:18px;--s-section:56px;--container:1200px;--measure:726px;--ease:cubic-bezier(0.22,0.61,0.36,1);--font-display:'Schibsted Grotesk',system-ui,sans-serif;--font-text:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+:root{--background:#F1F4EC;--surface:#FFFFFF;--sunk:#E9EEDF;--wash:#EDF1FB;--wash-deep:#DDE5FB;--text:#0E1A3C;--soft:#43536F;--accent:#2447E0;--accent-hover:#1B37B8;--accent-press:#152C99;--on-accent:#FFFFFF;--secondary:#E4F27A;--result:#F5FAD9;--edge:#6E7C9E;--notready:#5B6AA8;--notready-hover:#4C5A98;--notready-ink:#F5F7FF;--r-card:12px;--r-control:8px;--s-related:9px;--s-group:18px;--s-section:56px;--container:1200px;--measure:726px;--ease:cubic-bezier(0.22,0.61,0.36,1);--font-display:'Schibsted Grotesk',system-ui,sans-serif;--font-text:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--background);color:var(--text);font-family:var(--font-text);font-size:17px;line-height:1.65}
@@ -84,7 +84,7 @@ img{max-width:100%;height:auto}
    live so it answers by pointing at the first empty input (Playwright 1.42+
    refuses to click aria-disabled buttons, so the state is carried by the class). */
 .btn--primary.btn--notready{background:var(--notready);border-color:var(--notready);color:var(--notready-ink);cursor:not-allowed}
-.btn--primary.btn--notready:hover{background:var(--notready);border-color:var(--notready)}
+.btn--primary.btn--notready:hover{background:var(--notready-hover);border-color:var(--notready-hover)}
 .btn--primary.btn--notready:active{transform:none}
 .btn--outline{background:var(--surface);color:var(--accent);border-color:var(--accent)}
 .btn--outline:hover{background:var(--wash)}

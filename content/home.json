@@ -73,7 +73,7 @@
       "items": [
         {
           "title": "PDF to flashcards",
-          "body": "Text-based PDFs: lecture handouts, chapters, papers. Scanned-image-only PDFs are the limit of this path."
+          "body": "Text-based PDFs: lecture handouts, chapters, papers. The PDF path needs a text layer: a scanned page is refused with the reason rather than half-processed."
         },
         {
           "title": "PowerPoint to flashcards",

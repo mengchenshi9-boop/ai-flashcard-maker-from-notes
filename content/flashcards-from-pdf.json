@@ -59,7 +59,7 @@
     {
       "id": "limits",
       "title": "What it does well — and what it doesn't",
-      "body": "Text-based PDFs give the best results: a lecture export, a digital handout, a chapter with a real text layer. Scanned or image-only PDFs still work — they go through on-device OCR with tesseract.js — but OCR reads printed text far better than handwriting or complex multi-column layouts, so a photographed page of scribbled notes will come out rougher than a clean scan. And one thing said plainly: the basic mode on this page promises no speed. The page shows progress while it works; how fast it finishes depends on your device, not on a queue you can pay to skip."
+      "body": "Text-based PDFs give the best results: a lecture export, a digital handout, a chapter with a real text layer. A scanned or image-only PDF is the one input this path refuses: with no selectable text there is nothing to extract, and the tool says so plainly rather than half-processing the file — the PDF path needs a text layer. Photographed pages belong on the photo path instead: image files go through on-device text recognition, which reads clean printed pages well and handwriting or complex layouts less well. And one thing said plainly: the basic mode on this page promises no speed. The page shows progress while it works; how fast it finishes depends on your device, not on a queue you can pay to skip."
     },
     {
       "id": "export",
@@ -69,7 +69,7 @@
     {
       "id": "privacy-and-cost",
       "title": "Private by construction, free by design",
-      "body": "The entire conversion — parsing, card generation, OCR if it's needed — runs on your device, which is why there is nothing to sign up for and nothing to pay on this page: there is no server doing this work, so there is no cost to pass on to you. Files go to a server only on the paid tier, when AI generation reads your text in the cloud; the converter on this page never takes that step."
+      "body": "The entire conversion — parsing, card generation — runs on your device, which is why there is nothing to sign up for and nothing to pay on this page: there is no server doing this work, so there is no cost to pass on to you. Files go to a server only on the paid tier, when AI generation reads your text in the cloud; the converter on this page never takes that step."
     },
     {
       "id": "other-inputs",
@@ -84,7 +84,7 @@
     },
     {
       "question": "Can I use a scanned PDF?",
-      "answer": "Yes. Scanned pages are read with on-device OCR instead of direct text extraction, which works well on clean printed pages and less well on handwriting or unusual layouts — expect to do more editing on those decks."
+      "answer": "Not as a PDF. The converter reads a PDF's text layer — the text you can select and copy; a scanned page has none, so the tool refuses it with that reason rather than half-processing it. To use scanned pages, photograph or export them as image files and drop those into the converter instead: images go through on-device text recognition, which works well on clean printed pages and less well on handwriting or unusual layouts — expect to do more editing on those decks."
     },
     {
       "question": "Is it really free, with no sign-up?",

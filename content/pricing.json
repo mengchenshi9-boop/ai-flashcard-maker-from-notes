@@ -1,6 +1,6 @@
 {
   "title": "AI Flashcard Maker Pricing — Free Now, AI Plans at Launch",
-  "description": "The converter is free and runs in your browser. At launch: Pro at $8/month for 80 AI card generations, Studio at $18/month for 400. Cancel anytime.",
+  "description": "The converter is free and runs in your browser. Paid plans are coming soon: Pro at $8/month for 80 AI card generations, Studio at $18/month for 400.",
   "h1": "Pricing: free now, AI plans at launch",
   "heroText": "These plans are for students who turn each week's course material into a deck. The converter is free to every visitor, on your device, with no account. The paid plans buy the one thing your device cannot do: AI-written cards that read your whole text and cite it.",
   "ctas": [
@@ -108,7 +108,7 @@
     },
     {
       "question": "What are the free converter's limits?",
-      "answer": "Only the ones of your hardware: a file can be 25 MB at most, a recording five minutes at most, and the PDF path needs a text layer — a scanned page is refused with the reason rather than half-processed. Deck size, deck count and exports are uncapped. Starting from a PDF? [Flashcard Maker From PDF](/flashcards-from-pdf/) presets this converter for PDF files."
+      "answer": "Only the ones of your hardware: a file can be 25 MB at most, a recording five minutes and 10 MB at most, and the PDF path needs a text layer — a scanned page is refused with the reason rather than half-processed. Deck size, deck count and exports are uncapped. Starting from a PDF? [Flashcard Maker From PDF](/flashcards-from-pdf/) presets this converter for PDF files."
     },
     {
       "question": "Can I cancel a paid plan?",

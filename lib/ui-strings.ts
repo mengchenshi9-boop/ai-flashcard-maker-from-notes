@@ -120,6 +120,7 @@ const primary = {
   contactStatusEmpty: "Add a short message first — what you put in, what you saw, and what you expected.",
   toolErrorNone: "I couldn't find question, definition or cloze material in this text. Add lines like “Term — definition”, a question with its answer, or full sentences.",
   toolErrorPdf: "I couldn't read this PDF — it may be encrypted or damaged. If it is a scan, choose it as a photo instead.",
+  toolErrorPdfScan: "This PDF has no text layer — it looks like a scan, and the converter reads selectable text. Choose the pages as photo files instead, or paste the text.",
   toolErrorPptx: "I couldn't read this .pptx file — it may be damaged. Try exporting it to PDF and choosing that.",
   toolErrorPhoto: "I couldn't read the text in this photo. Try a sharper, well-lit photo, or paste the text.",
   toolAriaLabel: "Flashcard maker",

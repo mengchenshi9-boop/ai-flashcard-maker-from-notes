@@ -86,7 +86,7 @@
     },
     {
       "question": "What can I drop in?",
-      "answer": "A text PDF, a PowerPoint deck, TXT or Markdown files, photos of slides, the board or handwritten pages, and short lecture recordings. The free path handles files up to 25 MB and recordings up to five minutes; a recording too long for on-device transcription is declined, with the honest reason, rather than half-processed."
+      "answer": "A text PDF, a PowerPoint deck, TXT or Markdown files, photos of slides, the board or handwritten pages, and short lecture recordings. The free path handles files up to 25 MB and recordings up to five minutes and 10 MB; a recording beyond either limit is declined, with the honest reason, rather than half-processed."
     },
     {
       "question": "What does the paid AI tier add?",
