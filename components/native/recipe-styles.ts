@@ -39,6 +39,7 @@ img{max-width:100%;height:auto}
 .stage-pad{background:var(--accent);color:var(--on-accent);padding:34px 0 30px}
 .lede{font-size:19px;line-height:1.5;max-width:52ch;margin-top:10px;color:var(--on-accent)}
 .lede--doc{color:rgba(255,255,255,.92);max-width:56ch}
+.doc-eyebrow{margin:0 0 14px;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--secondary)}
 .doc-h1{font-size:clamp(26px,3.2vw,40px)}
 .doc-date{margin:14px 0 0;font-size:14px;color:rgba(255,255,255,.85)}
 
