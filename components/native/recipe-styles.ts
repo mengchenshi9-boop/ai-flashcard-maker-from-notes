@@ -35,10 +35,12 @@ img{max-width:100%;height:auto}
 .site-nav a{display:inline-block;color:var(--on-accent);text-decoration:none;font-weight:600;font-size:16px;line-height:1;padding:16px 12px;min-height:44px}
 .site-nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .site-nav a[aria-current='page']{text-decoration:underline;text-underline-offset:4px}
+.nav-toggle{display:none}
 .stage{background:var(--accent);color:var(--on-accent);padding:24px 0 40px}
 .stage-pad{background:var(--accent);color:var(--on-accent);padding:34px 0 30px}
 .lede{font-size:19px;line-height:1.5;max-width:52ch;margin-top:10px;color:var(--on-accent)}
 .lede--doc{color:rgba(255,255,255,.92);max-width:56ch}
+.doc-eyebrow{margin:0 0 14px;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--secondary)}
 .doc-h1{font-size:clamp(26px,3.2vw,40px)}
 .doc-date{margin:14px 0 0;font-size:14px;color:rgba(255,255,255,.85)}
 
@@ -253,8 +255,11 @@ table.compare-table td{padding:13px 16px;border-top:1px solid var(--sunk);vertic
 .stage-pad{padding:24px 0 22px}
 .site-header-row{min-height:52px;gap:12px}
 .brand{font-size:12.5px;letter-spacing:0;padding:8px 0}
-.site-nav{gap:4px}
-.site-nav a{padding:10px 6px;font-size:13px}
+.site-nav{display:none}
+.nav-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-left:auto;padding:0 16px;border:2px solid rgba(255,255,255,.55);border-radius:10px;background:transparent;color:var(--on-accent);font-family:var(--font-display);font-weight:700;font-size:13.5px;letter-spacing:.02em;cursor:pointer}
+.site-header.nav-open .site-nav{display:flex;flex-direction:column;align-items:stretch;flex-basis:100%;width:100%;gap:2px;border-top:1px solid rgba(255,255,255,.22);padding-top:8px}
+.site-header.nav-open .site-nav a{display:flex;align-items:center;min-height:44px;padding:10px 12px;font-size:14px;border-radius:10px}
+.site-header.nav-open .site-nav a[aria-current='page']{background:rgba(255,255,255,.14)}
 .brand{font-size:16px;padding:8px 0}
 h1{font-size:clamp(25px,7vw,30px)}
 .lede{font-size:14px;line-height:1.5;max-width:46ch}

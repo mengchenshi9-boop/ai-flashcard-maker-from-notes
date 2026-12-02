@@ -69,12 +69,12 @@
     {
       "id": "privacy-and-cost",
       "title": "Private by construction, free by design",
-      "body": "The entire conversion — parsing, card generation, OCR if it's needed — runs on your device. Your file never leaves the browser, which is why there is nothing to sign up for and nothing to pay on this page: there is no server doing the work, so there is no cost to pass on to you."
+      "body": "The entire conversion — parsing, card generation, OCR if it's needed — runs on your device, which is why there is nothing to sign up for and nothing to pay on this page: there is no server doing this work, so there is no cost to pass on to you. Files go to a server only on the paid tier, when AI generation reads your text in the cloud; the converter on this page never takes that step."
     },
     {
       "id": "other-inputs",
       "title": "The same tool takes more than PDFs",
-      "body": "This page is set up for PDFs, but the tool on the homepage also turns pasted notes, slides, photos of a whiteboard and lecture recordings into decks, on the same free terms. When you want AI-written cards that read your whole text and cite it — instead of the local basic cards this page makes — that's what the paid tier on /pricing/ is for."
+      "body": "This page is set up for PDFs, but the tool on the homepage also turns pasted notes, slides, photos of a whiteboard and lecture recordings into decks, on the same free terms. If your material is typed notes, [how to make flashcards from notes](/how-to-make-flashcards-from-notes/) walks through turning them into question-and-answer, definition and fill-in-the-blank cards. When you want AI-written cards that read your whole text and cite it — instead of the local basic cards this page makes — that's what the paid tier on /pricing/ is for."
     }
   ],
   "faq": [

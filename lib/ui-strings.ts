@@ -12,6 +12,7 @@ const primary = {
   brandWordmark: "AI Flashcard Maker From Notes",
   headerNavLabel: "Site",
   footerNavLabel: "Footer",
+  menu: "Menu",
   signIn: "Sign in",
 
   // notes-to-deck

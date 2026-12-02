@@ -1,0 +1,79 @@
+{
+  "title": "How to Make Flashcards From Notes (Free, Fast)",
+  "description": "Turn notes into flashcards free, in your browser — no sign-up. Sort Q&A, definition and fill-in-the-blank cards, review by mistakes, export CSV or Anki.",
+  "h1": "How to Make Flashcards From Notes",
+  "heroText": "Exam prep already gave you the hard part: typed notes, PDFs, slides, photos of the board, lecture recordings. The remaining job — turning all of it into a deck you can actually review — takes minutes here, not hours of hand-writing cards. This page walks through what to extract, then how to run it through the converter on this site.",
+  "ctas": [
+    {
+      "label": "Make flashcards now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "card-types",
+      "title": "Three card types worth extracting",
+      "body": "Almost every good study card is one of three shapes. When you read your notes, hunt for these sentences — or let the converter find them for you.",
+      "items": [
+        {
+          "title": "Question-and-answer pairs",
+          "body": "Any claim in your notes can flip into a question. Notes reading \"insulin lowers blood glucose by promoting uptake into muscle cells\" become Front: \"How does insulin lower blood glucose?\" — Back: \"By promoting uptake into muscle cells.\" Use these for processes, causes and comparisons."
+        },
+        {
+          "title": "Definitions",
+          "body": "Whenever a term appears followed by a comma, dash or \"is\", you have a definition card. Front: \"Osmosis\" — Back: \"The movement of water across a semipermeable membrane from low to high solute concentration.\" These carry vocabulary-heavy courses; keep the front as the bare term so recall is unaided."
+        },
+        {
+          "title": "Fill-in-the-blank sentences",
+          "body": "Take a sentence that only works if you know the key word, and blank it: \"The ____ amendment protects against unreasonable searches.\" This shape tests recall in context, which suits dates, names, numbers and formulas better than a plain definition does."
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "From notes to deck, step by step",
+      "body": "The tool runs on this site's home page, in your browser. No sign-up, no account — paste or drop, and the first screen is already the tool.",
+      "items": [
+        {
+          "title": "1. Paste your notes or drop your files",
+          "body": "Typed text pastes straight in. PDFs, slide decks, photos of handwritten or printed pages, and recordings all drop in as files. The free path handles files up to 25 MB and recordings up to five minutes; photos of printed text are read with on-device OCR. Starting from PDFs? [Flashcard Maker From PDF](/flashcards-from-pdf/) presets the converter for them."
+        },
+        {
+          "title": "2. Cards generate locally, free",
+          "body": "The parsing and card-writing run on your own device — your notes never leave it, are never uploaded, and are never shared. That local path is also why it costs nothing and asks nothing of you first."
+        },
+        {
+          "title": "3. Check each card against its source",
+          "body": "Every card carries a label pointing back to the exact spot in your notes it came from, so a doubtful card takes seconds to verify. Edit anything — rewrite a front, merge two cards, delete a dud — before you keep it. The label exists precisely so you never have to trust the generator blindly."
+        },
+        {
+          "title": "4. Review with spaced repetition",
+          "body": "Once your deck is kept, review it in the tool. The ordering is built around your misses: the cards you got wrong come back first, the ones you knew drift to the back, so a review session spends its time where your gaps are."
+        },
+        {
+          "title": "5. Export the finished deck",
+          "body": "Download the deck as CSV or as an Anki file (.apkg). Either format keeps it as yours: carry it into Anki, share it with classmates, or just keep a copy that outlives any tool."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why is the converter free?",
+      "answer": "Because it runs on your device. There is no server doing the work, so there is no running cost to pass on — the free path can stay free."
+    },
+    {
+      "question": "What does the paid AI tier add?",
+      "answer": "AI-written cards that read your whole text and cite the exact line of your notes, plus recordings processed sooner than on the free path. The plans are on the pricing page; the free converter needs none of it to run."
+    },
+    {
+      "question": "How do handwritten or messy notes behave?",
+      "answer": "Photos of printed handwriting convert well; cursive is less reliable, and the source label on each card is how you catch the misses. Messy but typed notes are fine — a missing capital or stray bullet rarely breaks a card, and you can edit whatever reads oddly."
+    },
+    {
+      "question": "Can I import into Anki or Quizlet?",
+      "answer": "Yes. Export as .apkg for Anki directly, or as CSV for anything that takes text imports, including Quizlet."
+    }
+  ]
+}

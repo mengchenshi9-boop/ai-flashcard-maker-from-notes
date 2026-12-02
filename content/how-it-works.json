@@ -1,0 +1,100 @@
+{
+  "title": "How It Works — From Notes to Flashcards in Your Browser",
+  "description": "How notes become flashcards: paste or drop a PDF, PPTX, photo or recording, and parsing, cards, review and export all run in your browser. Every card cites its source.",
+  "h1": "How It Works — From Notes to Flashcards in Your Browser",
+  "eyebrow": "How it works",
+  "heroText": "From a pasted page of notes or a dropped file to a deck you can drill and export, every step runs in your browser — no account, no upload, nothing to install. This page walks the whole path: what you give the converter, what it does on your device, and what you take away.",
+  "ctas": [
+    {
+      "label": "Make flashcards now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How to make flashcards from notes",
+      "href": "/how-to-make-flashcards-from-notes/",
+      "primary": false
+    },
+    {
+      "label": "Flashcard Maker From PDF",
+      "href": "/flashcards-from-pdf/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "From notes to deck, in five steps",
+      "body": "There is no account to create and nothing to email to yourself first. The material already on your computer or phone is the only input, and the deck you get out is yours to edit before you study or export it. Here is exactly what happens between the drop and the deck:",
+      "items": [
+        {
+          "title": "Paste your notes or drop your files",
+          "body": "Typed notes paste straight into the box. Everything else drops in as a file: PDF, PPTX, TXT or MD documents, photos of slides, the board or handwritten pages, and lecture recordings. The free path handles files up to 25 MB and recordings up to five minutes."
+        },
+        {
+          "title": "Everything is read in your browser",
+          "body": "The parsing and the card extraction run on the device you are using — the file is read where it sits and never uploaded to a server. That is also why there is no account to create: the page works the moment it opens."
+        },
+        {
+          "title": "Check each card against its source",
+          "body": "Every card carries an anchor pointing back to where it came from: for a PDF, the page number and the exact quote. Edit anything before you keep it — rewrite a front, merge two cards, delete a dud. The anchor exists so you never have to trust the generator blindly."
+        },
+        {
+          "title": "Review, ordered by your mistakes",
+          "body": "Run the built-in review loop once the deck reads right. The ordering follows your misses: cards you got wrong come back first, the ones you knew drift to the back, so a session spends its time where your gaps are."
+        },
+        {
+          "title": "Export as CSV or Anki",
+          "body": "Download the deck as CSV or as an Anki file (.apkg) — exactly the deck you edited, no fixed template. Carry it into Anki, import it into Quizlet, or keep a copy that outlives any tool."
+        }
+      ]
+    },
+    {
+      "id": "source-anchors",
+      "title": "Every card shows where it came from",
+      "body": "A card you can't verify is a card you shouldn't trust. Each card the converter produces carries its source — for a PDF, the page number and the exact quote it was built from — so checking an answer against the original takes one glance instead of a hunt through forty pages. That is what the anchors look like on a real deck:",
+      "items": [
+        {
+          "title": "What is photosynthesis?",
+          "body": "The process by which green plants convert light energy into chemical energy, stored as glucose. — page 4: \"photosynthesis converts light energy into chemical energy\""
+        },
+        {
+          "title": "What does chlorophyll do?",
+          "body": "It is the pigment that absorbs light for photosynthesis, mostly in the blue and red parts of the spectrum. — page 5: \"chlorophyll absorbs light, driving the reactions\""
+        },
+        {
+          "title": "What are the products of photosynthesis?",
+          "body": "Glucose and oxygen: carbon dioxide and water become sugar, and oxygen is released. — page 6: \"6CO2 + 6H2O → C6H12O6 + 6O2\""
+        }
+      ]
+    },
+    {
+      "id": "take-with-you",
+      "title": "Take the deck with you",
+      "body": "What you end up with is an editable deck that stays yours. Download it as CSV for spreadsheets and Quizlet's import, or as an Anki (.apkg) file for Anki users; either format is built from the deck exactly as you edited it. Nothing about the deck is locked to this site."
+    },
+    {
+      "id": "free",
+      "title": "Why it costs nothing",
+      "body": "The whole conversion runs on your device, so there is no server doing the work — and no running cost to pass on. The basic converter stays free: no account, no daily count, no card limit on your device. What belongs to the paid plans that open later is AI-written card quality — cards that read your whole text and cite the exact line of your notes; the pricing page lists those plans, and the free converter needs none of it to run."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do my notes or files get uploaded?",
+      "answer": "No. Your file is read where it sits, in the browser tab: parsing, cards, review and export all run on your own device. The one exception arrives with the paid plans that open later — AI card-writing sends your note text to a cloud model, and the privacy page explains exactly what is sent and what is kept."
+    },
+    {
+      "question": "What can I drop in?",
+      "answer": "A text PDF, a PowerPoint deck, TXT or Markdown files, photos of slides, the board or handwritten pages, and short lecture recordings. The free path handles files up to 25 MB and recordings up to five minutes; a recording too long for on-device transcription is declined, with the honest reason, rather than half-processed."
+    },
+    {
+      "question": "What does the paid AI tier add?",
+      "answer": "AI-written cards that read your whole text and cite the exact line of your notes, plus recordings processed sooner than on the free path. Those cards belong to the paid plans that open later; the free converter needs none of it to run."
+    },
+    {
+      "question": "Can I import into Anki or Quizlet?",
+      "answer": "Yes. Anki takes the .apkg export directly; CSV imports into Quizlet or any app that reads plain card lists. Either file carries the deck exactly as you edited it."
+    }
+  ]
+}

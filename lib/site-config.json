@@ -191,12 +191,42 @@
       "navLabel": "PDF to flashcards",
       "lastModified": "2026-11-29",
       "canonical": "/flashcards-from-pdf/"
+    },
+    {
+      "path": "/how-to-make-flashcards-from-notes/",
+      "contentKey": "how-to-make-flashcards-from-notes",
+      "role": "guide",
+      "title": "How to Make Flashcards From Notes (Free, Fast)",
+      "description": "Turn notes into flashcards free, in your browser — no sign-up. Sort Q&A, definition and fill-in-the-blank cards, review by mistakes, export CSV or Anki.",
+      "index": true,
+      "navLabel": "From Notes",
+      "lastModified": "2026-11-29",
+      "canonical": "/how-to-make-flashcards-from-notes/"
+    },
+    {
+      "path": "/how-it-works/",
+      "contentKey": "how-it-works",
+      "role": "guide",
+      "title": "How It Works — From Notes to Flashcards in Your Browser",
+      "description": "How notes become flashcards: paste or drop a PDF, PPTX, photo or recording, and parsing, cards, review and export all run in your browser. Every card cites its source.",
+      "index": true,
+      "navLabel": "How It Works",
+      "lastModified": "2026-11-29",
+      "canonical": "/how-it-works/"
     }
   ],
   "nav": [
     {
       "label": "PDF to flashcards",
       "href": "/flashcards-from-pdf/"
+    },
+    {
+      "label": "From Notes",
+      "href": "/how-to-make-flashcards-from-notes/"
+    },
+    {
+      "label": "How It Works",
+      "href": "/how-it-works/"
     },
     {
       "label": "Pricing",
