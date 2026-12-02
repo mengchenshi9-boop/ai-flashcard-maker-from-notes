@@ -196,6 +196,9 @@ img{max-width:100%;height:auto}
 .price-big{font-family:var(--font-display);font-weight:700;font-size:40px;line-height:1;letter-spacing:-0.03em}
 .price-note{font-size:14px;color:var(--soft)}
 .plan-sub{margin:0;font-size:14px;color:var(--soft)}
+.plan-includes{margin:2px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.5;color:var(--soft)}
+.plan-includes li{padding:5px 0 5px 22px;position:relative}
+.plan-includes li::before{content:"✓";position:absolute;left:0;top:5px;color:var(--accent);font-weight:700}
 .plan-body{margin:0;font-size:15px;line-height:1.55;color:var(--soft)}
 .page-updated{margin:var(--s-group) 0 0;font-size:13px;color:var(--soft)}
 .table-checked{margin:14px 0 0;font-size:13px;color:var(--soft)}

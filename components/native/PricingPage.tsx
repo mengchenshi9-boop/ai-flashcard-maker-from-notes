@@ -48,7 +48,13 @@ export default function PricingPage({ content, config }: { content: PageContent;
                   />
                   {plans.image && (
                     <figure className="figure figure--43 figure-plan">
-                      <SitePicture src={plans.image.src} alt={plans.image.alt} sizes="480px" />
+                      <SitePicture
+                src={plans.image.src}
+                alt={plans.image.alt}
+                sizes="480px"
+                eager
+                fetchPriority="high"
+              />
                       <figcaption>
                         {renderCopy(plans.image.caption ?? "")}
                         {plans.image.credit && <span className="figure-credit"> {renderCopy(plans.image.credit ?? "")}</span>}

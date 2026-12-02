@@ -1,6 +1,6 @@
 {
   "title": "AI Flashcard Maker Pricing — Free Now, AI Plans at Launch",
-  "description": "The converter is free and runs in your browser. At launch: Pro at $8/month for 80 AI card generations, Studio at $18/month for 400. Cancel anytime.",
+  "description": "AI Flashcard Maker turns notes into flashcards free in your browser, no account. Pro ($8/month for 80 AI card generations) and Studio ($18 for 400) are coming soon at launch.",
   "h1": "Pricing: free now, AI plans at launch",
   "heroText": "These plans are for students who turn each week's course material into a deck. The converter is free to every visitor, on your device, with no account. The paid plans buy the one thing your device cannot do: AI-written cards that read your whole text and cite it.",
   "ctas": [
@@ -29,19 +29,35 @@
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Checkout opens only when the site's own domain goes live; until then nothing on this page charges anyone. Every price below is flat — no intro discount is offered.",
+      "body": "Checkout opens only when the site's own domain goes live; until then nothing on this page charges anyone. Every price below is flat — no intro discount is offered. Yearly billing saves 17% on either paid plan: two months free.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. The full converter in your browser: files, photos, pasted notes, review loop, CSV and Anki export. No account, no daily count."
+          "body": "$0. The full converter in your browser: files, photos, pasted notes, review loop, CSV and Anki export. No account, no daily count.",
+          "includes": [
+            "The full converter in your browser",
+            "Files, photos and pasted notes",
+            "Review loop, CSV and Anki export",
+            "No account, no daily count"
+          ]
         },
         {
           "title": "Pro",
-          "body": "$8 a month. 80 AI card generations per month, where one generation writes cards for one set of notes. AI cards cite the exact line of your notes, and your recordings are processed sooner than on the free path. Yearly billing: $6.67 a month, save 17%, billed $80 yearly."
+          "body": "$8 a month. 80 AI card generations per month, where one generation writes cards for one set of notes. AI cards cite the exact line of your notes, and your recordings are processed sooner than on the free path. Yearly billing: $6.67 a month, save 17%, billed $80 yearly.",
+          "includes": [
+            "80 AI card generations per month",
+            "AI cards cite the exact line of your notes",
+            "Recordings processed sooner than on the free path"
+          ]
         },
         {
           "title": "Studio",
-          "body": "$18 a month. 400 AI card generations per month for the heaviest term load, with the same source-cited cards and sooner recording processing. Yearly billing: $15 a month, save 17%, billed $180 yearly."
+          "body": "$18 a month. 400 AI card generations per month for the heaviest term load, with the same source-cited cards and sooner recording processing. Yearly billing: $15 a month, save 17%, billed $180 yearly.",
+          "includes": [
+            "400 AI card generations per month",
+            "AI cards cite the exact line of your notes",
+            "Recordings processed sooner than on the free path"
+          ]
         }
       ],
       "image": {
@@ -68,8 +84,8 @@
             "label": "AI cards that cite your notes",
             "cells": [
               "Not included",
-              "Included (80 AI card generations per month)",
-              "Included (400 AI card generations per month)"
+              "Included",
+              "Included"
             ],
             "status": "working",
             "recordKey": "ai-cards-that-cite-your-notes",
@@ -104,7 +120,7 @@
   "faq": [
     {
       "question": "What counts as one AI generation?",
-      "answer": "One AI generation is one card-writing job for one set of notes — however many cards it produces. A monthly allowance of 80 generations covers roughly a deck per course session in a heavy term."
+      "answer": "One AI generation is one card-writing job for one set of notes — however many cards it produces. The monthly allowance of each paid plan is on its card above."
     },
     {
       "question": "What are the free converter's limits?",
@@ -132,7 +148,7 @@
         "description": "80 AI flashcard generations per month with source-referenced cards.",
         "offers": {
           "@type": "Offer",
-          "price": "8.00",
+          "price": "8",
           "priceCurrency": "USD"
         }
       },

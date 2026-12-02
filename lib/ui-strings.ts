@@ -107,6 +107,7 @@ const primary = {
   planBilledYearly: "billed {amount} yearly",
   planSave: "save {percent}%",
   planComingSoon: "Coming soon",
+  planFreeForever: "forever",
   planRecommended: "Best value",
   planUseFree: "Use it now",
   homeLede: "Turn this week's notes into a review deck in minutes — paste, drop in a PDF or deck, snap the board. Free, nothing uploaded.",
