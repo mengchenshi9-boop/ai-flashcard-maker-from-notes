@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -51,18 +52,29 @@ export function SiteHeader({ config, route }: { config: SiteConfig; route?: { pa
   const strings = uiStringsFor(config.language);
   const pathname = usePathname();
   const currentPath = pathname ?? route?.path ?? "/";
+  const [navOpen, setNavOpen] = useState(false);
+  const closeNav = () => setNavOpen(false);
   return (
-    <header className="site-header">
+    <header className={"site-header" + (navOpen ? " nav-open" : "")}>
       <div className="container site-header-row">
         <a className="brand" href="/" aria-label={`${config.brandName} — home`}>
           <BrandLogo config={config} />
           <span>{strings.brandWordmark}</span>
         </a>
-        <nav className="site-nav" aria-label={strings.headerNavLabel}>
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={navOpen}
+          aria-controls="site-nav"
+          onClick={() => setNavOpen((open) => !open)}
+        >
+          {strings.menu}
+        </button>
+        <nav id="site-nav" className="site-nav" aria-label={strings.headerNavLabel}>
           {config.nav.map((item) => {
             const isCurrent = item.href === "/" ? currentPath === "/" : currentPath.startsWith(item.href);
             return (
-              <a key={item.href} href={item.href} aria-current={isCurrent ? "page" : undefined}>
+              <a key={item.href} href={item.href} aria-current={isCurrent ? "page" : undefined} onClick={closeNav}>
                 {item.label}
               </a>
             );
