@@ -3,7 +3,7 @@
   "description": "How notes become flashcards: paste or drop a PDF, PPTX, photo or recording, and parsing, cards, review and export all run in your browser. Every card cites its source.",
   "h1": "How It Works — From Notes to Flashcards in Your Browser",
   "eyebrow": "How it works",
-  "heroText": "From a pasted page of notes or a dropped file to a deck you can drill and export, every step runs in your browser — no account, no upload, nothing to install. This page walks the whole path: what you give the converter, what it does on your device, and what you take away.",
+  "heroText": "From a pasted page of notes or a dropped file to a deck you can drill and export, every step of the basic conversion runs in your browser — no account, nothing to install. This page walks the whole path: what you give the converter, what it does on your device, and what you take away.",
   "ctas": [
     {
       "label": "Make flashcards now",
@@ -29,11 +29,11 @@
       "items": [
         {
           "title": "Paste your notes or drop your files",
-          "body": "Typed notes paste straight into the box. Everything else drops in as a file: PDF, PPTX, TXT or MD documents, photos of slides, the board or handwritten pages, and lecture recordings. The free path handles files up to 25 MB and recordings up to five minutes."
+          "body": "Typed notes paste straight into the box. Everything else drops in as a file: PDF, PPTX, TXT or MD documents, photos of slides, the board or handwritten pages, and lecture recordings."
         },
         {
           "title": "Everything is read in your browser",
-          "body": "The parsing and the card extraction run on the device you are using — the file is read where it sits and never uploaded to a server. That is also why there is no account to create: the page works the moment it opens."
+          "body": "The parsing and the card extraction run on the device you are using — files go to a server only on the paid tier, when AI generation reads your text in the cloud. That is also why the basic path has no account to create: the page works the moment it opens."
         },
         {
           "title": "Check each card against its source",

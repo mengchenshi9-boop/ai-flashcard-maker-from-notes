@@ -41,7 +41,7 @@
         },
         {
           "title": "2. Cards generate locally, free",
-          "body": "The parsing and card-writing run on your own device — your notes never leave it, are never uploaded, and are never shared. That local path is also why it costs nothing and asks nothing of you first."
+          "body": "The parsing and card-writing run on your own device — files go to a server only on the paid tier, when AI generation reads your text in the cloud. That local path is also why it costs nothing and asks nothing of you first."
         },
         {
           "title": "3. Check each card against its source",
