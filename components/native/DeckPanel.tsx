@@ -24,12 +24,14 @@ export function DeckPanel({
   onClear,
   onCardsChange,
   lane = "cards",
+  onJobNext,
 }: {
   cards: Flashcard[];
   strings: UiStrings;
   onClear: () => void;
   onCardsChange: (cards: Flashcard[]) => void;
   lane?: "cards" | "transcription";
+  onJobNext?: (next: "play" | "download" | "adjust") => void;
 }) {
   const [building, setBuilding] = useState(false);
   const [apkgError, setApkgError] = useState(false);
@@ -64,6 +66,7 @@ export function DeckPanel({
   const downloadCsv = () => {
     downloadBlob("flashcards.csv", new Blob([deckToCsv(cards)], { type: "text/csv;charset=utf-8" }));
     track("export", { format: "csv", cards: cards.length });
+    onJobNext?.("download");
   };
 
   const downloadApkg = async () => {
@@ -75,6 +78,7 @@ export function DeckPanel({
       );
       downloadBlob("flashcards.apkg", new Blob([bytes as BlobPart], { type: "application/zip" }));
       track("export", { format: "apkg", cards: cards.length });
+      onJobNext?.("download");
     } catch {
       setApkgError(true);
     } finally {
@@ -86,6 +90,7 @@ export function DeckPanel({
     setDrill({ queue: cards.map((_, index) => index), seen: [], again: 0 });
     setReveal(false);
     setEditing(null);
+    onJobNext?.("play");
   }
 
   function endDrill() {
@@ -122,6 +127,7 @@ export function DeckPanel({
     setEditing(index);
     setDraftFront(cards[index].front);
     setDraftBack(cards[index].back);
+    onJobNext?.("play");
   }
 
   function saveEdit() {
@@ -147,6 +153,7 @@ export function DeckPanel({
   function deleteCard(index: number) {
     onCardsChange(cards.filter((_, i) => i !== index));
     if (editing === index) setEditing(null);
+    onJobNext?.("play");
   }
 
   function addCard() {
@@ -161,12 +168,14 @@ export function DeckPanel({
     setEditing(cards.length);
     setDraftFront("");
     setDraftBack("");
+    onJobNext?.("play");
   }
 
   function handleClear() {
     setEditing(null);
     setDrill(null);
     setReveal(false);
+    onJobNext?.("adjust");
     onClear();
   }
 

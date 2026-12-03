@@ -19,7 +19,7 @@ import {
   type Flashcard,
 } from "../../lib/cards";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
-import { track } from "../../lib/events";
+import { attemptId, createToolJob, track, type ToolJob } from "../../lib/events";
 import { DeckPanel } from "./DeckPanel";
 
 type ToolState = "idle" | "working" | "success" | "error";
@@ -62,6 +62,13 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
   const transcriberRef = useRef<ReturnType<typeof createMediaTranscriber> | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
+  // One job record per transcription, reported as tool_job at the visitor's
+  // first action after it ends; the file name itself is never sent.
+  const [job] = useState(() => createToolJob("lecture-audio-to-deck"));
+  const jobFile = useRef<File | null>(null);
+
+  useEffect(() => job.listen(), []);
+
   useEffect(
     () => () => {
       transcriberRef.current?.dispose?.();
@@ -88,7 +95,7 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
     }
   };
 
-  const finishWith = (transcript: string) => {
+  const finishWith = (transcript: string, dur?: number) => {
     const sentences = sentencesFromText(transcript);
     const anchor: AnchorFn = (line) =>
       formatMessage(strings.fromLineTranscript, { line: line.number });
@@ -97,7 +104,14 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
     setProgress(100);
     setEstimate(null);
     setState("success");
-    track("task_complete", { tool: "lecture-audio-to-deck", cards: cards.length });
+    track("task_complete", { tool: "lecture-audio-to-deck", cards: cards.length, attempt_id: attemptId() });
+    job.end(
+      "ok",
+      undefined,
+      dur !== undefined && Number.isFinite(dur) && dur > 0
+        ? { cards: cards.length, dur_s: Math.round(dur) }
+        : { cards: cards.length }
+    );
   };
 
   // The measured length of the recording the too-long refusal turned away, so the
@@ -110,6 +124,7 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
   // than their limit is refused, exactly as their own file would be.
   const runExample = async () => {
     if (state === "working") return;
+    if (job.hasPending()) job.next("another");
     try {
       const response = await fetch(GETTYSBURG_EXAMPLE.url);
       if (!response.ok) throw new Error(String(response.status));
@@ -131,7 +146,11 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
     if (!file) {
       setErrorCode("empty");
       setState("error");
+      track("task_error", { tool: "lecture-audio-to-deck", reason: "empty", attempt_id: attemptId() });
       return;
+    }
+    if (job.hasPending() && jobFile.current) {
+      job.next(jobFile.current === file ? "retry" : "another");
     }
     void runWith(file, maxMinutes);
   };
@@ -140,15 +159,21 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
     if (file.size > MAX_BYTES) {
       setErrorCode("too_big");
       setState("error");
+      track("task_error", { tool: "lecture-audio-to-deck", reason: "too_big", attempt_id: attemptId() });
       return;
     }
     if (!AUDIO_EXT.test(file.name) && !file.type.startsWith("audio/")) {
       setErrorCode("decode");
       setState("error");
+      track("task_error", { tool: "lecture-audio-to-deck", reason: "decode", attempt_id: attemptId() });
       return;
     }
     setState("working");
-    track("task_start", { tool: "lecture-audio-to-deck", input: "recording" });
+    track("task_start", { tool: "lecture-audio-to-deck", input: "recording", attempt_id: attemptId() });
+    const ext =
+      file.name.includes(".") ? (file.name.split(".").pop() as string).toLowerCase() : "";
+    job.begin(ext ? { fmt: ext } : {});
+    jobFile.current = file;
     setErrorCode(null);
     setResult(null);
     setProgress(4);
@@ -162,18 +187,22 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
     } catch {
       setErrorCode("decode");
       setState("error");
+      track("task_error", { tool: "lecture-audio-to-deck", reason: "decode", attempt_id: attemptId() });
+      job.end("error", "decode");
       return;
     }
     if (!Number.isFinite(duration) || duration <= 0.05) {
       // An empty recording: no speech can be in it. Complete honestly rather
       // than failing: the transcript panel says so.
-      finishWith("");
+      finishWith("", duration);
       return;
     }
     if (duration > limitSeconds + 1.5) {
       refusedSecondsRef.current = duration;
       setErrorCode("too_long");
       setState("error");
+      track("task_error", { tool: "lecture-audio-to-deck", reason: "too_long", attempt_id: attemptId() });
+      job.end("error", "too_long", { dur_s: Math.round(duration) });
       return;
     }
 
@@ -220,7 +249,7 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
         const message = err instanceof Error ? err.message : "";
         if (/no speech/i.test(message)) {
           window.clearInterval(ticker);
-          finishWith("");
+          finishWith("", duration);
           return;
         }
         // The tiny model sometimes stops a sentence early (transcript_
@@ -230,11 +259,13 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
       }
       window.clearInterval(ticker);
       setStageLabel(strings.stageWriting);
-      finishWith(transcript);
+      finishWith(transcript, duration);
     } catch {
       window.clearInterval(ticker);
       setErrorCode("runtime");
       setState("error");
+      track("task_error", { tool: "lecture-audio-to-deck", reason: "runtime", attempt_id: attemptId() });
+      job.end("error", "runtime");
     }
   };
 
@@ -269,6 +300,7 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
             setErrorCode(null);
             setState("idle");
             setResult(null);
+            job.next("adjust");
           }}
         />
         <button
@@ -366,6 +398,7 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
               onClear={reset}
               onCardsChange={(next) => setResult((prev) => (prev ? { ...prev, cards: next } : prev))}
               lane="transcription"
+              onJobNext={(next) => job.next(next)}
             />
           </div>
         )}
