@@ -3,7 +3,7 @@
 // notes-to-deck: the first-screen instrument. Paste notes or drop a file
 // (PDF, PPTX, TXT, MD, photo), press Extract cards, get a deck whose every
 // card names the line it came from. Everything runs on the device.
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GIFT_OF_THE_MAGI_EXCERPT } from "../../lib/examples";
 import {
   capabilityById,
@@ -13,7 +13,7 @@ import { extractCards, type AnchorFn, type Flashcard, type SourceLine } from "..
 import { textLines, extractLinesFromFile, ExtractError } from "../../lib/notes-file";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { DeckPanel } from "./DeckPanel";
-import { track } from "../../lib/events";
+import { attemptId, createToolJob, track, type ToolJob } from "../../lib/events";
 
 // The tool's own opening example: the first acceptance sample's notes value,
 // so the page opens ready for one press (the DOM hook contract requires every
@@ -34,6 +34,14 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
   const [deck, setDeck] = useState<Flashcard[] | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
+
+  // One job record per run, reported as tool_job at the first thing the
+  // visitor does after the result or the failure (never the notes text or a
+  // file name — only the extension, the card count and the timing).
+  const [job] = useState(() => createToolJob("notes-to-deck"));
+  const jobInput = useRef<{ file: File | null; notes: string } | null>(null);
+
+  useEffect(() => job.listen(), []);
 
   const hasInput = notes.trim().length > 0 || file !== null;
   const invalid = errorCode === "empty" || errorCode === "none";
@@ -64,7 +72,14 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
     if (!hasInput) {
       setErrorCode("empty");
       setState("error");
+      track("task_error", { tool: "notes-to-deck", reason: "empty", attempt_id: attemptId() });
       return;
+    }
+    // The previous job's outcome is reported by whatever the visitor does
+    // first with it: the same input again is a retry, other input another job.
+    if (job.hasPending() && jobInput.current) {
+      const same = jobInput.current.file === file && jobInput.current.notes === notes;
+      job.next(same ? "retry" : "another");
     }
     void runWith(file, notes);
   };
@@ -73,6 +88,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
   // and runs the tool on it, exactly as the visitor's own notes would run.
   const runExample = async () => {
     if (state === "working") return;
+    if (job.hasPending()) job.next("another");
     setFile(null);
     if (fileRef.current) fileRef.current.value = "";
     setNotes(GIFT_OF_THE_MAGI_EXCERPT);
@@ -82,7 +98,11 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
 
   const runWith = async (file: File | null, notes: string) => {
     setState("working");
-    track("task_start", { tool: "notes-to-deck", input: file ? "file" : "pasted" });
+    track("task_start", { tool: "notes-to-deck", input: file ? "file" : "pasted", attempt_id: attemptId() });
+    const ext =
+      file && file.name.includes(".") ? (file.name.split(".").pop() as string).toLowerCase() : "";
+    job.begin(ext ? { fmt: ext } : {});
+    jobInput.current = { file, notes };
     setErrorCode(null);
     setDeck(null);
     setStageLabel(strings.toolExtractWorking);
@@ -130,14 +150,20 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
       if (!cards.length) {
         setErrorCode("none");
         setState("error");
+        track("task_error", { tool: "notes-to-deck", reason: "none", attempt_id: attemptId() });
+        job.end("error", "none");
         return;
       }
       setDeck(cards);
       setState("success");
-      track("task_complete", { tool: "notes-to-deck", cards: cards.length });
+      track("task_complete", { tool: "notes-to-deck", cards: cards.length, attempt_id: attemptId() });
+      job.end("ok", undefined, { cards: cards.length });
     } catch (err) {
-      setErrorCode(err instanceof ExtractError ? err.code : "runtime");
+      const code = err instanceof ExtractError ? err.code : "runtime";
+      setErrorCode(code);
       setState("error");
+      track("task_error", { tool: "notes-to-deck", reason: code, attempt_id: attemptId() });
+      job.end("error", code);
     }
   };
 
@@ -153,6 +179,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
     setErrorCode(null);
     setState("idle");
     setDeck(null);
+    job.next("adjust");
   };
 
   return (
@@ -223,6 +250,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
           className={invalid ? "field-invalid" : undefined}
           onChange={(event) => {
             setNotes(event.target.value);
+            job.next("adjust");
             if (errorCode === "empty" || errorCode === "none") {
               setErrorCode(null);
               if (state === "error") setState("idle");
@@ -270,7 +298,14 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
           </div>
         )}
         {state === "success" && deck && (
-          <DeckPanel cards={deck} strings={strings} onClear={reset} onCardsChange={setDeck} lane="cards" />
+          <DeckPanel
+            cards={deck}
+            strings={strings}
+            onClear={reset}
+            onCardsChange={setDeck}
+            lane="cards"
+            onJobNext={(next) => job.next(next)}
+          />
         )}
         {state === "error" && (
           <p className="field-error" role="alert">

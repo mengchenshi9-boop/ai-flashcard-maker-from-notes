@@ -55,6 +55,83 @@ export function track(name: string, props: EventProps = {}) {
   }
 }
 
+/** In-memory attempt id, generated once per page load: it groups a task's
+ * first start with its complete or error without any cross-visit identifier
+ * (no cookie, storage or fingerprint). */
+let pageAttemptId = "";
+export function attemptId(): string {
+  if (!pageAttemptId) {
+    if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+      pageAttemptId = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) =>
+        b.toString(16).padStart(2, "0")
+      ).join("");
+    } else {
+      pageAttemptId = Math.random().toString(16).slice(2).padEnd(16, "0").slice(0, 16);
+    }
+  }
+  return pageAttemptId;
+}
+
+/** One tool job, from the start press to its result or failure. tool_job is
+ * reported once per job, at the first thing the visitor does after it ends
+ * (play | download | adjust | retry | another) — or "leave", sent from the
+ * pagehide listener when the page goes first. Properties describe the job,
+ * never its content: no file name, nothing the visitor gave. */
+export type JobNext = "play" | "download" | "adjust" | "retry" | "another" | "leave";
+
+export type ToolJob = {
+  begin(meta?: EventProps): void;
+  end(outcome: "ok" | "error" | "stopped", reason?: string, extra?: EventProps): void;
+  hasPending(): boolean;
+  next(step: Exclude<JobNext, "leave">): void;
+  /** Attach the pagehide "leave" reporter; returns its remover. */
+  listen(): () => void;
+};
+
+export function createToolJob(tool: string, lane: "device" | "cloud" = "device"): ToolJob {
+  let startMs = 0;
+  let meta: EventProps = {};
+  let pending: EventProps | null = null;
+  let attached = false;
+  const onLeave = () => {
+    if (!pending) return;
+    track("tool_job", { ...pending, next: "leave" });
+    pending = null;
+  };
+  return {
+    begin(m: EventProps = {}) {
+      startMs = Date.now();
+      meta = m;
+    },
+    end(outcome, reason, extra) {
+      pending = {
+        tool,
+        lane,
+        outcome,
+        ms: Date.now() - startMs,
+        ...(reason ? { reason } : {}),
+        ...meta,
+        ...(extra ?? {}),
+      };
+    },
+    hasPending: () => pending !== null,
+    next(step) {
+      if (!pending) return;
+      track("tool_job", { ...pending, next: step });
+      pending = null;
+    },
+    listen() {
+      if (typeof window === "undefined" || attached) return () => {};
+      attached = true;
+      window.addEventListener("pagehide", onLeave);
+      return () => {
+        window.removeEventListener("pagehide", onLeave);
+        attached = false;
+      };
+    },
+  };
+}
+
 /** page_view on every page load: entrance on the tab's first view (or an
  * external referrer), carrying returning when this browser visited on an
  * earlier day. */
