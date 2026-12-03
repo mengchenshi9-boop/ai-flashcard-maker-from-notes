@@ -116,6 +116,9 @@ export default function HowToMakeFlashcardsFromNotesPage({
                       {renderCopy(cta.label)}
                     </a>
                   ))}
+                  <a className="link-quiet" href="/how-it-works/">
+                    Related: How it works — from notes to flashcards, all in your browser
+                  </a>
                 </div>
                 <p className="page-updated">
                   {strings.pageUpdatedLabel}{" "}

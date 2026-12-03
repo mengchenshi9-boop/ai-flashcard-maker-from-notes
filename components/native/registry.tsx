@@ -8,6 +8,7 @@ import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import FlashcardsFromPdfPage from "./FlashcardsFromPdfPage";
 import HowToMakeFlashcardsFromNotesPage from "./HowToMakeFlashcardsFromNotesPage";
+import HowItWorksPage from "./HowItWorksPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundsPage from "./RefundsPage";
@@ -28,6 +29,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/flashcards-from-pdf/": FlashcardsFromPdfPage,
   "/how-to-make-flashcards-from-notes/": HowToMakeFlashcardsFromNotesPage,
+  "/how-it-works/": HowItWorksPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refunds/": RefundsPage,

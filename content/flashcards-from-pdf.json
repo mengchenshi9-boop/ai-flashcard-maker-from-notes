@@ -69,7 +69,7 @@
     {
       "id": "privacy-and-cost",
       "title": "Private by construction, free by design",
-      "body": "The entire conversion — parsing, card generation, OCR if it's needed — runs on your device, which is why there is nothing to sign up for and nothing to pay on this page: there is no server doing this work, so there is no cost to pass on to you. Files go to a server only on the paid tier, when AI generation reads your text in the cloud; the converter on this page never takes that step."
+      "body": "The entire conversion — parsing, card generation, OCR if it's needed — runs on your device, which is why there is nothing to sign up for and nothing to pay on this page: there is no server doing this work, so there is no cost to pass on to you. Files go to a server only on the paid tier, when AI generation reads your text in the cloud; the converter on this page never takes that step. [How it works](/how-it-works/) lays that whole picture out stage by stage — parsing, card generation, review, export — and exactly what goes where at each one."
     },
     {
       "id": "other-inputs",

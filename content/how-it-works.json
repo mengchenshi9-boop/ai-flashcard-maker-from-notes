@@ -1,0 +1,72 @@
+{
+  "title": "How It Works — From Notes to Flashcards in Your Browser",
+  "description": "See how our free flashcard maker turns your notes into editable flashcards entirely in your browser — no sign-up, nothing to install; files go to a server only on the paid tier, when AI generation reads your text in the cloud.",
+  "h1": "How It Works: From Notes to Flashcards, All in Your Browser",
+  "heroText": "The flow is simple: bring your notes, get flashcards, edit them, and study or export the deck. It's free, it needs no sign-in, there is nothing to install, and every step — parsing, card generation, editing, export — runs in your own browser. This page walks through each step in order so you know exactly what happens before you try it.",
+  "ctas": [
+    {
+      "label": "Try it on the home page",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "The five steps, in order",
+      "body": "The whole pipeline lives on this site's home page — the first screen is already the tool. Here is what happens, start to finish. No account is needed at any step.",
+      "items": [
+        {
+          "title": "1. Add your material",
+          "body": "Paste typed notes straight into the box, or drop in files — notes documents or PDFs both work. This is the only thing the tool asks of you before it starts."
+        },
+        {
+          "title": "2. Your browser parses it locally",
+          "body": "The parsing doesn't happen on our servers — it happens on your device, inside the browser tab. That is why there's no upload spinner pointing at someone else's machine: the notes are read where they already are."
+        },
+        {
+          "title": "3. Basic flashcards are generated",
+          "body": "From the parsed text, the tool drafts a starter deck of basic flashcards — question-and-answer pairs drawn from what your notes actually say. They are a first draft, not a finished product."
+        },
+        {
+          "title": "4. You edit the cards",
+          "body": "Rewrite any front or back, fix a card that reads oddly, delete a dud, add the ones your notes deserve that the draft missed. The deck only becomes yours once you've had your say."
+        },
+        {
+          "title": "5. Export or study",
+          "body": "Keep the deck in the browser and review it right there, or export it as CSV or as an Anki file (.apkg) to carry into Anki, Quizlet or anywhere else. Either way, the deck is yours to keep."
+        }
+      ]
+    },
+    {
+      "id": "private-by-default",
+      "title": "Private by default: what goes where",
+      "body": "This is the part worth being plain about: files go to a server only on the paid tier, when AI generation reads your text in the cloud; the free converter on the home page, the one this page walks through, never takes that step. There is no account to create because the free converter does not need to know who you are, and what you paste or drop in is processed on your machine — during parsing, after editing, and after export."
+    },
+    {
+      "id": "live-today",
+      "title": "What's live today, and what's coming",
+      "body": "The free, in-browser conversion described on this page — parse, generate, edit, export — is live and working today; you can run it right now on the home page. AI-powered card generation is announced as coming soon. When it arrives it will draft richer cards from your whole text; until then, this page describes only what the tool actually does now, not what we hope it will do later."
+    },
+    {
+      "id": "the-free-tier",
+      "title": "What \"free\" means here",
+      "body": "The free tier completes the whole job. While it works you'll see progress and an estimate rather than a frozen screen, so you always know where things stand — conversion on your device takes the time it takes, and we don't pretend otherwise. What the free tier doesn't claim is AI-grade cards or AI-grade speed: it gives you an honest, editable first draft and everything you need to finish it yourself."
+    },
+    {
+      "id": "next-steps",
+      "title": "Try it, then go deeper",
+      "body": "The fastest way to understand the flow is to run it once: the tool sits at the top of the home page, and a set of notes is all it needs. When you want more craft around the steps — what makes a card worth keeping, how to shape a deck before you export — continue with [how to make flashcards from notes](/how-to-make-flashcards-from-notes/). If your material is mostly PDFs, the guide on [making flashcards from a PDF](/flashcards-from-pdf/) covers the same flow with PDF-specific tips."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will my exported deck work in Anki or Quizlet?",
+      "answer": "Yes. The .apkg export opens directly in Anki; the CSV export imports into Quizlet and any other app that takes a text-based deck."
+    },
+    {
+      "question": "What will the coming AI mode add over the basic cards?",
+      "answer": "AI generation, when it arrives, will read your whole text to draft cards rather than working from the basic rules the current converter uses, and is planned as part of the paid tier. The free, local converter on the home page needs none of it — it runs completely as described above."
+    }
+  ]
+}

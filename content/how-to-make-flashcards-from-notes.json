@@ -33,7 +33,7 @@
     {
       "id": "steps",
       "title": "From notes to deck, step by step",
-      "body": "The tool runs on this site's home page, in your browser. No sign-up, no account — paste or drop, and the first screen is already the tool.",
+      "body": "The tool runs on this site's home page, in your browser. No sign-up, no account — paste or drop, and the first screen is already the tool. [How it works](/how-it-works/) walks through what happens inside each of those steps — parsing, source labels, export — and what stays on your device at every stage.",
       "items": [
         {
           "title": "1. Paste your notes or drop your files",

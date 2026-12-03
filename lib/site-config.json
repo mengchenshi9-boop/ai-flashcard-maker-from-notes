@@ -202,6 +202,17 @@
       "navLabel": "From Notes",
       "lastModified": "2026-11-29",
       "canonical": "/how-to-make-flashcards-from-notes/"
+    },
+    {
+      "path": "/how-it-works/",
+      "contentKey": "how-it-works",
+      "role": "guide",
+      "title": "How It Works — From Notes to Flashcards in Your Browser",
+      "description": "See how our free flashcard maker turns your notes into editable flashcards entirely in your browser — no sign-up, nothing to install, your files stay on your device.",
+      "index": true,
+      "navLabel": "How It Works",
+      "lastModified": "2026-12-03",
+      "canonical": "/how-it-works/"
     }
   ],
   "nav": [
@@ -212,6 +223,10 @@
     {
       "label": "From Notes",
       "href": "/how-to-make-flashcards-from-notes/"
+    },
+    {
+      "label": "How It Works",
+      "href": "/how-it-works/"
     },
     {
       "label": "Pricing",
