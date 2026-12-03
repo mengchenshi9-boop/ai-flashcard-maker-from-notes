@@ -1,0 +1,97 @@
+{
+  "title": "How It Works — From Notes to Flashcards in Your Browser",
+  "description": "How the free flashcard maker turns notes into a deck: drop a PDF, PPTX, TXT, MD file, a photo or a recording, get cited, editable cards, review by mistakes, export to CSV or Anki.",
+  "eyebrow": "How it works",
+  "h1": "How It Works — From Notes to Flashcards in Your Browser",
+  "heroText": "From paste or drop to a finished deck is five steps, and all of them happen on this site's home page — free, with no account. This page walks through each step, so you know what the converter does with your notes, what you can change, and what you take away at the end.",
+  "ctas": [
+    {
+      "label": "Make flashcards now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Start from a PDF",
+      "href": "/flashcards-from-pdf/"
+    },
+    {
+      "label": "Convert typed notes",
+      "href": "/how-to-make-flashcards-from-notes/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "The five steps, from material to deck",
+      "body": "The whole flow lives on the home page: give it your material, let your browser do the parsing, shape the deck, study it, and export it. Each step below is what you actually see on screen.",
+      "items": [
+        {
+          "title": "Give it your material",
+          "body": "Paste typed notes straight into the box, or drop a file: PDF, PPTX, TXT or MD documents, a photo of slides, the board or handwritten pages, and lecture recordings through the recording tool on the same page."
+        },
+        {
+          "title": "Your browser does the parsing",
+          "body": "The free path reads documents and photos in your browser tab and writes the first cards from them — nothing to install, no account, no waiting queue. That is also why it costs nothing: your device does the work."
+        },
+        {
+          "title": "You get an editable deck",
+          "body": "The result is a deck you shape: rewrite any front or back, delete a card that came out wrong, or add one the converter missed. Nothing is final until you say so."
+        },
+        {
+          "title": "Every card cites its source",
+          "body": "Each card carries an anchor to the exact spot it came from — \"From line 4 of lecture.pdf (page 2)\" — so a doubtful answer is one glance away from the original text. The citation stays on the card through review and export."
+        },
+        {
+          "title": "Review by mistakes, then export",
+          "body": "Review runs the cards you missed back first and lets the ones you knew rest. When the deck is ready, download it as CSV or as an Anki (.apkg) file — either format keeps the deck yours, in whatever study app you use."
+        }
+      ]
+    },
+    {
+      "id": "materials",
+      "title": "One flow for every material you study from",
+      "body": "The steps above don't change with the input — only the way the material arrives does.",
+      "items": [
+        {
+          "title": "Typed notes",
+          "body": "Paste them, and the converter pulls out question-and-answer pairs, definitions and fill-in-the-blank sentences. [How to make flashcards from notes](/how-to-make-flashcards-from-notes/) covers how to pick what is worth a card."
+        },
+        {
+          "title": "Slides and handouts",
+          "body": "Drop the file, and each card keeps the page or slide it came from. [Flashcard Maker From PDF](/flashcards-from-pdf/) is the same flow preset for PDFs."
+        },
+        {
+          "title": "Photos and recordings",
+          "body": "A photo of printed text is read with on-device text recognition; a lecture recording is transcribed by the recording tool on the home page. Both feed the same deck the rest of the flow builds on."
+        }
+      ]
+    },
+    {
+      "id": "where-it-runs",
+      "title": "What runs where",
+      "body": "Everything in the free flow — parsing, text recognition, card writing, review and export — runs in your browser tab on your own device. Files go to a server only on the paid tier, when AI generation reads your text in the cloud. The paid plans are marked coming soon on the pricing page, and the free converter needs none of that to run."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is my material uploaded anywhere?",
+      "answer": "Not in the free flow: parsing, card writing, review and export all run in your browser tab. Only the paid AI lane reads text on a server, and it is not part of this free flow."
+    },
+    {
+      "question": "Which file types can I give it?",
+      "answer": "PDF, PPTX, TXT and MD documents; photos of slides, boards and handwritten pages in PNG, JPG, WebP, GIF or BMP; and audio recordings through the recording tool. A scanned PDF with no text layer is refused with the reason — photograph the page instead."
+    },
+    {
+      "question": "What does the citation on a card look like?",
+      "answer": "A line under the card that names where it came from, in the form \"From line 4 of lecture.pdf (page 2)\" — the line of your notes, the file it was in and, for PDFs, the page. Pasted notes cite the line number the same way."
+    },
+    {
+      "question": "Why is this free when other flashcard sites charge?",
+      "answer": "The free converter runs on your device, so there is no server cost to pass on. The paid plans buy AI-written cards that read your whole text and cite it; they are marked coming soon on the pricing page."
+    },
+    {
+      "question": "Can I export to Anki or Quizlet?",
+      "answer": "Yes. Download the deck as an Anki .apkg file and import it into Anki directly, or as CSV for anything that takes text imports, including Quizlet."
+    }
+  ]
+}

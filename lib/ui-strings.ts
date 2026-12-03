@@ -11,6 +11,8 @@ const primary = {
   skipToContent: "Skip to content",
   brandWordmark: "AI Flashcard Maker From Notes",
   headerNavLabel: "Site",
+  headerNavOpen: "Menu",
+  headerNavClose: "Close",
   footerNavLabel: "Footer",
   signIn: "Sign in",
 

@@ -18,6 +18,8 @@ h4{font-size:17px;line-height:1.3;margin:0}
 p{margin:0 0 var(--s-related)}
 a{color:var(--accent);text-underline-offset:3px}
 .section-body a,.doc a,.figure-credit a,.faq-item a{text-decoration:underline}
+/* Inline links in any reading paragraph stay underlined, so they never rely on colour alone (axe link-in-text-block). */
+main p a{text-decoration:underline}
 img{max-width:100%;height:auto}
 .container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
 .skip-link{position:fixed;top:8px;left:8px;z-index:60;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);background:var(--surface);color:var(--accent);padding:10px 18px;border-radius:0 0 var(--r-control) 0;font-weight:600}
@@ -27,7 +29,7 @@ img{max-width:100%;height:auto}
 .mark{background:var(--secondary);color:var(--text);padding:0 .18em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 /* Chrome: the header is the top of the ink stage on every page. */
-.site-header{background:var(--accent);color:var(--on-accent)}
+.site-header{background:var(--accent);color:var(--on-accent);position:relative}
 .site-header-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;row-gap:2px;gap:24px;min-height:60px}
 .brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--on-accent);text-decoration:none;font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:-0.01em;padding:10px 0}
 .brand img,.brand svg{width:32px;height:32px;display:block;border-radius:7px}
@@ -39,6 +41,8 @@ img{max-width:100%;height:auto}
 .stage-pad{background:var(--accent);color:var(--on-accent);padding:34px 0 30px}
 .lede{font-size:19px;line-height:1.5;max-width:52ch;margin-top:10px;color:var(--on-accent)}
 .lede--doc{color:rgba(255,255,255,.92);max-width:56ch}
+/* /how-it-works/ eyebrow: lime on the ink field, above the page h1. */
+.doc-eyebrow{margin:0 0 12px;color:var(--secondary);font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:.06em}
 .doc-h1{font-size:clamp(26px,3.2vw,40px)}
 .doc-date{margin:14px 0 0;font-size:14px;color:rgba(255,255,255,.85)}
 
@@ -250,6 +254,17 @@ table.compare-table td{padding:13px 16px;border-top:1px solid var(--sunk);vertic
 @media (max-width:900px){
 .plans{grid-template-columns:minmax(0,1fr)}
 .footer-grid{grid-template-columns:1fr 1fr}
+}
+/* Nav drawer: below 960px the five nav links stop fitting beside the
+   wordmark on one line, so they fold behind a Menu button (the disclosure
+   button lives in SiteChrome's SiteHeader). */
+.nav-toggle{display:none}
+@media (max-width:960px){
+  .nav-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:10px 14px;border:1px solid rgba(255,255,255,.55);border-radius:8px;background:transparent;color:var(--on-accent);font-weight:600;font-size:14px;cursor:pointer}
+  .site-nav{display:none}
+  .site-nav.nav-open{display:flex;flex-direction:column;align-items:stretch;gap:2px;position:absolute;left:16px;right:16px;top:calc(100% + 4px);z-index:30;background:var(--accent);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:8px;box-shadow:0 14px 34px rgba(9,14,48,.4)}
+  .site-nav.nav-open a{padding:12px 10px;font-size:15px;min-height:44px;border-radius:8px}
+  .site-nav.nav-open a:hover{text-decoration:none;background:rgba(255,255,255,.12)}
 }
 @media (max-width:700px){
 .stage{padding:4px 0 20px}

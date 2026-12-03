@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import type { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { PageViewTracker } from "./PageViewTracker";
@@ -51,6 +52,10 @@ export function SiteHeader({ config, route }: { config: SiteConfig; route?: { pa
   const strings = uiStringsFor(config.language);
   const pathname = usePathname();
   const currentPath = pathname ?? route?.path ?? "/";
+  // Below 960px five nav links stop fitting beside the wordmark on one line,
+  // so the nav folds into a disclosure drawer behind a Menu button; a link
+  // tap closes it again. Styling lives with .nav-toggle in recipe-styles.ts.
+  const [navOpen, setNavOpen] = useState(false);
   return (
     <header className="site-header">
       <div className="container site-header-row">
@@ -58,11 +63,20 @@ export function SiteHeader({ config, route }: { config: SiteConfig; route?: { pa
           <BrandLogo config={config} />
           <span>{strings.brandWordmark}</span>
         </a>
-        <nav className="site-nav" aria-label={strings.headerNavLabel}>
+        <button
+          className="nav-toggle"
+          type="button"
+          aria-expanded={navOpen}
+          aria-controls="site-nav"
+          onClick={() => setNavOpen((open) => !open)}
+        >
+          {navOpen ? strings.headerNavClose : strings.headerNavOpen}
+        </button>
+        <nav id="site-nav" className={navOpen ? "site-nav nav-open" : "site-nav"} aria-label={strings.headerNavLabel}>
           {config.nav.map((item) => {
             const isCurrent = item.href === "/" ? currentPath === "/" : currentPath.startsWith(item.href);
             return (
-              <a key={item.href} href={item.href} aria-current={isCurrent ? "page" : undefined}>
+              <a key={item.href} href={item.href} aria-current={isCurrent ? "page" : undefined} onClick={() => setNavOpen(false)}>
                 {item.label}
               </a>
             );
