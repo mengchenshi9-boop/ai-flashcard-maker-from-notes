@@ -55,6 +55,16 @@ export function track(name: string, props: EventProps = {}) {
   }
 }
 
+/** Fire one named event at most once per page load per key. Used for
+ * paywall_shown (a reason is shown once per page, however many times the
+ * visitor re-triggers the control) so measurement never spams. */
+const firedOnce = new Set<string>();
+export function trackOnce(key: string, name: string, props: EventProps = {}) {
+  if (firedOnce.has(key)) return;
+  firedOnce.add(key);
+  track(name, props);
+}
+
 /** In-memory attempt id, generated once per page load: it groups a task's
  * first start with its complete or error without any cross-visit identifier
  * (no cookie, storage or fingerprint). */

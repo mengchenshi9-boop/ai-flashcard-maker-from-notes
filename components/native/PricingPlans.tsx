@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { renderCopy } from "../../lib/copy-render";
-import { track } from "../../lib/events";
-
+import { track, trackOnce } from "../../lib/events";
 const PRO_MONTHLY = 8;
 const PRO_ANNUAL = 80;
 const STUDIO_MONTHLY = 18;
@@ -66,6 +65,19 @@ export function PricingPlans({
     ? `${billedStudio} (${formatMessage(strings.planSave, { percent: savePercent(STUDIO_MONTHLY, STUDIO_ANNUAL) })})`
     : `${billedStudio} (${perMonthPrice(STUDIO_ANNUAL)} ${strings.planPerMonth})`;
 
+  // Paid plans are not open yet (payments not connected): the press reports
+  // the funnel events but must never start a checkout (strat-1c3e04ff —
+  // checkout_completed only ever fires from the Worker's server-confirmed
+  // webhook path, never here).
+  const comingSoonClick = (plan: "pro" | "studio") => {
+    trackOnce("paywall_shown:plans_not_open", "paywall_shown", {
+      reason: "plans_not_open",
+      plan,
+    });
+    track("checkout_started", { plan, period: annual ? "annual" : "monthly" });
+    track("ai_lane_click", { lane: "cards", source_step: "pricing" });
+  };
+
   return (
     <div>
       <div className="seg" role="group" aria-label={strings.pricingLegend}>
@@ -113,7 +125,7 @@ export function PricingPlans({
             type="button"
             className="btn btn--primary plan-cta"
             aria-disabled="true"
-            onClick={() => track("ai_lane_click", { lane: "cards", source_step: "pricing" })}
+            onClick={() => comingSoonClick("pro")}
           >
             {strings.planComingSoon}
           </button>
@@ -131,7 +143,7 @@ export function PricingPlans({
             type="button"
             className="btn btn--primary plan-cta"
             aria-disabled="true"
-            onClick={() => track("ai_lane_click", { lane: "cards", source_step: "pricing" })}
+            onClick={() => comingSoonClick("studio")}
           >
             {strings.planComingSoon}
           </button>

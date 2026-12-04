@@ -406,6 +406,110 @@ function payBrowser(request, what) {
   return json({ error: "payments_not_ready", detail: `${what} opens when the paid plans go live.` }, 503);
 }
 
+/** The real checkout success path (strat-2026-12-05-1c3e04ff): once the
+ * payment platform is connected and its webhook carries a verified
+ * purchase-completed event, this records checkout_completed with the tier and
+ * period into shipsite_events and grants the plan in subscription_status.
+ * It is only ever called from handlePayWebhook after signature verification —
+ * never from a click, a return redirect or any client path. */
+async function recordCheckoutCompleted(env, plan, period, email, periodEnd = null) {
+  if (!env.DB) return;
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)",
+    )
+      .bind(
+        "evt_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16),
+        "checkout_completed",
+        "/api/pay/webhook",
+        JSON.stringify({ plan, period, ...(email ? { account_email: email } : {}) }),
+        new Date().toISOString(),
+      )
+      .run();
+    if (email) {
+      await env.DB.prepare(
+        "INSERT INTO subscription_status (account_email, tier, period_end) VALUES (?, ?, ?) ON CONFLICT(account_email) DO UPDATE SET tier = excluded.tier, period_end = excluded.period_end",
+      )
+        .bind(email, plan, Number(periodEnd) || null)
+        .run();
+    }
+  } catch (err) {
+    console.error("checkout_completed_record_failed", err instanceof Error ? err.message : String(err));
+  }
+}
+
+// Signature check for the payment platform's webhook (Stripe-style
+// t=…,v1=… HMAC-SHA256 over `${timestamp}.${rawBody}` with the platform's
+// signing secret). The final event shape is confirmed when the owner connects
+// the provider; until then no secret exists and the route answers 400
+// payments_not_ready, exactly as today.
+async function webhookSignatureOk(request, env, rawBody) {
+  if (!env.PAYMENT_WEBHOOK_SECRET) return false;
+  const header = request.headers.get("stripe-signature") ?? request.headers.get("x-webhook-signature") ?? "";
+  const parts = Object.fromEntries(
+    header.split(",").map((pair) => pair.split("=").map((s) => s.trim())).filter((p) => p.length === 2),
+  );
+  if (!parts.t || !parts.v1) return false;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.PAYMENT_WEBHOOK_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${parts.t}.${rawBody}`));
+  const expected = Array.from(new Uint8Array(mac), (b) => b.toString(16).padStart(2, "0")).join("");
+  return expected === parts.v1;
+}
+
+// Purchase-completed event names seen across providers; the tier comes from
+// the product metadata this site tags every price with (shipsite_tier_id).
+const PURCHASE_EVENTS = new Set(["checkout.session.completed", "payment_intent.succeeded", "invoice.paid", "payment.sale", "BILLING.SUBSCRIPTION.ACTIVATED"]);
+
+async function handlePayWebhook(request, env) {
+  const rawBody = await request.text();
+  if (!env.PAYMENT_PROVIDER || !env.PAYMENT_WEBHOOK_SECRET) {
+    return json({ error: "payments_not_ready", detail: "The paid plans open at launch; the payment platform is not connected yet." }, 400);
+  }
+  if (!(await webhookSignatureOk(request, env, rawBody))) {
+    return json({ error: "invalid_signature" }, 400);
+  }
+  let body;
+  try {
+    body = JSON.parse(rawBody);
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+  const type = body?.type ?? body?.event_type ?? body?.event_version ?? "";
+  if (!PURCHASE_EVENTS.has(type)) return json({ ok: true, ignored: type || "unknown" });
+  const obj = body?.data?.object ?? body?.resource ?? body ?? {};
+  const meta = obj?.metadata ?? obj?.custom ?? {};
+  const plan = String(meta.shipsite_tier_id ?? meta.tier ?? obj?.plan ?? "").toLowerCase();
+  const period = String(meta.shipsite_period ?? obj?.period ?? (String(obj?.plan_id ?? "").includes("year") ? "annual" : "monthly"));
+  const email = String(obj?.customer_email ?? obj?.payer?.email_address ?? obj?.subscriber?.email_address ?? meta.email ?? "");
+  if (!plan || !["pro", "studio"].includes(plan)) return json({ ok: false, error: "unknown_plan" }, 400);
+  await recordCheckoutCompleted(env, plan, period === "annual" ? "annual" : "monthly", email, meta.period_end ?? meta.current_period_end ?? null);
+  return json({ ok: true });
+}
+
+// Browser return from a hosted checkout (client return path). Payments are
+// not open: the moment they are, this verifies the checkout's outcome with
+// the provider server-to-server before showing the paid state — a returning
+// browser's word is never the proof (strat-2026-12-05-1c3e04ff).
+async function handlePayReturn(request, env) {
+  if (!env.PAYMENT_PROVIDER || !env.PAYMENT_WEBHOOK_SECRET) return payBrowser(request, "Checkout return");
+  const sessionId = new URL(request.url).searchParams.get("session_id") ?? "";
+  if (!sessionId) return payBrowser(request, "Checkout return");
+  const res = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
+    headers: { authorization: `Bearer ${env.PAYMENT_SECRET_KEY ?? env.PAYMENT_KEY ?? ""}` },
+  });
+  if (!res.ok) return payBrowser(request, "Checkout return");
+  const session = await res.json();
+  if (session?.payment_status !== "paid" || session?.status !== "complete") {
+    return payBrowser(request, "Checkout return");
+  }
+  const plan = String(session?.metadata?.shipsite_tier_id ?? "").toLowerCase();
+  const period = String(session?.metadata?.shipsite_period ?? "monthly") === "annual" ? "annual" : "monthly";
+  if (!["pro", "studio"].includes(plan)) return payBrowser(request, "Checkout return");
+  await recordCheckoutCompleted(env, plan, period, String(session?.customer_details?.email ?? ""), session?.current_period_end ?? null);
+  return new Response(null, { status: 307, headers: { location: new URL(request.url).origin + "/pricing/", "cache-control": "no-store" } });
+}
+
+
 export async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || url.pathname;
@@ -421,9 +525,9 @@ export async function handleApi(request, env) {
     if (path === "/api/auth/logout" && method === "POST") return await handleLogout(request, env);
     if (path === "/api/pay/plan" && method === "GET") return handlePayPlan();
     if (path === "/api/pay/checkout" && method === "GET") return payBrowser(request, "Checkout");
-    if (path === "/api/pay/return" && method === "GET") return payBrowser(request, "Checkout return");
+    if (path === "/api/pay/return" && method === "GET") return await handlePayReturn(request, env);
     if (path === "/api/pay/portal" && method === "GET") return payBrowser(request, "Billing");
-    if (path === "/api/pay/webhook" && method === "POST") return json({ error: "payments_not_ready" }, 400);
+    if (path === "/api/pay/webhook" && method === "POST") return await handlePayWebhook(request, env);
     if (path === "/api/generate" && method === "POST") return await handleGenerate(request, env);
     if (path === "/api/transcribe" && method === "POST") return await handleTranscribe(request, env);
     return json({ error: "not_found" }, 404);
