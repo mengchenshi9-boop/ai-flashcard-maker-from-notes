@@ -7,9 +7,14 @@
     "/images/plan-choice.png",
     "/images/study-night.png",
     "/images/vision-manifest.json",
-    "/images/entities/ai-cards-that-cite-your-notes.svg",
-    "/images/entities/faster-lane-for-recordings.svg",
-    "/images/entities/device-converter-review-loop-csv-and-anki-export.svg"
+    "/images/entities/pricing-prices.svg",
+    "/images/entities/pricing-quotas.svg",
+    "/images/entities/pricing-where.svg",
+    "/images/entities/pricing-signup.svg",
+    "/images/entities/pricing-export.svg",
+    "/images/entities/cardtype-question.svg",
+    "/images/entities/cardtype-definition.svg",
+    "/images/entities/cardtype-cloze.svg"
   ],
   "missing": []
 }

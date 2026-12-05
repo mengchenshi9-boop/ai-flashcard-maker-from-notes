@@ -1,45 +1,48 @@
 {
-  "title": "Contact AI Flashcard Maker From Notes",
-  "description": "Write to the owner of AI Flashcard Maker From Notes: a card that looks wrong, a file that fails, or a privacy or billing question.",
-  "h1": "Contact",
-  "heroText": "The site's message form below reaches its owner directly, and every message is read. Tell me what you were doing, and for a wrong result paste the note the card came from plus the card you expected.",
+  "title": "Contact Us",
+  "description": "Write to AI Flashcard Maker From Notes through the message form: a wrong result, a missing feature, a billing question or a privacy request.",
+  "h1": "Contact Us",
+  "heroText": "The message form below is read by the person who runs this site. Tell us what you need and include the details listed next to your kind of message, so it can be acted on in one reply.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-to-write",
-      "title": "What to write about",
-      "body": "Three kinds of message are most useful. Whichever you send, include what you put in and what you saw.",
+      "id": "write-about",
+      "title": "What you can write about",
+      "body": "Four kinds of messages reach this page, and each one is answered fastest with its own details attached.",
       "items": [
         {
-          "title": "A card that looks wrong",
-          "body": "Paste the line of notes it came from and say what the card should say. I fix extraction problems by hand where the rule was at fault."
+          "title": "A result that looks wrong",
+          "body": "Tell us what you put in and what you expected. The exact input text or file, and the card or output that seemed off, let us reproduce it."
         },
         {
-          "title": "A file that fails",
-          "body": "Say the file type and what happened on screen. Text-based PDFs, PPTX and common images are supported; scans and exotic formats are the usual suspects."
+          "title": "A missing feature or format",
+          "body": "Say what you were trying to do and with what material. Requests shape what gets built next."
         },
         {
-          "title": "Privacy or billing",
-          "body": "Ask for details or deletion of anything the site holds about you. Once paid plans are live, include the email on your receipt for anything about a charge."
+          "title": "A billing question",
+          "body": "The site is free today and paid plans have not launched, so there is nothing to pay yet. If you have a question about a future plan, ask it here."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "The free path keeps nothing on our side. If you used a cloud generation and want material removed, say when you used it and what you sent."
         }
-      ],
-      "image": {
-        "src": "/images/contact-desk.png",
-        "alt": "Woman typing on a laptop at a workspace",
-        "caption": "Messages go straight to the site's owner.",
-        "credit": "Monstera Production via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/woman-typing-on-laptop-keyboard-at-workspace-6282022/"
-      }
+      ]
     },
     {
-      "id": "limits",
-      "title": "What I cannot help with",
-      "body": "Your decks live only on your device — nothing is stored on the site's servers — so a deck you deleted is gone and cannot be recovered. I also don't write essays or coursework for anyone."
+      "id": "what-to-expect",
+      "title": "What to expect",
+      "body": "Messages are read personally, so replies are not instant; most are answered within a few days. Please write in English or Chinese, and never send passwords, payment details or anyone else's private information through the form."
+    },
+    {
+      "id": "not-covered",
+      "title": "What this site cannot help with",
+      "body": "We cannot help with homework answers themselves, with disputes about a third-party study app you exported to, or with content you do not have the rights to share. Messages about those topics get a polite pass, and sometimes a pointer to a better place to ask."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Contact AI Flashcard Maker From Notes"
+    "name": "Contact Us",
+    "url": "https://site.example/contact/"
   }
 }

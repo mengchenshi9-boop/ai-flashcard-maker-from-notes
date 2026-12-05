@@ -1,7 +1,7 @@
 {
   "version": 1,
   "runtimeId": "whisper-tiny-4.2.0-v1",
-  "basePath": "/runtime/",
+  "basePath": "/__shipsite/media/",
   "maxInputBytes": 10485760,
   "maxDurationSeconds": 120,
   "partBytes": 16777216,
@@ -214,7 +214,7 @@
     },
     {
       "path": "LICENSE-onnxruntime.txt",
-      "url": "https://cdn.jsdelivr.net/gh/microsoft/onnxruntime@v1.23.0/LICENSE",
+      "url": "https://raw.githubusercontent.com/microsoft/onnxruntime/b7804b056c30aa35c1748f8e4e239d0e2ff25d6d/LICENSE",
       "bytes": 1073,
       "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
     },

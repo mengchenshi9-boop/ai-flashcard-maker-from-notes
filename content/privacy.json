@@ -1,40 +1,35 @@
 {
   "title": "Privacy Policy",
-  "description": "How AI Flashcard Maker From Notes handles your notes, cards and messages.",
-  "h1": "Privacy policy",
-  "heroText": "The short version: the free converter runs in your browser and your material never reaches a server. This page states what the site does hold and how it behaves.",
+  "description": "How AI Flashcard Maker From Notes handles your notes: the free path runs on your device and keeps nothing; cloud generations send your input to our server.",
+  "h1": "Privacy Policy",
+  "heroText": "This site is built so your notes stay yours. What happens to your material depends on which path you use, and this page says exactly where each one sends data.",
   "ctas": [],
   "sections": [
     {
-      "id": "data",
-      "title": "What the site processes",
-      "body": "On the free tier, your files and notes are read and turned into cards entirely on your device; the site's servers never receive them. When paid AI card-writing opens at launch, that single step sends your note text to a cloud model to write cards; the note text is used for that generation and not sold or shared further.",
-      "items": [
-        {
-          "title": "Messages",
-          "body": "A message through the contact form is kept so the owner can read and answer it."
-        },
-        {
-          "title": "Payments, once live",
-          "body": "Purchases at launch carry the email on the receipt and the billing reference needed to keep the plan working."
-        }
-      ]
+      "id": "free-path",
+      "title": "The free path",
+      "body": "Parsing, card writing and export all run in your browser on your device. Nothing you paste or open is uploaded, no account is created, and we keep no record that you visited."
     },
     {
-      "id": "rights",
-      "title": "Your rights",
-      "body": "You can ask anything about the data this site holds about you through the contact form.",
-      "items": [
-        {
-          "title": "Access and deletion",
-          "body": "Ask to see what is held about you, or to have it deleted, and it is done. Age rule: the site is for 13 and up, and under 18 only with a parent's or guardian's permission."
-        }
-      ]
+      "id": "cloud-path",
+      "title": "Cloud generations",
+      "body": "A paid cloud generation sends your input text or file to this site's server, where a cloud model writes the cards, and returns them to your browser. Server-side processing is the only case in which your material leaves your device."
+    },
+    {
+      "id": "contact-messages",
+      "title": "Messages you send",
+      "body": "What you write through the contact form is kept so it can be answered, and used for nothing else. Ask through the same form to have a message deleted."
+    },
+    {
+      "id": "changes",
+      "title": "Changes",
+      "body": "If data handling ever changes, this page changes with it before the behaviour does. The version above is the whole policy; there is no separate tracking, analytics or advertising practice to disclose."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy"
+    "name": "Privacy Policy",
+    "url": "https://site.example/privacy/"
   }
 }

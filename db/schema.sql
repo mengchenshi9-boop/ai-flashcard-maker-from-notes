@@ -22,9 +22,9 @@ CREATE INDEX IF NOT EXISTS idx_usage_visitor_period ON usage_counts (visitor_id,
 
 CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
   id TEXT PRIMARY KEY,
-  message TEXT NOT NULL,
-  email TEXT,
-  created_at INTEGER NOT NULL
+  path TEXT,
+  payload TEXT,
+  created_at TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS subscription_status (

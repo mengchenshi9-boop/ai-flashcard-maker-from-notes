@@ -48,7 +48,7 @@ export type PageImage = { src: string; alt: string; caption?: string; credit?: s
 export type PageTable = {
   caption?: string;
   columns: string[];
-  rows: { label?: string; cells: string[]; status?: "working" | "expired" | "unconfirmed"; recordKey?: string; evidenceRefs?: string[]; observedAt?: string; sourceUrl?: string }[];
+  rows: { cells: string[]; status?: "working" | "expired" | "unconfirmed"; recordKey?: string; evidenceRefs?: string[]; observedAt?: string; sourceUrl?: string }[];
   lastCheckedAt?: string;
 };
 

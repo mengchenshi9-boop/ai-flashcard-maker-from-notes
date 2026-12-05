@@ -309,12 +309,17 @@ async function handleContact(request, env) {
       503,
     );
   }
-  const id = crypto.randomUUID();
+  // Contract shape (owner-accounts.md): id "msg_" + 16 hex, path, payload JSON
+  // with name/email/message, created_at ISO — the shape the owner's Studio
+  // inbox reads.
+  const id = "msg_" + crypto.randomUUID().replaceAll("-", "").slice(0, 16);
+  const path = typeof body?.path === "string" && body.path.startsWith("/") ? body.path.slice(0, 200) : (() => { try { return new URL(request.headers.get("referer") || "").pathname || "/contact/"; } catch { return "/contact/"; } })();
+  const payload = JSON.stringify({ ...(typeof body?.name === "string" ? { name: body.name.trim().slice(0, 200) } : {}), email, message });
   try {
     const result = await env.DB.prepare(
-      "INSERT INTO shipsite_contact_messages (id, message, email, created_at) VALUES (?, ?, ?, ?)",
+      "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)",
     )
-      .bind(id, message, email || null, Date.now())
+      .bind(id, path, payload, new Date().toISOString())
       .run();
     if (Number(result?.meta?.changes ?? 0) < 1) {
       return json({ ok: false, error: "contact_store_failed", detail: "The INSERT reported no written row." }, 503);
@@ -347,7 +352,7 @@ async function handleContactVerify(request, env) {
   if (!/^[A-Za-z0-9._:-]{6,80}$/.test(marker)) return json({ ok: false, error: "marker_required" }, 400);
   if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
   try {
-    const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE message LIKE ?")
+    const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE payload LIKE ?")
       .bind(`%${marker}%`)
       .first();
     return json({ ok: true, marker, count: Number(row?.n ?? 0) });
