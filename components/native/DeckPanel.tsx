@@ -4,7 +4,10 @@ import { useMemo, useState } from "react";
 import { deckCountLine, deckToCsv, type Flashcard } from "../../lib/cards";
 import { buildApkg } from "../../lib/apkg";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
-import { track } from "../../lib/events";
+import { track, trackOnce } from "../../lib/events";
+import Link from "next/link";
+import { requestAiGeneration, type AiGateResult } from "../../lib/ai-usage";
+import { UpgradePrompt } from "./UpgradePrompt";
 
 const RATINGS = ["again", "hard", "good", "easy"] as const;
 type Rating = (typeof RATINGS)[number];
@@ -179,8 +182,17 @@ export function DeckPanel({
     onClear();
   }
 
+  // Free-tier AI gate (strat-2026-12-05-685b2767): lib/ai-usage's
+  // requestAiGeneration() is the single path an AI card generation takes;
+  // when it reports the month's free generations are used up this prompt
+  // shows in the tool panel. Nothing calls it yet — AI generation opens with
+  // the paid plans — but counter, cap, paywall_shown and upgrade_clicked are
+  // wired today.
+  const [aiGate, setAiGate] = useState<AiGateResult | null>(null);
+
   return (
     <div className="deck" data-lane={lane}>
+      {aiGate && !aiGate.allowed && <UpgradePrompt usage={aiGate} />}
       {drill ? (
         drill.queue.length === 0 ? (
           <div className="drill">
@@ -243,7 +255,18 @@ export function DeckPanel({
           <p className="deck-count">
             <span>{countLine}</span>
             <span className="deck-count__links">
-              <span className="deck-count__plan">{strings.aiLane}</span>
+              <Link
+                href="/pricing/"
+                className="deck-count__plan"
+                onClick={() =>
+                  trackOnce("paywall_shown:plans_not_open", "paywall_shown", {
+                    reason: "plans_not_open",
+                    plan: "pro",
+                  })
+                }
+              >
+                {strings.aiLane}
+              </Link>
               <button type="button" className="link-quiet" onClick={handleClear}>
                 {strings.deckClear}
               </button>
