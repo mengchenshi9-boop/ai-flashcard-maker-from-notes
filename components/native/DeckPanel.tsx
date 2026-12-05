@@ -5,7 +5,6 @@ import { deckCountLine, deckToCsv, type Flashcard } from "../../lib/cards";
 import { buildApkg } from "../../lib/apkg";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { track, trackOnce } from "../../lib/events";
-import Link from "next/link";
 import { requestAiGeneration, type AiGateResult } from "../../lib/ai-usage";
 import { UpgradePrompt } from "./UpgradePrompt";
 
@@ -255,18 +254,10 @@ export function DeckPanel({
           <p className="deck-count">
             <span>{countLine}</span>
             <span className="deck-count__links">
-              <Link
-                href="/pricing/"
-                className="deck-count__plan"
-                onClick={() =>
-                  trackOnce("paywall_shown:plans_not_open", "paywall_shown", {
-                    reason: "plans_not_open",
-                    plan: "pro",
-                  })
-                }
-              >
-                {strings.aiLane}
-              </Link>
+              {/* Plain note, not a control: AI generation is not connected
+                  yet (owner decision, orq_r1f5h3z26i), so it must not look
+                  clickable or take focus. */}
+              <span className="deck-count__plan">{strings.aiLane}</span>
               <button type="button" className="link-quiet" onClick={handleClear}>
                 {strings.deckClear}
               </button>

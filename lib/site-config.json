@@ -202,6 +202,17 @@
       "navLabel": "From Notes",
       "lastModified": "2026-11-29",
       "canonical": "/how-to-make-flashcards-from-notes/"
+    },
+    {
+      "path": "/how-it-works/",
+      "contentKey": "how-it-works",
+      "role": "guide",
+      "title": "How It Works — From Notes to Flashcards in Your Browser",
+      "description": "How the free flashcard maker works: drop notes, slides, photos or recordings, watch five steps turn them into an editable, cited deck, then export to CSV or Anki.",
+      "index": true,
+      "navLabel": "How it works",
+      "lastModified": "2026-12-03",
+      "canonical": "/how-it-works/"
     }
   ],
   "nav": [
@@ -212,6 +223,10 @@
     {
       "label": "From Notes",
       "href": "/how-to-make-flashcards-from-notes/"
+    },
+    {
+      "label": "How it works",
+      "href": "/how-it-works/"
     },
     {
       "label": "Pricing",
