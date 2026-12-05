@@ -68,6 +68,19 @@ export function SiteHeader({ config, route }: { config: SiteConfig; route?: { pa
             );
           })}
         </nav>
+        <details className="mobile-nav">
+          <summary>Menu</summary>
+          <div className="mobile-nav-panel">
+            {config.nav.map((item) => {
+              const isCurrent = item.href === "/" ? currentPath === "/" : currentPath.startsWith(item.href);
+              return (
+                <a key={item.href} href={item.href} aria-current={isCurrent ? "page" : undefined}>
+                  {item.label}
+                </a>
+              );
+            })}
+          </div>
+        </details>
       </div>
     </header>
   );

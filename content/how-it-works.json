@@ -29,23 +29,23 @@
       "body": "Add material → parse → edit → check the citation → review and export.",
       "items": [
         {
-          "title": "1. Add your material",
+          "title": "Add your material",
           "body": "Paste typed notes into the text box, or drop a PDF, PPTX, TXT or MD file, a photo of the board or slides, or a lecture recording. Several sources in one session are fine — the maker merges what it reads into a single deck."
         },
         {
-          "title": "2. Your file is parsed in your browser",
+          "title": "Your file is parsed in your browser",
           "body": "Text, slides and images are read by JavaScript in this tab, just enough to build the deck. A large lecture PDF parses quickly, because the free tier has no queue to wait in."
         },
         {
-          "title": "3. Edit the deck it proposes",
+          "title": "Edit the deck it proposes",
           "body": "The parser proposes question, definition and fill-in-the-blank cards. Edit any front or back, delete a card that repeats another, or add your own before you commit to the deck."
         },
         {
-          "title": "4. Every card cites its page and quote",
+          "title": "Every card cites its page and quote",
           "body": "Each card carries the page or slide it came from and the exact quote behind it, so checking a card against the source takes one glance instead of a search through your notes."
         },
         {
-          "title": "5. Review by your mistakes, then export",
+          "title": "Review by your mistakes, then export",
           "body": "Review mode shows you the cards you got wrong more often. When the deck is ready, download it as CSV or as an Anki deck (.apkg) and keep studying in the app you already use."
         }
       ]
