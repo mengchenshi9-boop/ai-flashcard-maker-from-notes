@@ -95,6 +95,32 @@ export function httpsRedirectStatus(method) {
   return method === "GET" || method === "HEAD" ? 301 : 308;
 }
 
+// - In production a request on the Worker's own workers.dev address is moved
+//   to the site's domain (NEXT_PUBLIC_SITE_URL): the workers.dev address must
+//   not stand beside the domain as a second, indexable copy of the site, and
+//   connecting a domain later moves visitors and search ranking to it. Same
+//   path and query. Only production redirects: the preview and dev Workers
+//   have no domain of their own and keep serving their workers.dev address.
+//   301 for GET/HEAD, 308 for any other method (a webhook keeps its method
+//   and body), like the https redirect above.
+export function workersDevRedirectFor(requestUrl, env) {
+  if (env?.SHIPSITE_ENVIRONMENT !== "production") return null;
+  let url;
+  let targetUrl;
+  try {
+    url = new URL(requestUrl);
+    targetUrl = new URL(String(env.NEXT_PUBLIC_SITE_URL ?? "").trim());
+  } catch { return null; }
+  const host = url.hostname.toLowerCase();
+  if (host !== "workers.dev" && !host.endsWith(".workers.dev")) return null;
+  const targetHost = targetUrl.hostname.toLowerCase();
+  if (targetUrl.protocol !== "https:" || !targetHost || targetHost === host) return null;
+  if (targetHost === "workers.dev" || targetHost.endsWith(".workers.dev")) return null;
+  targetUrl.pathname = url.pathname;
+  targetUrl.search = url.search;
+  return targetUrl.toString();
+}
+
 // - The asset layer's trailing-slash redirect (/pricing -> /pricing/) is a
 //   307, which says "temporary"; the slash URL is the canonical one for
 //   good, so the redirect says so (308 keeps the method like 307 does).
@@ -116,6 +142,8 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const domainUrl = workersDevRedirectFor(request.url, env);
+    if (domainUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: domainUrl, "Cache-Control": "public, max-age=3600" } });
     const requestUrl = new URL(request.url);
     if (requestUrl.pathname.startsWith("/api/")) return handleApi(request, env);
     const response = await env.ASSETS.fetch(request);
