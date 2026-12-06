@@ -23,7 +23,7 @@ export type CopySection = {
 
 export function CopySectionView({ section }: { section: CopySection }) {
   return (
-    <section className="page-section" id={section.id}>
+    <section className="page-section container" id={section.id}>
       <h2>{section.title}</h2>
       <div className="page-section-main">
         {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
@@ -141,7 +141,7 @@ export function FaqView({
 }) {
   if (!faq.length) return null;
   return (
-    <section className="page-section page-section--narrow" id={id}>
+    <section className="page-section page-section--narrow container" id={id}>
       <h2>{heading ?? uiStringsFor(siteConfig.language).faqHeading}</h2>
       {faq.map((item) => (
         <details className="faq-item" key={item.question}>
@@ -185,7 +185,7 @@ export function ToolStage({
 }) {
   return (
     <section className="section tool-card-wrap" id={id} aria-label={label}>
-      <div className="tool-card">{children}</div>
+      {children}
     </section>
   );
 }

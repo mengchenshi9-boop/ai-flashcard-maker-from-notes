@@ -31,8 +31,10 @@ function PricingPage() {
           <CopySectionView key={s.id} section={s} />
         ))}
         <section className="section section--tone">
-          <UpdatedNote label={strings.pricingUpdatedLabel} />
-          <FaqView faq={content.faq} />
+          <div className="container">
+            <UpdatedNote label={strings.pricingUpdatedLabel} />
+            <FaqView faq={content.faq} />
+          </div>
         </section>
       </article></main>
     </SiteChrome>

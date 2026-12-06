@@ -205,15 +205,18 @@ code, pre { font-family: var(--font-mono); font-size: 0.92em; }
   gap: clamp(16px, 2.5vw, 32px);
   margin-inline: auto;
 }
-.site-nav a {
+.site-nav-link {
   color: var(--muted);
   text-decoration: none;
   font-weight: 600;
   font-size: 0.97rem;
-  padding: 14px 4px;
+  padding: 12px 4px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
 }
-.site-nav a:hover { color: var(--ink); }
-.site-nav a[aria-current="page"] { color: var(--accent); }
+.site-nav-link:hover { color: var(--ink); }
+.site-nav-link[aria-current="page"] { color: var(--accent); }
 .site-header-end { display: flex; align-items: center; gap: 12px; }
 .menu-button {
   min-width: 44px;
@@ -276,7 +279,6 @@ code, pre { font-family: var(--font-mono); font-size: 0.92em; }
 
 .tool-card {
   background: var(--surface);
-  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: clamp(20px, 3vw, 32px);
   display: grid;
@@ -474,14 +476,13 @@ input[type="file"]::file-selector-button:hover { border-color: var(--accent); co
 }
 .plan-card {
   background: var(--surface);
-  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: clamp(20px, 3vw, 28px);
   display: grid;
   gap: 14px;
   align-content: start;
 }
-.plan-card--rec { border-color: var(--accent); }
+.plan-card--rec { border: 1px solid var(--accent); }
 .plan-flag {
   justify-self: start;
   background: var(--accent);
@@ -504,7 +505,8 @@ input[type="file"]::file-selector-button:hover { border-color: var(--accent); co
 
 /* ---------- contact / misc ---------- */
 
-.contact-form { display: grid; gap: var(--space-group); max-width: 560px; }
+.contact-form { display: grid; gap: var(--space-group); max-width: 640px; }
+.contact-form textarea { min-height: 240px; }
 .form-status { margin: 0; min-height: 1.4em; }
 .form-status[data-ok="true"] { color: var(--ok); }
 .form-status[data-ok="false"] { color: var(--danger); }
@@ -576,11 +578,12 @@ input[type="file"]::file-selector-button:hover { border-color: var(--accent); co
 .page-section > * { min-width: 0; }
 .page-section-main p,
 .closing-band-inner p { max-width: 72ch; }
+.closing-inner { display: grid; gap: var(--space-group); }
 .section-body { max-width: 72ch; margin: 0; }
 .page-section--narrow > * { max-width: 68ch; }
 
 .section.tool-card-wrap {
-  max-width: calc(980px + 2 * var(--gutter));
+  max-width: var(--container);
   margin-inline: auto;
 }
 .tool-stage { margin-top: clamp(20px, 3vw, 36px); }

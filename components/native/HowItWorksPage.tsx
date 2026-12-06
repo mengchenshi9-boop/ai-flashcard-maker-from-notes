@@ -22,10 +22,12 @@ function HowItWorksPage() {
           <FaqView faq={content.faq} />
         </section>
         <section className="section closing">
-          <h2>{strings.backToTool}</h2>
-          <a className="btn btn--primary" href="/">
-            {strings.toolExtract}
-          </a>
+          <div className="container closing-inner">
+            <h2>{strings.backToTool}</h2>
+            <a className="btn btn--primary" href="/">
+              {strings.toolExtract}
+            </a>
+          </div>
         </section>
       </article></main>
     </SiteChrome>

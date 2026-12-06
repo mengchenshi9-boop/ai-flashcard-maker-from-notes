@@ -30,7 +30,7 @@ function loadSqlJs(): Promise<SqlJsStatic> {
     const existing = (window as unknown as { initSqlJs?: SqlJsStatic }).initSqlJs;
     if (existing) return resolve(existing);
     const script = document.createElement("script");
-    script.src = "/vendor/sql-wasm-browser.js";
+    script.src = "/vendor/sql-wasm.js";
     script.async = true;
     script.onload = () => {
       const init = (window as unknown as { initSqlJs?: (config?: unknown) => Promise<SqlJsStatic> }).initSqlJs;

@@ -96,6 +96,7 @@ const primary = {
   contactMessageLabel: "Your message",
   contactCta: "Make flashcards from your notes",
   contactMessagePlaceholder: "What you put in, what you saw, and what you expected.",
+  contactNameLabel: "Your name",
   contactEmailLabel: "Your email (for the reply)",
   contactSend: "Send message",
   contactSending: "Sending…",
