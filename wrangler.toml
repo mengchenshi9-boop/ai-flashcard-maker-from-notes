@@ -72,3 +72,10 @@ database_id = "98f486c2-e145-4f23-99f7-76a401b44b0a"
 binding = "DB"
 database_name = "ai-flashcards-production"
 database_id = "057b438c-7c17-4f9c-8b29-2233b9230eb6"
+
+# The contact page states a 12-month retention; the nightly purge enforces it.
+[env.preview.triggers]
+crons = ["0 3 * * *"]
+
+[env.production.triggers]
+crons = ["0 3 * * *"]

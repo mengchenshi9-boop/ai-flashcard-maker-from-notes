@@ -98,6 +98,7 @@ const primary = {
   contactStatusOk: "Thanks — your message is stored, and it will be read.",
   contactStatusErr: "The message could not be stored. Please try again in a moment.",
   contactStatusRate: "Too many messages right now — please try again later.",
+  contactRetention: "Your message and email are kept for up to 12 months so they can be read and answered, then deleted.",
 
   // Pricing
   pricingMonthly: "Monthly",

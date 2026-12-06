@@ -240,6 +240,7 @@ table.compare-table td{padding:13px 16px;border-top:1px solid var(--sunk);vertic
 /* Contact. */
 .contact-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:start;margin-top:var(--s-group)}
 .contact-card{background:var(--surface);border-radius:var(--r-card);padding:24px}
+.contact-retention{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--soft)}
 .form-status{margin-top:10px;font-size:15px;line-height:1.5;min-height:1.5em}
 .info-list{list-style:none;margin:var(--s-group) 0 0;padding:0;display:grid;gap:14px}
 .info-list strong{display:block;font-size:17px}
@@ -320,6 +321,10 @@ h1{font-size:clamp(25px,7vw,30px)}
 .ai-note{font-size:13px;line-height:1.5;color:#40506e;margin:0;max-width:52ch}
 .link-quiet{background:none;border:none;padding:6px 2px;color:var(--accent);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer;min-height:28px}
 .link-quiet:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Owner principle P32: every clickable element is at least 40×40. The
+   "Try a real example" actions sit beside the primary control, so they get
+   the full 40px height; quieter in-card links keep their own smaller rule. */
+.tool-example .link-quiet{min-height:40px}
 .drill{display:flex;flex-direction:column;gap:12px;align-items:flex-start;background:#eef2fb;border-radius:var(--r-card);padding:18px}
 .drill-meta{font-size:14px;margin:0;font-weight:600;color:#40506e}
 .drill-front{font-size:18px;font-weight:700;margin:0;line-height:1.45;color:var(--text)}

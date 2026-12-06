@@ -21,7 +21,7 @@
 // observable.
 const cspManifestCache = new WeakMap();
 
-import { handleApi } from "./backend/api.mjs";
+import { handleApi, purgeExpiredContactMessages } from "./backend/api.mjs";
 
 function loadCspManifest(env, requestUrl) {
   let cached = cspManifestCache.get(env.ASSETS);
@@ -156,5 +156,15 @@ export default {
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+  },
+
+  // The contact page states a 12-month retention; this nightly purge is what
+  // makes that true, on top of the purge that runs on every stored message.
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(
+      purgeExpiredContactMessages(env)
+        .then((deleted) => { if (deleted > 0) console.log(`contact-retention-purge: deleted ${deleted}`); })
+        .catch((error) => console.error(`contact-retention-purge-failed: ${error?.message ?? error}`)),
+    );
   },
 };
