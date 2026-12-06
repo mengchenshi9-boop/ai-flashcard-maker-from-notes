@@ -135,7 +135,11 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
               <div className="container">
                 <div className="cta-row">
                   {primaryCta && (
-                    <a className="btn btn--primary" href={primaryCta.href}>
+                    <a
+                      className="btn btn--primary"
+                      href={primaryCta.href}
+                      data-jtbd-action={primaryCta.href.startsWith("#") ? "" : undefined}
+                    >
                       {renderCopy(primaryCta.label)}
                     </a>
                   )}

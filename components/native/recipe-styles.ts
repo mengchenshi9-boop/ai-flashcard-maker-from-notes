@@ -4,6 +4,15 @@
 // headings, Instrument Sans text. Prose runs in one 726px measure.
 // PageRenderer links this file in every page's head (cached, hashed).
 export const recipeStyles: string = `
+/* Self-hosted fonts (Instrument Sans + Schibsted Grotesk, both SIL OFL).
+   font-display: optional keeps the first paint in one layout: the woff2 files
+   are preloaded in the head, and if one misses the 100ms block window the
+   system fallback stays for the whole visit instead of swapping in mid-load
+   (the swap reflow measured 0.29-0.43 CLS on every route). */
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:optional;src:url('/fonts/instrument-sans-400.woff2') format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:700;font-display:optional;src:url('/fonts/instrument-sans-700.woff2') format('woff2')}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400;font-display:optional;src:url('/fonts/schibsted-grotesk-400.woff2') format('woff2')}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:700;font-display:optional;src:url('/fonts/schibsted-grotesk-700.woff2') format('woff2')}
 :root{--background:#F1F4EC;--surface:#FFFFFF;--sunk:#E9EEDF;--wash:#EDF1FB;--wash-deep:#DDE5FB;--text:#0E1A3C;--soft:#43536F;--accent:#2447E0;--accent-hover:#1B37B8;--accent-press:#152C99;--on-accent:#FFFFFF;--secondary:#E4F27A;--result:#F5FAD9;--edge:#6E7C9E;--notready:#5B6AA8;--notready-ink:#F5F7FF;--r-card:12px;--r-control:8px;--s-related:9px;--s-group:18px;--s-section:56px;--container:1200px;--measure:726px;--ease:cubic-bezier(0.22,0.61,0.36,1);--font-display:'Schibsted Grotesk',system-ui,sans-serif;--font-text:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -17,7 +26,7 @@ h3{font-size:20px;line-height:1.25}
 h4{font-size:17px;line-height:1.3;margin:0}
 p{margin:0 0 var(--s-related)}
 a{color:var(--accent);text-underline-offset:3px}
-.section-body a,.doc a,.figure-credit a,.faq-item a{text-decoration:underline}
+.section-body a,.doc a,.figure-credit a,.faq-item a,.format-panel a{text-decoration:underline}
 img{max-width:100%;height:auto}
 .container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
 .skip-link{position:fixed;top:8px;left:8px;z-index:60;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);background:var(--surface);color:var(--accent);padding:10px 18px;border-radius:0 0 var(--r-control) 0;font-weight:600}
@@ -231,6 +240,7 @@ table.compare-table td{padding:13px 16px;border-top:1px solid var(--sunk);vertic
 /* Contact. */
 .contact-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:start;margin-top:var(--s-group)}
 .contact-card{background:var(--surface);border-radius:var(--r-card);padding:24px}
+.contact-retention{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--soft)}
 .form-status{margin-top:10px;font-size:15px;line-height:1.5;min-height:1.5em}
 .info-list{list-style:none;margin:var(--s-group) 0 0;padding:0;display:grid;gap:14px}
 .info-list strong{display:block;font-size:17px}
@@ -311,6 +321,10 @@ h1{font-size:clamp(25px,7vw,30px)}
 .ai-note{font-size:13px;line-height:1.5;color:#40506e;margin:0;max-width:52ch}
 .link-quiet{background:none;border:none;padding:6px 2px;color:var(--accent);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer;min-height:28px}
 .link-quiet:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Owner principle P32: every clickable element is at least 40×40. The
+   "Try a real example" actions sit beside the primary control, so they get
+   the full 40px height; quieter in-card links keep their own smaller rule. */
+.tool-example .link-quiet{min-height:40px}
 .drill{display:flex;flex-direction:column;gap:12px;align-items:flex-start;background:#eef2fb;border-radius:var(--r-card);padding:18px}
 .drill-meta{font-size:14px;margin:0;font-weight:600;color:#40506e}
 .drill-front{font-size:18px;font-weight:700;margin:0;line-height:1.45;color:var(--text)}

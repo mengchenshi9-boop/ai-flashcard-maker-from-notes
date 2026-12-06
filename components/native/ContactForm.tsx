@@ -53,6 +53,10 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
         <span className="field-label">{strings.contactEmailLabel}</span>
         <input type="email" name="email" autoComplete="email" aria-required="true" />
       </label>
+      {/* Owner principle P28/P46: the retention period is stated on the page,
+          visibly, before any personal data is submitted — and the Worker
+          actually deletes at 12 months (purge on write + nightly cron). */}
+      <p className="contact-retention">{strings.contactRetention}</p>
       <div className="capability-actions">
         <button className="btn btn--primary primary" type="submit" disabled={sending}>
           {sending ? strings.contactSending : strings.contactSend}

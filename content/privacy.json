@@ -12,7 +12,7 @@
       "items": [
         {
           "title": "Messages",
-          "body": "A message through the contact form is kept so the owner can read and answer it."
+          "body": "A message through the contact form is kept for up to 12 months so the owner can read and answer it, and is deleted after that."
         },
         {
           "title": "Payments, once live",
