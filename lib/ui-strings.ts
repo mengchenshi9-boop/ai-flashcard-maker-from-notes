@@ -72,7 +72,9 @@ const primary = {
   toolNotReadyRecording: "Add a recording first",
   toolErrorNoRecording: "Add a short recording first — choose an audio file to transcribe.",
   toolErrorTooBig: "That recording is larger than 10 MB. Trim it or use a lower-bitrate export.",
-  toolErrorTooLong: "This recording is about {minutes} min — above your {limit}-minute limit for on-device transcription. Trim the recording or raise the limit.",
+  toolLimitNote: "On-device: a {limit}-second recording usually finishes within a few minutes.",
+  toolWarnAboveLimit:
+    "This recording is about {minutes} min — above your {limit}-second limit. It still transcribes on this device; expect the wait to grow with its length.",
   toolErrorDecode: "Couldn't read this recording in this browser. Try MP3, M4A or WAV.",
   toolErrorRuntime:
     "On-device transcription did not finish this time. Please try again — and if it keeps failing, try Chrome, Edge or Firefox.",
@@ -156,6 +158,11 @@ const primary = {
   deckAnchorAdded: "Added by you",
   privacyFact: "Files go to a server only on the paid tier, when AI generation reads your text in the cloud.",
   aiLane: "AI-written cards come with the paid plans — coming soon",
+  contactRetention:
+    "Your message is kept for up to 12 months so it can be answered, then deleted — and used for nothing else.",
+  homeContactHeading: "Questions or feedback about your cards?",
+  homeContactLead:
+    "Write to the person who runs this site — a wrong card, a bug, or a privacy request. The form saves your message where they read it.",
 
   // Legal pages
   backToTool: "Back to the flashcard maker",

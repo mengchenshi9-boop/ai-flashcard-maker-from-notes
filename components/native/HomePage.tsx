@@ -5,6 +5,7 @@ import { siteConfig as config } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { NotesToDeckTool } from "./NotesToDeckTool";
 import { LectureAudioToDeckTool } from "./LectureAudioToDeckTool";
+import { ContactForm } from "./ContactForm";
 import {
   CopySectionView,
   FaqView,
@@ -42,6 +43,11 @@ export function HomePage() {
           <CopySectionView section={section} key={section.id} />
         ))}
         <FaqView faq={page.faq ?? []} heading={strings.faqHeading} />
+        <section id="contact" className="container section" aria-labelledby="contact-heading">
+          <h2 className="section-heading" id="contact-heading">{strings.homeContactHeading}</h2>
+          <p className="section-body">{strings.homeContactLead}</p>
+          <ContactForm strings={strings} />
+        </section>
         <ClosingBand
           title="Ready to turn notes into cards?"
           href="#tool"

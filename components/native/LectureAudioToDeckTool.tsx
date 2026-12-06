@@ -52,7 +52,10 @@ async function probeDuration(file: File): Promise<number> {
 
 export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
   const [file, setFile] = useState<File | null>(null);
-  const [maxMinutes, setMaxMinutes] = useState("3");
+  // The longest recording the visitor accepts, in seconds. The select's option
+  // values are seconds (30/60/135/180/300) so a length can be picked exactly;
+  // "135" keeps a two-and-a-quarter-minute recording runnable at its limit.
+  const [limitSeconds, setLimitSeconds] = useState("180");
   const [state, setState] = useState<ToolState>("idle");
   const [stageLabel, setStageLabel] = useState("");
   const [progress, setProgress] = useState(0);
@@ -83,11 +86,6 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
         return strings.toolErrorNoRecording;
       case "too_big":
         return strings.toolErrorRecordingTooBig;
-      case "too_long":
-        return formatMessage(strings.toolErrorTooLong, {
-          minutes: ((refusedSecondsRef.current ?? 0) / 60).toFixed(1),
-          limit: maxMinutes,
-        });
       case "decode":
         return strings.toolErrorDecode;
       default:
@@ -114,17 +112,22 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
     );
   };
 
-  // The measured length of the recording the too-long refusal turned away, so the
-  // refusal can quote real numbers and re-check when the visitor changes the limit.
-  const refusedSecondsRef = useRef<number | null>(null);
+  // The length measured from the loaded recording, so the note under the limit
+  // control can quote real numbers and update the moment the visitor changes it.
+  const [measuredSeconds, setMeasuredSeconds] = useState<number | null>(null);
 
   // One click on the example line loads a real, credited recording and runs it
   // with the limit the visitor has already chosen — the same path an uploaded
-  // file takes. The visitor's select is never overridden: a recording longer
-  // than their limit is refused, exactly as their own file would be.
+  // file takes. The visitor's select only sets the estimate and the warning
+  // (D18): a longer recording still transcribes, with the wait it needs.
   const runExample = async () => {
     if (state === "working") return;
     if (job.hasPending()) job.next("another");
+    // The working state goes up before the example file itself downloads, so
+    // the screen tells the visitor the job has started from the first moment
+    // (the file fetch on a cold cache can take several seconds).
+    setState("working");
+    setStageLabel(strings.stageReading);
     try {
       const response = await fetch(GETTYSBURG_EXAMPLE.url);
       if (!response.ok) throw new Error(String(response.status));
@@ -134,7 +137,7 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
       });
       setFile(exampleFile);
       setErrorCode(null);
-      void runWith(exampleFile, maxMinutes);
+      void runWith(exampleFile, limitSeconds);
     } catch {
       setErrorCode("decode");
       setState("error");
@@ -152,10 +155,10 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
     if (job.hasPending() && jobFile.current) {
       job.next(jobFile.current === file ? "retry" : "another");
     }
-    void runWith(file, maxMinutes);
+    void runWith(file, limitSeconds);
   };
 
-  const runWith = async (file: File, maxMinutes: string) => {
+  const runWith = async (file: File, limitSeconds: string) => {
     if (file.size > MAX_BYTES) {
       setErrorCode("too_big");
       setState("error");
@@ -180,10 +183,10 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
     setStageLabel(strings.stageReading);
     setEstimate(null);
 
-    const limitSeconds = Number(maxMinutes) * 60;
     let duration = 0;
     try {
       duration = await probeDuration(file);
+      setMeasuredSeconds(Number.isFinite(duration) ? duration : null);
     } catch {
       setErrorCode("decode");
       setState("error");
@@ -197,14 +200,9 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
       finishWith("", duration);
       return;
     }
-    if (duration > limitSeconds + 1.5) {
-      refusedSecondsRef.current = duration;
-      setErrorCode("too_long");
-      setState("error");
-      track("task_error", { tool: "lecture-audio-to-deck", reason: "too_long", attempt_id: attemptId() });
-      job.end("error", "too_long", { dur_s: Math.round(duration) });
-      return;
-    }
+    // The visitor's limit is advisory (D18): the tool warns, never refuses, an
+    // input it can transcribe — an at-limit recording stays runnable, and the
+    // real capacity limits (10 MB, 10 minutes) live in the runtime itself.
 
     setStageLabel(strings.stageDownloading);
     setProgress(10);
@@ -260,8 +258,14 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
       window.clearInterval(ticker);
       setStageLabel(strings.stageWriting);
       finishWith(transcript, duration);
-    } catch {
+    } catch (err) {
       window.clearInterval(ticker);
+      // Keep the underlying cause in the console for diagnosis; the page itself
+      // shows only the visitor-facing message below.
+      console.warn(
+        "[recording-to-cards] transcription failed:",
+        err instanceof Error ? err.message : err,
+      );
       setErrorCode("runtime");
       setState("error");
       track("task_error", { tool: "lecture-audio-to-deck", reason: "runtime", attempt_id: attemptId() });
@@ -297,6 +301,7 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
           className="visually-hidden-input"
           onChange={(event) => {
             setFile(event.target.files?.[0] ?? null);
+            setMeasuredSeconds(null);
             setErrorCode(null);
             setState("idle");
             setResult(null);
@@ -316,26 +321,35 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
           <span className="select-wrap">
             <select
               data-tool-input="max-minutes"
-              value={maxMinutes}
+              value={limitSeconds}
               onChange={(event) => {
-                const nextLimit = event.target.value;
-                setMaxMinutes(nextLimit);
-                // Re-check the refused recording right away: the stale refusal
-                // must not linger once the recording now fits the new limit.
-                if (errorCode === "too_long" && refusedSecondsRef.current != null) {
-                  if (refusedSecondsRef.current <= Number(nextLimit) * 60 + 1.5) {
-                    setErrorCode(null);
-                    setState("idle");
-                  }
-                }
+                // Changing the longest-accepted length only updates the note
+                // under it (the estimate and warning, D18): it never restarts
+                // or disturbs a running or finished job, and never refuses the
+                // loaded recording.
+                setLimitSeconds(event.target.value);
               }}
             >
-              <option value="1">1</option>
-              <option value="3">3</option>
-              <option value="5">5</option>
+              <option value="30">30 seconds</option>
+              <option value="60">1 minute</option>
+              <option value="135">135 seconds</option>
+              <option value="180">3 minutes</option>
+              <option value="300">5 minutes</option>
             </select>
           </span>
         </label>
+        <p className="field-hint" data-tool-note="longest-recording-to-accept">
+          {measuredSeconds != null &&
+          Number.isFinite(Number(limitSeconds)) &&
+          measuredSeconds > Number(limitSeconds) + 1.5
+            ? formatMessage(strings.toolWarnAboveLimit, {
+                minutes: String(Math.max(1, Math.round(measuredSeconds / 60))),
+                limit: String(Math.round(Number(limitSeconds))),
+              })
+            : formatMessage(strings.toolLimitNote, {
+                limit: String(Math.round(Number(limitSeconds) || 0)),
+              })}
+        </p>
       </div>
 
         <div className="tool-example">

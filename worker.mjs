@@ -155,6 +155,20 @@ export default {
       }
     }
     const status = permanentRedirectStatus(response.status);
-    return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+    let responseBody = response.body;
+    // /api/auth/google/start redirects browsers that hit it while sign-in is
+    // unconfigured to /?sign-in=not-set-up; the notice is injected server-side
+    // so the page a visitor lands on says sign-in is not set up yet.
+    if (
+      (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html") &&
+      response.status === 200 &&
+      requestUrl.searchParams.get("sign-in") === "not-set-up"
+    ) {
+      const banner =
+        '<div role="status" class="sign-in-notice" style="padding:12px 20px;background:#f2b33d;color:#14171e;font-weight:600;text-align:center">Sign-in is not set up yet — the free flashcard maker on this site needs no account.</div>';
+      const html = await response.text();
+      responseBody = html.includes("<body") ? html.replace(/<body[^>]*>/, (match) => match + banner) : banner + html;
+    }
+    return new Response(responseBody, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };

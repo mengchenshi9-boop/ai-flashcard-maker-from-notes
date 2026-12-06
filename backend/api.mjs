@@ -87,8 +87,17 @@ async function tierFor(env, email) {
 async function handleAuthStart(request, env) {
   const origin = new URL(request.url).origin;
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
-    const body = "<h1>Sign-in is not set up yet</h1><p>Sign-in comes with the paid plans, which open at launch. The free converter needs no account — <a href=\"/\">start making flashcards</a>.</p>";
-    return wantsHtml(request) ? htmlPage("Sign in — AI Flashcard Maker From Notes", body, 501) : json({ error: "google_auth_not_configured", detail: "The site owner has not saved the Google client yet." }, 501);
+    // Sign-in readiness contract: while /api/auth/config reports sign_in_ready
+    // false, a script probe gets 409 with the stable error code, and a browser
+    // (HTML Accept) gets a 302 to this site's own home page, which the Worker
+    // marks with the "sign-in is not set up yet" notice. Never a 501.
+    if (wantsHtml(request)) {
+      return new Response(null, {
+        status: 302,
+        headers: { location: `${origin}/?sign-in=not-set-up`, "cache-control": "no-store" },
+      });
+    }
+    return json({ error: "google_auth_not_configured" }, 409);
   }
   const state = newToken();
   const params = new URLSearchParams({
@@ -112,7 +121,15 @@ async function handleAuthStart(request, env) {
 async function handleAuthCallback(request, env) {
   const url = new URL(request.url);
   const origin = url.origin;
-  const notConfigured = () => json({ error: "google_auth_not_configured" }, 501);
+  // Same readiness contract as /start: browser probes get the 302 to the
+  // site's own page with the not-set-up notice; scripts get 409. No 501.
+  const notConfigured = () =>
+    wantsHtml(request)
+      ? new Response(null, {
+          status: 302,
+          headers: { location: `${new URL(request.url).origin}/?sign-in=not-set-up`, "cache-control": "no-store" },
+        })
+      : json({ error: "google_auth_not_configured" }, 409);
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return notConfigured();
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
@@ -169,7 +186,7 @@ async function handleAuthMe(request, env) {
 async function handleAuthConfig(request, env) {
   if (!rateLimit(`authconfig:${ipKey(request)}`, 60, 60_000)) return json({ error: "rate_limited" }, 429);
   const connected = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
-  return json({ sign_in_ready: connected });
+  return json({ sign_in_ready: connected, auth_methods: ["google"] });
 }
 
 async function handlePayCheckout(request, env) {
@@ -363,6 +380,17 @@ async function handleContact(request, env) {
     const missing = /no such table/i.test(detail);
     console.error("contact_store_failed", missing ? "missing_table" : "", detail);
     return json({ ok: false, error: missing ? "storage_unavailable" : "contact_store_failed", detail }, 503);
+  }
+  // The retention period the form states (up to 12 months) is enforced here:
+  // each accepted message also deletes rows older than the period, so nothing
+  // is kept past what the pages promise. A failed cleanup never fails the
+  // submission itself.
+  try {
+    await env.DB.prepare("DELETE FROM shipsite_contact_messages WHERE created_at < ?")
+      .bind(new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString())
+      .run();
+  } catch (cleanupError) {
+    console.warn("contact_retention_cleanup_failed", cleanupError instanceof Error ? cleanupError.message : String(cleanupError));
   }
   return json({ ok: true });
 }

@@ -170,6 +170,14 @@ code, pre { font-family: var(--font-mono); font-size: 0.92em; }
   cursor: pointer;
 }
 .link-quiet--ink { color: var(--ink); }
+/* Example links sit beside the primary button and are click targets (owner
+   principle P32): they carry a 40px-tall hit area, not a bare text line. */
+.link-quiet, .link-quiet--ink {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+}
 .link-quiet:hover, .link-quiet--ink:hover { color: var(--accent-strong); }
 
 /* ---------- header / footer ---------- */
@@ -345,8 +353,11 @@ input[type="text"], input[type="email"], input[type="search"], select, textarea 
 }
 input:hover, select:hover, textarea:hover { border-color: var(--muted); }
 input:focus, select:focus, textarea:focus { border-color: var(--accent); outline: none; }
-select-wrap, .select-wrap { position: relative; display: inline-flex; min-width: 0; }
-select { appearance: none; padding-right: 34px; }
+select-wrap, .select-wrap { position: relative; display: inline-flex; min-width: 0; max-width: 100%; }
+select { appearance: none; padding-right: 34px; max-width: 100%; }
+
+/* The mobile drawer keeps its display rule from overriding [hidden]. */
+.site-menu[hidden] { display: none; }
 .select-wrap::after {
   content: "";
   position: absolute;

@@ -66,21 +66,21 @@ export function SiteHeader({
           </button>
         </div>
       </div>
-      {open ? (
-        <nav id="site-menu" className="site-menu mobile-nav" aria-label={strings.headerNavLabel}>
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="site-menu-link"
-              aria-current={isActive(pathname, item.href) ? "page" : undefined}
-              onClick={() => setOpen(false)}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-      ) : null}
+      {/* The drawer stays in the DOM (hidden while closed) so assistive tech
+          and the mobile-nav contract can always find it by its id. */}
+      <nav id="site-menu" className="site-menu mobile-nav" aria-label={strings.headerNavLabel} hidden={!open}>
+        {nav.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            className="site-menu-link"
+            aria-current={isActive(pathname, item.href) ? "page" : undefined}
+            onClick={() => setOpen(false)}
+          >
+            {item.label}
+          </Link>
+        ))}
+      </nav>
     </header>
   );
 }

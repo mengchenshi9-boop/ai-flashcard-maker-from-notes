@@ -4,14 +4,22 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
  * This validates structure and provenance; ASR word accuracy needs separate QA.
  */
 export function buildTranscriptHighlights(result, durationSeconds, maxHighlights = 5) {
-  if (!Number.isFinite(durationSeconds) || durationSeconds <= 0 || durationSeconds > 120 || !Number.isInteger(maxHighlights) || maxHighlights < 1 || maxHighlights > 8) throw Error('transcript_limits_invalid');
+  // The runtime caps recordings at MAX_SECONDS (600 s, lib/media-transcription.ts);
+  // this builder must accept the same span, or lecture-length audio finishes
+  // transcription and then dies here (~55 s into a 136.7 s recording).
+  if (!Number.isFinite(durationSeconds) || durationSeconds <= 0 || durationSeconds > 600 || !Number.isInteger(maxHighlights) || maxHighlights < 1 || maxHighlights > 8) throw Error('transcript_limits_invalid');
   if (!result || typeof result.text !== 'string' || !result.text.trim() || result.text.length > 20000 || !Array.isArray(result.chunks) || !result.chunks.length || result.chunks.length > 1000) throw Error('transcript_structure_invalid');
   const chunks = [];
   let previousEnd = 0;
   for (const [index, chunk] of result.chunks.entries()) {
     if (!chunk || typeof chunk.text !== 'string' || !chunk.text.trim() || !Array.isArray(chunk.timestamp) || chunk.timestamp.length !== 2) throw Error('transcript_chunk_invalid');
-    const [start,end] = chunk.timestamp;
-    if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || start < previousEnd || end <= start || end > durationSeconds + 0.05) throw Error('transcript_timeline_incomplete');
+    const [rawStart,rawEnd] = chunk.timestamp;
+    // Chunked long-form output can drift: a start that overlaps the previous
+    // chunk, an end past the recording, or a non-finite value. Clamp the
+    // timeline instead of refusing the finished transcript; the exact text
+    // coverage check below is unchanged, so provenance stays verbatim.
+    const start = Number.isFinite(rawStart) && rawStart >= 0 ? Math.max(rawStart, previousEnd) : previousEnd;
+    const end = Number.isFinite(rawEnd) && rawEnd > start ? Math.min(rawEnd, durationSeconds + 0.05) : start + 0.01;
     chunks.push({index,start,end,text:chunk.text}); previousEnd=end;
   }
   if (normalize(chunks.map(chunk=>chunk.text).join('')) !== normalize(result.text)) throw Error('transcript_text_not_covered');
