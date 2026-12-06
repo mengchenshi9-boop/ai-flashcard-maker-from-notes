@@ -117,6 +117,7 @@ export function PageHero({ h1, heroText }: { h1: string; heroText: string }) {
       <div className="container">
         <h1>{h1}</h1>
         <p className="lead">{renderCopy(heroText)}</p>
+        <UpdatedNote label={uiStringsFor(siteConfig.language).legalLastUpdated} />
       </div>
     </header>
   );

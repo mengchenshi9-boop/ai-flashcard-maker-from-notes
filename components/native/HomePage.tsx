@@ -9,6 +9,7 @@ import {
   CopySectionView,
   FaqView,
   ClosingBand,
+  UpdatedNote,
   type CopySection,
 } from "./PageSections";
 import home from "../../content/home.json";
@@ -30,6 +31,7 @@ export function HomePage() {
         <div className="container page-hero">
           <h1>{page.h1}</h1>
           <p className="lead">{page.heroText}</p>
+          <UpdatedNote label={strings.legalLastUpdated} />
         </div>
         <section id="tool" className="container tool-stage" aria-label="Flashcard maker">
           <NotesToDeckTool strings={strings} />

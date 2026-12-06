@@ -23,7 +23,7 @@
       "steps": [
         {
           "title": "Drop in your PDF",
-          "body": "Any text PDF works: lecture handouts, slide decks saved as PDF, chapters with a text layer. On the free tier the file is parsed in your browser. Files go to a server only on the paid tier, when AI generation reads your text in the cloud."
+          "body": "Any text PDF works: lecture handouts, slide decks saved as PDF, chapters with a text layer. On the free tier the file is parsed in your browser, and no copy of it is uploaded anywhere."
         },
         {
           "title": "The text is extracted on your device",
@@ -117,7 +117,7 @@
   "faq": [
     {
       "question": "Is the PDF reading done on my device or on a server?",
-      "answer": "The free tool parses the PDF in your browser, which is why it works without an account. Files go to a server only on the paid tier, when AI generation reads your text in the cloud."
+      "answer": "The free tool parses the PDF in your browser, which is why it works without an account. Only paid AI generation reads your text on a server."
     },
     {
       "question": "My PDF is a scan with no selectable text. Will it work?",
