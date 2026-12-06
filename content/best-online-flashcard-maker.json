@@ -82,9 +82,9 @@
           {
             "label": "The plan that carries the AI suite",
             "cells": [
-              "Pro, $8 a month for 80 AI generations (coming soon)",
+              "This site: Pro, $8 a month for 80 AI card generations (coming soon)",
               "Ultra: $7.99 a month on annual billing ($95.88 a year), or $24.99 month to month",
-              "Pro with AI, $18 a month"
+              "RemNote Pro with AI: $18 a month"
             ]
           }
         ]
@@ -101,11 +101,11 @@
         },
         {
           "title": "RemNote Pro with AI: $18 a month",
-          "body": "RemNote's free plan covers notes and flashcards free, plus 3 annotated PDFs. Pro is $8 a month; the full AI suite is the Pro with AI plan at $18 a month. Source: [RemNote's pricing page](https://www.remnote.com/pricing)."
+          "body": "RemNote's free plan covers notes and flashcards free, plus 3 annotated PDFs. RemNote Pro with AI is $18 a month; RemNote Pro on its own is $8 a month. Source: [RemNote's pricing page](https://www.remnote.com/pricing)."
         },
         {
           "title": "This site's plans: coming soon",
-          "body": "Pro: $8 a month for 80 AI card generations (yearly billing: $6.67 a month, save 17%, billed $80 yearly). Studio: $18 a month for 400 (yearly billing: $15 a month, billed $180 yearly). Checkout opens only when the site's own domain goes live; until then the free converter is the whole product. Details: [the pricing page](/pricing/)."
+          "body": "This site's Pro is $8 a month for 80 AI card generations (yearly billing: $6.67 a month, save 17%, billed $80 yearly). This site's Studio is $18 a month for 400 (yearly billing: $15 a month, billed $180 yearly). Checkout opens only when the site's own domain goes live; until then the free converter is the whole product. Details: [the pricing page](/pricing/)."
         }
       ]
     },
@@ -128,7 +128,7 @@
         },
         {
           "title": "You live in spaced repetition and want AI inside it",
-          "body": "RemNote pairs spaced repetition with an AI suite: Pro is $8 a month and the AI tier, Pro with AI, is $18 a month; see [RemNote's pricing page](https://www.remnote.com/pricing). Decks from this site export as .apkg, so they can come along."
+          "body": "RemNote pairs spaced repetition with an AI suite: RemNote Pro is $8 a month and the AI tier, RemNote Pro with AI, is $18 a month; see [RemNote's pricing page](https://www.remnote.com/pricing). Decks from this site export as .apkg, so they can come along."
         }
       ]
     }
@@ -148,11 +148,11 @@
     },
     {
       "question": "What does RemNote's AI cost?",
-      "answer": "The full AI suite sits on the Pro with AI plan at $18 a month; Pro on its own is $8 a month. RemNote's free plan gives notes and flashcards at no charge, plus 3 annotated PDFs."
+      "answer": "RemNote's full AI suite sits on the RemNote Pro with AI plan at $18 a month; RemNote Pro on its own is $8 a month. RemNote's free plan gives notes and flashcards at no charge, plus 3 annotated PDFs."
     },
     {
       "question": "When do the paid plans here open?",
-      "answer": "Checkout opens when the site's own domain goes live; nothing charges before that. The prices are already set (Pro at $8 a month for 80 AI card generations, Studio at $18 for 400), and the free converter needs neither plan to run."
+      "answer": "Checkout opens when the site's own domain goes live; nothing charges before that. The prices are already set (this site's Pro at $8 a month for 80 AI card generations, this site's Studio at $18 a month for 400), and the free converter needs neither plan to run."
     }
   ],
   "schema": {
