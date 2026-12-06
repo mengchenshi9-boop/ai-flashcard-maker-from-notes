@@ -88,7 +88,10 @@ export async function prepareMediaAssets(project = process.cwd(), fetcher = fetc
   const root = await realpath(project);
   const selected = (await Promise.all(['app', 'components', 'lib'].map(name => used(join(root, name), root)))).some(Boolean);
   if (!selected) return { prepared: false, reason: 'No media-transcription imports' };
-  const output = join(root, 'public', '__shipsite', 'media');
+  // Fetched models never land in the source tree: they are staged under the
+  // git-ignored cache and copied into dist/ by the postbuild step, so the
+  // repository stays under its size limit while dist/ carries the assets.
+  const output = join(root, '.cache', 'shipsite-media', 'stage', '__shipsite', 'media');
   const cache = join(root, '.cache', 'shipsite-media');
   await ownedDirectory(root, output); await ownedDirectory(root, cache);
   const ready = join(output, 'ready.json');

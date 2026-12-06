@@ -41,6 +41,8 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7731e861-f3a-ai-flashcard-ma.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+LLM_BASE_URL = "https://generativelanguage.googleapis.com"
+LLM_MODEL = "gemini-flash-latest"
 
 [env.production]
 name = "shipsite-site-prj-7731e861-f3a-ai-flashcard-ma"
@@ -61,6 +63,8 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7731e861-f3a-ai-flashcard-ma.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+LLM_BASE_URL = "https://generativelanguage.googleapis.com"
+LLM_MODEL = "gemini-flash-latest"
 
 # D1: sessions, usage metering, contact messages, subscription tiers.
 [[env.preview.d1_databases]]

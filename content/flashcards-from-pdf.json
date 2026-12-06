@@ -2,7 +2,7 @@
   "title": "Flashcards From PDF — Free PDF to Flashcard Maker",
   "description": "A free PDF to flashcard maker that reads your lecture PDF in your browser and turns it into question, definition and fill-in-the-blank cards. No sign-up.",
   "h1": "Flashcards From PDF",
-  "heroText": "Drop a lecture PDF below and this free PDF to flashcard maker turns it into a study deck on your own device — no sign-up, no upload. It pulls out the questions worth asking, the definitions worth memorising and the sentences worth a fill-in-the-blank card, each one anchored to the page it came from. The working tool sits on this page, already set up for PDFs.",
+  "heroText": "Drop a lecture PDF and this free PDF-to-flashcard maker builds a study deck in your browser — each card anchored to its page.",
   "ctas": [
     {
       "label": "Convert my PDF to flashcards",
@@ -23,7 +23,7 @@
       "steps": [
         {
           "title": "Drop in your PDF",
-          "body": "Any text PDF works: lecture handouts, slide decks saved as PDF, chapters with a text layer. The file never leaves your device."
+          "body": "Any text PDF works: lecture handouts, slide decks saved as PDF, chapters with a text layer. On the free tier the file is parsed in your browser. Files go to a server only on the paid tier, when AI generation reads your text in the cloud."
         },
         {
           "title": "The text is extracted on your device",
@@ -117,7 +117,7 @@
   "faq": [
     {
       "question": "Is the PDF reading done on my device or on a server?",
-      "answer": "On your device. The PDF is parsed in your browser and never uploaded, which is why this preset is free and works without an account. Only the optional cloud generation, sold on the paid plans, sends your input anywhere."
+      "answer": "The free tool parses the PDF in your browser, which is why it works without an account. Files go to a server only on the paid tier, when AI generation reads your text in the cloud."
     },
     {
       "question": "My PDF is a scan with no selectable text. Will it work?",

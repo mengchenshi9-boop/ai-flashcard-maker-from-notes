@@ -2,7 +2,7 @@
   "title": "AI Flashcard Maker From Notes — Free, No Sign-Up",
   "description": "Turn your notes into flashcards from notes you paste or upload. Free flashcard maker that runs in your browser, no sign-up, exports to CSV or Anki.",
   "h1": "AI Flashcard Maker From Notes",
-  "heroText": "Paste your notes or drop in a PDF, a PowerPoint deck or a photo, and get ready-to-review flashcards in seconds — free, with no sign-up. This free flashcard maker works right in your browser: your file is read on your own device and never uploaded, so nothing about your coursework leaves it. When the cards are ready, export the deck and keep studying in the app you already use.",
+  "heroText": "Paste your notes or drop in a PDF, a deck or a photo — get ready-to-review flashcards in seconds, free, with no sign-up.",
   "ctas": [
     {
       "label": "Make flashcards from my notes",
@@ -27,7 +27,7 @@
         },
         {
           "title": "The tool reads it on your device",
-          "body": "Your file is parsed in your browser. Nothing is uploaded, so the free result costs you nothing and keeps your notes private."
+          "body": "Your file is parsed in your browser on the free tier, so the free result costs you nothing. Files go to a server only on the paid tier, when AI generation reads your text in the cloud."
         },
         {
           "title": "Cards come out with their source",

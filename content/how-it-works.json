@@ -2,7 +2,7 @@
   "title": "How It Works — AI Flashcard Maker From Notes",
   "description": "AI Flashcard Maker From Notes turns notes, PDFs, slides and recordings into flashcards in your browser. See each step, then export to CSV or Anki.",
   "h1": "How It Works: Notes to Flashcards in Your Browser",
-  "heroText": "AI Flashcard Maker From Notes reads the study material you already have and hands back a deck of question, definition and fill-in-the-blank cards, with each card linked to the line it came from. Everything below happens in your browser: your notes are never uploaded, you never sign in, and there is no usage count to watch. When a card list is ready you review it, fix any wording, and export it as a CSV file or an Anki-compatible deck.",
+  "heroText": "AI Flashcard Maker From Notes reads the study material you already have and hands back a deck of question, definition and fill-in-the-blank cards, with each card linked to the line it came from. The free tool runs in your browser with no sign-in and no usage count. Files go to a server only on the paid tier, when AI generation reads your text in the cloud. When a card list is ready you review it, fix any wording, and export it as a CSV file or an Anki-compatible deck.",
   "ctas": [
     {
       "label": "Make flashcards now",
@@ -96,7 +96,7 @@
     {
       "id": "privacy-lane",
       "title": "Where the work happens",
-      "body": "The page you are reading is the whole product for this path: parsing, card writing and export all run on your device, and no file or note leaves it. There is no sign-in and nothing is counted. An optional paid path later sends your text to the site's server so a stronger cloud model can write the cards; [the pricing page](/pricing/) states what it costs and what it adds, and until it launches the free browser path is the tool."
+      "body": "The page you are reading is the whole product for this path: on the free tier, parsing, card writing and export all run in your browser. Files go to a server only on the paid tier, when AI generation reads your text in the cloud. There is no sign-in on the free path and nothing is counted. The paid path sends your text to the site's server so a stronger cloud model can write the cards; [the pricing page](/pricing/) states what it costs and what it adds."
     }
   ],
   "faq": [

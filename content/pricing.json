@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Free — open now",
-          "body": "$0. Everything runs on your own device: paste notes or drop a PDF, deck or image, get question, definition and fill-in-the-blank cards, and export as CSV or Anki. No sign-up, no daily cap, nothing uploaded."
+          "body": "$0. Paste notes or drop a PDF, deck or image, get question, definition and fill-in-the-blank cards written in your browser, and export as CSV or Anki. No sign-up, no daily cap. Files go to a server only on the paid tier, when AI generation reads your text in the cloud."
         },
         {
           "title": "Pro — coming soon",
@@ -43,6 +43,7 @@
       "table": {
         "caption": "Free, Pro and Studio compared",
         "columns": [
+          "Feature",
           "Free",
           "Pro",
           "Studio"
@@ -52,56 +53,41 @@
             "cells": [
               "Price",
               "$0",
-              "$8/mo or $80/yr"
-            ],
-            "status": "working",
-            "recordKey": "pricing-prices",
-            "observedAt": "2026-12-05",
-            "sourceUrl": "https://site.example/pricing/"
+              "$8/mo or $80/yr",
+              "$18/mo or $180/yr"
+            ]
           },
           {
             "cells": [
               "Cloud generations per month",
               "None sold today",
-              "80"
-            ],
-            "status": "unconfirmed",
-            "recordKey": "pricing-quotas",
-            "observedAt": "2026-12-05",
-            "sourceUrl": "https://site.example/pricing/"
+              "80",
+              "400"
+            ]
           },
           {
             "cells": [
               "Where your cards are made",
               "On your device",
+              "On your device or a stronger cloud model",
               "On your device or a stronger cloud model"
-            ],
-            "status": "working",
-            "recordKey": "pricing-where",
-            "observedAt": "2026-12-05",
-            "sourceUrl": "https://site.example/pricing/"
+            ]
           },
           {
             "cells": [
               "Sign-up",
-              "Never",
-              "Only when you buy"
-            ],
-            "status": "working",
-            "recordKey": "pricing-signup",
-            "observedAt": "2026-12-05",
-            "sourceUrl": "https://site.example/pricing/"
+              "Never (no sign-up needed)",
+              "Sign up only when you buy",
+              "Sign up only when you buy"
+            ]
           },
           {
             "cells": [
               "Export",
               "CSV and Anki",
+              "CSV and Anki",
               "CSV and Anki"
-            ],
-            "status": "working",
-            "recordKey": "pricing-export",
-            "observedAt": "2026-12-05",
-            "sourceUrl": "https://site.example/pricing/"
+            ]
           }
         ],
         "lastCheckedAt": "2026-12-05"

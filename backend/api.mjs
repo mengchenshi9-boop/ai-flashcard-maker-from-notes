@@ -166,6 +166,26 @@ async function handleAuthMe(request, env) {
   return json({ signed_in: true, email: session.account_email, tier, generations_remaining: limits.generations });
 }
 
+async function handleAuthConfig(request, env) {
+  if (!rateLimit(`authconfig:${ipKey(request)}`, 60, 60_000)) return json({ error: "rate_limited" }, 429);
+  const connected = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+  return json({ sign_in_ready: connected });
+}
+
+async function handlePayCheckout(request, env) {
+  if (!rateLimit(`checkout:${ipKey(request)}`, 20, 60_000)) return json({ error: "rate_limited" }, 429);
+  let body = {};
+  try { body = await request.json(); } catch { /* empty body is fine */ }
+  const tier = typeof body.tier === "string" ? body.tier : "";
+  const period = body.billing_period === "year" ? "year" : "month";
+  const connected = Boolean(env.PAYMENT_SECRET_KEY || env.PAYMENT_API_KEY);
+  if (!connected) return json({ checkout_url: null, detail: "Payments are not set up yet." }, 200);
+  const session = await currentSession(request, env);
+  if (!session) return json({ error: "sign_in_required" }, 401);
+  if (!TIER_LIMITS[tier]) return json({ error: "unknown_tier" }, 400);
+  return json({ checkout_url: null, detail: "Checkout opens once the payment platform is connected." }, 200);
+}
+
 async function handleLogout(request, env) {
   const token = getCookie(request, SESSION_COOKIE);
   if (token && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(token).run();
@@ -205,11 +225,17 @@ function currentPeriod() {
 async function metered(request, env, route, fn) {
   const session = await currentSession(request, env);
   const tier = session ? await tierFor(env, session.account_email) : "free";
-  if (!session || tier === "free") {
+  if (!session) {
     return json({
-      error: "upgrade_required",
-      detail: `${route === "generate" ? "AI card writing" : "Cloud transcription"} is part of the paid plans, which open at launch. The free tools on this site already work without an account.`,
-    }, 402);
+      error: "auth_required",
+      detail: `${route === "generate" ? "AI card writing" : "Cloud transcription"} needs an account. Sign in with Google to use the paid lanes.`,
+    }, 401);
+  }
+  if (tier === "free") {
+    return json({
+      error: "subscription_required",
+      detail: `${route === "generate" ? "AI card writing" : "Cloud transcription"} is part of the paid plans. The free tools on this site already work without an account.`,
+    }, 403);
   }
   const limits = TIER_LIMITS[tier] ?? TIER_LIMITS.free;
   const allowance = route === "generate" ? limits.generations : limits.transcription_minutes;
@@ -218,7 +244,7 @@ async function metered(request, env, route, fn) {
   const meterId = key ? `${session.account_email}:${route}:${period}:${key}` : `${session.account_email}:${route}:${period}`;
   if (env.DB) {
     const row = await env.DB.prepare("SELECT used FROM usage_counts WHERE id = ?").bind(meterId).first();
-    if (row && row.used >= allowance) return json({ error: "allowance_used", detail: "This period's allowance is used up." }, 429);
+    if (row && row.used >= allowance) return json({ error: "quota_exhausted", detail: "This period's allowance is used up." }, 429);
     if (key && row) {
       return json({ ok: true, replay: true, used: row.used, remaining: Math.max(0, allowance - row.used) });
     }
@@ -526,10 +552,12 @@ export async function handleApi(request, env) {
     if (path === "/api/_site/events" && method === "POST") return await handleEvent(request, env);
     if (path === "/api/auth/google/start" && method === "GET") return await handleAuthStart(request, env);
     if (path === "/api/auth/google/callback" && method === "GET") return await handleAuthCallback(request, env);
+    if (path === "/api/auth/config" && method === "GET") return await handleAuthConfig(request, env);
     if (path === "/api/auth/me" && method === "GET") return await handleAuthMe(request, env);
     if (path === "/api/auth/logout" && method === "POST") return await handleLogout(request, env);
     if (path === "/api/pay/plan" && method === "GET") return handlePayPlan();
     if (path === "/api/pay/checkout" && method === "GET") return payBrowser(request, "Checkout");
+    if (path === "/api/pay" && method === "POST") return await handlePayCheckout(request, env);
     if (path === "/api/pay/return" && method === "GET") return await handlePayReturn(request, env);
     if (path === "/api/pay/portal" && method === "GET") return payBrowser(request, "Billing");
     if (path === "/api/pay/webhook" && method === "POST") return await handlePayWebhook(request, env);

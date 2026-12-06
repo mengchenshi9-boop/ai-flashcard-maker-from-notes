@@ -1,25 +1,40 @@
 {
-  "title": "Refund Policy",
-  "description": "The site is free today and nothing has been charged, so there is nothing to refund. Refund terms for paid plans will be stated here when they launch.",
+  "title": "Refund Policy — AI Flashcard Maker From Notes",
+  "description": "Refund Policy for AI Flashcard Maker From Notes: data practices, commitments, and how to reach the operator.",
   "h1": "Refund Policy",
-  "heroText": "The site is free to use today and no payment has been taken from anyone, so there is nothing to refund. This page will carry the refund terms for paid plans from the day they launch.",
+  "heroText": "This page states the refund policy for AI Flashcard Maker From Notes. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "now",
-      "title": "Today",
-      "body": "There is no charge anywhere on the site: the flashcard maker runs on your device without sign-in or payment. If you are ever asked to pay for this site before paid plans launch, that request is not from us, and we would like to hear about it through the contact form."
+      "id": "subscription-billing-and-refund-window",
+      "title": "Subscription Billing And Refund Window",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "when-paid-launches",
-      "title": "When paid plans launch",
-      "body": "Refund windows, cancellation and how a refund reaches you will be written on this page before the first charge is possible. The billing page will link here beside every buy button."
+      "id": "annual-plan-mid-term-cancellation",
+      "title": "Annual Plan Mid-Term Cancellation",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+    },
+    {
+      "id": "app-store-iap-refunds-handled-by-apple-google-if",
+      "title": "App-Store IAP Refunds Handled By Apple/Google If A Mobile App Ships",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+    },
+    {
+      "id": "contact-path",
+      "title": "Contact Path",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Refund Policy",
-    "url": "https://site.example/refunds/"
+    "dateModified": "2026-12-05"
   }
 }
