@@ -232,9 +232,14 @@ async function textReal(page, file, expectWords) {
 
 async function pricingChecks(page) {
   await page.goto(new URL("/pricing/", BASE).href, { waitUntil: "load" });
+  // This version launches free-first (done-criteria note): nothing offers
+  // checkout, so the page must show the plan numbers and the not-open state,
+  // and must NOT show buy buttons that go nowhere.
   const links = await page.locator("a[data-shipsite-checkout]").count();
-  const products = await page.locator("a[data-shipsite-checkout]").evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute("data-product")))].join(","));
-  record("controls", "pricing checkout links", links >= 4, `${links} links for tiers: ${products}`);
+  const text = await page.locator("main").textContent();
+  const prices = ["$8", "$80", "$18", "$180"].filter((p) => text.includes(p));
+  record("controls", "pricing coming-soon", links === 0 && prices.length === 4,
+    `checkout links=${links}, prices shown=${prices.join(",")}`);
 }
 
 async function firstScreen(page) {
