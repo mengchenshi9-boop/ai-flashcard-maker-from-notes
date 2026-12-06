@@ -213,6 +213,17 @@
       "navLabel": "How it works",
       "lastModified": "2026-12-03",
       "canonical": "/how-it-works/"
+    },
+    {
+      "path": "/best-online-flashcard-maker/",
+      "contentKey": "best-online-flashcard-maker",
+      "role": "compare",
+      "title": "Best Online Flashcard Maker — Free vs Paid, Compared",
+      "description": "Compare free and paid flashcard makers: Knowt and RemNote beside this site's free converter, prices read from each provider's pricing page.",
+      "index": true,
+      "navLabel": "Free vs paid",
+      "lastModified": "2026-12-06",
+      "canonical": "/best-online-flashcard-maker/"
     }
   ],
   "nav": [
@@ -227,6 +238,10 @@
     {
       "label": "How it works",
       "href": "/how-it-works/"
+    },
+    {
+      "label": "Free vs paid",
+      "href": "/best-online-flashcard-maker/"
     },
     {
       "label": "Pricing",
@@ -1410,8 +1425,10 @@
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap"
+    "/fonts/instrument-sans-400.woff2",
+    "/fonts/instrument-sans-700.woff2",
+    "/fonts/schibsted-grotesk-400.woff2",
+    "/fonts/schibsted-grotesk-700.woff2"
   ],
   "ogImage": "/images/notes-hero.png",
   "brandLogo": "/brand/logo.svg",
