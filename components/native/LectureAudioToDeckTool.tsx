@@ -55,6 +55,7 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
   const [file, setFile] = useState<File | null>(null);
   const [maxMinutes, setMaxMinutes] = useState("3");
   const [state, setState] = useState<ToolState>("idle");
+  const [unverified, setUnverified] = useState(false);
   const [stageLabel, setStageLabel] = useState("");
   const [progress, setProgress] = useState(0);
   const [estimate, setEstimate] = useState<string | null>(null);
@@ -198,6 +199,7 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
     job.begin(ext ? { fmt: ext } : {});
     jobFile.current = file;
     setErrorCode(null);
+    setUnverified(false);
     setResult(null);
     setProgress(4);
     setStageLabel(strings.stageReading);
@@ -278,7 +280,22 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
         // The tiny model sometimes stops a sentence early (transcript_
         // incomplete); one clean retry with the cached model finishes it.
         if (!(err instanceof MediaTranscriptionError)) throw err;
-        transcript = (await transcriber.transcribe(file, { onProgress: onPhase })).transcript;
+        try {
+          transcript = (await transcriber.transcribe(file, { onProgress: onPhase })).transcript;
+        } catch (retryErr) {
+          // A device whose model produces unverifiable chunk timings (the wasm
+          // path) fails this way every time: the transcription itself succeeded,
+          // so falling back to its unverified text is honest, while an error is
+          // not — finishWith attributes every card by transcript line only.
+          if (retryErr instanceof MediaTranscriptionError && retryErr.partialTranscript) {
+            window.clearInterval(ticker);
+            setUnverified(true);
+            setStageLabel(strings.stageWriting);
+            finishWith(retryErr.partialTranscript, duration);
+            return;
+          }
+          throw retryErr;
+        }
       }
       window.clearInterval(ticker);
       setStageLabel(strings.stageWriting);
@@ -296,6 +313,7 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
     setResult(null);
     setState("idle");
     setErrorCode(null);
+    setUnverified(false);
     setProgress(0);
     setEstimate(null);
   };
@@ -411,7 +429,10 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
           <div className="transcript-block">
             <div className="result-panel">
               <h3 className="panel-heading">{strings.transcriptHeading}</h3>
-              <p className="transcript-text">
+      {unverified ? (
+        <p className="progress-note" role="note">{strings.toolTranscriptUnverified}</p>
+      ) : null}
+      <p className="transcript-text">
                 {result.transcript ? result.transcript : strings.transcriptEmpty}
               </p>
             </div>

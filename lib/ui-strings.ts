@@ -73,6 +73,8 @@ const primary = {
   toolErrorDecode: "Couldn't read this recording in this browser. Try MP3, M4A or WAV.",
   toolErrorRuntime:
     "On-device transcription did not finish this time. Please try again — and if it keeps failing, try Chrome, Edge or Firefox.",
+  toolTranscriptUnverified:
+    "This recording's timings were unreliable on this device, so the cards cite transcript lines instead of timestamps. Read the transcript over before you study it.",
   stageReading: "Reading the audio",
   stageDownloading: "Downloading the model",
   stageListening: "Listening",

@@ -37,7 +37,7 @@
       "items": [
         {
           "title": "1. Paste your notes or drop your files",
-          "body": "Typed text pastes straight in. PDFs, slide decks, photos of handwritten or printed pages, and recordings all drop in as files. The free path handles files up to 25 MB and recordings up to five minutes; photos of printed text are read with on-device OCR. Starting from PDFs? [Flashcard Maker From PDF](/flashcards-from-pdf/) presets the converter for them."
+          "body": "Typed text pastes straight in. PDFs, slide decks, photos of handwritten or printed pages, and recordings all drop in as files. The free path handles recordings up to five minutes (10 MB per recording); photos of printed text are read with on-device OCR. Starting from PDFs? [Flashcard Maker From PDF](/flashcards-from-pdf/) presets the converter for them."
         },
         {
           "title": "2. Cards generate locally, free",

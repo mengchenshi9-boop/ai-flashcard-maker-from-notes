@@ -197,6 +197,16 @@ export type SiteConfig = {
   assetPlan?: AssetPlanEntry[];
   footerGroups?: { title: string; links: { label: string; href: string }[] }[];
   footerNote?: string | null;
+  /** The owner's analytics tags, kept current by Shipsite from the owner's
+   *  settings; each vendor loads only when its key is present, on the
+   *  production build only (components/site/AnalyticsTags.tsx). */
+  analyticsTags?: {
+    ga4?: string;
+    gtm?: string;
+    clarity?: string;
+    cloudflare?: string;
+    plausible?: { src?: string; domain?: string };
+  };
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
 };
