@@ -346,6 +346,7 @@ export function DeckPanel({
               {strings.deckAdd}
             </button>
           </div>
+          <p className="deck-saved-note">{strings.deckSavedNote}</p>
           {apkgError && (
             <p className="tool-error-line" role="status">
               {strings.downloadApkgFail}

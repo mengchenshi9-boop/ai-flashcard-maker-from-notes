@@ -21,6 +21,7 @@ import {
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { attemptId, createToolJob, track, type ToolJob } from "../../lib/events";
 import { DeckPanel } from "./DeckPanel";
+import { clearAudioDeck, loadAudioDeck, saveAudioDeck } from "../../lib/deck-storage";
 
 type ToolState = "idle" | "working" | "success" | "error";
 type Phase = "decoding" | "loading" | "transcribing" | "writing";
@@ -68,6 +69,28 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
   const jobFile = useRef<File | null>(null);
 
   useEffect(() => job.listen(), []);
+
+  // The deck stays in this browser, so a returning visitor finds the deck they
+  // made again (the results panel says so). Restore happens after mount — a
+  // client-only store read during render would disagree with the server's
+  // HTML — and every later result change mirrors into the store.
+  const storageReady = useRef(false);
+  useEffect(() => {
+    const saved = loadAudioDeck();
+    if (saved) {
+      setResult({ transcript: saved.transcript, cards: saved.cards });
+      setState("success");
+    }
+    storageReady.current = true;
+  }, []);
+  useEffect(() => {
+    if (!storageReady.current) return;
+    if (result && result.cards.length > 0) {
+      saveAudioDeck({ transcript: result.transcript, cards: result.cards });
+    } else {
+      clearAudioDeck();
+    }
+  }, [result]);
 
   useEffect(
     () => () => {

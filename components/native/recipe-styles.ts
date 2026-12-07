@@ -119,6 +119,7 @@ img{max-width:100%;height:auto}
 .field textarea.invalid,.field input.invalid,.field-invalid{border-width:3px;border-color:var(--text)}
 .field-error{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--text)}
 .tool-brandline{margin:14px 0 0;font-size:14px;color:var(--soft)}
+.deck-saved-note{margin:10px 0 0;font-size:14px;color:var(--soft)}
 
 /* Working and answered states. */
 .progress-block{margin-top:14px}
@@ -146,7 +147,7 @@ img{max-width:100%;height:auto}
 @media (max-width:640px){.deck-count__plan{white-space:normal}}
 @media (max-width:640px){.deck-count__links{margin-left:0;width:100%;justify-content:space-between}}
 .deck-meta{font-size:18px;font-weight:600;margin:0}
-.deck-scroll{max-height:160px;overflow-y:auto;margin-top:8px;padding-right:4px;scrollbar-width:thin}
+.deck-scroll{max-height:130px;overflow-y:auto;margin-top:8px;padding-right:4px;scrollbar-width:thin}
 .deck-scroll::-webkit-scrollbar{width:8px}
 .deck-scroll::-webkit-scrollbar-thumb{background:var(--wash-deep);border-radius:4px}
 .deck-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}

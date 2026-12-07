@@ -151,6 +151,7 @@ const primary = {
   deckEditBackLabel: "Back of the card",
   deckAnchorAdded: "Added by you",
   aiLane: "AI-written cards come with the paid plans — coming soon",
+  deckSavedNote: "This deck is saved in this browser — come back any time to keep studying or export it again.",
 
   // Legal pages
   backToTool: "Back to the flashcard maker",

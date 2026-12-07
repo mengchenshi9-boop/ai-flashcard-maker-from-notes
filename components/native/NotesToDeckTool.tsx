@@ -14,6 +14,7 @@ import { textLines, extractLinesFromFile, ExtractError } from "../../lib/notes-f
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { DeckPanel } from "./DeckPanel";
 import { attemptId, createToolJob, track, type ToolJob } from "../../lib/events";
+import { clearNotesDeck, loadNotesDeck, saveNotesDeck } from "../../lib/deck-storage";
 
 // The tool's own opening example: the first acceptance sample's notes value,
 // so the page opens ready for one press (the DOM hook contract requires every
@@ -42,6 +43,25 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
   const jobInput = useRef<{ file: File | null; notes: string } | null>(null);
 
   useEffect(() => job.listen(), []);
+
+  // The deck stays in this browser, so a returning visitor finds the deck they
+  // made again (the results panel says so). Restore happens after mount — a
+  // client-only store read during render would disagree with the server's
+  // HTML — and every later deck change mirrors into the store.
+  const storageReady = useRef(false);
+  useEffect(() => {
+    const saved = loadNotesDeck();
+    if (saved) {
+      setDeck(saved);
+      setState("success");
+    }
+    storageReady.current = true;
+  }, []);
+  useEffect(() => {
+    if (!storageReady.current) return;
+    if (deck && deck.length > 0) saveNotesDeck(deck);
+    else clearNotesDeck();
+  }, [deck]);
 
   const hasInput = notes.trim().length > 0 || file !== null;
   const invalid = errorCode === "empty" || errorCode === "none";
