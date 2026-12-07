@@ -5,7 +5,7 @@
   "heroText": "Drag a text-based PDF lecture note or textbook chapter into the tool on this page and it becomes an editable flashcard deck. It runs free, with no sign-up, and nothing is uploaded to a server — the whole conversion happens in your browser, on your own device.",
   "ctas": [
     {
-      "label": "Make a deck from your PDF",
+      "label": "Extract cards from your PDF",
       "href": "#tool",
       "primary": true
     }

@@ -21,6 +21,7 @@ import {
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { attemptId, createToolJob, track, type ToolJob } from "../../lib/events";
 import { DeckPanel } from "./DeckPanel";
+import { clearAudioDeck, loadAudioDeck, saveAudioDeck } from "../../lib/deck-storage";
 
 type ToolState = "idle" | "working" | "success" | "error";
 type Phase = "decoding" | "loading" | "transcribing" | "writing";
@@ -54,6 +55,7 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
   const [file, setFile] = useState<File | null>(null);
   const [maxMinutes, setMaxMinutes] = useState("3");
   const [state, setState] = useState<ToolState>("idle");
+  const [unverified, setUnverified] = useState(false);
   const [stageLabel, setStageLabel] = useState("");
   const [progress, setProgress] = useState(0);
   const [estimate, setEstimate] = useState<string | null>(null);
@@ -68,6 +70,28 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
   const jobFile = useRef<File | null>(null);
 
   useEffect(() => job.listen(), []);
+
+  // The deck stays in this browser, so a returning visitor finds the deck they
+  // made again (the results panel says so). Restore happens after mount — a
+  // client-only store read during render would disagree with the server's
+  // HTML — and every later result change mirrors into the store.
+  const storageReady = useRef(false);
+  useEffect(() => {
+    const saved = loadAudioDeck();
+    if (saved) {
+      setResult({ transcript: saved.transcript, cards: saved.cards });
+      setState("success");
+    }
+    storageReady.current = true;
+  }, []);
+  useEffect(() => {
+    if (!storageReady.current) return;
+    if (result && result.cards.length > 0) {
+      saveAudioDeck({ transcript: result.transcript, cards: result.cards });
+    } else {
+      clearAudioDeck();
+    }
+  }, [result]);
 
   useEffect(
     () => () => {
@@ -175,6 +199,7 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
     job.begin(ext ? { fmt: ext } : {});
     jobFile.current = file;
     setErrorCode(null);
+    setUnverified(false);
     setResult(null);
     setProgress(4);
     setStageLabel(strings.stageReading);
@@ -255,7 +280,22 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
         // The tiny model sometimes stops a sentence early (transcript_
         // incomplete); one clean retry with the cached model finishes it.
         if (!(err instanceof MediaTranscriptionError)) throw err;
-        transcript = (await transcriber.transcribe(file, { onProgress: onPhase })).transcript;
+        try {
+          transcript = (await transcriber.transcribe(file, { onProgress: onPhase })).transcript;
+        } catch (retryErr) {
+          // A device whose model produces unverifiable chunk timings (the wasm
+          // path) fails this way every time: the transcription itself succeeded,
+          // so falling back to its unverified text is honest, while an error is
+          // not — finishWith attributes every card by transcript line only.
+          if (retryErr instanceof MediaTranscriptionError && retryErr.partialTranscript) {
+            window.clearInterval(ticker);
+            setUnverified(true);
+            setStageLabel(strings.stageWriting);
+            finishWith(retryErr.partialTranscript, duration);
+            return;
+          }
+          throw retryErr;
+        }
       }
       window.clearInterval(ticker);
       setStageLabel(strings.stageWriting);
@@ -273,6 +313,7 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
     setResult(null);
     setState("idle");
     setErrorCode(null);
+    setUnverified(false);
     setProgress(0);
     setEstimate(null);
   };
@@ -388,7 +429,10 @@ export function LectureAudioToDeckTool({ strings }: { strings: UiStrings }) {
           <div className="transcript-block">
             <div className="result-panel">
               <h3 className="panel-heading">{strings.transcriptHeading}</h3>
-              <p className="transcript-text">
+      {unverified ? (
+        <p className="progress-note" role="note">{strings.toolTranscriptUnverified}</p>
+      ) : null}
+      <p className="transcript-text">
                 {result.transcript ? result.transcript : strings.transcriptEmpty}
               </p>
             </div>
