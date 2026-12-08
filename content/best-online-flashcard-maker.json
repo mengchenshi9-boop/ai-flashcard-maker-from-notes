@@ -105,7 +105,7 @@
         },
         {
           "title": "This site's plans: coming soon",
-          "body": "This site's Pro is $8 a month for 80 AI card generations (yearly billing: $6.67 a month, save 17%, billed $80 yearly). This site's Studio is $18 a month for 400 (yearly billing: $15 a month, billed $180 yearly). Checkout opens only when the site's own domain goes live; until then the free converter is the whole product. Details: [the pricing page](/pricing/)."
+          "body": "This site's Pro is $8 a month for 80 AI card generations (yearly billing: $6.67 a month, save 17%, billed $80 yearly). This site's Studio is $18 a month for 400 (yearly billing: $15 a month, billed $180 yearly). Neither plan is on sale yet; until then the free converter is the whole product. Details: [the pricing page](/pricing/)."
         }
       ]
     },
@@ -148,11 +148,11 @@
     },
     {
       "question": "What does RemNote's AI cost?",
-      "answer": "RemNote's full AI suite sits on the RemNote Pro with AI plan at $18 a month; RemNote Pro on its own is $8 a month. RemNote's free plan gives notes and flashcards at no charge, plus 3 annotated PDFs."
+      "answer": "It is bundled, not metered: the whole AI suite comes with the Pro with AI tier, and plain Pro runs the editor and spaced repetition without it. Both tiers are priced in the comparison above, straight from [RemNote's pricing page](https://www.remnote.com/pricing)."
     },
     {
       "question": "When do the paid plans here open?",
-      "answer": "Checkout opens when the site's own domain goes live; nothing charges before that. The prices are already set (this site's Pro at $8 a month for 80 AI card generations, this site's Studio at $18 a month for 400), and the free converter needs neither plan to run."
+      "answer": "Checkout turns on when the site's own domain goes live — that is the only thing the plans are waiting on. Nothing charges before it, the buy links appear on the pricing page first, and the free converter never becomes a trial that expires."
     }
   ],
   "schema": {
