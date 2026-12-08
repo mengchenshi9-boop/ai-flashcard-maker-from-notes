@@ -1479,6 +1479,7 @@
   ],
   "footerNote": "The free converter runs in your browser and your files stay on your device. This site is independent and not affiliated with, sponsored or endorsed by Anki, Quizlet, Knowt or RemNote.",
   "attribution": false,
+  "contactEmail": "hello@aiflashcardmakerfromnotes.com",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
