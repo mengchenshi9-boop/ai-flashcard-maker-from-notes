@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "next dev",
     "predev": "node scripts/copy-pdf-assets.mjs && node scripts/prepare-media-assets.mjs && node scripts/emit-static-assets.mjs",
-    "prebuild": "node scripts/copy-pdf-assets.mjs && node scripts/prepare-media-assets.mjs && node scripts/optimize-images.mjs && node scripts/emit-static-assets.mjs",
+    "prebuild": "node scripts/copy-pdf-assets.mjs && node scripts/copy-engine-assets.mjs && node scripts/prepare-media-assets.mjs && node scripts/optimize-images.mjs && node scripts/emit-static-assets.mjs",
     "build": "next build",
     "postbuild": "node scripts/flatten-rsc-payloads.mjs && node scripts/generate-csp-manifest.mjs",
     "deploy": "opennextjs-cloudflare build && wrangler deploy",
@@ -22,6 +22,7 @@
     "pdfjs-dist": "6.3.289",
     "react": "19.2.7",
     "react-dom": "19.2.7",
+    "sql.js": "^1.17.0",
     "tesseract.js": "^7.0.0"
   },
   "devDependencies": {

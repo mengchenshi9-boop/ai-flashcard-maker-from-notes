@@ -28,6 +28,21 @@
   letter-spacing: -0.01em;
   max-width: 16rem;
 }
+@media (max-width: 600px) {
+  /* Phone: the long brand name must shrink, not push the header actions
+     past the viewport (390px overflow found by verify_live). */
+  .ss-brand {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .ss-brand-name {
+    max-width: 9.5rem;
+    font-size: 0.9375rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
 .ss-header-link {
   color: var(--text);
   text-decoration: none;
