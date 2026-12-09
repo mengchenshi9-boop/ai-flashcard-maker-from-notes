@@ -95,7 +95,7 @@ export function SiteHeader({
 }
 
 export function SiteFooter({ config = siteConfig }: { config?: typeof siteConfig }) {
-  const { footerGroups, footerNote, brandName } = config;
+  const { footerNote, brandName } = config;
   return (
     <Footer
       smallprint={
@@ -105,7 +105,7 @@ export function SiteFooter({ config = siteConfig }: { config?: typeof siteConfig
         </>
       }
     >
-      {(footerGroups ?? []).map((group) => (
+      {(config.footerGroups ?? []).map((group) => (
         <div className="ss-footer-col" key={group.title}>
           <h2 className="ss-footer-title">{group.title}</h2>
           <ul className="ss-footer-links">
