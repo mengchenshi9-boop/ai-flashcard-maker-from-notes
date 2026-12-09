@@ -42,11 +42,17 @@ export function SkipLink() {
   );
 }
 
-export function SiteHeader({ config }: { config?: typeof siteConfig }) {
-  const cfg = config ?? siteConfig;
+export function SiteHeader({
+  config = siteConfig,
+  currentPath,
+}: {
+  config?: typeof siteConfig;
+  currentPath?: string;
+}) {
   const pathname = usePathname();
-  const here = normalizeRoutePath(pathname ?? "/");
-  const links = cfg.nav.map((item) => (
+  const here = normalizeRoutePath(currentPath ?? pathname ?? "/");
+  const { brandLogo, brandName } = config;
+  const links = config.nav.map((item) => (
     <Link
       key={item.href}
       href={item.href}
@@ -56,19 +62,30 @@ export function SiteHeader({ config }: { config?: typeof siteConfig }) {
       {item.label}
     </Link>
   ));
-  const group: HeaderGroup | undefined = cfg.navGroups?.length
+  const group: HeaderGroup | undefined = config.navGroups?.length
     ? {
-        label: <span className="ss-header-link">{cfg.navGroups[0].label}</span>,
-        links: cfg.navGroups[0].items.map((item) => (
+        label: <span className="ss-header-link">{config.navGroups[0].label}</span>,
+        links: config.navGroups[0].items.map((item) => (
           <Link key={item.href} href={item.href} className="ss-header-link">
             {item.label}
           </Link>
         )),
       }
     : undefined;
+  const brand = (
+    <Link href="/" className="ss-brand" aria-label={brandName}>
+      {config.brandLogo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="brand-logo" src={config.brandLogo} alt="" width={30} height={30} />
+      ) : (
+        <BrandMark config={config} />
+      )}
+      <span className="ss-brand-name">{brandName}</span>
+    </Link>
+  );
   return (
     <Header
-      brand={<BrandMark config={cfg} />}
+      brand={brand}
       links={links}
       group={group}
       actions={<AccountArea />}
@@ -77,8 +94,8 @@ export function SiteHeader({ config }: { config?: typeof siteConfig }) {
   );
 }
 
-export function SiteFooter({ config }: { config?: typeof siteConfig }) {
-  const { footerGroups, footerNote, brandName } = config ?? siteConfig;
+export function SiteFooter({ config = siteConfig }: { config?: typeof siteConfig }) {
+  const { footerGroups, footerNote, brandName } = config;
   return (
     <Footer
       smallprint={
