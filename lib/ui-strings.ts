@@ -41,7 +41,7 @@ const primary = {
   toolNoCards: "No cards came out of this. Lines like “Term — definition”, “What is X? The answer.” or plain sentences work best.",
   deckClear: "Clear deck",
   deckCardsLabel: "The cards in this deck",
-  downloadCsv: "Download CSV",
+  downloadCsv: "Export CSV",
   downloadApkg: "Download Anki deck (.apkg)",
   downloadApkgBuilding: "Preparing .apkg…",
   downloadApkgFail: "The Anki export could not be built in this browser. Try the CSV export.",

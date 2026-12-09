@@ -149,6 +149,47 @@ async function photoLines(file: File, report: StageReporter, labels: StageLabels
   }
 }
 
+// A CSV or TSV the visitor brings (a class roster, a vocab sheet) becomes one
+// study line per data row: "Ada — age: 36; city: London". The first column is
+// the term, the rest are its details; a header row names them, and without one
+// the raw cells follow the term.
+function tableLines(raw: string, delimiter: string): SourceLine[] {
+  const splitRow = (row: string) => {
+    const cells: string[] = [];
+    let current = "";
+    let quoted = false;
+    for (let i = 0; i < row.length; i += 1) {
+      const ch = row[i];
+      if (quoted) {
+        if (ch === '"' && row[i + 1] === '"') { current += '"'; i += 1; }
+        else if (ch === '"') quoted = false;
+        else current += ch;
+      } else if (ch === '"') quoted = true;
+      else if (ch === delimiter) { cells.push(current); current = ""; }
+      else current += ch;
+    }
+    cells.push(current);
+    return cells.map((c) => c.trim()).filter(Boolean);
+  };
+  const rows = raw.split(/\r\n|\r|\n/).map(splitRow).filter((cells) => cells.length > 0);
+  const sourceLines: SourceLine[] = [];
+  const header = rows[0] ?? [];
+  const headerLooksLikeHeader =
+    header.length > 1 && header.every((cell) => cell.length <= 40 && !/^[\d.,:;/-]+$/.test(cell));
+  for (let r = headerLooksLikeHeader ? 1 : 0; r < rows.length; r += 1) {
+    const cells = rows[r];
+    if (!cells.length) continue;
+    const term = cells[0];
+    const rest = cells.slice(1);
+    const text = rest.length
+      ? rest.map((cell, i) => `${headerLooksLikeHeader && header[i + 1] ? `${header[i + 1]}: ` : ""}${cell}`).join("; ")
+      : term;
+    sourceLines.push({ text: `${term} — ${text}`, number: sourceLines.length + 1 });
+    if (sourceLines.length >= MAX_LINES) break;
+  }
+  return sourceLines;
+}
+
 function classify(file: File): "text" | "markdown" | "pdf" | "pptx" | "photo" | "unsupported" {
   const name = file.name.toLowerCase();
   const type = (file.type || "").toLowerCase();
@@ -167,8 +208,12 @@ export async function extractLinesFromFile(file: File, report: StageReporter, la
   if (file.size > MAX_FILE_BYTES) throw new ExtractError("too_big");
   const kind = classify(file);
   switch (kind) {
-    case "text":
+    case "text": {
+      const name = file.name.toLowerCase();
+      if (name.endsWith(".csv")) return tableLines(await file.text(), ",");
+      if (name.endsWith(".tsv")) return tableLines(await file.text(), "\t");
       return textLines(await file.text(), false);
+    }
     case "markdown":
       return textLines(await file.text(), true);
     case "pdf":
