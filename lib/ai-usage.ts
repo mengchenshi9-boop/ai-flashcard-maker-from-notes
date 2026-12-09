@@ -1,7 +1,7 @@
 // Free-tier AI card generation metering (strat-2026-12-05-685b2767).
 //
 // The pricing contract: AI card generations are the paid feature
-// (Pro 80/mo, Studio 400/mo). The free tier converts files, photos and
+// (Pro 100/mo, Studio 500/mo). The free tier converts files, photos and
 // pasted notes in the browser with no daily or monthly count — only the
 // AI-generation path is capped, and the free cap for it is 0 until the
 // paid plans open. The file/photo/pasted-notes converter is never capped

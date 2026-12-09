@@ -27,7 +27,7 @@ type ToolState = "idle" | "working" | "success" | "error";
 
 export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
   const [notes, setNotes] = useState(OPENING_NOTES);
-  const [file, setFile] = useState<File | null>(null);
+  const [files, setFiles] = useState<File[]>([]);
   const [state, setState] = useState<ToolState>("idle");
   const [stageLabel, setStageLabel] = useState("");
   const [stageNote, setStageNote] = useState<string | null>(null);
@@ -40,7 +40,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
   // visitor does after the result or the failure (never the notes text or a
   // file name — only the extension, the card count and the timing).
   const [job] = useState(() => createToolJob("notes-to-deck"));
-  const jobInput = useRef<{ file: File | null; notes: string } | null>(null);
+  const jobInput = useRef<{ files: File[]; notes: string } | null>(null);
 
   useEffect(() => job.listen(), []);
 
@@ -63,7 +63,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
     else clearNotesDeck();
   }, [deck]);
 
-  const hasInput = notes.trim().length > 0 || file !== null;
+  const hasInput = notes.trim().length > 0 || files.length > 0;
   const invalid = errorCode === "empty" || errorCode === "none";
 
   const errorMessage = () => {
@@ -98,10 +98,10 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
     // The previous job's outcome is reported by whatever the visitor does
     // first with it: the same input again is a retry, other input another job.
     if (job.hasPending() && jobInput.current) {
-      const same = jobInput.current.file === file && jobInput.current.notes === notes;
+      const same = jobInput.current.files === files && jobInput.current.notes === notes;
       job.next(same ? "retry" : "another");
     }
-    void runWith(file, notes);
+    void runWith(files, notes);
   };
 
   // One click on the example line pastes a real, credited public-domain excerpt
@@ -109,49 +109,53 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
   const runExample = async () => {
     if (state === "working") return;
     if (job.hasPending()) job.next("another");
-    setFile(null);
+    setFiles([]);
     if (fileRef.current) fileRef.current.value = "";
     setNotes(GIFT_OF_THE_MAGI_EXCERPT);
     setErrorCode(null);
-    void runWith(null, GIFT_OF_THE_MAGI_EXCERPT);
+    void runWith([], GIFT_OF_THE_MAGI_EXCERPT);
   };
 
-  const runWith = async (file: File | null, notes: string) => {
+  const runWith = async (files: File[], notes: string) => {
     setState("working");
-    track("task_start", { tool: "notes-to-deck", input: file ? "file" : "pasted", attempt_id: attemptId() });
+    const primary = files[0] ?? null;
+    track("task_start", { tool: "notes-to-deck", input: primary ? "file" : "pasted", attempt_id: attemptId() });
     const ext =
-      file && file.name.includes(".") ? (file.name.split(".").pop() as string).toLowerCase() : "";
+      primary && primary.name.includes(".") ? (primary.name.split(".").pop() as string).toLowerCase() : "";
     job.begin(ext ? { fmt: ext } : {});
-    jobInput.current = { file, notes };
+    jobInput.current = { files, notes };
     setErrorCode(null);
     setDeck(null);
     setStageLabel(strings.toolExtractWorking);
     setStageNote(null);
     try {
-      let lines: SourceLine[];
-      let anchor: AnchorFn;
-      if (file) {
-        lines = await extractLinesFromFile(
-          file,
-          (label, note) => {
-            setStageLabel(label);
-            setStageNote(note ?? null);
-          },
-          {
-            pdf: strings.toolPdfWorking,
-            pptx: strings.toolPptxWorking,
-            photo: strings.toolPhotoWorking,
-            photoNote: strings.toolPhotoNote,
-          }
-        );
-        const name = file.name;
-        const isPdf = /\.pdf$/i.test(name);
-        anchor = (line: SourceLine) =>
-          line.context
-            ? isPdf
-              ? formatMessage(strings.fromLinePage, { line: line.number, source: name, page: line.context })
-              : formatMessage(strings.fromLineSlide, { line: line.number, source: name, slide: line.context })
-            : formatMessage(strings.fromLineOf, { line: line.number, source: name });
+      let cards: Flashcard[];
+      if (files.length) {
+        cards = [];
+        for (const one of files) {
+          const lines = await extractLinesFromFile(
+            one,
+            (label, note) => {
+              setStageLabel(label);
+              setStageNote(note ?? null);
+            },
+            {
+              pdf: strings.toolPdfWorking,
+              pptx: strings.toolPptxWorking,
+              photo: strings.toolPhotoWorking,
+              photoNote: strings.toolPhotoNote,
+            }
+          );
+          const name = one.name;
+          const isPdf = /\.pdf$/i.test(name);
+          const anchor: AnchorFn = (line: SourceLine) =>
+            line.context
+              ? isPdf
+                ? formatMessage(strings.fromLinePage, { line: line.number, source: name, page: line.context })
+                : formatMessage(strings.fromLineSlide, { line: line.number, source: name, slide: line.context })
+              : formatMessage(strings.fromLineOf, { line: line.number, source: name });
+          cards = cards.concat(extractCards(lines, anchor));
+        }
       } else {
         const contract = capabilityById("notes-cleanup")!;
         const result = await capabilityRunners["notes-cleanup"](
@@ -160,13 +164,10 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
         );
         const cleaned = result.text ?? notes;
         const looksMarkdown = /(^|\n)\s{0,3}#{1,6}\s|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\)/.test(cleaned);
-        lines = textLines(cleaned, looksMarkdown);
-        anchor = (line: SourceLine) => formatMessage(strings.fromLine, { line: line.number });
+        const lines = textLines(cleaned, looksMarkdown);
+        const anchor: AnchorFn = (line: SourceLine) => formatMessage(strings.fromLine, { line: line.number });
+        cards = extractCards(lines, anchor);
       }
-      // One paint so the working state is real before the (usually fast)
-      // extraction finishes.
-      await new Promise((resolve) => setTimeout(resolve, 150));
-      const cards = extractCards(lines, anchor);
       if (!cards.length) {
         setErrorCode("none");
         setState("error");
@@ -194,8 +195,9 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
     setStageNote(null);
   };
 
-  const pickFile = (next: File | null) => {
-    setFile(next);
+  const pickFiles = (next: File[]) => {
+    setFiles(next);
+    if (fileRef.current && next.length === 0) fileRef.current.value = "";
     setErrorCode(null);
     setState("idle");
     setDeck(null);
@@ -221,27 +223,34 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
         onDrop={(event) => {
           event.preventDefault();
           setDragging(false);
-          const dropped = event.dataTransfer.files?.[0];
-          if (dropped) pickFile(dropped);
+          const dropped = Array.from(event.dataTransfer.files ?? []);
+          if (dropped.length) pickFiles(dropped);
         }}
       >
         <input
           ref={fileRef}
           id="afm-notes-file"
           type="file"
+          multiple
           data-tool-input="file"
           aria-label={strings.toolFileFieldLabel}
           accept=".pdf,.pptx,.txt,.md,.markdown,.png,.jpg,.jpeg,.webp,.gif,.bmp,image/*"
           className="visually-hidden-input"
-          onChange={(event) => pickFile(event.target.files?.[0] ?? null)}
+          onChange={(event) => pickFiles(Array.from(event.target.files ?? []))}
         />
         <div className="dropzone-main">
           <span className="dropzone-line1">
-            {file ? file.name : strings.toolUploadLine1}
+            {files.length
+              ? files.length > 1
+                ? `${files[0].name} + ${files.length - 1} more`
+                : files[0].name
+              : strings.toolUploadLine1}
           </span>
-          {file && (
+          {files.length > 0 && (
             <span className="dropzone-line2">
-              {`${Math.max(1, Math.round(file.size / 1024))} KB`}
+              {files.length > 1
+                ? `${files.length} files, ${Math.max(1, Math.round(files.reduce((s, f) => s + f.size, 0) / 1024))} KB`
+                : `${Math.max(1, Math.round(files[0].size / 1024))} KB`}
             </span>
           )}
         </div>
@@ -250,10 +259,10 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
           className="btn btn--outline btn--sm"
           onClick={() => fileRef.current?.click()}
         >
-          {file ? strings.toolReplaceFile : strings.toolChooseFile}
+          {files.length ? strings.toolReplaceFile : strings.toolChooseFile}
         </button>
-        {file && (
-          <button type="button" className="link-quiet link-quiet--ink" onClick={() => pickFile(null)}>
+        {files.length > 0 && (
+          <button type="button" className="link-quiet link-quiet--ink" onClick={() => pickFiles([])}>
             {strings.toolRemoveFile}
           </button>
         )}

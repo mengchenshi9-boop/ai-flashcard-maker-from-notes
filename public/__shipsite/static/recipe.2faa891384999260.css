@@ -33,7 +33,8 @@ img{max-width:100%;height:auto}
 /* Chrome: the header is the top of the ink stage on every page. */
 .site-header{background:var(--accent);color:var(--on-accent)}
 .site-header-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;row-gap:2px;gap:24px;min-height:60px}
-.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--on-accent);text-decoration:none;font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:-0.01em;padding:10px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;min-width:0;color:var(--on-accent);text-decoration:none;font-family:var(--font-display);font-weight:700;font-size:clamp(13px,4.5vw,17px);letter-spacing:-0.01em;padding:10px 0}
+@media (max-width:420px){.site-header-row{gap:10px}.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mobile-nav summary{padding:8px 10px}}
 .brand img,.brand svg{width:32px;height:32px;display:block;border-radius:7px}
 .site-nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .site-nav a{display:inline-block;color:var(--on-accent);text-decoration:none;font-weight:600;font-size:16px;line-height:1;padding:16px 12px;min-height:44px}
@@ -42,6 +43,7 @@ img{max-width:100%;height:auto}
 .stage{background:var(--accent);color:var(--on-accent);padding:24px 0 40px}
 .stage-pad{background:var(--accent);color:var(--on-accent);padding:34px 0 30px}
 .lede{font-size:19px;line-height:1.5;max-width:52ch;margin-top:10px;color:var(--on-accent)}
+.lede a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .lede--doc{color:rgba(255,255,255,.92);max-width:56ch}
 .doc-h1{font-size:clamp(26px,3.2vw,40px)}
 .doc-date{margin:14px 0 0;font-size:14px;color:rgba(255,255,255,.85)}
@@ -178,6 +180,14 @@ img{max-width:100%;height:auto}
 /* Mobile header nav: the inline links fold behind a Menu toggle on phones. */
 .mobile-nav{display:none}
 .format-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:var(--s-group)}
+table.format-table{width:100%;border-collapse:separate;border-spacing:0;margin-top:var(--s-group);background:var(--surface);border-radius:var(--r-card);font-size:15px}
+table.format-table tbody th{font-weight:600;text-align:left;color:var(--text);padding:12px 16px;vertical-align:top;width:38%}
+table.format-table tbody td{padding:12px 16px 12px 0;vertical-align:top;line-height:1.5;color:var(--soft)}
+.format-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:baseline}
+.format-dot--ok{background:#15803d}
+.format-dot--check{background:#b45309}
+.format-status{font-weight:600;color:var(--text);margin-right:8px}
+.format-what{color:var(--soft)}
 .format-panel{background:var(--surface);border-radius:var(--r-card);padding:16px}
 .format-panel h3{font-size:17px}
 .format-panel p{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--soft)}
@@ -265,22 +275,23 @@ table.compare-table td{padding:13px 16px;border-top:1px solid var(--sunk);vertic
 .footer-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:700px){
-.stage{padding:4px 0 20px}
-.stage-pad{padding:24px 0 22px}
-.site-header-row{min-height:52px;gap:12px}
-.brand{font-size:12.5px;letter-spacing:0;padding:8px 0}
+.stage{padding:2px 0 18px}
+.stage-pad{padding:16px 0 18px}
+.account-inline{display:none}
+.site-header-row{min-height:52px;gap:12px;flex-wrap:nowrap}
+.brand{font-size:12.5px;letter-spacing:0;padding:8px 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .site-nav{gap:4px}
 .site-nav{display:none}
 .mobile-nav{display:block;position:relative;margin-left:auto}
 .mobile-nav summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid rgba(255,255,255,.45);border-radius:8px;color:var(--on-accent);font-weight:600;font-size:14px}
 .mobile-nav summary::-webkit-details-marker{display:none}
 .mobile-nav[open] summary{background:rgba(255,255,255,.14)}
-.mobile-nav-panel{position:absolute;right:0;top:calc(100% + 6px);z-index:40;background:#fff;border:1px solid rgba(9,20,40,.18);border-radius:10px;box-shadow:0 12px 28px rgba(9,20,40,.22);display:grid;padding:6px;min-width:210px}
+.mobile-nav-panel{position:absolute;right:0;top:calc(100% + 6px);z-index:40;background:#fff;border:1px solid rgba(9,20,40,.18);border-radius:10px;box-shadow:0 12px 28px rgba(9,20,40,.22);display:grid;padding:6px;min-width:210px;max-width:calc(100vw - 24px)}
 .mobile-nav-panel a{padding:10px 12px;color:var(--text);text-decoration:none;font-size:14px;border-radius:6px}
 .mobile-nav-panel a:hover{background:#f0f4fa}
 .mobile-nav-panel a[aria-current="page"]{background:#eef3fb;font-weight:700}
 .site-nav a{padding:10px 6px;font-size:13px}
-.brand{font-size:16px;padding:8px 0}
+@media (max-width:360px){.site-header-row{gap:8px;padding-left:10px;padding-right:10px}.mobile-nav summary{padding:8px 10px;min-width:0}.brand svg,.brand-logo{width:24px;height:24px;flex:none}}
 h1{font-size:clamp(25px,7vw,30px)}
 .lede{font-size:14px;line-height:1.5;max-width:46ch}
 .doc-h1{font-size:clamp(24px,6.4vw,30px)}
@@ -288,7 +299,7 @@ h1{font-size:clamp(25px,7vw,30px)}
 .hero-figure{max-width:none}
 .tool-card{padding:12px 14px}
 .tool-card--compact{padding:12px 14px}
-.dropzone{min-height:46px;padding:6px 8px;gap:8px;flex-wrap:nowrap}
+.dropzone{min-height:44px;padding:4px 8px;gap:8px;flex-wrap:nowrap}
 .dropzone .btn{padding:8px 10px;font-size:14px}
 .dropzone-line1{font-size:14px;overflow-wrap:anywhere}
 .dropzone-line2{font-size:12px}
@@ -298,7 +309,7 @@ h1{font-size:clamp(25px,7vw,30px)}
 .field--notes .field-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .tool-example{gap:4px;margin:0;font-size:12px;line-height:1.25}
 .tool-example .btn{padding:6px 10px;font-size:12px;line-height:1.3}
-.tool-example__credit{font-size:12px;line-height:1.3}
+.tool-example__credit{font-size:11px;line-height:1.3;color:var(--soft)}
 .capability-actions{margin-top:6px}
 .deck-cards{grid-template-columns:minmax(0,1fr)}
 .deck-scroll{max-height:200px}

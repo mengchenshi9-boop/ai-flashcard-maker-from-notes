@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "next dev",
     "predev": "node scripts/copy-pdf-assets.mjs && node scripts/prepare-media-assets.mjs && node scripts/emit-static-assets.mjs",
-    "prebuild": "node scripts/copy-pdf-assets.mjs && node scripts/prepare-media-assets.mjs && node scripts/optimize-images.mjs && node scripts/emit-static-assets.mjs",
+    "prebuild": "node scripts/copy-pdf-assets.mjs && node scripts/copy-tool-assets.mjs && node scripts/prepare-media-assets.mjs && node scripts/optimize-images.mjs && node scripts/emit-static-assets.mjs",
     "build": "next build",
     "postbuild": "node scripts/flatten-rsc-payloads.mjs && node scripts/generate-csp-manifest.mjs",
     "deploy": "opennextjs-cloudflare build && wrangler deploy",
@@ -31,6 +31,7 @@
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
     "sharp": "0.35.5",
+    "sql.js": "^1.13.0",
     "tailwindcss": "4.3.3",
     "typescript": "6.0.3",
     "wrangler": "4.148.0"

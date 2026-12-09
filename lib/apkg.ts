@@ -35,7 +35,9 @@ function loadSqlJs(): Promise<SqlJsStatic> {
     script.onload = () => {
       const init = (window as unknown as { initSqlJs?: (config?: unknown) => Promise<SqlJsStatic> }).initSqlJs;
       if (!init) return reject(new Error("apkg_glue_loaded_without_init"));
-      resolve(init({ locateFile: (file: string) => `/vendor/${file}` }));
+      // sql.js's glue asks for its default binary name ("sql-wasm.wasm");
+      // the browser build we vendor is sql-wasm-browser.wasm.
+      resolve(init({ locateFile: (file: string) => `/vendor/${file === "sql-wasm.wasm" ? "sql-wasm-browser.wasm" : file}` }));
     };
     script.onerror = () => reject(new Error("apkg_engine_unavailable"));
     document.head.appendChild(script);

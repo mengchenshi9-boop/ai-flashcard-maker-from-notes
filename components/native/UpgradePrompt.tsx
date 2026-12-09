@@ -1,13 +1,16 @@
 "use client";
 
-// Inline free-tier upgrade prompt (strat-2026-12-05-685b2767). Rendered in
-// the tool panel when requestAiGeneration() reports the month's free AI
+// The free-limit moment in the tool panel, rendered with the standard
+// LimitCard from @/components/Paywall (the site's own card, not a hand-built
+// paywall). Rendered when requestAiGeneration() reports the month's free AI
 // generations are used up. The buy control goes straight to the entry plan's
 // checkout (the pricing contract's entry offer: Pro, $8/month) — never to the
-// pricing page — and carries the selling funnel's checkout marks.
+// pricing page — and carries the selling funnel's checkout marks. All words
+// come from lib/ui-strings.ts.
 
-import { track } from "../../lib/events";
+import { LimitCard } from "@/components/Paywall";
 import type { AiGateResult } from "../../lib/ai-usage";
+import type { UiStrings } from "../../lib/ui-strings";
 
 const ENTRY_OFFER = {
   id: "pro-standard",
@@ -17,34 +20,15 @@ const ENTRY_OFFER = {
   href: "/api/pay/checkout?plan=pro",
 } as const;
 
-export function UpgradePrompt({ usage }: { usage: AiGateResult }) {
+export function UpgradePrompt({ usage, strings }: { usage: AiGateResult; strings: UiStrings }) {
   return (
-    <div
-      className="upgrade-prompt"
-      role="status"
-      data-shipsite-paywall=""
-      data-shipsite-moment="limit"
-      data-shipsite-offer={ENTRY_OFFER.id}
-    >
-      <p className="upgrade-prompt__text">
-        You have used your free AI card generations for this month.
-      </p>
-      <a
-        href={ENTRY_OFFER.href}
-        className="btn btn--primary btn--sm upgrade-prompt__cta"
-        data-shipsite-checkout=""
-        data-product={ENTRY_OFFER.tierId}
-        data-shipsite-cta=""
-        data-shipsite-moment="limit"
-        data-shipsite-offer={ENTRY_OFFER.id}
-        onClick={() => {
-          track("upgrade_clicked", { used: usage.used, cap: usage.cap });
-          track("cta_click", { moment: "limit", offer: ENTRY_OFFER.id, product: ENTRY_OFFER.tierId });
-        }}
-      >
-        {ENTRY_OFFER.button}
-      </a>
-      <p className="upgrade-prompt__terms">{ENTRY_OFFER.terms}</p>
-    </div>
+    <LimitCard
+      offer={ENTRY_OFFER}
+      title={strings.upgradeLimitTitle.replace("{used}", String(usage.used))}
+      limit={{ free: 0, paid: 100, unit: "cloud generations" }}
+      freeLabel={strings.upgradeFreeLabel}
+      paidLabel={strings.upgradePaidLabel}
+      workaround={strings.upgradeWorkaround}
+    />
   );
 }

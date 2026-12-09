@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 // Platform-owned build helper. Non-PDF sites do not ship these extra assets.
@@ -26,7 +26,10 @@ if (["app", "components", "lib"].some(directory => importsPdf(join(root, directo
   }
   mkdirSync(target, { recursive: true });
   for (const name of resources) cpSync(join(packageRoot, name), join(target, name), { recursive: true, force: true });
-  writeFileSync(join(target, "engine-version.json"), JSON.stringify({ package: "pdfjs-dist", version: pkg.version, resources }));
+  const pdfWorker = "node_modules/pdfjs-dist/build/pdf.worker.min.mjs";
+if (!existsSync(pdfWorker)) throw new Error("pdf.worker.min.mjs missing from pdfjs-dist");
+copyFileSync(pdfWorker, join(target, "pdf.worker.min.mjs"));
+writeFileSync(join(target, "engine-version.json"), JSON.stringify({ package: "pdfjs-dist", version: pkg.version, resources }));
   console.log(`PDF engine resources prepared from pdfjs-dist ${pkg.version}`);
 } else {
   console.log("PDF engine resources skipped: no PDF.js imports in this site");

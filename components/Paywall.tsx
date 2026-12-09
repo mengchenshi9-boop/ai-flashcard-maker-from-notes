@@ -321,9 +321,11 @@ export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel,
 /** The free allowance beside the paid one: paid null is unlimited. */
 export type PlanAllowance = { free: number; paid: number | null; unit: string };
 
-/** Whether an allowance pair is real: a free allowance above 0, and a paid one that is larger (or unlimited). */
+/** Whether an allowance pair is real: a paid allowance that is larger than the free one (or unlimited). A free
+ * allowance of 0 is a real pair too — this contract's free tier has no cloud generations at all beside Pro's 100. */
 export function allowanceIsComparable(pair: PlanAllowance | null | undefined): pair is PlanAllowance {
-  if (!pair || !positive(pair.free)) return false;
+  if (!pair || !(pair.free >= 0)) return false;
+  if (pair.free === 0) return pair.paid === null || positive(pair.paid);
   return pair.paid === null || (positive(pair.paid) && pair.paid > pair.free);
 }
 

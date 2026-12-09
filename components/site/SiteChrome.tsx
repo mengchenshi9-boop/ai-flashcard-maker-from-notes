@@ -69,7 +69,7 @@ export function SiteHeader({ config, route }: { config: SiteConfig; route?: { pa
             );
           })}
         </nav>
-        <AccountArea />
+        <AccountArea className="account-inline" />
         <details className="mobile-nav">
           <summary>Menu</summary>
           <div className="mobile-nav-panel">

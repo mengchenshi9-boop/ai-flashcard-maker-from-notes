@@ -9,8 +9,10 @@ if (!existsSync(pdfWorker)) throw new Error("pdf.worker.min.mjs missing from pdf
 mkdirSync("public/pdfjs", { recursive: true });
 copyFileSync(pdfWorker, "public/pdfjs/pdf.worker.min.mjs");
 
-const sqlGlue = "node_modules/sql.js/dist/sql-wasm-browser.js";
-const sqlWasm = "node_modules/sql.js/dist/sql-wasm-browser.wasm";
+// sql.js 1.13+ ships no separate -browser build: sql-wasm.js/.wasm ARE the
+// browser build (asm.js/wasm with no Node fs dependency).
+const sqlGlue = "node_modules/sql.js/dist/sql-wasm.js";
+const sqlWasm = "node_modules/sql.js/dist/sql-wasm.wasm";
 if (!existsSync(sqlGlue) || !existsSync(sqlWasm)) throw new Error("sql.js browser build missing");
 mkdirSync("public/vendor", { recursive: true });
 copyFileSync(sqlGlue, "public/vendor/sql-wasm-browser.js");

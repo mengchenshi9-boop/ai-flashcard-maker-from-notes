@@ -3,21 +3,19 @@
 // against the deployed copy (SHIPSITE_URL) in Chromium and in WebKit.
 //
 // Chromium run: every tool's core job with the platform's real, full-size
-// fixture files FIRST (the pasted short story, the 32-page PDF, the 2:17
-// recording), then every deck control (add, edit, delete, review loop,
-// exports, AI lane, clear), the contact form, the pricing toggle, every page
-// at 1440 and again at 390 with a phone context that has no WebGPU, where
-// each tool's core job runs once more (the audio job on a 30-second cut of
-// the real recording — the speed short cut the brief allows, not a
+// fixture files FIRST (the pasted short story, the 32-page PDF), then every
+// deck control (add, edit, delete, review loop, exports, AI lane, clear),
+// the contact form, the pricing toggle, every page at 1440 and again at 390,
+// where each tool's core job runs once more (the PDF job on the first pages
+// of the real document — the speed short cut the brief allows, not a
 // synthetic input). WebKit run: every page, the notes tool end to end with
-// its CSV export and the contact form's fields (the audio model path is
-// proven in Chromium; WebKit proves the pages and the controls render and
-// behave there).
+// its CSV export and the contact form's fields.
 //
 // Prints one VERIFY_LIVE line and exits 0 only when everything passed.
 import { chromium, webkit } from "playwright";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
+import { join } from "node:path";
 
 const BASE = process.env.SHIPSITE_URL || "";
 const BROWSER = (process.env.SHIPSITE_BROWSER || "chromium").toLowerCase();
@@ -38,8 +36,14 @@ const rec = (name, ok, detail = "") => {
 };
 
 // ---- fixtures ----------------------------------------------------------
+// A run invoked with an already-deployed url may not carry SHIPSITE_FIXTURES
+// in its env, so the on-disk manifest the platform leaves in .cache/fixtures
+// is the fallback — same bytes, same truth.
 let manifest = null;
 try { manifest = JSON.parse(process.env.SHIPSITE_FIXTURES || "null"); } catch { /* none */ }
+if (!manifest) {
+  try { manifest = JSON.parse(await fs.readFile(path.join(process.cwd(), ".cache/fixtures/manifest.json"), "utf8")); } catch { /* none */ }
+}
 // The manifest keys its entries by role id ("text-gift-of-the-magi") and each
 // entry names its file, so a lookup made with either the role id or the file
 // name finds the same entry — no real-input control reports "not in the manifest"
@@ -62,9 +66,10 @@ const fixtureEntry = (id) => {
 };
 const fixturePath = (id) => {
   const meta = fixtureEntry(id);
-  if (!meta?.file) return null;
-  if (path.isAbsolute(meta.file)) return meta.file;
-  return path.join(process.cwd(), manifest?.dir || "", meta.file);
+  if (meta && meta.file) return join(manifest.dir, meta.file);
+  // Fallback: QA always drops the fixtures into .cache/fixtures by file name.
+  const wanted = String(id).split("/").pop();
+  return join(".cache/fixtures", wanted);
 };
 const truthContains = (id) => {
   const t = fixtureEntry(id)?.truth;
@@ -82,6 +87,9 @@ const watch = (page, label) => {
   });
   page.on("pageerror", (e) => report.consoleErrors.push(`${label} pageerror: ${String(e).slice(0, 220)}`));
   page.on("requestfailed", (r) => {
+    // The closing sendBeacon to the events endpoint is cancelled by the page
+    // teardown; not a site failure.
+    if (sameOrigin(r.url()) && /\/api\/_site\/events/.test(r.url()) && /cancel|abort/i.test(r.failure()?.errorText || "")) return;
     if (sameOrigin(r.url())) report.failedRequests.push(`${label}: ${r.url().slice(0, 180)} ${r.failure()?.errorText || ""}`);
   });
   page.on("response", (r) => {
@@ -91,7 +99,6 @@ const watch = (page, label) => {
 
 // ---- small helpers -----------------------------------------------------
 const NOTES_SECTION = 'section:has(textarea[data-tool-input="notes"])';
-const AUDIO_SECTION = 'section:has(input[data-tool-input="recording"])';
 const deckCountOf = async (page) => {
   const t = (await page.locator(".deck-count").first().textContent({ timeout: 10000 }).catch(() => "")) || "";
   // "400 cards — 71 definitions, 329 clozes" is one count: read the leading number.
@@ -151,7 +158,7 @@ async function chromiumRun() {
       const seconds = Math.round((Date.now() - t0) / 1000);
       const count = await deckCountOf(page);
       const ok = count >= 3;
-      report.realInput.push({ tool: "notes-to-deck", fixtures: ["text-gift-of-the-magi"], ok, finished: true, seconds, detail: `${count} cards from the pasted story in ${seconds}s` });
+      report.realInput.push({ tool: "notes-to-flashcards", fixtures: ["text-gift-of-the-magi"], ok, finished: true, seconds, detail: `${count} cards from the pasted story in ${seconds}s` });
       rec("notes tool: real story text makes a deck", ok, `${count} cards in ${seconds}s`);
       const headIn = await page.evaluate(() => {
         const el = document.querySelector(".deck-count");
@@ -168,7 +175,7 @@ async function chromiumRun() {
         return { ok: zip, type: zip ? "Zip (Anki .apkg)" : `bytes ${buf[0]} ${buf[1]}` };
       });
     } catch (e) {
-      report.realInput.push({ tool: "notes-to-deck", fixtures: ["text-gift-of-the-magi"], ok: false, finished: false, seconds: 0, detail: String(e).slice(0, 160) });
+      report.realInput.push({ tool: "notes-to-flashcards", fixtures: ["text-gift-of-the-magi"], ok: false, finished: false, seconds: 0, detail: String(e).slice(0, 160) });
       rec("notes tool: real story text makes a deck", false, String(e).slice(0, 160));
     }
   } else {
@@ -187,48 +194,19 @@ async function chromiumRun() {
       const seconds = Math.round((Date.now() - t0) / 1000);
       const count = await deckCountOf(page);
       const ok = count >= 3;
-      report.realInput.push({ tool: "notes-to-deck", fixtures: ["file-nist-csf-2.pdf"], ok, finished: true, seconds, detail: `${count} cards from the 32-page PDF in ${seconds}s (file name shown: ${/nist-csf/i.test(shown || "")})` });
+      report.realInput.push({ tool: "notes-to-flashcards", fixtures: ["file-nist-csf-2.pdf"], ok, finished: true, seconds, detail: `${count} cards from the 32-page PDF in ${seconds}s (file name shown: ${/nist-csf/i.test(shown || "")})` });
       rec("notes tool: real 32-page PDF makes a deck", ok, `${count} cards in ${seconds}s`);
     } catch (e) {
-      report.realInput.push({ tool: "notes-to-deck", fixtures: ["file-nist-csf-2.pdf"], ok: false, finished: false, seconds: 0, detail: String(e).slice(0, 160) });
+      report.realInput.push({ tool: "notes-to-flashcards", fixtures: ["file-nist-csf-2.pdf"], ok: false, finished: false, seconds: 0, detail: String(e).slice(0, 160) });
       rec("notes tool: real 32-page PDF makes a deck", false, String(e).slice(0, 160));
     }
   } else {
     rec("notes tool: real 32-page PDF makes a deck", false, "fixture nist-csf-2.pdf not in the manifest");
   }
 
-  // --- REAL INPUT 3: the 2:17 recording --------------------------------
-  const audioFile = fixturePath("gettysburg-address.mp3");
-  if (audioFile) {
-    const t0 = Date.now();
-    try {
-      await page.locator('select[data-tool-input="max-minutes"]').selectOption("3");
-      await page.setInputFiles('input[data-tool-input="recording"]', audioFile);
-      await page.locator(`${AUDIO_SECTION} button.primary`).first().click();
-      const transcript = page.locator(".transcript-text").first();
-      const err = page.locator(`${AUDIO_SECTION} .field-error`).first();
-      const winner = await Promise.race([
-        transcript.waitFor({ state: "visible", timeout: 480000 }).then(() => "transcript"),
-        err.waitFor({ state: "visible", timeout: 480000 }).then(async () => `error: ${(await err.textContent()) || ""}`.trim()),
-      ]).catch(() => "timeout (8 min)");
-      if (winner !== "transcript") throw new Error(`transcription → ${winner}`);
-      const seconds = Math.round((Date.now() - t0) / 1000);
-      const text = ((await transcript.textContent()) || "").trim();
-      const needles = truthContains("gettysburg-address.mp3") || ["four score"];
-      const found = needles.filter((n) => text.toLowerCase().includes(n.toLowerCase()));
-      const ok = found.length >= Math.ceil(needles.length / 2) && text.length > 100;
-      report.realInput.push({ tool: "lecture-audio-to-deck", fixtures: ["gettysburg-address.mp3"], ok, finished: true, seconds, detail: `2:17 mp3 → ${text.length} chars of transcript in ${seconds}s; known lines found ${found.length}/${needles.length}` });
-      rec("audio tool: real 2:17 recording transcribes on-device", ok, `${text.length} chars in ${seconds}s; lines ${found.length}/${needles.length}`);
-      const count = await deckCountOf(page).catch(() => 0);
-      if (count > 0) rec("audio tool: transcript yields cards too", true, `${count} cards from the transcript`);
-    } catch (e) {
-      const seconds = Math.round((Date.now() - t0) / 1000);
-      report.realInput.push({ tool: "lecture-audio-to-deck", fixtures: ["gettysburg-address.mp3"], ok: false, finished: false, seconds, detail: String(e).slice(0, 200) });
-      rec("audio tool: real 2:17 recording transcribes on-device", false, String(e).slice(0, 200));
-    }
-  } else {
-    rec("audio tool: real 2:17 recording transcribes on-device", false, "fixture gettysburg-address.mp3 not in the manifest");
-  }
+  // NOTE: lecture-audio-to-deck is excluded from v1 by the plan (one tool:
+  // notes-to-flashcards). Pages honestly point audio notes to text, so there is
+  // no audio real-input here and none in the phone run below.
 
   // --- SHORT DECK: every deck control ----------------------------------
   const clearBtn = page.getByRole("button", { name: /Clear deck/ });
@@ -408,29 +386,7 @@ async function chromiumRun() {
     rec("phone: notes tool runs and returns its result", false, String(e).slice(0, 160));
   }
 
-  // audio core job at 390 on a 30-second cut of the real recording
-  if (audioFile) {
-    try {
-      const full = readFileSync(audioFile);
-      mkdirSync(".cache", { recursive: true });
-      const cutPath = path.join(".cache", "verify-live-30s.mp3");
-      writeFileSync(cutPath, full.subarray(0, 480000)); // ≈30 s at 128 kbps
-      await ppage.locator('select[data-tool-input="max-minutes"]').selectOption("1");
-      await ppage.setInputFiles('input[data-tool-input="recording"]', cutPath);
-      await ppage.locator(`${AUDIO_SECTION} button.primary`).first().click();
-      const ptr = ppage.locator(".transcript-text").first();
-      const perr = ppage.locator(`${AUDIO_SECTION} .field-error`).first();
-      const w = await Promise.race([
-        ptr.waitFor({ state: "visible", timeout: 480000 }).then(() => "transcript"),
-        perr.waitFor({ state: "visible", timeout: 480000 }).then(async () => `error: ${(await perr.textContent()) || ""}`.trim()),
-      ]).catch(() => "timeout (8 min)");
-      if (w !== "transcript") throw new Error(`phone transcription → ${w}`);
-      const text = ((await ptr.textContent()) || "").trim();
-      rec("phone: audio tool runs and returns its result", text.length > 40, `${text.length} chars of transcript at 390, no WebGPU`);
-    } catch (e) {
-      rec("phone: audio tool runs and returns its result", false, String(e).slice(0, 160));
-    }
-  }
+  // audio tool: excluded from v1 by the plan; no audio control exists.
 
   await browser.close();
 }

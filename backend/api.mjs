@@ -663,6 +663,7 @@ export async function handleApi(request, env) {
     if (path === "/api/auth/me" && method === "GET") return await handleAuthMe(request, env);
     if (path === "/api/auth/logout" && method === "POST") return await handleLogout(request, env);
     if (path === "/api/pay/plan" && method === "GET") return await handlePayPlan(request, env);
+    if (path === "/api/pay/status" && method === "GET") return await handlePayStatus(request, env);
     if (path === "/api/auth/config" && method === "GET") return handleAuthConfig(env);
     if (path === "/api/pay/checkout" && method === "POST") return await handlePayCheckout(request, env);
     if (path === "/api/pay/checkout" && method === "GET") return payBrowser(request, "Checkout");

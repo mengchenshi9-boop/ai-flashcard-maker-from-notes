@@ -191,7 +191,7 @@ export function DeckPanel({
 
   return (
     <div className="deck" data-lane={lane}>
-      {aiGate && !aiGate.allowed && <UpgradePrompt usage={aiGate} />}
+      {aiGate && !aiGate.allowed && <UpgradePrompt usage={aiGate} strings={strings} />}
       {drill ? (
         drill.queue.length === 0 ? (
           <div className="drill">

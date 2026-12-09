@@ -3,7 +3,6 @@ import { SitePicture } from "../site/media";
 import { renderCopy } from "../../lib/copy-render";
 import { formatDateLong, SITE_LAST_UPDATED } from "../../lib/dates";
 import { NotesToDeckTool } from "./NotesToDeckTool";
-import { LectureAudioToDeckTool } from "./LectureAudioToDeckTool";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
@@ -103,18 +102,27 @@ export default function HomePage({ content, config }: { content: PageContent; co
                       <div>
                         <h2>{renderCopy(section.title)}</h2>
                         <p className="section-body">{renderCopy(section.body ?? "")}</p>
-                        <div className="format-grid">
-                          {(section.items ?? []).map((item) => (
-                            <div className="format-panel" key={item.title}>
-                              <h3>{renderCopy(item.title)}</h3>
-                              <p>{renderCopy(item.body)}</p>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="formats-side">
-                        {section.image && <CaptionedImage image={section.image} aspect="43" />}
-                        <LectureAudioToDeckTool strings={strings} />
+                        <table className="format-table">
+                          <tbody>
+                            {(section.table?.rows ?? []).map((row) => (
+                              <tr key={row.cells[0]}>
+                                <th scope="row">{renderCopy(row.cells[0])}</th>
+                                <td>
+                                  <span
+                                    className={`format-dot format-dot--${row.status === "working" ? "ok" : "check"}`}
+                                    aria-hidden="true"
+                                  />
+                                  <span className="format-status">
+                                    {row.status === "working"
+                                      ? strings.formatWorking
+                                      : strings.formatUnconfirmed}
+                                  </span>
+                                  <span className="format-what">{renderCopy(row.cells[1])}</span>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
                       </div>
                     </div>
                   </section>
