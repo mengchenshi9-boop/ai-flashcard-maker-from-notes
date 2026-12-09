@@ -11,6 +11,9 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 
+// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
+const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
 }
@@ -375,10 +378,14 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   return (
     <html lang={pageLanguage}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: CHUNK_RELOAD_SCRIPT }} />
         {/* charset, viewport, title and description come from Next metadata
             (generateMetadata, same fallback chain as pageTitle/pageDescription);
             emitting them here too doubled every one of them (2026-10-10). */}
         <meta name="shipsite-version" content={deployedVersionId} />
+        {isHome && typeof config.googleSiteVerification === "string" && /^[A-Za-z0-9_-]{8,200}$/.test(config.googleSiteVerification)
+          ? <meta name="google-site-verification" content={config.googleSiteVerification} />
+          : null}
         <link rel="canonical" href={canonical} />
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
         <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />
@@ -386,14 +393,13 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="theme-color" content={v?.colors?.background ?? "#0f141a"} />
-        {/* W6-2, 2026-12-06: fonts are self-hosted under /fonts/ (Instrument
-            Sans + Schibsted Grotesk, both SIL OFL). Preloading the woff2 files
-            starts the fetch at HTML parse; @font-face with font-display:
-            optional in recipe-styles.ts removes the swap reflow, which
-            measured 0.29-0.43 CLS on every route. */}
-        {fontLinks.map((href) => (
-          <link key={`font-${href}`} rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href={href} />
-        ))}
+        {fontLinks.length ? <link rel="preconnect" href="https://fonts.googleapis.com" /> : null}
+        {fontLinks.length ? <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /> : null}
+        {/* W6-2: preload the font stylesheets so discovery does not wait for
+            HTML parse order — the single cheapest FOUT/CLS cut available
+            without self-hosting. display=swap already rides in each URL. */}
+        {fontLinks.map((href) => <link key={`preload-${href}`} rel="preload" as="style" href={href} />)}
+        {fontLinks.map((href) => <link key={href} rel="stylesheet" href={href} />)}
         <meta property="og:site_name" content={config.brandName} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />

@@ -1,40 +1,62 @@
 {
-  "title": "Privacy Policy",
-  "description": "How AI Flashcard Maker From Notes handles your notes, cards and messages.",
-  "h1": "Privacy policy",
-  "heroText": "The short version: the free converter runs in your browser and your material never reaches a server. This page states what the site does hold and how it behaves.",
-  "ctas": [],
+  "title": "Privacy Policy — AI Flashcard Maker From Notes",
+  "description": "What AI Flashcard Maker From Notes collects, what stays on your device, and how to ask for deletion. Plain words, no tracking ads.",
+  "h1": "Privacy Policy",
+  "heroText": "Short version: the free tool reads your notes on your own device, and your file is never uploaded. Only a paid cloud generation sends your input to our server, and we keep only what billing requires.",
+  "ctas": [
+    {
+      "label": "Contact us about your data",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "data",
-      "title": "What the site processes",
-      "body": "On the free tier, your files and notes are read and turned into cards entirely on your device; the site's servers never receive them. When paid AI card-writing opens at launch, that single step sends your note text to a cloud model to write cards; the note text is used for that generation and not sold or shared further.",
-      "items": [
-        {
-          "title": "Messages",
-          "body": "A message through the contact form is kept for up to 12 months so the owner can read and answer it, and is deleted after that."
-        },
-        {
-          "title": "Payments, once live",
-          "body": "Purchases at launch carry the email on the receipt and the billing reference needed to keep the plan working."
-        }
-      ]
+      "id": "on-your-device",
+      "title": "The free tool runs on your device",
+      "body": "When you drop in a PDF, a PPTX deck, an image or pasted text, the parsing happens in your browser. The file is never uploaded, and we never see it. Closing the tab leaves nothing with us.",
+      "image": {
+        "src": "/images/notes-hero.png",
+        "alt": "Sticky notes and a pen on a desk",
+        "credit": "Tara Winstead via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/blue-pen-beside-blue-sticky-note-8850711/"
+      }
     },
     {
-      "id": "rights",
-      "title": "Your rights",
-      "body": "You can ask anything about the data this site holds about you through the contact form.",
-      "items": [
-        {
-          "title": "Access and deletion",
-          "body": "Ask to see what is held about you, or to have it deleted, and it is done. Age rule: the site is for 13 and up, and under 18 only with a parent's or guardian's permission."
-        }
-      ]
+      "id": "cloud-generation",
+      "title": "Paid cloud generations",
+      "body": "A paid cloud generation sends your input to our server so a stronger cloud model can produce the cards. We process it to generate your result and do not use it to train models or build profiles."
+    },
+    {
+      "id": "data-we-keep",
+      "title": "What we keep",
+      "body": "If you buy a plan, we keep the account record needed for billing: the email you used at checkout, the plan, and the payment status from our payment provider. Card numbers never reach us; checkout is handled by the payment provider."
+    },
+    {
+      "id": "no-tracking",
+      "title": "No tracking ads, no data sales",
+      "body": "We do not run advertising trackers and we do not sell or share your data. The [cookie policy](/cookies/) lists the small amount of local storage the site uses."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your choices",
+      "body": "Ask through the [contact form](/contact/) to delete your account data or a purchase record, and we will confirm once it is done."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy"
+    "name": "Privacy Policy",
+    "url": "https://aiflashcardmakerfromnotes.com/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Flashcard Maker From Notes",
+      "url": "https://aiflashcardmakerfromnotes.com/"
+    }
   }
 }

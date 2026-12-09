@@ -1,494 +1,664 @@
 {
   "title": "AI Flashcard Maker From Notes — Free, No Sign-Up",
-  "description": "Turn notes, PDFs, slides, photos and recordings into flashcards in your browser — no sign-up, files never leave your device. Export to CSV or Anki-compatible .apkg.",
+  "description": "Turn your notes into flashcards in your browser — PDF, slides, images or pasted text. Edit, export to Anki or CSV, review with spaced repetition. Free.",
   "brandName": "AI Flashcard Maker From Notes",
-  "domain": "ai-flashcard-maker-from-notes.shipsite-preview.dev",
+  "domain": "aiflashcardmakerfromnotes.com",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "AI Flashcard Maker From Notes — Free, No Sign-Up",
-      "description": "An AI flashcard maker from notes: turn PDFs, slides, photos or pasted notes into flashcards in your browser. Free, no sign-up, export to CSV or Anki format.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Flashcard Maker",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "1cda903e3c7bde76f5976009282e21ee8da7e26b9b8b3da67e9961dcd63eff0b",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:f6d4252514f3197b1aa165153f81e71c23c370e9878e0974cd57364a9f338494",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-28"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "AI Flashcard Maker Pricing — Free Now, AI Plans at Launch",
-      "description": "The converter is free and runs in your browser. At launch: Pro at $8/month for 80 AI card generations, Studio at $18/month for 400. Cancel anytime.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "394ac46777cb6aba53c15a8117ff4defb32cf157959fb3017952b234b00c8745",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:6783da004feb57010f8d7a10b2e8c4922ada3125ef93a82759e52a3bc9047458",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-28"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact AI Flashcard Maker From Notes",
-      "description": "Write to the owner of AI Flashcard Maker From Notes: a card that looks wrong, a file that fails, or a privacy or billing question.",
-      "index": false,
-      "canonical": "/contact/",
-      "navLabel": "Contact AI Flashcard Maker From Notes",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "0aee43a5dd5ad209db9b3f90e64293ddd0d03eb7e3bfaaabb412cae3e5cefbcd",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:8b9ea124b64aacaaa3a106788922f8ab06f99f3351c73543268dd27208b485db",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-28"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy",
-      "description": "How AI Flashcard Maker From Notes handles your notes, cards and messages.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy Policy",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "f20d62fd39373d1bddb0a981737fd684afa251356649e12941c26bf1fa8bdf40",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:4270fe257b9ddb9c6946ad9c450f667360680fc9c503c049977527a50797fbd8",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-28"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Use",
-      "description": "The terms of use for AI Flashcard Maker From Notes.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms of Use",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "a4da6333e526814d56fc48d57963c6e084af8c963964ba551a9767291d6a0b97",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:5ddb3b9da93191694dab342cd548574ed94000c6bf61e914b76648c7450ef1f0",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-28"
-    },
-    {
-      "path": "/refunds/",
-      "contentKey": "refunds",
-      "title": "Refund and Cancellation Policy",
-      "description": "Cancelling and refunds for the paid plans of AI Flashcard Maker From Notes.",
-      "index": false,
-      "canonical": "/refunds/",
-      "navLabel": "Refund and Cancellation Policy",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refunds/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "b495c566a1b78589bb0ac995e36008ddb6dc8960f750198e5d3e741674db287b",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:e7b2a92d7d497bcc192bbf8e7a363c0891f9e8ae6540653e61d8fe73fd9c1ce3",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-28"
-    },
-    {
-      "path": "/flashcards-from-pdf/",
-      "contentKey": "flashcards-from-pdf",
-      "role": "tool_variant",
-      "title": "Flashcard Maker From PDF — Free, Works in Your Browser",
-      "description": "Turn a text-based PDF lecture or handout into flashcards free, right in your browser. No sign-up, every card cites its source, export to CSV or Anki.",
-      "index": true,
-      "navLabel": "PDF to flashcards",
-      "lastModified": "2026-11-29",
-      "canonical": "/flashcards-from-pdf/"
-    },
-    {
-      "path": "/how-to-make-flashcards-from-notes/",
-      "contentKey": "how-to-make-flashcards-from-notes",
-      "role": "guide",
-      "title": "How to Make Flashcards From Notes (Free, Fast)",
-      "description": "Turn notes into flashcards free, in your browser — no sign-up. Sort Q&A, definition and fill-in-the-blank cards, review by mistakes, export CSV or Anki.",
-      "index": true,
-      "navLabel": "From Notes",
-      "lastModified": "2026-11-29",
-      "canonical": "/how-to-make-flashcards-from-notes/"
-    },
-    {
-      "path": "/how-it-works/",
-      "contentKey": "how-it-works",
-      "role": "guide",
-      "title": "How It Works — From Notes to Flashcards in Your Browser",
-      "description": "How the free flashcard maker works: drop notes, slides, photos or recordings, watch five steps turn them into an editable, cited deck, then export to CSV or Anki.",
-      "index": true,
-      "navLabel": "How it works",
-      "lastModified": "2026-12-03",
-      "canonical": "/how-it-works/"
-    },
-    {
-      "path": "/best-online-flashcard-maker/",
-      "contentKey": "best-online-flashcard-maker",
-      "role": "compare",
-      "title": "Best Online Flashcard Maker — Free vs Paid, Compared",
-      "description": "Compare free and paid flashcard makers: Knowt and RemNote beside this site's free converter, prices read from each provider's pricing page.",
-      "index": true,
-      "navLabel": "Free vs paid",
-      "lastModified": "2026-12-06",
-      "canonical": "/best-online-flashcard-maker/"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "AI Flashcard Maker From Notes — Free, No Sign-Up",
+    "description": "Turn your notes into flashcards free, right in your browser. No sign-up, nothing uploaded, and export the deck to Anki or CSV in minutes.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Make Flashcards",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:e3f378aa673124ed9805dac23ac3d5e528e155d4816c2ee9b31ee28b2a523970",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "AI Flashcard Maker From Notes Pricing — Free, Pro From $8",
+    "description": "Use every feature free on your own device, no sign-up. Pro from $8 a month adds a stronger cloud model and 100 cloud generations. Cancel anytime.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "38fb90db731c95e2c07094758e51b4169908eb031682b72a90a1105e48a3acab",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:619997075e070ba79b15f66b8ad92f0a45013a29d01b4420d435b2b2752139e1",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/flashcards-from-pdf/",
+    "contentKey": "flashcards-from-pdf",
+    "title": "Flashcards from PDF — Free PDF to Flashcard Maker",
+    "description": "Turn any text PDF into flashcards free — lecture slides, chapters, scanned pages. Review the cards, then export to Anki or CSV. No sign-up needed.",
+    "index": true,
+    "canonical": "/flashcards-from-pdf/",
+    "navLabel": "PDF to Flashcards",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/flashcards-from-pdf/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "ab51f91082bd5c4638866ee2d3dcfdc0f377837db6b96db16b3994de6b2fe6a9",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:582fe67a3863e759f25267becfb8d73091f2c51bb883f8c08b5ee59b3d1dabff",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/how-to-make-flashcards-from-notes/",
+    "contentKey": "how-to-make-flashcards-from-notes",
+    "title": "How to Make Flashcards from Notes (Free, Step by Step)",
+    "description": "Turn lecture notes into flashcards in five steps: draft question, definition and fill in the blank cards, fix them, then export to CSV or Anki .apkg. Free, no sign-up.",
+    "index": true,
+    "canonical": "/how-to-make-flashcards-from-notes/",
+    "navLabel": "How to Make Flashcards",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/how-to-make-flashcards-from-notes/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "5e7484aad0d28f8ac115ce92d0d90046dc209439094a126ce9477589fc8e9780",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:91eff47909727bafeb9ffe8257bd2ea537d10f8d33f6f4aec369f1c3de189d72",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/best-online-flashcard-maker/",
+    "contentKey": "best-online-flashcard-maker",
+    "title": "Best Online Flashcard Maker: 2026 Comparison",
+    "description": "What is the best online flashcard maker in 2026? Compare Knowt, RemNote, Anki and a free in-browser AI option on price, privacy and export — updated 5 Dec 2026.",
+    "index": true,
+    "canonical": "/best-online-flashcard-maker/",
+    "navLabel": "Best Flashcard Makers",
+    "role": "compare",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/best-online-flashcard-maker/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "3c4a40320de6006df87c420fb890601b6709d7349b942cc242d3e5b764fa0073",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:f6a0853719b6afd2c6b459e261a8d59a22650a3547ebe9bd9ee4b4aebdf3898d",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/how-it-works/",
+    "contentKey": "how-it-works",
+    "title": "How It Works: Notes to Flashcards on Your Device",
+    "description": "How the free AI flashcard maker works: paste notes or drop a PDF, cards are extracted in your browser with source anchors, then export CSV or .apkg. No sign-up.",
+    "index": true,
+    "canonical": "/how-it-works/",
+    "navLabel": "How It Works",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/how-it-works/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "357a90cf292dc6455b7b778cbe5d021db25d04de28609cd1c0595e623c7304bc",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:f98c86e13c64eb9185833fffbb38785a3b22c2451a7ae41bdc8cb2c51f421b0c",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact — AI Flashcard Maker From Notes",
+    "description": "Write to the team behind AI Flashcard Maker From Notes: report a wrong card, request a format, or ask about billing. Every message goes through the form on this page.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2a1c84fc0f667580bb6f7554b6ced54e7b978f8a6461c1c4154731fe928483ad",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:ec2d7ed24e1522b83ef60077011f87ce41bf8ebc3b42b808b79df5a52ad393e3",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy — AI Flashcard Maker From Notes",
+    "description": "What AI Flashcard Maker From Notes collects, what stays on your device, and how to ask for deletion. Plain words, no tracking ads.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2b2db8ff34d3e9ec336ac96297f920a0d84e0bde667c0c6d22aa275f0290d046",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:a2d69e9039282334893557fcf3b3a749a58081b14c9aab86068041dfea78b59a",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service — AI Flashcard Maker From Notes",
+    "description": "The rules for using AI Flashcard Maker From Notes: what the tool does, what plans cost, acceptable use, and cancellation.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "297efa0cb495e8f3e5cad7bf57a4cb68995be3d57d99f01aca220bcf417aca79",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:cfff10d1acb04b66b6eb3dc9df4d903054d63a488f38a1656d10beee51e8a1f0",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/refunds/",
+    "contentKey": "refunds",
+    "title": "Refund Policy — AI Flashcard Maker From Notes",
+    "description": "How cancellation and refunds work for the Pro and Studio plans of AI Flashcard Maker From Notes, and how to request one.",
+    "index": true,
+    "canonical": "/refunds/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refunds/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "db8f69ad25cc758918e5228349fdc3f5e8e1a9018449590f2a2214b50f4da133",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:e52664a6f9130cacd9f3c1ed0897c74fc129d64bc75bb385dc0018d6decfaf19",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy — AI Flashcard Maker From Notes",
+    "description": "The small amount of local storage AI Flashcard Maker From Notes uses, and why. No advertising cookies, no cross-site tracking.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "1450f13ccf6ab1a4349b8dc615ccd4e96400fab6c577c9b9deb79147daf4a22d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:ac501da8e392062d602375102dd218dcc26c97d7067027f61f5c8c19f75edfa9",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/account/",
+    "contentKey": "account",
+    "title": "Your Account — Plan and Cloud Generations",
+    "description": "What your AI Flashcard Maker From Notes account shows: your plan, this month's cloud generations, and where to cancel or get help.",
+    "index": false,
+    "canonical": "/account/",
+    "navLabel": "Account",
+    "role": "detail",
+    "routeArchetype": "account",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/account/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "3da3a56f5f66ba975bfecca33d7f3b9d0efd073f983f759e0d6280ac8e812284",
+    "requiredStates": [
+      "unauthenticated_redirect",
+      "loading",
+      "ready",
+      "error",
+      "session_expired"
+    ],
+    "requiredActions": [
+      "load_session_identity",
+      "navigate_account_sections",
+      "logout"
+    ],
+    "copyContractRef": "copy:c808039257ec1d3640f3e94960b2a532661bd148db547760cc253ce95aa7360d",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Request a Refund — AI Flashcard Maker From Notes",
+    "description": "Request a refund for a Pro or Studio plan: what to include, where the request goes, and how fast to expect an answer.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Request a Refund — AI Flashcard Maker From Notes",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "412f25bc722d959088e92ef33150c5d1ceff36dbfc283b509d8ed5fbe71a06c6",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:f92fa9d507a7a95ee05e06443cd2c31a899edb2bf40e2d789ab07f995ac794f9",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  }
+],
   "nav": [
-    {
-      "label": "PDF to flashcards",
-      "href": "/flashcards-from-pdf/"
-    },
-    {
-      "label": "From Notes",
-      "href": "/how-to-make-flashcards-from-notes/"
-    },
-    {
-      "label": "How it works",
-      "href": "/how-it-works/"
-    },
-    {
-      "label": "Free vs paid",
-      "href": "/best-online-flashcard-maker/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    },
-    {
-      "label": "Contact",
-      "href": "/contact/"
-    }
-  ],
-  "navGroups": [],
+  {
+    "label": "Make Flashcards",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "PDF to Flashcards",
+        "href": "/flashcards-from-pdf/"
+      },
+      {
+        "label": "How It Works",
+        "href": "/how-it-works/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
-    "background": "#f1f4ec",
-    "surface": "#ffffff",
-    "text": "#0e1a3c",
-    "accent": "#2447e0",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#241b12",
+  "surface": "#322719",
+  "text": "#f3ede2",
+  "accent": "#8fb6f5",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "every route opens on the same full-bleed ink-blue stage that",
-    "navigationModel": "a thin header on the stage: square mark and the words Flashc",
-    "heroComposition": "the h1 in one line at display size with the lime swipe behin",
-    "radiusFamily": "cards 12px, controls 8px, no pills anywhere; the index-card",
-    "buttonGeometry": "46px tall, 22px side padding, 8px radius, 2px border; exactl",
-    "surfaceTreatment": "white panels one lightness step above the paper ground with",
-    "backgroundTexture": "none: two flat fields do the work — the ink-blue stage and t",
-    "dataDisplay": "the deck is the data: one count line, then cards two-up with",
-    "iconLanguage": "almost none: one 20px single-stroke upload mark inside the d",
-    "sectionSequence": [
-      "stage-h1-lede-the-tool-card-and-the-notes-photograph",
-      "how-it-works-four-steps-beside-the-picture-of-a-deck-being-drilled",
-      "formats-four-material-types-beside-the-lecture-hall-photograph-and-the-recording-panel",
-      "why-free-the-competitor-argument-beside-a-night-study-photograph",
-      "faq-four-questions",
-      "footer"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "the swipe: a card's source line's lime stroke draws left to",
-      "cards land: each deck card rises 8px and fades in, staggered",
-      "the wait: the progress bar fills continuously while the stag"
-    ],
-    "typeScale": 1.3,
-    "headingWeight": 700,
-    "headingCase": "none",
-    "contentMeasure": 66,
-    "maxWidth": 1200,
-    "colors": {
-      "background": "#f1f4ec",
-      "surface": "#ffffff",
-      "text": "#0e1a3c",
-      "accent": "#2447e0",
-      "secondary": "#e4f27a",
-      "gradient": {
-        "angle": 195,
-        "from": "#d8dfeb",
-        "to": "#b4c0e8"
-      },
-      "font": "'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif",
-      "headingFont": "'Schibsted Grotesk', system-ui, sans-serif"
+  "layoutArchetype": "A single centred container; the first screen is one full-wid",
+  "navigationModel": "Thin header: square mark and wordmark left, Make Flashcards",
+  "heroComposition": "Headline and one sentence on the tool's left edge, no eyebro",
+  "radiusFamily": "Tool card 20px, cards 16px, controls and buttons 10px; photo",
+  "buttonGeometry": "48px tall, 22px side padding, 10px radius; one solid marker-",
+  "surfaceTreatment": "Lightness steps on a warm dark ground: panels one step light",
+  "backgroundTexture": "None: the warm dark ground and a tone step are the whole dep",
+  "dataDisplay": "Decks as dealt index cards with a source-anchor line under e",
+  "iconLanguage": "Almost none: one brand mark, small monochrome line icons onl",
+  "sectionSequence": [
+    "tool-first-screen",
+    "how-it-works-beside-a-photo",
+    "formats-beside-a-photo",
+    "questions",
+    "closing-action-back-to-the-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "the deck deals in: each card enters with a short rise-and-fa",
+    "the primary button deepens on press, 150ms ease-out",
+    "the working state names the running stage with one progress"
+  ],
+  "typeScale": 1.4,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1120,
+  "colors": {
+    "background": "#241b12",
+    "surface": "#322719",
+    "text": "#f3ede2",
+    "accent": "#8fb6f5",
+    "secondary": "#8fcb93",
+    "gradient": {
+      "angle": 195,
+      "from": "#312e2d",
+      "to": "#444a56"
     },
-    "variantDefaults": {
-      "hero": "one display line, not a stack: the h1 on a single line at 58",
-      "tool": "one white card is the whole tool: input area at the top, one",
-      "cards": "flat white panels, no outline, no shadow, no icon over the t",
-      "table": "an ink-blue header band with white type, 56px rows, separato",
-      "faq": "question 19px semibold, answer 17px under it, 32px between p",
-      "footer": "an ink-blue band closing every page: mark and wordmark at th",
-      "nav": "mark 32px plus the words Flashcard Maker at 17px semibold on",
-      "media": "a photograph is cut straight, never rounded and never shadow",
-      "actions": "one solid primary, one outlined secondary, everything else u",
-      "steps": "four steps, the number at body size in front of its title, n",
-      "alert": "one line at 15px on a white panel with a 3px lime edge at it"
-    },
-    "aestheticDirection": "marker and ink",
-    "customDialect": {
-      "space": {
-        "related": 0.9,
-        "group": 1,
-        "section": 1.4
-      },
-      "headingTracking": "-0.03em",
-      "displayFloorBoost": 1.1,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 1,
-        "distance": 1,
-        "ease": "cubic-bezier(0.22,0.61,0.36,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "Every card shows where it came from.",
-      "lede": "Turn this week's notes into a review deck in minutes — paste, drop in a PDF or deck, snap the board. Free, nothing uploaded."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Public Sans', sans-serif",
+    "headingFont": "'Sora', sans-serif"
   },
+  "variantDefaults": {
+    "hero": "one headline line plus one lede on a shared left edge; no ey",
+    "faq": "question 17px semibold, answer directly under, 28px between",
+    "media": "photo cut square to its column, no frame or shadow, caption",
+    "tool": "one bounded desk card holding input, primary action and resu",
+    "footer": "one tone deeper band: mark and wordmark left, three link gro"
+  },
+  "aestheticDirection": "lamp-lit desk with marker strokes",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.1,
+      "section": 1.2
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 1,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3, 0, 0.2, 1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Your notes already know the answers.",
+    "lede": "Drop a PDF, slides or pasted notes and get a deck you can edit, export to Anki or CSV, and review — free, no sign-up, on your own device."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one headline line plus one sentence on a shared left edge, n",
+                "source": "how-it-works",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "one bounded desk card: drop zone and paste box stacked, one",
+                "capability": "notes-to-flashcards"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "how-it-works"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "photo flush to its column, 13px caption at its left edge",
+                "source": "how-it-works"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "photo flush to its column, caption at left edge",
+                "source": "formats"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "formats"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "span": 12,
+        "children": [
+          {
+            "type": "faq",
+            "variant": "question 17px semibold, answer directly under, no divider li",
+            "source": "faq"
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "media",
+                "variant": "full-band backdrop photo under a warm dark scrim",
+                "source": "start"
+              },
+              {
+                "type": "actions",
+                "variant": "one line plus the tool's own verb linking back to #tool",
+                "source": "start",
+                "label": "Make flashcards from your notes"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
     "root": {
       "type": "shell",
       "children": [
         {
-          "type": "nav",
-          "variant": "thin header sitting on the ink-blue field: the 32px square m"
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one headline line plus the billing toggle line, nothing else",
+          "source": "plans",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "Free column: name, $0, quiet outline call to action, next pl",
+                  "source": "plans"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "variant": "grouped rows under small headings, recommended column tinted",
+          "source": "comparison",
+          "mobilePresentation": "cards"
         },
         {
           "type": "group",
-          "variant": "the stage — the page's one ink-blue field, full bleed from t",
+          "span": 12,
           "children": [
             {
-              "type": "hero",
-              "variant": "h1 in one line at display size with the lime swipe behind th",
-              "emphasis": "lead"
-            },
-            {
-              "type": "row",
-              "variant": "the tool card at eight columns, the notes photograph at four",
-              "children": [
-                {
-                  "type": "group",
-                  "span": 8,
-                  "children": [
-                    {
-                      "type": "tool",
-                      "variant": "one white card, 12px corners, 24px padding: a 2px dashed ink",
-                      "emphasis": "lead",
-                      "capability": "notes-to-deck"
-                    }
-                  ]
-                },
-                {
-                  "type": "group",
-                  "span": 4,
-                  "children": [
-                    {
-                      "type": "media",
-                      "variant": "the notes photograph as a tall uncropped rectangle flush to"
-                    }
-                  ]
-                }
-              ]
+              "type": "faq",
+              "variant": "collapsed questions",
+              "source": "faq"
             }
           ]
-        },
-        {
-          "type": "row",
-          "variant": "how the deck is made: the four steps at the left, the pictur",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "how-it-works"
-                },
-                {
-                  "type": "steps",
-                  "variant": "four steps numbered plainly at body size in front of each ti",
-                  "source": "how-it-works"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "square photograph cut straight, sitting under a 13px caption",
-                  "source": "how-it-works"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "variant": "what you can convert, with the recording panel living beside",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "formats"
-                },
-                {
-                  "type": "cards",
-                  "variant": "four material types as a 2x2 of flat white panels, title 20p",
-                  "source": "formats"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "4:3 photograph of a lecture hall, caption under it",
-                  "source": "formats"
-                },
-                {
-                  "type": "tool",
-                  "variant": "a compact panel under the photograph: a recording file field",
-                  "capability": "lecture-audio-to-deck"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "variant": "why the converter is free, set against the two gates the com",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "the section's argument with its three competitor links inlin",
-                  "source": "why-free"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "wide 3:2 photograph of a student revising at night, caption",
-                  "source": "why-free"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "faq",
-          "variant": "four questions as a plain stack, question 19px semibold, ans"
         },
         {
           "type": "footer"
@@ -496,1003 +666,1299 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav",
-            "variant": "thin header sitting on the ink-blue field: the 32px square m"
-          },
-          {
-            "type": "group",
-            "variant": "the stage — the page's one ink-blue field, full bleed from t",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "h1 in one line at display size with the lime swipe behind th",
-                "emphasis": "lead"
-              },
-              {
-                "type": "row",
-                "variant": "the tool card at eight columns, the notes photograph at four",
-                "children": [
-                  {
-                    "type": "group",
-                    "span": 8,
-                    "children": [
-                      {
-                        "type": "tool",
-                        "variant": "one white card, 12px corners, 24px padding: a 2px dashed ink",
-                        "emphasis": "lead",
-                        "capability": "notes-to-deck"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "group",
-                    "span": 4,
-                    "children": [
-                      {
-                        "type": "media",
-                        "variant": "the notes photograph as a tall uncropped rectangle flush to"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "variant": "how the deck is made: the four steps at the left, the pictur",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "how-it-works"
-                  },
-                  {
-                    "type": "steps",
-                    "variant": "four steps numbered plainly at body size in front of each ti",
-                    "source": "how-it-works"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "square photograph cut straight, sitting under a 13px caption",
-                    "source": "how-it-works"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "variant": "what you can convert, with the recording panel living beside",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "formats"
-                  },
-                  {
-                    "type": "cards",
-                    "variant": "four material types as a 2x2 of flat white panels, title 20p",
-                    "source": "formats"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "4:3 photograph of a lecture hall, caption under it",
-                    "source": "formats"
-                  },
-                  {
-                    "type": "tool",
-                    "variant": "a compact panel under the photograph: a recording file field",
-                    "capability": "lecture-audio-to-deck"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "variant": "why the converter is free, set against the two gates the com",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "variant": "the section's argument with its three competitor links inlin",
-                    "source": "why-free"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "wide 3:2 photograph of a student revising at night, caption",
-                    "source": "why-free"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "faq",
-            "variant": "four questions as a plain stack, question 19px semibold, ans"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav",
-            "variant": "same thin header on the ink-blue field"
-          },
-          {
-            "type": "group",
-            "variant": "pricing stage: the ink-blue field with 44px padding above an",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "h1 at display size plus one lede sentence at 19px, and under",
-                "emphasis": "lead"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "variant": "the plans on the paper ground: a real pricing page, not an e",
-            "children": [
-              {
-                "type": "prose",
-                "variant": "the section heading and its one-paragraph note that checkout",
-                "source": "plans"
-              },
-              {
-                "type": "cards",
-                "variant": "a monthly/yearly toggle above three plan cards side by side,",
-                "source": "plans"
-              },
-              {
-                "type": "media",
-                "variant": "the plan-choice photograph at 4:5 in a narrow column beside",
-                "source": "plans"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "variant": "the comparison under the cards",
-            "children": [
-              {
-                "type": "prose",
-                "variant": "heading plus the one-line note that only these rows differ",
-                "source": "comparison"
-              },
-              {
-                "type": "table",
-                "variant": "a real four-column table with an ink-blue header band and wh",
-                "source": "comparison"
-              }
-            ]
-          },
-          {
-            "type": "faq",
-            "variant": "five questions on generations, launch, cancelling, accounts"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav",
-            "variant": "same thin header"
-          },
-          {
-            "type": "group",
-            "variant": "contact stage: ink-blue field, 44px padding above and 36px b",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "h1 Contact at display size with one sentence under it, and t",
-                "emphasis": "lead"
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "variant": "the message form owns the left, the what-to-write list sits",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "variant": "the three kinds of message as a short list of 20px titles wi",
-                    "source": "what-to-write"
-                  },
-                  {
-                    "type": "alert",
-                    "variant": "info",
-                    "label": "The message form on this page reaches the site's owner directly; every message i"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "tall photograph of someone typing at a desk, caption under i",
-                    "source": "what-to-write"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "variant": "what cannot be helped, kept short and quiet",
-            "children": [
-              {
-                "type": "prose",
-                "variant": "one short paragraph at the reading measure, 16px, no card ar",
-                "source": "limits"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "group",
-            "variant": "legal stage: ink-blue field, h1 and the short version in one",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "h1 at 40px plus the page's one-sentence summary"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "variant": "the document on the paper ground",
-            "children": [
-              {
-                "type": "prose",
-                "variant": "heading plus body at the 66-character measure, its items as",
-                "source": "data"
-              },
-              {
-                "type": "prose",
-                "variant": "second heading plus body in the same measure",
-                "source": "rights"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "group",
-            "variant": "legal stage: ink-blue field, h1 and one summary sentence",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "h1 at 40px plus the page's one-sentence summary"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "variant": "the document on the paper ground",
-            "children": [
-              {
-                "type": "prose",
-                "variant": "heading plus body at the reading measure",
-                "source": "use"
-              },
-              {
-                "type": "prose",
-                "variant": "second heading plus body in the same measure, the non-affili",
-                "source": "independence"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refunds/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "group",
-            "variant": "legal stage: ink-blue field, h1 and one summary sentence",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "h1 at 40px plus the page's one-sentence summary"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "variant": "the document on the paper ground",
-            "children": [
-              {
-                "type": "prose",
-                "variant": "heading plus body at the reading measure",
-                "source": "cancelling"
-              },
-              {
-                "type": "prose",
-                "variant": "second heading, body and its one item in the same measure",
-                "source": "refunds"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
+  "/flashcards-from-pdf/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "source": "steps",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "tool",
+                  "variant": "the home tool preset for PDF: drop zone leads, paste box col",
+                  "capability": "notes-to-flashcards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "source": "steps"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "photo flush to column with caption",
+                  "source": "scanned"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "prose",
+              "source": "why-free"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "faq",
+              "source": "faq"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   },
+  "/how-to-make-flashcards-from-notes/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "methods",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "methods"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "photo flush to column with caption",
+                  "source": "steps"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "steps",
+              "source": "steps"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "faq",
+              "source": "faq"
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "closing line linking to the home tool",
+          "source": "faq",
+          "label": "Make flashcards from your notes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/best-online-flashcard-maker/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "rivals",
+          "emphasis": "lead"
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "prose",
+              "source": "rivals"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "variant": "deciding facts as columns, honest about where rivals win",
+          "source": "table",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "choose"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "when-to-pick-which summary cards",
+                  "source": "guide"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "faq",
+              "source": "faq"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/how-it-works/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "steps",
+          "emphasis": "lead"
+        },
+        {
+          "type": "steps",
+          "source": "steps"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "cloud"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "photo flush to column with caption",
+                  "source": "cloud"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "limits"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "after"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "closing line linking to the home tool",
+          "source": "after",
+          "label": "Make flashcards from your notes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "report-a-result",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "form",
+                  "capability": "contact-message",
+                  "children": [
+                    {
+                      "type": "input",
+                      "label": "Your name",
+                      "name": "name",
+                      "required": true
+                    },
+                    {
+                      "type": "input",
+                      "label": "Your email",
+                      "name": "email",
+                      "required": true,
+                      "inputType": "email"
+                    },
+                    {
+                      "type": "textarea",
+                      "label": "Your message",
+                      "name": "message",
+                      "required": true
+                    }
+                  ]
+                },
+                {
+                  "type": "toast",
+                  "label": "Your message was sent. We reply within two working days."
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "requests"
+                },
+                {
+                  "type": "prose",
+                  "source": "billing"
+                },
+                {
+                  "type": "prose",
+                  "source": "privacy-requests"
+                },
+                {
+                  "type": "prose",
+                  "source": "limits"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/account/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "what-you-see",
+          "emphasis": "lead"
+        },
+        {
+          "type": "dataGrid",
+          "variant": "plan, this month's cloud generations, next reset as labelled",
+          "source": "what-you-see",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "free-vs-paid"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "steps",
+                  "source": "running-low"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "prose",
+              "source": "problems"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "on-your-device",
+          "emphasis": "lead"
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "prose",
+              "source": "on-your-device"
+            },
+            {
+              "type": "prose",
+              "source": "cloud-generation"
+            },
+            {
+              "type": "prose",
+              "source": "data-we-keep"
+            },
+            {
+              "type": "prose",
+              "source": "no-tracking"
+            },
+            {
+              "type": "prose",
+              "source": "your-rights"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "the-service",
+          "emphasis": "lead"
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "prose",
+              "source": "the-service"
+            },
+            {
+              "type": "prose",
+              "source": "acceptable-use"
+            },
+            {
+              "type": "prose",
+              "source": "your-content"
+            },
+            {
+              "type": "prose",
+              "source": "no-warranty"
+            },
+            {
+              "type": "prose",
+              "source": "plans-and-cancellation"
+            },
+            {
+              "type": "prose",
+              "source": "changes"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refunds/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "cancellation",
+          "emphasis": "lead"
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "prose",
+              "source": "cancellation"
+            },
+            {
+              "type": "steps",
+              "source": "refund-requests"
+            },
+            {
+              "type": "prose",
+              "source": "not-refundable"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "what-we-store",
+          "emphasis": "lead"
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "prose",
+              "source": "what-we-store"
+            },
+            {
+              "type": "prose",
+              "source": "essential-only"
+            },
+            {
+              "type": "prose",
+              "source": "changes-2"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "what-to-include",
+          "emphasis": "lead"
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "steps",
+              "source": "what-to-include"
+            },
+            {
+              "type": "prose",
+              "source": "after-you-send"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
   "capabilities": [
-    {
-      "id": "board-photo-to-png",
-      "title": "Normalise a board photo for recognition",
-      "summary": "Re-encode a JPEG or WebP photo of the board as a clean PNG inside the step that reads it, so the on-device text recogniser gets one predictable format.",
-      "operation": "file-transform",
-      "params": {
-        "targetMimeType": "image/png",
-        "targetExtension": "png",
-        "maxInputBytes": 26214400,
-        "acceptMimeTypes": [
-          "image/jpeg",
-          "image/webp",
-          "image/png"
+  {
+    "id": "contact-message",
+    "title": "Send a contact message",
+    "summary": "Validate and normalise the visitor's contact message in the browser, then hand it to the site's contact endpoint.",
+    "operation": "text-transform",
+    "params": {
+      "pipeline": [
+        "strip-html"
+      ],
+      "sourceInput": "message"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Contact messages are kept 12 months and then deleted; nothing else is collected.",
+    "inputs": [
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "Your name",
+        "required": true
+      },
+      {
+        "id": "email",
+        "kind": "text",
+        "label": "Your email",
+        "required": true
+      },
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "Your message",
+        "required": true,
+        "multiline": true
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "text",
+        "label": "Sent confirmation"
+      }
+    ],
+    "states": {
+      "idle": "The form waits with labelled empty fields",
+      "working": "The submit button shows its processing state",
+      "success": "A status line confirms the message was sent",
+      "error": "A status line names what is missing or what failed",
+      "empty": "No result yet"
+    },
+    "validation": [
+      {
+        "id": "email-shape",
+        "rule": "email must contain @",
+        "message": "Add a valid email so we can reply"
+      },
+      {
+        "id": "message-min",
+        "rule": "message at least 10 characters",
+        "message": "Tell us a little more"
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 20000,
+      "notes": "Messages are kept 12 months, as /contact/ and /privacy/ state"
+    },
+    "telemetry": [
+      "contact-submit"
+    ]
+  }
+],
+  "toolSpecs": [
+  {
+    "id": "notes-to-flashcards",
+    "title": "Notes to Flashcards",
+    "jtbd": "Parse text PDFs, PPTX decks, images and pasted notes in the visitor's browser (pdf.js, JSZip, tesseract.js), extract question, definition and cloze cards with source anchors, and export the deck as CSV or Anki-compatible .apkg.",
+    "inputs": [
+      {
+        "id": "file",
+        "kind": "file",
+        "label": "Add a file",
+        "required": true,
+        "multiple": true,
+        "typical": {
+          "kind": "document",
+          "profile": "a 2-40 page lecture PDF or PPTX, or a phone photo of handwritten notes, under 25 MB"
+        }
+      },
+      {
+        "id": "notes",
+        "kind": "text",
+        "label": "…or paste notes here",
+        "placeholder": "…or paste notes here",
+        "multiline": true,
+        "typical": {
+          "kind": "text",
+          "profile": "a few paragraphs to a few pages of lecture notes pasted as text"
+        }
+      }
+    ],
+    "output": {
+      "label": "Flashcard deck",
+      "description": "A stack of question, definition and cloze cards, each with a source anchor to where it came from, rendered as cards in the same panel; Edit, Export CSV and Export Anki import file actions sit on the d"
+    },
+    "acceptance": [
+      {
+        "id": "text-notes-deck",
+        "given": {
+          "notes": "Photosynthesis converts light energy into chemical energy inside chloroplasts. The mitochondria is the powerhouse of the cell."
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait",
+            "ms": 800
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "Photosynthesis"
+          }
         ]
       },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Runs in the visitor's browser; the photo is never uploaded.",
-      "inputs": [
-        {
-          "id": "source",
-          "kind": "file",
-          "label": "Photo of the board",
-          "required": true,
-          "accept": [
-            "image/jpeg",
-            "image/webp",
-            "image/png"
-          ]
-        }
-      ],
-      "outputs": [
-        {
-          "kind": "file",
-          "label": "PNG copy handed to text recognition",
-          "downloadName": "board-{n}.png",
-          "mimeType": "image/png"
-        }
-      ],
-      "states": {
-        "idle": "No photo chosen yet.",
-        "working": "Re-encoding the photo in this tab.",
-        "success": "PNG ready; recognition starts on it.",
-        "error": "That file is not an image this browser can decode.",
-        "empty": "Choose a photo first."
-      },
-      "validation": [
-        {
-          "id": "type",
-          "rule": "mimeType in acceptMimeTypes or a .jpg/.jpeg/.webp/.png extension",
-          "message": "Choose a JPEG, PNG or WebP photo."
-        }
-      ],
-      "limits": {
-        "maxInputBytes": 26214400,
-        "notes": "One photo at a time; the bytes never leave the tab."
-      },
-      "telemetry": [
-        "task-start",
-        "task-complete"
-      ]
-    },
-    {
-      "id": "notes-cleanup",
-      "title": "Tidy pasted notes",
-      "summary": "Collapse whitespace in pasted notes before extraction. Extraction numbers each paragraph by the pasted line it sits on and drops duplicate cards, so the same sentence never yields two cards.",
-      "operation": "text-transform",
-      "params": {
-        "pipeline": [
-          "collapse-whitespace"
-        ],
-        "sourceInput": "notes"
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Runs in the visitor's browser; the text is never uploaded.",
-      "inputs": [
-        {
-          "id": "notes",
-          "kind": "text",
-          "label": "Pasted notes",
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "kind": "text",
-          "label": "Cleaned notes"
-        }
-      ],
-      "states": {
-        "idle": "Waiting for pasted notes.",
-        "working": "Tidying the lines.",
-        "success": "Cleaned; extraction starts on it.",
-        "error": "Nothing to tidy.",
-        "empty": "Paste your notes first."
-      },
-      "validation": [
-        {
-          "id": "nonempty",
-          "rule": "at least one non-whitespace character",
-          "message": "Paste your notes first."
-        }
-      ],
-      "limits": {
-        "maxInputBytes": 2097152,
-        "notes": "Runs on the pasted text only."
-      },
-      "telemetry": [
-        "task-start",
-        "task-complete"
-      ]
-    }
-  ],
-  "toolSpecs": [
-    {
-      "id": "notes-to-deck",
-      "title": "Notes to flashcards",
-      "jtbd": "Parse text PDFs, PPTX decks, images and pasted notes in the visitor's browser (pdf.js, JSZip, tesseract.js), extract question, definition and cloze cards with source anchors, and export the deck as CSV or Anki-compatible .apkg.",
-      "inputs": [
-        {
-          "id": "notes",
-          "kind": "text",
-          "label": "Your notes",
-          "placeholder": "Paste a lecture handout, a summary, or a set of definitions and dates…",
-          "multiline": true,
-          "typical": {
-            "kind": "text",
-            "profile": "one lecture's notes, 500–3,000 words pasted as plain text"
-          }
+      {
+        "id": "csv-export",
+        "given": {
+          "notes": "Photosynthesis converts light energy into chemical energy inside chloroplasts."
         },
-        {
-          "id": "file",
-          "kind": "file",
-          "label": "A PDF, PPTX, TXT, MD or photo of your notes",
-          "required": true,
-          "typical": {
-            "kind": "document",
-            "profile": "a text-based lecture PDF or a 12-slide PPTX, 1–8 MB, or a 12 MP phone photo of the board"
-          }
-        }
-      ],
-      "output": {
-        "label": "A flashcard deck with source anchors",
-        "description": "A panel above the deck reads one count line (total cards, then the split by type). Under it the cards sit two-up: each shows its type tag (Question, Definition or Cloze), its front text, and a final l"
-      },
-      "acceptance": [
-        {
-          "id": "definitions-and-cloze",
-          "given": {
-            "notes": "Photosynthesis — the process by which plants turn light into glucose.\nOsmosis is the movement of water across a membrane."
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
           },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Photosynthesis"
-            },
-            {
-              "kind": "contains",
-              "value": "Definition"
-            },
-            {
-              "kind": "contains",
-              "value": "From line"
-            }
-          ]
-        },
-        {
-          "id": "question-card",
-          "given": {
-            "notes": "What does DNA helicase do? It unwinds the double helix before replication."
+          {
+            "do": "wait",
+            "ms": 800
           },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "helicase"
-            },
-            {
-              "kind": "contains",
-              "value": "Question"
-            }
-          ]
-        },
-        {
-          "id": "text-file",
-          "given": {},
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Mitochondria"
-            },
-            {
-              "kind": "contains",
-              "value": "From line"
-            }
-          ],
-          "files": {
-            "file": {
-              "name": "lecture.txt",
-              "mimeType": "text/plain",
-              "base64": "TWl0b2Nob25kcmlhIG1ha2UgQVRQLg=="
-            }
+          {
+            "do": "download",
+            "target": "Export CSV",
+            "minBytes": 40,
+            "type": "csv"
           }
-        },
-        {
-          "id": "nothing-given",
-          "given": {
-            "notes": ""
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Add your notes"
-            }
-          ],
-          "expectedState": "error"
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Pasted text and files are read in this browser tab; nothing is uploaded and there is no account."
-    },
-    {
-      "id": "lecture-audio-to-deck",
-      "title": "Lecture recording to flashcards",
-      "jtbd": "Transcribe a short lecture recording on-device with whisper.cpp WebAssembly (tiny model, with progress and a time estimate) and make basic flashcards; honestly refuse recordings too long for on-device transcription.",
-      "inputs": [
-        {
-          "id": "recording",
-          "kind": "file",
-          "label": "A lecture recording",
-          "required": true,
-          "typical": {
-            "kind": "speech",
-            "profile": "a 1–5 minute phone recording of one lecture segment, m4a or mp3, 1–5 MB"
-          }
-        },
-        {
-          "id": "max-minutes",
-          "kind": "select",
-          "label": "Longest recording to accept",
-          "required": true,
-          "options": [
-            {
-              "value": "1",
-              "label": "1 minute"
-            },
-            {
-              "value": "3",
-              "label": "3 minutes"
-            },
-            {
-              "value": "5",
-              "label": "5 minutes"
-            }
-          ]
-        }
-      ],
-      "output": {
-        "label": "A transcript and a starter deck",
-        "description": "While the tiny model runs, a progress line names the stage (Downloading the model, Listening, Writing cards) with one bar and a time estimate in minutes. When it finishes, a Transcript panel shows the"
+        ]
       },
-      "acceptance": [
-        {
-          "id": "short-clip",
-          "given": {
-            "max-minutes": "1"
+      {
+        "id": "pdf-upload",
+        "given": {},
+        "expect": [],
+        "actions": [
+          {
+            "do": "upload",
+            "target": "file",
+            "fixture": "invoice-pdf",
+            "count": 2
           },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Transcript"
-            },
-            {
-              "kind": "non-empty"
-            }
-          ],
-          "files": {
-            "recording": {
-              "name": "shipsite-test-music.wav",
-              "mimeType": "audio/wav",
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-            }
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait",
+            "ms": 1500
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "INV-2026-001"
           }
-        },
-        {
-          "id": "no-recording",
-          "given": {
-            "max-minutes": "1"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Add a recording"
-            }
-          ],
-          "expectedState": "error"
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The recording is decoded and transcribed in this browser tab by a WebAssembly model; the audio is never uploaded."
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [
-      "file-transform",
-      "text-transform",
-      "vision-analyze"
+        ]
+      }
     ],
-    "toolPromises": [
-      "Parse text PDFs, PPTX decks, images and pasted notes in the visitor's browser (pdf.js, JSZip, tesseract.js), extract question, definition and cloze cards with source anchors, and export the deck as CSV or Anki-compatible .apkg.",
-      "Transcribe a short lecture recording on-device with whisper.cpp WebAssembly (tiny model, with progress and a time estimate) and make basic flashcards; honestly refuse recordings too long for on-device transcription."
-    ],
-    "requiresAuth": true,
-    "requiresBilling": false
-  },
-  "publicSalesAllowed": false,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The free lane runs entirely on the visitor's device: pdf.js, JSZip and tesseract.js are bundled libraries loaded with the page, and the notes and files never leave the browser. The paid cloud lane is"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Parse text PDFs, PPTX decks, images and pasted notes in the visitor's browser (pdf.js, JSZip, tesseract.js), extract question, definition and cloze cards with source anchors, and export the deck as CSV or Anki-compatible .apkg."],"requiresAuth":true,"requiresBilling":true},
+  "publicSalesAllowed": true,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "6831026f4fc4ef1cf55982837e2633fb9a9a5fa790202b5b5cd21a09dc37e71b",
   "assetPlan": [
-    {
-      "path": "/images/notes-hero.png",
-      "subject": "A blue ballpoint pen, uncapped, lying beside a pale-green sticky note covered in blue handwriting",
-      "purpose": "",
-      "alt": "A blue pen lying beside a pale-green sticky note of handwritten notes",
-      "source": "https://images.pexels.com/photos/8850711/pexels-photo-8850711.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/blue-pen-beside-blue-sticky-note-8850711/",
-      "license": "pexels-license",
-      "attribution": "Tara Winstead via Pexels",
-      "kind": "decorative",
-      "role": "hero-subject",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Cut straight to a tall portrait rectangle that runs from the top of the tool card to the stage's lower edge, flush to the right edge of the container, no frame,",
-      "shape": "an uncropped tall rectangle filling the stage's four-column right side",
-      "caption": "The page of notes a deck starts from."
-    },
-    {
-      "path": "/images/notes-to-cards.png",
-      "subject": "A student at a desk drilling a deck of paper cards, hands and cards filling the frame",
-      "purpose": "",
-      "alt": "Close view of a student at a desk working through a deck of paper cards",
-      "source": "https://images.pexels.com/photos/8035282/pexels-photo-8035282.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/close-up-of-person-sitting-at-desk-studying-with-cards-8035282/",
-      "license": "pexels-license",
-      "attribution": "Ron Lach via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "how-it-works",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A square cut sitting in the section's right column, flush to its right edge, no frame and no radius, caption in 13px under it.",
-      "shape": "a square cut at the section's right",
-      "caption": "A deck from your notes, ready to drill."
-    },
-    {
-      "path": "/images/lecture-hall.png",
-      "subject": "A student writing at a desk in a tiered lecture hall, other students around",
-      "purpose": "",
-      "alt": "A student writing at a desk in a tiered lecture hall",
-      "source": "https://images.pexels.com/photos/8199161/pexels-photo-8199161.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-man-in-red-jacket-sitting-at-the-table-8199161/",
-      "license": "pexels-license",
-      "attribution": "Yan Krukau via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "formats",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A 4:3 cut above the recording panel in the section's right column, flush to the right edge, caption 13px under it.",
-      "shape": "a 4:3 rectangle at the section's right",
-      "caption": "The lecture a recording is made in."
-    },
-    {
-      "path": "/images/study-night.png",
-      "subject": "A student revising at night at a desk with a laptop, a stack of books and a lamp",
-      "purpose": "",
-      "alt": "A student revising at night at a desk with a laptop, books and a lamp",
-      "source": "https://images.pexels.com/photos/8085257/pexels-photo-8085257.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/brunette-woman-working-in-home-office-8085257/",
-      "license": "pexels-license",
-      "attribution": "Ron Lach via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "why-free",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A 3:2 cut in the section's right column, straight, with the caption in 13px under it; the image's own darkness is left alone, no duotone or overlay.",
-      "shape": "a 3:2 rectangle",
-      "caption": "Late revision on the laptop the converter runs on."
-    },
-    {
-      "path": "/images/plan-choice.png",
-      "subject": "A student holding a phone while reading a book",
-      "purpose": "",
-      "alt": "A student holding a phone while reading a book",
-      "source": "https://images.pexels.com/photos/8500276/pexels-photo-8500276.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/person-holding-black-mobile-phone-while-reading-a-book-8500276/",
-      "license": "pexels-license",
-      "attribution": "RDNE Stock project via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/pricing/",
-      "sectionId": "plans",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A 4:5 cut in a narrow column beside the plan cards' footnote, straight, caption 13px under it; it never sits between the cards and their actions.",
-      "shape": "a 4:5 portrait rectangle",
-      "caption": "Deciding a plan between two study sessions."
-    },
-    {
-      "path": "/images/contact-desk.png",
-      "subject": "A person typing on a laptop at a desk, seen from above",
-      "purpose": "",
-      "alt": "Overhead view of a person typing on a laptop keyboard at a desk",
-      "source": "https://images.pexels.com/photos/6282022/pexels-photo-6282022.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/woman-typing-on-laptop-keyboard-at-workspace-6282022/",
-      "license": "pexels-license",
-      "attribution": "Monstera Production via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/contact/",
-      "sectionId": "what-to-write",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A tall cut in the contact row's right column, straight, caption 13px under it; it sits beside the form, never above it.",
-      "shape": "a tall portrait rectangle",
-      "caption": "Writing one message about one card."
-    },
-    {
-      "path": "/images/entities/ai-cards-that-cite-your-notes.svg",
-      "subject": "AI cards that cite your notes",
-      "purpose": "",
-      "alt": "AI cards that cite your notes",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "ai-cards-that-cite-your-notes",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/faster-lane-for-recordings.svg",
-      "subject": "Recordings processed sooner",
-      "purpose": "",
-      "alt": "Recordings processed sooner",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "faster-lane-for-recordings",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/device-converter-review-loop-csv-and-anki-export.svg",
-      "subject": "Device converter, review loop, CSV and Anki export",
-      "purpose": "",
-      "alt": "Device converter, review loop, CSV and Anki export",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "device-converter-review-loop-csv-and-anki-export",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#F1F4EC;--surface:#FFFFFF;--sunk:#E9EEDF;--wash:#EDF1FB;--text:#0E1A3C;--soft:#43536F;--accent:#2447E0;--accent-hover:#1B37B8;--accent-press:#152C99;--accent-ink:#FFFFFF;--secondary:#E4F27A;--edge:#6E7C9E;--notready:#5B6AA8;--notready-ink:#EEF1FA;--r-card:12px;--r-control:8px;--s-related:9px;--s-group:18px;--s-section:56px;--container:1200px;--font-display:'Schibsted Grotesk',system-ui,sans-serif;--font-text:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif}\n*,*::before,*::after{box-sizing:border-box}\nhtml{-webkit-text-size-adjust:100%}\nbody{margin:0;background:var(--background);color:var(--text);font-family:var(--font-text);font-size:17px;line-height:1.65;text-wrap:pretty}\nh1,h2,h3,.lead{font-family:var(--font-display);font-weight:700;letter-spacing:-0.03em;line-height:1.08;margin:0;text-wrap:balance}\nh1{font-size:clamp(30px,4.2vw,58px)}\nh2{font-size:clamp(24px,2.4vw,32px)}\nh3{font-size:20px;line-height:1.25}\np{margin:0 0 var(--s-related);max-width:66ch}\na{color:var(--accent);text-underline-offset:3px}\n.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}\n.stage{background:var(--accent);color:var(--accent-ink)}\n.stage a{color:var(--accent-ink)}\n.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:var(--r-control);border:2px solid transparent;font:600 16px/1.1 var(--font-text);cursor:pointer;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .12s ease}\n.btn--primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}\n.btn--primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}\n.btn--primary:active{background:var(--accent-press);border-color:var(--accent-press);transform:translateY(1px)}\n.btn--primary[aria-disabled='true']{background:var(--notready);border-color:var(--notready);color:var(--notready-ink);cursor:not-allowed}\n.btn--primary[aria-disabled='true']:hover{background:var(--notready);border-color:var(--notready)}\n.btn--outline{background:var(--surface);color:var(--accent);border-color:var(--accent)}\n.btn--outline:hover{background:var(--wash)}\n.btn--outline:active{background:#DDE5FB}\n.stage .btn--outline{background:transparent;color:var(--accent-ink);border-color:var(--accent-ink)}\n.stage .btn--outline:hover{background:rgba(255,255,255,.14)}\n.link-quiet{display:inline-flex;align-items:center;min-height:24px;padding:6px 2px;color:inherit;text-decoration:underline;text-underline-offset:3px}\n.link-quiet:hover{color:var(--accent)}\n.card{background:var(--surface);border-radius:var(--r-card);padding:24px}\n.dropzone{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;min-height:96px;padding:18px;border:2px dashed var(--accent);border-radius:var(--r-control);background:var(--wash);transition:background-color .18s ease,border-color .18s ease}\n.dropzone:hover{border-color:var(--accent-hover)}\n.dropzone.is-over{background:#DDE5FB;border-color:var(--accent-press)}\n.dropzone:focus-within{outline:3px solid var(--accent);outline-offset:2px}\n.field{display:block;margin-top:var(--s-group)}\n.field>span{display:block;font-size:14px;color:var(--soft);margin-bottom:6px}\n.field textarea,.field input,.field select{width:100%;min-height:48px;padding:12px 14px;border:2px solid var(--edge);border-radius:var(--r-control);background:var(--surface);color:var(--text);font:400 16px/1.5 var(--font-text)}\n.field textarea{min-height:72px;resize:vertical}\n.field select{appearance:none;padding-right:40px}\n.field input[type='range']{width:100%;min-height:44px;accent-color:var(--accent)}\n.field input[type='checkbox'],.field input[type='radio']{width:20px;height:20px;min-height:20px;accent-color:var(--accent)}\n.field input:hover,.field textarea:hover,.field select:hover{border-color:var(--soft)}\n.field input:focus-visible,.field textarea:focus-visible,.field select:focus-visible{border-color:var(--accent);outline:3px solid var(--accent);outline-offset:2px}\n:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.mark{background:var(--secondary);color:var(--text);padding:0 .18em;-webkit-box-decoration-break:clone;box-decoration-break:clone}\n.deckpanel{background:#F5FAD9;border-radius:var(--r-card);padding:18px;margin-top:var(--s-group)}\n.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}\n.deckcard{background:var(--surface);border-radius:8px;padding:14px}\n.deckcard .tag{font-size:13px;font-weight:600;color:var(--soft)}\n.progress{height:10px;border-radius:6px;background:#DCE2F2;overflow:hidden}\n.progress>span{display:block;height:100%;background:var(--accent);width:0;transition:width .3s linear}\n.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}\n.footer{background:var(--accent);color:var(--accent-ink);padding:44px 0 28px;margin-top:var(--s-section)}\n.footer a{color:var(--accent-ink)}\n@media (max-width:1024px){.deck{grid-template-columns:1fr}.plans{grid-template-columns:1fr}}\n@media (max-width:700px){h1{font-size:clamp(24px,7vw,30px)}body{font-size:16px}.card{padding:14px}.field textarea{min-height:56px}}\n@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}",
+  {
+    "path": "/images/notes-hero.png",
+    "subject": "A blue marker pen with its cap off beside a light green sticky note reading POLITICS, on a desk of study notes",
+    "purpose": "",
+    "alt": "A blue marker with its cap off beside a green sticky note on a desk of study notes",
+    "source": "https://images.pexels.com/photos/8850711/pexels-photo-8850711.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/blue-pen-beside-blue-sticky-note-8850711/",
+    "license": "pexels-license",
+    "attribution": "Tara Winstead via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A small square-cut inset beside the headline, quiet and small so the tool keeps the first screen",
+    "caption": "A marker and a note from last week's lecture — the raw material."
+  },
+  {
+    "path": "/images/lecture-hall.png",
+    "subject": "A male student in a red jacket and glasses writing at a desk in a tiered lecture hall",
+    "purpose": "",
+    "alt": "A student writing notes in a tiered lecture hall",
+    "source": "https://images.pexels.com/photos/8199161/pexels-photo-8199161.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-man-in-red-jacket-sitting-at-the-table-8199161/",
+    "license": "pexels-license",
+    "attribution": "Yan Krukau via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Square-cut to its column beside the how-it-works prose, no frame, caption at its left edge",
+    "caption": "Lecture notes start here."
+  },
+  {
+    "path": "/images/study-night.png",
+    "subject": "A woman studying at night at a desk with a laptop, stacked books, papers, a coffee cup and a lit lamp",
+    "purpose": "",
+    "alt": "A woman studying at night at a lamp-lit desk with books and a laptop",
+    "source": "https://images.pexels.com/photos/8085257/pexels-photo-8085257.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/brunette-woman-working-in-home-office-8085257/",
+    "license": "pexels-license",
+    "attribution": "Ron Lach via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "formats",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Square-cut to its column, its warm lamp light matching the page ground — the mood photo of the direction",
+    "caption": "Whatever the format, it ends up on the same desk."
+  },
+  {
+    "path": "/images/plan-choice.png",
+    "subject": "A student seen from behind in a classroom holds a smartphone",
+    "purpose": "",
+    "alt": "A student in a classroom holds a smartphone",
+    "source": "https://images.pexels.com/photos/8500276/pexels-photo-8500276.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/person-holding-black-mobile-phone-while-reading-a-book-8500276/",
+    "license": "pexels-license",
+    "attribution": "RDNE Stock project via Pexels",
+    "kind": "decorative",
+    "role": "atmospheric-background",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Full closing-band backdrop under a warm dark scrim at 80% opacity so the closing line and action stay legible"
+  },
+  {
+    "path": "/images/contact-desk.png",
+    "subject": "Overhead shot of a person in a blue sweater typing on a laptop keyboard at a dark desk",
+    "purpose": "",
+    "alt": "A person typing on a laptop keyboard at a dark desk, seen from above",
+    "source": "https://images.pexels.com/photos/6282022/pexels-photo-6282022.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/woman-typing-on-laptop-keyboard-at-workspace-6282022/",
+    "license": "pexels-license",
+    "attribution": "Monstera Production via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/contact/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A square-cut photo set small beside the form so the form stays the page's subject"
+  },
+  {
+    "path": "/images/notes-to-cards.png",
+    "subject": "Close-up of a person at a desk studying with cards",
+    "purpose": "",
+    "alt": "A person at a desk studying with a fan of cards",
+    "source": "https://images.pexels.com/photos/8035282/pexels-photo-8035282.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/close-up-of-person-sitting-at-desk-studying-with-cards-8035282/",
+    "license": "pexels-license",
+    "attribution": "Ron Lach via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/how-to-make-flashcards-from-notes/",
+    "sectionId": "steps",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Square-cut beside the steps, the cards' fan echoing the dealt-out deck in the tool",
+    "caption": "The finished deck, in hand."
+  },
+  {
+    "path": "/images/entities/input-pasted-text.svg",
+    "subject": "Pasted text",
+    "purpose": "",
+    "alt": "Pasted text",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "input-pasted-text",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/input-text-pdf.svg",
+    "subject": "Text PDF",
+    "purpose": "",
+    "alt": "Text PDF",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "input-text-pdf",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/input-pptx.svg",
+    "subject": "PowerPoint deck",
+    "purpose": "",
+    "alt": "PowerPoint deck",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "input-pptx",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/input-photo.svg",
+    "subject": "Photo of a page",
+    "purpose": "",
+    "alt": "Photo of a page",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "input-photo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/input-handwritten.svg",
+    "subject": "Handwritten notes",
+    "purpose": "",
+    "alt": "Handwritten notes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "input-handwritten",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/price.svg",
+    "subject": "Price",
+    "purpose": "",
+    "alt": "Price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cloud-generations-a-month.svg",
+    "subject": "Cloud generations a month",
+    "purpose": "",
+    "alt": "Cloud generations a month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Cloud generations a month",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/stronger-cloud-model-drafting.svg",
+    "subject": "Stronger cloud model drafting",
+    "purpose": "",
+    "alt": "Stronger cloud model drafting",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Stronger cloud model drafting",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/sign-in.svg",
+    "subject": "Sign-in",
+    "purpose": "",
+    "alt": "Sign-in",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Sign-in",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/runs-on-your-own-device.svg",
+    "subject": "Runs on your own device",
+    "purpose": "",
+    "alt": "Runs on your own device",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Runs on your own device",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/csv-and-anki-apkg-export.svg",
+    "subject": "CSV and Anki .apkg export",
+    "purpose": "",
+    "alt": "CSV and Anki .apkg export",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "CSV and Anki .apkg export",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/flashcardmaker-from-notes.svg",
+    "subject": "AI Flashcard Maker From Notes",
+    "purpose": "",
+    "alt": "AI Flashcard Maker From Notes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "flashcardmaker-from-notes",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/knowt.svg",
+    "subject": "Knowt",
+    "purpose": "",
+    "alt": "Knowt",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "knowt",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/remnote.svg",
+    "subject": "RemNote",
+    "purpose": "",
+    "alt": "RemNote",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "remnote",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/anki.svg",
+    "subject": "Anki",
+    "purpose": "",
+    "alt": "Anki",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "anki",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#241B12;--surface:#322719;--surface-deep:#2A2013;--text:#F3EDE2;--text-muted:#C9BFAE;--accent:#8FB6F5;--accent-ink:#17233A;--secondary:#8FCB93;--secondary-ink:#16281C;--radius-card:20px;--radius-control:10px;--measure:72ch;--max-width:1120px}html{background:var(--background)}body{margin:0;background:var(--background);color:var(--text);font-family:'Public Sans',sans-serif;font-size:17px;line-height:1.6}h1,h2,h3{font-family:'Sora',sans-serif;font-weight:600;letter-spacing:-0.01em;text-wrap:balance}p,li,figcaption{text-wrap:pretty}a{color:var(--accent)}.container{max-width:var(--max-width);margin:0 auto;padding:0 24px}.card{background:var(--surface);border-radius:var(--radius-card);padding:28px}.btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--radius-control);background:var(--accent);color:var(--accent-ink);font-weight:600;border:none;cursor:pointer;transition:background .15s cubic-bezier(.3,0,.2,1)}.btn-primary:hover{background:#A3C3F7}.btn-primary:active{background:#7AA3EE}.btn-primary:disabled,.btn-primary[aria-disabled='true']{background:#5A6E8C;color:#C4CFE0;cursor:not-allowed}.btn-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--radius-control);background:transparent;color:var(--accent);border:1.5px solid var(--accent);cursor:pointer}.btn-secondary:hover{background:#3A2E1E}.quiet-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;min-height:24px}.input,.textarea,select{width:100%;min-height:48px;padding:12px 14px;border-radius:var(--radius-control);background:var(--surface-deep);color:var(--text);border:1.5px solid #6B5B44;box-sizing:border-box;font-family:inherit;font-size:16px}.input:hover,.textarea:hover{border-color:#8A765A}.input:focus-visible,.textarea:focus-visible,select:focus-visible,.btn-primary:focus-visible,.btn-secondary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.dropzone{border:1.5px dashed #6B5B44;border-radius:var(--radius-control);background:var(--surface-deep);padding:24px;text-align:center;cursor:pointer}.dropzone.drag-over{border-color:var(--accent);background:#37415A}.dropzone:hover{border-color:#8A765A}.progress-track{height:8px;border-radius:4px;background:var(--surface-deep);overflow:hidden}.progress-fill{height:100%;background:var(--accent);transition:width .3s cubic-bezier(.3,0,.2,1)}img{max-width:100%;display:block}figcaption{font-size:13px;color:var(--text-muted)}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "board-photo-to-png",
-      "notes-cleanup",
-      "notes-to-deck",
-      "lecture-audio-to-deck"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "/fonts/instrument-sans-400.woff2",
-    "/fonts/instrument-sans-700.woff2",
-    "/fonts/schibsted-grotesk-400.woff2",
-    "/fonts/schibsted-grotesk-700.woff2"
+  "executableCapabilityIds": [
+    "contact-message",
+    "notes-to-flashcards"
   ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap"],
   "ogImage": "/images/notes-hero.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "The tool",
-      "links": [
-        {
-          "label": "Flashcard Maker",
-          "href": "/"
-        },
-        {
-          "label": "PDF to flashcards",
-          "href": "/flashcards-from-pdf/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        }
-      ]
-    },
-    {
-      "title": "Help",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Refund Policy",
-          "href": "/refunds/"
-        }
-      ]
-    },
-    {
-      "title": "Legal",
-      "links": [
-        {
-          "label": "Privacy Policy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms of Service",
-          "href": "/terms/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "The free converter runs in your browser and your files stay on your device. This site is independent and not affiliated with, sponsored or endorsed by Anki, Quizlet, Knowt or RemNote.",
-  "attribution": false,
-  "contactEmail": "hello@aiflashcardmakerfromnotes.com",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Make Flashcards",
+        "href": "/"
+      },
+      {
+        "label": "PDF to Flashcards",
+        "href": "/flashcards-from-pdf/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Your Account",
+        "href": "/account/"
+      }
     ]
   },
-  "analyticsTags": {
-    "ga4": "G-ZMVHF3DRX5",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "aiflashcardmakerfromnotes.com"
-    }
+  {
+    "title": "Guides",
+    "links": [
+      {
+        "label": "How It Works",
+        "href": "/how-it-works/"
+      },
+      {
+        "label": "How to Make Flashcards",
+        "href": "/how-to-make-flashcards-from-notes/"
+      },
+      {
+        "label": "Best Flashcard Makers",
+        "href": "/best-online-flashcard-maker/"
+      }
+    ]
+  },
+  {
+    "title": "Trust",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refunds/"
+      },
+      {
+        "label": "Request a Refund",
+        "href": "/refund/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      }
+    ]
   }
+],
+  "footerNote": "AI Flashcard Maker From Notes is an independent site run by its owner, not affiliated with Anki, Quizlet, Knowt or RemNote. The free tool runs entirely in your browser; cloud generations on paid plans send your input to our server."
 }

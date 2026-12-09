@@ -1,103 +1,134 @@
 {
-  "title": "Flashcard Maker From PDF — Free, Works in Your Browser",
-  "description": "Turn a text-based PDF lecture or handout into flashcards free, right in your browser. No sign-up, every card cites its source, export to CSV or Anki.",
-  "h1": "Flashcard Maker From PDF — Free, Works in Your Browser",
-  "heroText": "Drag a text-based PDF lecture note or textbook chapter into the tool on this page and it becomes an editable flashcard deck. It runs free, with no sign-up, and nothing is uploaded to a server — the whole conversion happens in your browser, on your own device.",
+  "title": "Flashcards from PDF — Free PDF to Flashcard Maker",
+  "description": "Turn any text PDF into flashcards free — lecture slides, chapters, scanned pages. Review the cards, then export to Anki or CSV. No sign-up needed.",
+  "h1": "Flashcards from PDF",
+  "heroText": "Drop a PDF into the tool on this page and this free flashcard maker from PDF pulls out the testable points as question, definition and fill-in-the-blank cards, each tied to the page it came from. Review them, edit what needs editing, then export an Anki-compatible .apkg or a CSV — no sign-up, and the file never leaves your device.",
   "ctas": [
     {
-      "label": "Extract cards from your PDF",
-      "href": "#tool",
+      "label": "Convert my PDF to flashcards",
+      "href": "/flashcards-from-pdf/",
       "primary": true
+    },
+    {
+      "label": "See how it works",
+      "href": "/how-it-works/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "steps",
       "title": "From PDF to deck in five steps",
-      "body": "There is no account to create and no file to email to yourself first. The PDF you already have on your computer or phone is the only input, and the deck you get out is yours to edit before you study or export it. Here is exactly what happens between the drop and the deck:",
-      "items": [
+      "body": "The tool is already set up on this page for PDF input. Everything runs on your device, so a chapter-length PDF takes seconds, not a queue.",
+      "steps": [
         {
-          "title": "Drop the PDF in",
-          "body": "Drag your lecture note, handout or textbook chapter onto the tool above, or pick the file from your device."
+          "title": "Choose your PDF",
+          "body": "Lecture slides exported as PDF, a textbook chapter, a course reader, a paper — any text-based PDF works."
         },
         {
-          "title": "The page parses it on your device",
-          "body": "The text is extracted with pdf.js, which runs right here in your browser tab — the file is never sent anywhere."
+          "title": "It is read on your device",
+          "body": "The file is parsed locally in your browser. It is never uploaded, which is why there is no account quota on free conversions."
         },
         {
-          "title": "Cards are generated",
-          "body": "The parsed text is turned into a deck of question-and-answer cards covering the material."
+          "title": "Cards appear with anchors",
+          "body": "Question, definition and fill-in-the-blank cards are extracted, each linked to the page it came from so you can check context."
         },
         {
-          "title": "You review and edit",
-          "body": "Read through the deck, rewrite any card, delete the ones you don't want, add the ones that are missing."
+          "title": "Review and edit",
+          "body": "Delete cards that test trivia instead of understanding, tighten wording, and keep the deck to what the exam can actually ask."
         },
         {
-          "title": "Export or study",
-          "body": "Download the finished deck, or review it on the spot with the site's study loop."
+          "title": "Export and study",
+          "body": "Download an Anki-compatible .apkg file or a CSV, import it into Anki, and let a spaced repetition schedule do the rest."
         }
       ]
     },
     {
-      "id": "source-anchors",
-      "title": "Every card shows where it came from",
-      "body": "A flashcard you can't verify is a flashcard you shouldn't trust. Each card this tool produces carries the page number and the exact quote from your PDF that it was built from, so checking an answer against the original takes one glance instead of a hunt through forty pages. That's what the anchors look like on a real deck:",
+      "id": "scanned",
+      "title": "Scans, photos and handwriting",
+      "body": "Not every PDF carries real text. Scanned and photographed pages are read on your device too.",
       "items": [
         {
-          "title": "What does an enzyme's active site do?",
-          "body": "It binds the substrate and lowers the activation energy of the reaction. — page 6: \"the active site lowers the activation energy\""
+          "title": "Scanned pages",
+          "body": "A scan with clear, even text converts well. Skewed or shadowed scans give fewer cards, so photograph pages flat in good light."
         },
         {
-          "title": "Define facilitated diffusion.",
-          "body": "Movement of molecules across a membrane through a transport protein, down their concentration gradient, with no energy spent. — page 8: \"passive transport via membrane proteins\""
+          "title": "Photos of notes",
+          "body": "A photo of a page or whiteboard works the same way — this is photo to flashcards when the material only exists on paper."
         },
         {
-          "title": "What happens in the G1 checkpoint?",
-          "body": "The cell checks size, nutrients and DNA integrity before committing to division. — page 12: \"G1 checkpoint: cell size, nutrients, growth factors\""
+          "title": "Handwritten notes",
+          "body": "Print-style lettering reads reliably. Whether your handwriting comes through depends on how neat it is, so check the cards against the page and finish any partial ones in the editor."
         }
       ]
     },
     {
-      "id": "limits",
-      "title": "What it does well — and what it doesn't",
-      "body": "Text-based PDFs give the best results: a lecture export, a digital handout, a chapter with a real text layer. A scan without a text layer is refused with the reason rather than half-processed — the PDF path reads the text layer itself, and a page of pictures gives it nothing to read; photograph the page instead and drop the photo in, which goes through on-device OCR, though OCR reads printed text far better than handwriting or complex multi-column layouts. And one thing said plainly: the basic mode on this page promises no speed. The page shows progress while it works; how fast it finishes depends on your device, not on a queue you can pay to skip."
+      "id": "why-free",
+      "title": "Why this costs nothing",
+      "body": "The conversion runs in your browser, so there is no server bill to pass on to you. That is a real difference from the market: RemNote's free tier allows only 3 annotatable PDFs and 5 AI card generations a month ([RemNote pricing](https://www.remnote.com/pricing), as of 5 Dec 2026), and Knowt keeps its AI features for paying plans ([Knowt plans](https://www.knowt.com/plans), as of 5 Dec 2026). Here the whole PDF conversion is free, with no stated cap. What is paid is optional: a stronger cloud model for harder material, on the [pricing page](/pricing/)."
     },
     {
-      "id": "export",
-      "title": "Take the deck with you",
-      "body": "Download the deck as CSV or as an Anki (.apkg) file. Both are ordinary formats that Anki and any tool importing them will open — so the deck keeps working whether you stay on this site or move it into the study app you already use. Nothing about the deck is locked to this page."
-    },
-    {
-      "id": "privacy-and-cost",
-      "title": "Private by construction, free by design",
-      "body": "The entire conversion — parsing, card generation, OCR if it's needed — runs on your device, which is why there is nothing to sign up for and nothing to pay on this page: there is no server doing this work, so there is no cost to pass on to you. Files go to a server only on the paid tier, when AI generation reads your text in the cloud; the converter on this page never takes that step."
-    },
-    {
-      "id": "other-inputs",
-      "title": "The same tool takes more than PDFs",
-      "body": "This page is set up for PDFs, but the tool on the homepage also turns pasted notes, slides, photos of a whiteboard and lecture recordings into decks, on the same free terms. If your material is typed notes, [how to make flashcards from notes](/how-to-make-flashcards-from-notes/) walks through turning them into question-and-answer, definition and fill-in-the-blank cards. When you want AI-written cards that read your whole text and cite it — instead of the local basic cards this page makes — that's what the paid tier on /pricing/ is for."
+      "id": "faq",
+      "title": "PDF questions",
+      "body": "Short answers to what people ask before converting their first PDF."
     }
   ],
   "faq": [
     {
-      "question": "What kinds of PDF work best?",
-      "answer": "Any PDF with a real text layer: lecture exports, digital handouts, textbook chapters saved from a publisher or course site. If you can select and copy the text with your cursor, the tool will read it cleanly."
+      "question": "Do scanned PDFs work?",
+      "answer": "Yes. Pages saved as images are read on your device the same way photos are. A crisp, straight scan at decent resolution converts well; a blurry photo of a page at an angle will miss lines, and those become gaps you can fill by editing the deck."
     },
     {
-      "question": "Can I use a scanned PDF?",
-      "answer": "Not as a PDF. The PDF path reads the text layer itself, so an image-only scan is refused with the reason instead of half-processed — the tool tells you it found no card material to make a deck from. Photograph the page and drop the photo in instead: that goes through on-device OCR, which works well on clean printed pages and less well on handwriting or unusual layouts — expect to do more editing on those decks."
+      "question": "Which PDFs give the best cards?",
+      "answer": "Text-based PDFs with clear headings and one topic per file convert best, because the tool uses that structure to decide what becomes a question and what becomes context. A 400-page textbook dumped in one file gives a messier deck than the three chapters you are actually examined on."
     },
     {
-      "question": "Is it really free, with no sign-up?",
-      "answer": "Yes. No account, no email, no card, no trial that expires into a paywall — drop a PDF in and use the deck."
+      "question": "Is there a page limit or file-size cap?",
+      "answer": "No account quota applies, because the free conversion runs locally and nothing is uploaded. The practical limit is your device's memory: a normal chapter or lecture deck converts in seconds, while a single PDF of many hundreds of pages is slower and works better split up."
     },
     {
-      "question": "Where is my file processed?",
-      "answer": "In your browser, on your device. The upload you're imagining doesn't happen: no copy of the file exists anywhere but your own machine."
-    },
-    {
-      "question": "What can I export to?",
-      "answer": "CSV, for anything that reads spreadsheets or plain card lists, and Anki (.apkg), for Anki and tools that import Anki decks. The export page section above covers what each format is good for."
+      "question": "Where do I learn the method behind good cards?",
+      "answer": "The [step-by-step guide](/how-to-make-flashcards-from-notes/) shows how to write questions worth studying, and the [comparison of the best online flashcard makers](/best-online-flashcard-maker/) shows where this tool sits against the alternatives. To see the full path from any input, start at the [home page](/)."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Flashcard Maker From Notes",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://aiflashcardmakerfromnotes.com/flashcards-from-pdf/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AI Flashcard Maker From Notes",
+            "item": "https://aiflashcardmakerfromnotes.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Flashcards from PDF",
+            "item": "https://aiflashcardmakerfromnotes.com/flashcards-from-pdf/"
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "src": "/images/notes-to-cards.png",
+    "alt": "Student at a desk studying with paper cards",
+    "credit": "Ron Lach via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/close-up-of-person-sitting-at-desk-studying-with-cards-8035282/"
+  }
 }

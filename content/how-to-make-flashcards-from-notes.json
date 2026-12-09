@@ -1,79 +1,119 @@
 {
-  "title": "How to Make Flashcards From Notes (Free, Fast)",
-  "description": "Turn notes into flashcards free, in your browser — no sign-up. Sort Q&A, definition and fill-in-the-blank cards, review by mistakes, export CSV or Anki.",
-  "h1": "How to Make Flashcards From Notes",
-  "heroText": "Exam prep already gave you the hard part: typed notes, PDFs, slides, photos of the board, lecture recordings. The remaining job — turning all of it into a deck you can actually review — takes minutes here, not hours of hand-writing cards. This page walks through what to extract, then how to run it through the converter on this site.",
+  "title": "How to Make Flashcards from Notes (Free, Step by Step)",
+  "description": "Turn lecture notes into flashcards in five steps: draft question, definition and fill in the blank cards, fix them, then export to CSV or Anki .apkg. Free, no sign-up.",
+  "h1": "How to Make Flashcards from Notes",
+  "heroText": "Three methods below: writing cards by hand, using an AI flashcard generator, or converting a file straight from PDF. The whole guide works with free tools and about twenty minutes per lecture.",
   "ctas": [
     {
-      "label": "Make flashcards now",
+      "label": "Turn my notes into cards",
       "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "card-types",
-      "title": "Three card types worth extracting",
-      "body": "Almost every good study card is one of three shapes. When you read your notes, hunt for these sentences — or let the converter find them for you.",
+      "id": "methods",
+      "title": "Three ways to make cards from notes",
+      "body": "Each way trades your time against control. Pick by how many cards you need.",
       "items": [
         {
-          "title": "Question-and-answer pairs",
-          "body": "Any claim in your notes can flip into a question. Notes reading \"insulin lowers blood glucose by promoting uptake into muscle cells\" become Front: \"How does insulin lower blood glucose?\" — Back: \"By promoting uptake into muscle cells.\" Use these for processes, causes and comparisons."
+          "title": "Write them by hand",
+          "body": "Fastest for a short list: one fact per card, question on the front, answer on the back. Best when you have fewer than thirty cards and the material is already in your own words."
         },
         {
-          "title": "Definitions",
-          "body": "Whenever a term appears followed by a comma, dash or \"is\", you have a definition card. Front: \"Osmosis\" — Back: \"The movement of water across a semipermeable membrane from low to high solute concentration.\" These carry vocabulary-heavy courses; keep the front as the bare term so recall is unaided."
+          "title": "Use an AI flashcard generator",
+          "body": "Paste your notes and the generator drafts question, definition and fill in the blank cards for each fact it finds, with a source anchor back to the line it came from. You edit the draft instead of typing every card. Paid study apps charge for this: Knowt sells its AI features on Ultra plans from $7.99 to $24.99 a month ([Knowt pricing](https://www.knowt.com/plans), as of 5 Dec 2026) and RemNote's Pro plan costs $8 a month ([RemNote pricing](https://www.remnote.com/pricing), as of 5 Dec 2026). This site's generator runs free on your device."
         },
         {
-          "title": "Fill-in-the-blank sentences",
-          "body": "Take a sentence that only works if you know the key word, and blank it: \"The ____ amendment protects against unreasonable searches.\" This shape tests recall in context, which suits dates, names, numbers and formulas better than a plain definition does."
+          "title": "Convert a file directly",
+          "body": "If your notes are already a PDF, skip the copy-paste: the [PDF to flashcards route](/flashcards-from-pdf/) reads the file in your browser and drafts cards straight from it, including scanned or handwritten notes pages photographed as images."
         }
       ]
     },
     {
       "id": "steps",
-      "title": "From notes to deck, step by step",
-      "body": "The tool runs on this site's home page, in your browser. No sign-up, no account — paste or drop, and the first screen is already the tool.",
-      "items": [
+      "title": "Five steps from notes to a study deck",
+      "body": "The same five steps work whichever method you picked. Here they are with this site's free tool.",
+      "steps": [
         {
-          "title": "1. Paste your notes or drop your files",
-          "body": "Typed text pastes straight in. PDFs, slide decks, photos of handwritten or printed pages, and recordings all drop in as files. The free path handles recordings up to five minutes (10 MB per recording); photos of printed text are read with on-device OCR. Starting from PDFs? [Flashcard Maker From PDF](/flashcards-from-pdf/) presets the converter for them."
+          "title": "Open your notes",
+          "body": "Paste typed notes into the box, or upload a PDF, a PPTX deck, or photos of handwritten notes. The reading happens on your device, so nothing is uploaded and there is no sign-up."
         },
         {
-          "title": "2. Cards generate locally, free",
-          "body": "The parsing and card-writing run on your own device — your notes never leave it, are never uploaded, and are never shared. That local path is also why it costs nothing and asks nothing of you first."
+          "title": "Let the tool draft cards",
+          "body": "It finds facts worth testing and drafts three card kinds: question cards for reasoning, definition cards for terms, and fill in the blank (cloze) cards for lists and formulas. Each card keeps an anchor to the line it came from, so you can check it against your notes."
         },
         {
-          "title": "3. Check each card against its source",
-          "body": "Every card carries a label pointing back to the exact spot in your notes it came from, so a doubtful card takes seconds to verify. Edit anything — rewrite a front, merge two cards, delete a dud — before you keep it. The label exists precisely so you never have to trust the generator blindly."
+          "title": "Edit before you study",
+          "body": "Fix anything the draft got wrong, split cards that test two facts at once, and delete cards for things you already know. Ten clean cards beat thirty sloppy ones."
         },
         {
-          "title": "4. Review with spaced repetition",
-          "body": "Once your deck is kept, review it in the tool. The ordering is built around your misses: the cards you got wrong come back first, the ones you knew drift to the back, so a review session spends its time where your gaps are."
+          "title": "Export your deck",
+          "body": "Download the deck as CSV for any app, or as an Anki export (.apkg) with the cards and their anchors intact — the format most spaced-repetition apps accept directly. Not sure which app to study in? See our [comparison of online flashcard makers](/best-online-flashcard-maker/)."
         },
         {
-          "title": "5. Export the finished deck",
-          "body": "Download the deck as CSV or as an Anki file (.apkg). Either format keeps it as yours: carry it into Anki, share it with classmates, or just keep a copy that outlives any tool."
+          "title": "Study with spacing",
+          "body": "Review the deck daily, and re-test the cards you missed more often than the ones you knew. For how the draft and export steps actually work, see [how it works](/how-it-works/)."
         }
       ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions people ask here",
+      "body": "The four that come up most, answered short."
     }
   ],
   "faq": [
     {
-      "question": "Why is the converter free?",
-      "answer": "Because it runs on your device. There is no server doing the work, so there is no running cost to pass on — the free path can stay free."
+      "question": "Can the tool read handwritten notes?",
+      "answer": "Yes, as photos or scans. Text clear enough to read and the tool extracts facts from them on your device. Very cursive or low-light photos may need a second, sharper shot — camera quality, not the tool, is the usual limit."
     },
     {
-      "question": "What does the paid AI tier add?",
-      "answer": "AI-written cards that read your whole text and cite the exact line of your notes, plus recordings processed sooner than on the free path. The plans are on the pricing page; the free converter needs none of it to run. [Free vs paid, compared](/best-online-flashcard-maker/) sets these plans beside Knowt's and RemNote's published tiers."
+      "question": "What is a fill in the blank card good for?",
+      "answer": "Cloze cards hide one word or number from a sentence you already half-know. They suit dates, formulas, vocabulary and list items — material where the exact word matters, not the reasoning."
     },
     {
-      "question": "How do handwritten or messy notes behave?",
-      "answer": "Photos of printed handwriting convert well; cursive is less reliable, and the source label on each card is how you catch the misses. Messy but typed notes are fine — a missing capital or stray bullet rarely breaks a card, and you can edit whatever reads oddly."
+      "question": "Do I need an account or a paid plan to follow this guide?",
+      "answer": "No. Every step runs free in your browser with no sign-up. The paid plans only sell a stronger cloud model with a monthly allowance of cloud generations, which is optional — see [pricing](/pricing/) if your notes are long enough that you want it."
     },
     {
-      "question": "Can I import into Anki or Quizlet?",
-      "answer": "Yes. Export as .apkg for Anki directly, or as CSV for anything that takes text imports, including Quizlet."
+      "question": "Something made a card that looks wrong — what do I include when I write in?",
+      "answer": "Use the [contact page](/contact/) form and include the input you gave the tool and the card you expected. That is enough for a fix, and it helps improve how the drafts read."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Make Flashcards from Notes",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Flashcard Maker From Notes"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Flashcard Maker From Notes"
+        },
+        "mainEntityOfPage": "https://aiflashcardmakerfromnotes.com/how-to-make-flashcards-from-notes/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://aiflashcardmakerfromnotes.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "How to Make Flashcards",
+            "item": "https://aiflashcardmakerfromnotes.com/how-to-make-flashcards-from-notes/"
+          }
+        ]
+      }
+    ]
+  }
 }

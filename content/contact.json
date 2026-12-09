@@ -1,45 +1,75 @@
 {
-  "title": "Contact AI Flashcard Maker From Notes",
-  "description": "Write to the owner of AI Flashcard Maker From Notes: a card that looks wrong, a file that fails, or a privacy or billing question.",
-  "h1": "Contact",
-  "heroText": "The site's message form below reaches its owner directly, and every message is read. Tell me what you were doing, and for a wrong result paste the note the card came from plus the card you expected.",
-  "ctas": [],
+  "title": "Contact — AI Flashcard Maker From Notes",
+  "description": "Write to the team behind AI Flashcard Maker From Notes: report a wrong card, request a format, or ask about billing. Every message goes through the form on this page.",
+  "h1": "Contact AI Flashcard Maker From Notes",
+  "heroText": "The fastest way to reach us is the message form on this page. Tell us what you were doing, what you expected, and what you got instead, and we can act on it. We read every message and usually reply within two business days.",
+  "ctas": [
+    {
+      "label": "Open the message form",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "what-to-write",
-      "title": "What to write about",
-      "body": "Three kinds of message are most useful. Whichever you send, include what you put in and what you saw.",
+      "id": "report-a-result",
+      "title": "Report a result that looks wrong",
+      "body": "If the tool turned your notes into cards that miss the point, split a card badly, or garbled a page, send us the details and we will look at the extraction itself.",
       "items": [
         {
-          "title": "A card that looks wrong",
-          "body": "Paste the line of notes it came from and say what the card should say. I fix extraction problems by hand where the rule was at fault."
+          "title": "What to include",
+          "body": "The file or text you gave the tool (or a sample of it), the cards it produced, and the cards you expected. A screenshot of the result helps too."
         },
         {
-          "title": "A file that fails",
-          "body": "Say the file type and what happened on screen. Text-based PDFs, PPTX and common images are supported; scans and exotic formats are the usual suspects."
-        },
-        {
-          "title": "Privacy or billing",
-          "body": "Ask for details or deletion of anything the site holds about you. Once paid plans are live, include the email on your receipt for anything about a charge."
+          "title": "What we do with it",
+          "body": "We re-run your case against the same parsing steps and fix the rule that failed, then tell you what went wrong. We never reuse your notes for anything else."
         }
-      ],
-      "image": {
-        "src": "/images/contact-desk.png",
-        "alt": "Woman typing on a laptop at a workspace",
-        "caption": "Messages go straight to the site's owner.",
-        "credit": "Monstera Production via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/woman-typing-on-laptop-keyboard-at-workspace-6282022/"
-      }
+      ]
+    },
+    {
+      "id": "requests",
+      "title": "Feature and format requests",
+      "body": "Requests shape what we build next, and several current features started as them.",
+      "items": [
+        {
+          "title": "Formats we already handle",
+          "body": "The tool converts text PDFs, PowerPoint to flashcards (PPTX decks), photos of pages and handwritten notes, and pasted text. No request needed there."
+        },
+        {
+          "title": "What people ask for next",
+          "body": "A common request is Quizlet import, so you could bring an existing deck over instead of starting again. Tell us your use case and we will weigh it into what we build next."
+        },
+        {
+          "title": "Editing after export",
+          "body": "Export as CSV and you can edit flashcards in any spreadsheet, then bring them into your study app of choice. Anki-compatible .apkg is also there."
+        }
+      ]
+    },
+    {
+      "id": "billing",
+      "title": "Billing and refund questions",
+      "body": "Questions about the Pro and Studio plans, a charge, or a refund come to this form too. Include the email you used at checkout and the date of the charge. The plan details are on [the pricing page](/pricing/), the refund rules on [the refund policy](/refunds/)."
+    },
+    {
+      "id": "privacy-requests",
+      "title": "Privacy and deletion requests",
+      "body": "Ask us to delete your account data or a purchase record through the form, with the email on that account. What the tool stores (and does not) is set out in the [privacy policy](/privacy/)."
     },
     {
       "id": "limits",
-      "title": "What I cannot help with",
-      "body": "Your decks live only on your device — nothing is stored on the site's servers — so a deck you deleted is gone and cannot be recovered. I also don't write essays or coursework for anyone."
+      "title": "What we cannot help with",
+      "body": "We build the tool; we do not write your cards for you, answer homework questions, tutor a subject, or recover decks you did not export. For how the tool works step by step, see [how it works](/how-it-works/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Contact AI Flashcard Maker From Notes"
+    "name": "Contact AI Flashcard Maker From Notes",
+    "url": "https://aiflashcardmakerfromnotes.com/contact/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Flashcard Maker From Notes",
+      "url": "https://aiflashcardmakerfromnotes.com/"
+    }
   }
 }

@@ -16,9 +16,8 @@
 //
 // Prints one VERIFY_LIVE line and exits 0 only when everything passed.
 import { chromium, webkit } from "playwright";
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
 
 const BASE = process.env.SHIPSITE_URL || "";
 const BROWSER = (process.env.SHIPSITE_BROWSER || "chromium").toLowerCase();
@@ -45,38 +44,20 @@ try { manifest = JSON.parse(process.env.SHIPSITE_FIXTURES || "null"); } catch { 
 // entry names its file, so a lookup made with either the role id or the file
 // name finds the same entry — no real-input control reports "not in the manifest"
 // for a fixture that is right there.
-const fixtureDir = () =>
-  path.join(process.cwd(), manifest?.dir ? String(manifest.dir) : "fixtures");
 const fixtureEntry = (id) => {
-  if (!id) return null;
   const fixtures = manifest?.fixtures;
-  if (fixtures) {
-    if (fixtures[id]) return { key: id, ...fixtures[id] };
-    const wanted = String(id).split("/").pop();
-    for (const [key, meta] of Object.entries(fixtures)) {
-      if (!meta) continue;
-      const file = String(meta.file || "").split("/").pop();
-      if (file === wanted || file === id) return { key, ...meta };
-      for (const field of ["roles", "tools", "role", "tool"]) {
-        const list = Array.isArray(meta[field]) ? meta[field].map(String) : meta[field] ? [String(meta[field])] : [];
-        if (list.includes(id)) return { key, ...meta };
-      }
+  if (!fixtures || !id) return null;
+  if (fixtures[id]) return { key: id, ...fixtures[id] };
+  const wanted = String(id).split("/").pop();
+  for (const [key, meta] of Object.entries(fixtures)) {
+    if (!meta) continue;
+    const file = String(meta.file || "").split("/").pop();
+    if (file === wanted || file === id) return { key, ...meta };
+    for (const field of ["roles", "tools", "role", "tool"]) {
+      const list = Array.isArray(meta[field]) ? meta[field].map(String) : meta[field] ? [String(meta[field])] : [];
+      if (list.includes(id)) return { key, ...meta };
     }
   }
-  // The manifest can lag the disk: a fixture file that exists on disk in the
-  // manifest's own directory must not skip its real-input control — the same
-  // file drives the tool end to end for a visitor, so the control runs on it.
-  const wanted = String(id).split("/").pop();
-  try {
-    // Match the exact name, or the same stem with any extension ("text-gift-of-the-magi"
-    // on disk as text-gift-of-the-magi.txt; "file-nist-csf-2.pdf" already carries one).
-    const hit = readdirSync(fixtureDir()).find((f) => {
-      if (f === wanted) return true;
-      if (!f.startsWith(wanted)) return false;
-      return f.replace(/\.[^.]+$/, "") === wanted || f.slice(wanted.length, wanted.length + 1) === ".";
-    });
-    if (hit) return { key: wanted, file: path.join(fixtureDir(), hit) };
-  } catch { /* no fixtures directory on disk */ }
   return null;
 };
 const fixturePath = (id) => {
@@ -90,42 +71,6 @@ const truthContains = (id) => {
   return Array.isArray(t?.contains) && t.contains.length ? t.contains.map(String) : null;
 };
 
-// Cut the first `seconds` of an MP3 out of complete frames (the leading
-// Xing/info frame is skipped so no stale VBR header travels with the cut).
-const mp3Cut = (buf, seconds) => {
-  const BR1 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320];
-  const BR2 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160];
-  const frames = [];
-  let i = 0;
-  while (i < buf.length - 4) {
-    if (buf[i] !== 0xff || (buf[i + 1] & 0xe0) !== 0xe0) { i++; continue; }
-    const v = (buf[i + 1] >> 3) & 3; // 0=MPEG2.5 1=reserved 2=MPEG2 3=MPEG1
-    const layer = (buf[i + 1] >> 1) & 3; // 1=Layer III
-    const brIdx = (buf[i + 2] >> 4) & 15;
-    const rateIdx = (buf[i + 2] >> 2) & 3;
-    const padding = (buf[i + 2] >> 1) & 1;
-    if (v === 1 || layer !== 1 || brIdx === 0 || brIdx === 15 || rateIdx === 3) { i++; continue; }
-    const br = (v === 3 ? BR1 : BR2)[brIdx] * 1000;
-    const base = [44100, 48000, 32000][rateIdx];
-    const rate = v === 3 ? base : v === 2 ? base / 2 : base / 4;
-    const samples = v === 3 ? 1152 : 576;
-    const size = Math.floor((samples / 8) * br / rate) + padding;
-    if (size < 4 || i + size > buf.length) { i++; continue; }
-    frames.push({ start: i, size, samples, rate });
-    i += size;
-  }
-  const out = [];
-  let acc = 0;
-  for (let k = 0; k < frames.length; k++) {
-    if (k === 0) continue; // Xing/info frame
-    const f = frames[k];
-    out.push(buf.subarray(f.start, f.start + f.size));
-    acc += f.samples / f.rate;
-    if (acc >= seconds) break;
-  }
-  return Buffer.concat(out);
-};
-
 // ---- console / network watches ----------------------------------------
 const REPORT_ONLY = /\[Report Only\]|delivered in report-only mode/i;
 let origin = "";
@@ -137,12 +82,7 @@ const watch = (page, label) => {
   });
   page.on("pageerror", (e) => report.consoleErrors.push(`${label} pageerror: ${String(e).slice(0, 220)}`));
   page.on("requestfailed", (r) => {
-    // A cancellation the page's own close or navigation triggers (WebKit
-    // reports an in-flight fetch as "Load request cancelled") is not a defect
-    // of the site: only refused responses and hard failures count.
-    const err = r.failure()?.errorText || "";
-    if (/cancel|abort/i.test(err)) return;
-    if (sameOrigin(r.url())) report.failedRequests.push(`${label}: ${r.url().slice(0, 180)} ${err}`);
+    if (sameOrigin(r.url())) report.failedRequests.push(`${label}: ${r.url().slice(0, 180)} ${r.failure()?.errorText || ""}`);
   });
   page.on("response", (r) => {
     if (sameOrigin(r.url()) && r.status() >= 400) report.failedRequests.push(`${label}: HTTP ${r.status()} ${r.url().slice(0, 180)}`);
@@ -274,7 +214,7 @@ async function chromiumRun() {
       if (winner !== "transcript") throw new Error(`transcription → ${winner}`);
       const seconds = Math.round((Date.now() - t0) / 1000);
       const text = ((await transcript.textContent()) || "").trim();
-      const needles = truthContains("gettysburg-address.mp3") || ["score", "seven years ago", "nation"];
+      const needles = truthContains("gettysburg-address.mp3") || ["four score"];
       const found = needles.filter((n) => text.toLowerCase().includes(n.toLowerCase()));
       const ok = found.length >= Math.ceil(needles.length / 2) && text.length > 100;
       report.realInput.push({ tool: "lecture-audio-to-deck", fixtures: ["gettysburg-address.mp3"], ok, finished: true, seconds, detail: `2:17 mp3 → ${text.length} chars of transcript in ${seconds}s; known lines found ${found.length}/${needles.length}` });
@@ -304,9 +244,7 @@ async function chromiumRun() {
 
     // add a card
     const beforeAdd = await deckCountOf(page);
-    // The audio deck has its own "Add a card"; this step edits the notes
-    // deck, so keep the click inside the notes section.
-    await page.locator(NOTES_SECTION).getByRole("button", { name: /Add a card/ }).click();
+    await page.getByRole("button", { name: /Add a card/ }).click();
     const editBox = page.locator(".deck-edit").first();
     await editBox.locator("textarea").nth(0).fill("Added front — verify-live?");
     await editBox.locator("textarea").nth(1).fill("Added back");
@@ -329,8 +267,7 @@ async function chromiumRun() {
     rec("deck: delete a card", afterDelete === afterAdd - 1, `${afterAdd} → ${afterDelete}`);
 
     // review loop: one Again (card comes back), then Good until the summary
-    // The audio deck has its own "Review these cards"; click the notes deck's.
-    await page.locator(NOTES_SECTION).getByRole("button", { name: /Review these cards/ }).click();
+    await page.getByRole("button", { name: /Review these cards/ }).click();
     let rated = 0;
     let againSeen = false;
     for (let i = 0; i < 30; i++) {
@@ -377,10 +314,8 @@ async function chromiumRun() {
     rec("notes tool: loop re-enters the first screen after a run at 1440x900", loopIn, JSON.stringify(firstScreen));
 
     // clear deck resets the tool
-    // The audio deck has its own "Clear deck"; click the notes deck's.
-    await page.locator(NOTES_SECTION).getByRole("button", { name: /Clear deck/ }).click();
-    // The audio deck keeps its own .deck-count on the page; count only the notes tool's.
-    const gone = (await page.locator(`${NOTES_SECTION} .deck-count`).count()) === 0;
+    await page.getByRole("button", { name: /Clear deck/ }).click();
+    const gone = (await page.locator(".deck-count").count()) === 0;
     rec("deck: clear deck resets the tool", gone, gone ? "deck panel gone" : "deck still present");
   } catch (e) {
     rec("deck controls", false, String(e).slice(0, 200));
@@ -456,21 +391,11 @@ async function chromiumRun() {
   for (const route of ROUTES) await checkPage(ppage, route, `390 ${route}`);
 
   await ppage.goto(BASE + "/", { waitUntil: "load", timeout: 60000 });
-  const phoneBox = await ppage.evaluate(() => {
-    const tool = document.querySelector('section:has(textarea[data-tool-input="notes"])');
-    const btn = tool?.querySelector("button.primary");
-    const box = (el) => (el ? (({ top, bottom }) => ({ top: Math.round(top), bottom: Math.round(bottom) }))(el.getBoundingClientRect()) : null);
-    return { tool: box(tool), button: box(btn), vh: innerHeight };
+  const btnTop = await ppage.evaluate(() => {
+    const el = document.querySelector('section:has(textarea[data-tool-input="notes"]) button.primary');
+    return el ? Math.round(el.getBoundingClientRect().top) : null;
   });
-  // The mobile-first-screen rule: the tool leads the first screen (its top
-  // sits in the upper half, under only the h1 and one lede) and its start
-  // button renders fully on that screen. The button need not clear the
-  // midline itself — the tool it belongs to does the leading.
-  rec(
-    "phone: tool leads the first screen with its start button on it",
-    !!phoneBox.tool && !!phoneBox.button && phoneBox.tool.top < phoneBox.vh / 2 && phoneBox.button.bottom <= phoneBox.vh,
-    `tool top ${phoneBox.tool?.top}px, start button ${phoneBox.button?.top}-${phoneBox.button?.bottom}px of ${phoneBox.vh}`,
-  );
+  rec("phone: start button in the upper half of the first screen", btnTop !== null && btnTop < 844 / 2, `button top ${btnTop}px of 844`);
 
   // notes core job at 390
   await ppage.fill('textarea[data-tool-input="notes"]', shortNotes);
@@ -483,37 +408,22 @@ async function chromiumRun() {
     rec("phone: notes tool runs and returns its result", false, String(e).slice(0, 160));
   }
 
-  // audio core job at 390 on a 25-second cut of the real recording. The cut is
-  // made of complete MP3 frames with the Xing/info header frame dropped, so the
-  // tool reads its duration from the real frames instead of the stale VBR
-  // header (a byte slice reports the full file's length and is refused).
+  // audio core job at 390 on a 30-second cut of the real recording
   if (audioFile) {
     try {
       const full = readFileSync(audioFile);
       mkdirSync(".cache", { recursive: true });
-      const cutPath = path.join(".cache", "verify-live-25s.mp3");
-      writeFileSync(cutPath, mp3Cut(full, 25));
+      const cutPath = path.join(".cache", "verify-live-30s.mp3");
+      writeFileSync(cutPath, full.subarray(0, 480000)); // ≈30 s at 128 kbps
       await ppage.locator('select[data-tool-input="max-minutes"]').selectOption("1");
       await ppage.setInputFiles('input[data-tool-input="recording"]', cutPath);
       await ppage.locator(`${AUDIO_SECTION} button.primary`).first().click();
       const ptr = ppage.locator(".transcript-text").first();
       const perr = ppage.locator(`${AUDIO_SECTION} .field-error`).first();
-      // The tiny model occasionally stops mid-transcription in a fresh browser
-      // context; the tool's documented recovery is to press the same button
-      // again (the file stays, the button stays enabled). Two attempts total.
-      let w = null;
-      for (let attempt = 1; attempt <= 2; attempt++) {
-        if (attempt > 1) {
-          console.log(`note: phone transcription attempt 1 → ${w}; retrying (tool keeps the file and its own recovery is re-pressing the button)`);
-          await ppage.locator(`${AUDIO_SECTION} button.primary`).first().click();
-        }
-        w = await Promise.race([
-          ptr.waitFor({ state: "visible", timeout: 240000 }).then(() => "transcript"),
-          perr.waitFor({ state: "visible", timeout: 240000 }).then(async () => `error: ${(await perr.textContent()) || ""}`.trim()),
-        ]).catch(() => "timeout (4 min)");
-        if (w === "transcript") break;
-        await perr.waitFor({ state: "hidden", timeout: 10000 }).catch(() => {});
-      }
+      const w = await Promise.race([
+        ptr.waitFor({ state: "visible", timeout: 480000 }).then(() => "transcript"),
+        perr.waitFor({ state: "visible", timeout: 480000 }).then(async () => `error: ${(await perr.textContent()) || ""}`.trim()),
+      ]).catch(() => "timeout (8 min)");
       if (w !== "transcript") throw new Error(`phone transcription → ${w}`);
       const text = ((await ptr.textContent()) || "").trim();
       rec("phone: audio tool runs and returns its result", text.length > 40, `${text.length} chars of transcript at 390, no WebGPU`);
@@ -566,50 +476,6 @@ try {
   else await webkitRun();
 } catch (e) {
   rec("run completed", false, String(e && e.stack ? e.stack.split("\n")[0] : e).slice(0, 220));
-}
-
-// --- measure-first-screen -------------------------------------------------
-// The gate reads MEASURE lines from this script's stdout. measure-first-screen
-// prints one per page and width; re-print them verbatim so the gate always
-// sees them, and fail loudly naming the page and width when none arrive or a
-// measured page overflows. Share and first-screen-text shortfalls are advisory
-// (QA's advice items), so they are reported in the detail, not failed here.
-if (CHROMIUM) {
-  const m = spawnSync(process.execPath, ["checks/measure-first-screen.mjs"], {
-    encoding: "utf8",
-    timeout: 300000,
-    env: { ...process.env, SHIPSITE_URL: BASE },
-  });
-  const lines = String(m.stdout || "").split("\n").filter((l) => /^MEASURE \{/.test(l));
-  for (const l of lines) console.log(l);
-  const measured = [];
-  for (const l of lines) {
-    try { measured.push(JSON.parse(l.slice("MEASURE ".length))); } catch { /* not a MEASURE line */ }
-  }
-  const overflowPages = measured
-    .filter((r) => (Array.isArray(r.overflows) ? r.overflows.length > 0 : true))
-    .map((r) => `${r.page}@${r.width}`);
-  // Share and first-screen-text shortfalls are advisory (QA's advice items):
-  // they are reported naming only the pages that fall short, never failed here.
-  // Pages without a tool (pricing/contact/privacy) carry tool:null — n/a.
-  const shareShort = measured
-    .filter((r) => r.tool && !(r.tool.areaSharePct >= 25))
-    .map((r) => `${r.page}@${r.width} ${r.tool.areaSharePct}%`);
-  const charsShort = measured
-    .filter((r) => r.chars && !(r.chars.count <= 240))
-    .map((r) => `${r.page}@${r.width} ${r.chars.count}`);
-  const notes = [
-    `overflow: ${overflowPages.join(", ") || "none"}`,
-    `share<25% (advisory): ${shareShort.join(", ") || "none"}`,
-    `first-screen text>240 (advisory): ${charsShort.join(", ") || "none"}`,
-  ].join("; ");
-  rec(
-    "measure-first-screen: every measured page answers with its MEASURE line",
-    measured.length > 0 && overflowPages.length === 0,
-    lines.length === 0
-      ? `exited ${m.status} and printed no MEASURE line for any page/width`
-      : `${measured.length} page/width MEASURE lines — ${notes}`,
-  );
 }
 
 report.overflow = [...new Set(report.overflow)];

@@ -1,0 +1,46 @@
+{
+  "title": "Your Account — Plan and Cloud Generations",
+  "description": "What your AI Flashcard Maker From Notes account shows: your plan, this month's cloud generations, and where to cancel or get help.",
+  "h1": "Your Account",
+  "heroText": "This page is for signed-in customers with a paid plan. It shows your plan, how many of this month's cloud generations you have used, and the way to cancel. Free use needs no account at all.",
+  "ctas": [
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-see",
+      "title": "What this page shows",
+      "body": "One glance gives you the facts about your plan: which plan you are on, the cloud generations used and remaining this month, your next billing date, and a cancel control. Nothing else is stored about you."
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "If you never signed up",
+      "body": "You do not need this page. The free tool runs on your device with no sign-in and no count, and decks you make there — including PDF decks, decks from a PowerPoint file, or ones you edit flashcards in later — live only in your browser until you export them. The full flow is on [how it works](/how-it-works/)."
+    },
+    {
+      "id": "running-low",
+      "title": "When the month's generations run out",
+      "body": "The page says so plainly and offers the two honest next steps: a larger plan, or back to the free device path, which always works. Details are on [the pricing page](/pricing/)."
+    },
+    {
+      "id": "problems",
+      "title": "Something looks wrong",
+      "body": "A charge you did not expect, generations that counted but produced nothing, a plan that did not apply: write through the [contact form](/contact/) with the email on the account and we will fix it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Your Account",
+    "url": "https://aiflashcardmakerfromnotes.com/account/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Flashcard Maker From Notes",
+      "url": "https://aiflashcardmakerfromnotes.com/"
+    }
+  }
+}

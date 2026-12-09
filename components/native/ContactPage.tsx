@@ -8,8 +8,7 @@ import type { SiteConfig } from "../../lib/site-config";
 
 export default function ContactPage({ content, config }: { content: PageContent; config: SiteConfig }) {
   const strings = uiStringsFor(config.language);
-  const topics = content.sections.find((section) => section.id === "what-to-write");
-  const limits = content.sections.find((section) => section.id === "limits");
+  const docSections = content.sections.filter((section) => section.id !== "limits");
 
   return (
     <>
@@ -42,16 +41,16 @@ export default function ContactPage({ content, config }: { content: PageContent;
               </div>
             </section>
 
-            {topics && (
-              <section className="section" id={topics.id}>
+            {docSections.map((section) => (
+              <section className="section" id={section.id} key={section.id}>
                 <div className="container">
                   <div className="section-copy">
-                    <h2>{renderCopy(topics.title)}</h2>
-                    {topics.body && <p className="section-body">{renderCopy(topics.body)}</p>}
+                    <h2>{renderCopy(section.title)}</h2>
+                    {section.body && <p className="section-body">{renderCopy(section.body)}</p>}
                   </div>
-                  {topics.items && (
+                  {section.items && (
                     <div className="contact-topics">
-                      {topics.items.map((item) => (
+                      {section.items.map((item) => (
                         <div className="format-panel" key={item.title}>
                           <h3>{renderCopy(item.title)}</h3>
                           <p>{renderCopy(item.body)}</p>
@@ -61,14 +60,16 @@ export default function ContactPage({ content, config }: { content: PageContent;
                   )}
                 </div>
               </section>
-            )}
+            ))}
 
-            {limits && (
-              <section className="section" id={limits.id}>
+            {content.sections.find((section) => section.id === "limits") && (
+              <section className="section" id="limits">
                 <div className="container">
                   <div className="section-copy">
-                    <h2>{renderCopy(limits.title)}</h2>
-                    {limits.body && <p className="section-body">{renderCopy(limits.body)}</p>}
+                    <h2>{renderCopy(content.sections.find((section) => section.id === "limits")!.title)}</h2>
+                    <p className="section-body">
+                      {renderCopy(content.sections.find((section) => section.id === "limits")!.body ?? "")}
+                    </p>
                   </div>
                 </div>
               </section>

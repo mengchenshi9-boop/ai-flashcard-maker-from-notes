@@ -3,11 +3,10 @@
 import { useState } from "react";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { renderCopy } from "../../lib/copy-render";
-import { track, trackOnce } from "../../lib/events";
 const PRO_MONTHLY = 8;
-const PRO_ANNUAL = 80;
+const PRO_ANNUAL = 79;
 const STUDIO_MONTHLY = 18;
-const STUDIO_ANNUAL = 180;
+const STUDIO_ANNUAL = 179;
 
 type PlanItem = { title: string; body: string; includes?: string[]; yearlyNote?: string };
 
@@ -65,18 +64,6 @@ export function PricingPlans({
     ? `${billedStudio} (${formatMessage(strings.planSave, { percent: savePercent(STUDIO_MONTHLY, STUDIO_ANNUAL) })})`
     : `${billedStudio} (${perMonthPrice(STUDIO_ANNUAL)} ${strings.planPerMonth})`;
 
-  // Paid plans are not open yet (payments not connected): the press reports
-  // the funnel events but must never start a checkout (strat-1c3e04ff —
-  // checkout_completed only ever fires from the Worker's server-confirmed
-  // webhook path, never here).
-  const comingSoonClick = (plan: "pro" | "studio") => {
-    trackOnce("paywall_shown:plans_not_open", "paywall_shown", {
-      reason: "plans_not_open",
-      plan,
-    });
-    track("checkout_started", { plan, period: annual ? "annual" : "monthly" });
-    track("ai_lane_click", { lane: "cards", source_step: "pricing" });
-  };
 
   return (
     <div>
@@ -121,14 +108,24 @@ export function PricingPlans({
           <p className="plan-flag">{strings.planRecommended}</p>
           <p className="plan-sub">{proSub}</p>
           <PlanIncludes item={pro} />
-          <button
-            type="button"
-            className="btn btn--primary plan-cta"
-            aria-disabled="true"
-            onClick={() => comingSoonClick("pro")}
+          {/* Both periods' checkout links stay in the HTML; the toggle only
+              switches which one shows. */}
+          <a
+            className={`btn btn--primary plan-cta${annual ? " plan-cta--off" : ""}`}
+            href="/api/pay/checkout?plan=pro"
+            data-shipsite-checkout
+            data-product="pro"
           >
-            {strings.planComingSoon}
-          </button>
+            {strings.planGetPro}
+          </a>
+          <a
+            className={`btn btn--primary plan-cta${annual ? "" : " plan-cta--off"}`}
+            href="/api/pay/checkout?plan=pro-annual"
+            data-shipsite-checkout
+            data-product="pro-annual"
+          >
+            {strings.planGetProAnnual}
+          </a>
         </article>
 
         <article className="plan-card">
@@ -139,14 +136,22 @@ export function PricingPlans({
           </p>
           <p className="plan-sub">{studioSub}</p>
           <PlanIncludes item={studio} />
-          <button
-            type="button"
-            className="btn btn--primary plan-cta"
-            aria-disabled="true"
-            onClick={() => comingSoonClick("studio")}
+          <a
+            className={`btn btn--primary plan-cta${annual ? " plan-cta--off" : ""}`}
+            href="/api/pay/checkout?plan=studio"
+            data-shipsite-checkout
+            data-product="studio"
           >
-            {strings.planComingSoon}
-          </button>
+            {strings.planGetStudio}
+          </a>
+          <a
+            className={`btn btn--primary plan-cta${annual ? "" : " plan-cta--off"}`}
+            href="/api/pay/checkout?plan=studio-annual"
+            data-shipsite-checkout
+            data-product="studio-annual"
+          >
+            {strings.planGetStudioAnnual}
+          </a>
         </article>
       </div>
     </div>

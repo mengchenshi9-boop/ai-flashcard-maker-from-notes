@@ -128,7 +128,7 @@ export default function PricingPage({ content, config }: { content: PageContent;
             )}
 
             {(content.faq ?? []).length > 0 && (
-              <section className="section section--faq">
+              <section className="section section--faq" id="faq">
                 <div className="container">
                   <div className="section-copy">
                     <h2>{strings.faqHeading}</h2>
