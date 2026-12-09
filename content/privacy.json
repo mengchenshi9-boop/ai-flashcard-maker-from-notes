@@ -1,40 +1,30 @@
 {
-  "title": "Privacy Policy",
-  "description": "How AI Flashcard Maker From Notes handles your notes, cards and messages.",
-  "h1": "Privacy policy",
-  "heroText": "The short version: the free converter runs in your browser and your material never reaches a server. This page states what the site does hold and how it behaves.",
+  "title": "Privacy Policy — AI Flashcard Maker From Notes",
+  "description": "What the tool processes on your own device, what a cloud conversion sends to our server, and how to ask us to delete anything you have sent us.",
+  "h1": "Privacy Policy",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "data",
-      "title": "What the site processes",
-      "body": "On the free tier, your files and notes are read and turned into cards entirely on your device; the site's servers never receive them. When paid AI card-writing opens at launch, that single step sends your note text to a cloud model to write cards; the note text is used for that generation and not sold or shared further.",
-      "items": [
-        {
-          "title": "Messages",
-          "body": "A message through the contact form is kept for up to 12 months so the owner can read and answer it, and is deleted after that."
-        },
-        {
-          "title": "Payments, once live",
-          "body": "Purchases at launch carry the email on the receipt and the billing reference needed to keep the plan working."
-        }
-      ]
+      "id": "what-leaves-your-device",
+      "title": "What leaves your device, and when",
+      "body": "Most of this tool never touches a server. When you use it for free, your notes are read and turned into cards entirely in your browser: a PDF, a PowerPoint deck, an image or pasted text is parsed on your own device, so the file is never uploaded. The only thing that travels is a cloud conversion, which sends the text you selected to our server so it can build the deck there."
     },
     {
-      "id": "rights",
-      "title": "Your rights",
-      "body": "You can ask anything about the data this site holds about you through the contact form.",
-      "items": [
-        {
-          "title": "Access and deletion",
-          "body": "Ask to see what is held about you, or to have it deleted, and it is done. Age rule: the site is for 13 and up, and under 18 only with a parent's or guardian's permission."
-        }
-      ]
+      "id": "what-we-hold",
+      "title": "What we hold",
+      "body": "We hold no account profiles for free use, because free use asks for none. When you buy a plan, checkout is handled by Stripe, and we keep only the billing records Stripe returns to us. A message through the contact form is kept so we can read it and reply."
+    },
+    {
+      "id": "asking-for-deletion",
+      "title": "Asking us to delete something",
+      "body": "If you want a message or a billing record removed, [write to us through the form on the contact page](/contact/) and say which one. We delete what you identify and confirm back to you. If you are deciding between plans before you pay, the [pricing page](/pricing/) lists what each one includes."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy"
+    "name": "Privacy Policy",
+    "url": "https://aiflashcardmakerfromnotes.com/privacy/"
   }
 }

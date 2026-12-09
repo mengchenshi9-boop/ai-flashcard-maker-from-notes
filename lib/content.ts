@@ -48,7 +48,7 @@ export type PageImage = { src: string; alt: string; caption?: string; credit?: s
 export type PageTable = {
   caption?: string;
   columns: string[];
-  rows: { label?: string; cells: string[]; status?: "working" | "expired" | "unconfirmed"; recordKey?: string; evidenceRefs?: string[]; observedAt?: string; sourceUrl?: string }[];
+  rows: { cells: string[]; status?: "working" | "expired" | "unconfirmed"; recordKey?: string; evidenceRefs?: string[]; observedAt?: string; sourceUrl?: string }[];
   lastCheckedAt?: string;
 };
 
@@ -152,12 +152,7 @@ const EVIDENCE_MARKER_GROUP = /\s*[（(\[【]\s*(?:ev_\d{1,4}[a-z]?\s*[,，、;�
 const EVIDENCE_MARKER = /\s*\bev_\d{1,4}[a-z]?\b/gi;
 
 function stripEvidenceMarkers(value: string): string {
-  // The lookahead keeps filename extensions intact: in "as .apkg" the dot opens
-  // an extension, not a sentence, so the space before it must stay.
-  return value
-    .replace(EVIDENCE_MARKER_GROUP, "")
-    .replace(EVIDENCE_MARKER, "")
-    .replace(/\s+([,.;:!?，。；：！？])(?![A-Za-z])/g, "$1");
+  return value.replace(EVIDENCE_MARKER_GROUP, "").replace(EVIDENCE_MARKER, "").replace(/\s+([,.;:!?，。；：！？])/g, "$1");
 }
 
 function sanitizeProse(value: string): string {

@@ -7,9 +7,18 @@
     "/images/plan-choice.png",
     "/images/study-night.png",
     "/images/vision-manifest.json",
-    "/images/entities/ai-cards-that-cite-your-notes.svg",
-    "/images/entities/faster-lane-for-recordings.svg",
-    "/images/entities/device-converter-review-loop-csv-and-anki-export.svg"
+    "/images/entities/plan-free.svg",
+    "/images/entities/plan-exam-pass.svg",
+    "/images/entities/plan-pro.svg",
+    "/images/entities/plan-studio.svg",
+    "/images/entities/question-card.svg",
+    "/images/entities/definition-card.svg",
+    "/images/entities/fill-in-the-blank-card.svg",
+    "/images/entities/row-aiflashcardmakerfromnotes.svg",
+    "/images/entities/row-knowt.svg",
+    "/images/entities/row-remnote.svg",
+    "/images/entities/row-notesankify.svg",
+    "/images/entities/row-keepmind.svg"
   ],
   "missing": []
 }

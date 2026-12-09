@@ -1,0 +1,25 @@
+{
+  "title": "Refund — AI Flashcard Maker From Notes",
+  "description": "The short address for refunds and cancellations. The full refund and cancellation policy lives at /refunds/, and requests go through the contact form.",
+  "h1": "Refund",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "short-address",
+      "title": "Refunds live at /refunds/",
+      "body": "This short address points to the same place: the site's refund and cancellation policy, which covers cancelling a plan at any time and how to ask for your money back."
+    },
+    {
+      "id": "start-a-refund",
+      "title": "Starting a refund now",
+      "body": "If you want your money back today, go straight to the [contact form](/contact/). Include the email you paid with and what went wrong, and the request is read from there."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund",
+    "url": "https://aiflashcardmakerfromnotes.com/refund/"
+  }
+}

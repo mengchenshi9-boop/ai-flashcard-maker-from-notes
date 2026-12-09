@@ -1,45 +1,48 @@
 {
-  "title": "Contact AI Flashcard Maker From Notes",
-  "description": "Write to the owner of AI Flashcard Maker From Notes: a card that looks wrong, a file that fails, or a privacy or billing question.",
-  "h1": "Contact",
-  "heroText": "The site's message form below reaches its owner directly, and every message is read. Tell me what you were doing, and for a wrong result paste the note the card came from plus the card you expected.",
+  "title": "Contact Us — AI Flashcard Maker From Notes",
+  "description": "Write to the site's owner through the message form: about a result that looks wrong, a missing feature, a billing question, or deleting your data.",
+  "h1": "Contact Us",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "what-to-write",
+      "id": "write-us-about",
       "title": "What to write about",
-      "body": "Three kinds of message are most useful. Whichever you send, include what you put in and what you saw.",
+      "body": "The message form on this page goes straight to the site's owner, and we read every message. These are the four things visitors usually write about.",
       "items": [
         {
-          "title": "A card that looks wrong",
-          "body": "Paste the line of notes it came from and say what the card should say. I fix extraction problems by hand where the rule was at fault."
+          "title": "A result that looks wrong",
+          "body": "A card came out garbled, missed the point, or the tool stalled on your file. Paste the note you gave it and the card you expected, so we can see the same thing you saw."
         },
         {
-          "title": "A file that fails",
-          "body": "Say the file type and what happened on screen. Text-based PDFs, PPTX and common images are supported; scans and exotic formats are the usual suspects."
+          "title": "A missing feature",
+          "body": "Things people ask for: a direct Quizlet import instead of CSV, other export formats, or a way to edit flashcards faster after the deck is made. Requests are read, and real ones shape the roadmap."
         },
         {
-          "title": "Privacy or billing",
-          "body": "Ask for details or deletion of anything the site holds about you. Once paid plans are live, include the email on your receipt for anything about a charge."
+          "title": "Billing or a refund",
+          "body": "A charge you didn't expect, cancelling a plan, or a refund request — the [refund and cancellation policy](/refunds/) first, then write. Include the email you paid with so the payment can be found."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "A question about what a cloud conversion sends, or a request to delete a message or record. The [privacy policy](/privacy/) states what is held before you write."
         }
-      ],
-      "image": {
-        "src": "/images/contact-desk.png",
-        "alt": "Woman typing on a laptop at a workspace",
-        "caption": "Messages go straight to the site's owner.",
-        "credit": "Monstera Production via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/woman-typing-on-laptop-keyboard-at-workspace-6282022/"
-      }
+      ]
     },
     {
-      "id": "limits",
-      "title": "What I cannot help with",
-      "body": "Your decks live only on your device — nothing is stored on the site's servers — so a deck you deleted is gone and cannot be recovered. I also don't write essays or coursework for anyone."
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "The more of your own input a message carries, the faster it can be answered. For a wrong result: the note you pasted or the file you chose, and what you expected. For billing: the email used at checkout. Write in English or Chinese; both are read."
+    },
+    {
+      "id": "what-we-cant-help-with",
+      "title": "What we can't help with",
+      "body": "Decks you make for free are built on your own device and never reach us, so a deck you didn't export or save is one we cannot recover. We also can't fix or recover cards inside another study app you imported them into; edit flashcards in this tool and export again instead. And homework answers are not a service this site offers."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact AI Flashcard Maker From Notes"
+    "@type": "ContactPage",
+    "name": "Contact Us",
+    "url": "https://aiflashcardmakerfromnotes.com/contact/"
   }
 }

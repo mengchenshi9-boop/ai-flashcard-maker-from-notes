@@ -1,0 +1,30 @@
+{
+  "title": "Cookie Policy — AI Flashcard Maker From Notes",
+  "description": "This site sets only the cookies it needs: keeping you signed in after a purchase. No advertising or cross-site tracking cookies are used.",
+  "h1": "Cookie Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookies-we-set",
+      "title": "The cookies we set",
+      "body": "Free use sets no cookies at all: the tool runs on your device with nothing to track. After a purchase, the site sets the small set of cookies needed to keep you signed in and to remember your plan while your browser is open."
+    },
+    {
+      "id": "no-ad-tracking",
+      "title": "No advertising trackers",
+      "body": "This site carries no advertising, so there are no ad-network or cross-site tracking cookies. The only third party that may set cookies is Stripe, on its own checkout pages, under its own policy. The full picture of what the site holds is in the [privacy policy](/privacy/)."
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "Every browser lets you clear or block cookies in its settings. Blocking them here costs you nothing when you use the tool for free; it only means signing in again each time you return to a paid plan."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "url": "https://aiflashcardmakerfromnotes.com/cookies/"
+  }
+}

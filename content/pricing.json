@@ -1,170 +1,204 @@
 {
-  "title": "AI Flashcard Maker Pricing — Free Now, AI Plans at Launch",
-  "description": "AI Flashcard Maker turns notes into flashcards free in your browser, no account. Pro ($8, 80 AI generations) and Studio ($18, 400) coming soon.",
-  "h1": "AI flashcard maker pricing: free now, paid plans at launch",
-  "heroText": "These plans are for students who turn each week's course material into a deck. The converter is free to every visitor, on your device, with no account. The paid plans buy the one thing your device cannot do: AI-written cards that read your whole text and cite it.",
+  "title": "Pricing — Flashcards From Notes Free or from $1.99/mo",
+  "description": "Make flashcards from notes free in your browser. Plans start at $1.99 for your first month when you need more cloud conversions. Secure checkout, cancel anytime.",
+  "h1": "Simple pricing: free on your device, paid only when you send notes to the cloud",
+  "heroText": "Every plan here buys the same core job — turning your notes into study cards. Making cards on your own device is free with no sign-up. The paid plans exist for the cloud work: conversions that run our AI flashcard generator on your material and hand back a finished deck. Pick the allowance that matches how you study.",
   "ctas": [
     {
-      "label": "Use the free converter now",
+      "label": "Make flashcards free",
       "href": "/",
       "primary": true
     },
     {
-      "label": "Refunds",
-      "href": "/refunds/",
-      "primary": false
-    },
-    {
-      "label": "Contact",
-      "href": "/contact/",
-      "primary": false
-    },
-    {
-      "label": "Privacy",
-      "href": "/privacy/",
+      "label": "See how the tool works",
+      "href": "/how-it-works/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "The plans",
-      "body": "Checkout opens only when the site's own domain goes live; until then nothing on this page charges anyone. Every price below is flat — no intro discount is offered. Yearly billing saves 17% on either paid plan: two months free.",
+      "title": "Plans",
+      "body": "One call to action per card. Monthly and yearly subscriptions carry the same name and the same monthly allowance — only the billing period and the price differ.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. The full converter in your browser: files, photos, pasted notes, review loop, CSV and Anki export. No account, no daily count.",
-          "includes": [
-            "The full converter in your browser",
-            "Files, photos and pasted notes",
-            "Review loop, CSV and Anki export",
-            "No account, no daily count"
-          ]
+          "body": "$0. Unlimited card-making on your own device, no sign-up, no daily count. Your notes never leave your browser. For anyone who can paste text or open a file and study from the result."
+        },
+        {
+          "title": "Exam Pass",
+          "body": "$1.49 once. 40 cloud conversions over 30 days, then it simply ends — nothing renews. For one exam block: convert your course PDFs and slides once, study from the deck all month."
         },
         {
           "title": "Pro",
-          "body": "$8 a month. 80 AI card generations per month, where one generation writes cards for one set of notes. AI cards cite the exact line of your notes, and your recordings are processed sooner than on the free path. Yearly billing: $6.67 a month, save 17%, billed $80 yearly.",
-          "includes": [
-            "80 AI card generations per month",
-            "AI cards cite the exact line of your notes",
-            "Recordings processed sooner than on the free path"
-          ]
+          "body": "$1.99 for your first month — new customers only — then $7.99/mo. 300 cloud conversions a month. Cancel anytime."
+        },
+        {
+          "title": "Pro (yearly)",
+          "body": "$6.67/mo, save 17%. Billed $79.99 yearly. 300 cloud conversions a month, everything the monthly Pro includes."
         },
         {
           "title": "Studio",
-          "body": "$18 a month. 400 AI card generations per month for the heaviest term load, with the same source-cited cards and sooner recording processing. Yearly billing: $15 a month, save 17%, billed $180 yearly.",
-          "includes": [
-            "400 AI card generations per month",
-            "Everything in Pro, for the heaviest term load"
-          ]
+          "body": "$14.99/mo. 1000 cloud conversions a month. For heavy terms, thesis notes, or a study group that converts everyone's material."
+        },
+        {
+          "title": "Studio (yearly)",
+          "body": "$12.50/mo, save 17%. Billed $149.99 yearly. 1000 cloud conversions a month, everything the monthly Studio includes."
         }
-      ],
-      "image": {
-        "src": "/images/plan-choice.png",
-        "alt": "Person holding a phone while reading a book",
-        "caption": "Choosing a plan during a study session.",
-        "credit": "RDNE Stock project via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/person-holding-black-mobile-phone-while-reading-a-book-8500276/"
-      }
+      ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "Only these rows differ between the tiers.",
+      "body": "The cards carry the prices and allowances; this table is only where they differ.",
       "table": {
-        "caption": "Plan differences",
+        "caption": "Plan differences at a glance",
         "columns": [
-          "Free",
-          "Pro",
-          "Studio"
+          "Plan",
+          "Cloud conversions",
+          "Billing",
+          "Best for"
         ],
         "rows": [
           {
-            "label": "AI cards that cite your notes",
             "cells": [
-              "Not included",
-              "Included",
-              "Included"
+              "Free",
+              "None — everything runs on your device",
+              "None",
+              "Trying the tool, pasted notes, quick decks"
             ],
             "status": "working",
-            "recordKey": "ai-cards-that-cite-your-notes",
-            "observedAt": "2026-11-28T09:18:19.968Z"
+            "recordKey": "plan-free",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://aiflashcardmakerfromnotes.com/"
           },
           {
-            "label": "Recordings processed sooner",
             "cells": [
-              "Not included",
-              "Included",
-              "Included"
+              "Exam Pass",
+              "40 over 30 days",
+              "One-time, no renewal",
+              "One exam block"
             ],
             "status": "working",
-            "recordKey": "faster-lane-for-recordings",
-            "observedAt": "2026-11-28T09:18:19.968Z"
+            "recordKey": "plan-exam-pass",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://aiflashcardmakerfromnotes.com/"
           },
           {
-            "label": "Device converter, review loop, CSV and Anki export",
             "cells": [
-              "Included",
-              "Included",
-              "Included"
+              "Pro",
+              "300 a month",
+              "Monthly or yearly",
+              "A full course load"
             ],
             "status": "working",
-            "recordKey": "device-converter-review-loop-csv-and-anki-export",
-            "observedAt": "2026-11-28T09:18:19.968Z"
+            "recordKey": "plan-pro",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://aiflashcardmakerfromnotes.com/"
+          },
+          {
+            "cells": [
+              "Studio",
+              "1000 a month",
+              "Monthly or yearly",
+              "Thesis notes and study groups"
+            ],
+            "status": "working",
+            "recordKey": "plan-studio",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://aiflashcardmakerfromnotes.com/"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-05"
       }
+    },
+    {
+      "id": "trust",
+      "title": "Trust",
+      "body": "Secure checkout through Stripe. Cancel anytime; refunds follow the policy on our [refund and cancellation page](/refunds/)."
     }
   ],
   "faq": [
     {
-      "question": "What counts as one AI generation?",
-      "answer": "One AI generation is one card-writing job for one set of notes — however many cards it produces. The monthly allowance of each paid plan is on its card above."
+      "question": "What exactly counts as one conversion?",
+      "answer": "One conversion is one cloud run: the notes you send go to our server and come back as a finished deck. Making and studying cards on your own device is not a conversion and is never counted, whatever plan you are on."
     },
     {
-      "question": "What are the free converter's limits?",
-      "answer": "Only the ones of the browser: a recording can be 10 MB at most and five minutes at most, and the PDF path needs a text layer — a scanned page is refused with the reason rather than half-processed. Deck size, deck count and exports are uncapped. Starting from a PDF? [Flashcard Maker From PDF](/flashcards-from-pdf/) presets this converter for PDF files."
+      "question": "What happens when my monthly conversions are used up?",
+      "answer": "The tool tells you plainly that this month's allowance is used and stops converting from the cloud until the next billing cycle. Your device-based card-making keeps working, and you can move to a plan with a larger allowance at any time."
     },
     {
-      "question": "Can I cancel a paid plan?",
-      "answer": "Yes, cancel anytime. Cancelling stops future charges and your plan runs to the end of the period already paid for; the refund terms sit on the refunds page."
+      "question": "How do I cancel a subscription?",
+      "answer": "Cancel anytime from your account settings, and the subscription stops renewing at the end of the period you already paid for. Cancellation keeps you a customer until that date; it does not delete decks you already made."
     },
     {
-      "question": "Do I need an account?",
-      "answer": "Not to use the converter — it runs without any sign-in, and no deck is ever attached to an identity. An account exists for one thing: metering a paid AI allowance against the customer who bought it. Comparing tools first? [Best Online Flashcard Maker — Free vs Paid, Compared](/best-online-flashcard-maker/) reads the published free tiers and AI prices across sites."
+      "question": "Do you offer refunds?",
+      "answer": "Refunds follow our published refund and cancellation policy, which states when a payment can be returned and how to ask. Exam Pass covers a fixed 30-day window, so check the policy before a short-lived need."
     },
     {
-      "question": "Is checkout secure?",
-      "answer": "Payments run through Stripe's hosted checkout: your card details go to Stripe and never touch this site."
+      "question": "Which plan should I choose for one exam?",
+      "answer": "If you only need to turn this term's PDFs, slides and summaries into decks once, Exam Pass is sized for that. If you convert new material every week across several courses, a monthly Pro subscription is usually the better fit."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "name": "AI Flashcard Maker From Notes — Pro",
-        "description": "80 AI flashcard generations per month with source-referenced cards.",
-        "offers": {
-          "@type": "Offer",
-          "price": "8",
-          "priceCurrency": "USD"
-        }
-      },
-      {
         "@type": "BreadcrumbList",
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
-            "name": "Home",
-            "item": "https://site.example/"
+            "name": "AI Flashcard Maker From Notes",
+            "item": "https://aiflashcardmakerfromnotes.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Pricing",
-            "item": "https://site.example/pricing/"
+            "item": "https://aiflashcardmakerfromnotes.com/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "Product",
+        "name": "AI Flashcard Maker From Notes",
+        "description": "Turn notes, PDFs, slides and images into study cards — free on your own device, with paid plans for cloud conversions.",
+        "brand": {
+          "@type": "Brand",
+          "name": "AI Flashcard Maker From Notes"
+        },
+        "url": "https://aiflashcardmakerfromnotes.com/pricing/",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Exam Pass",
+            "price": "1.49",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "7.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro (yearly)",
+            "price": "79.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "14.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio (yearly)",
+            "price": "149.99",
+            "priceCurrency": "USD"
           }
         ]
       }

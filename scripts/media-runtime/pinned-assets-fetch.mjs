@@ -1,5 +1,5 @@
 const hash = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), value => value.toString(16).padStart(2, '0')).join('');
-const validPath = path => typeof path === 'string' && /^\/runtime\/[a-zA-Z0-9_./-]+$/.test(path) && !path.split('/').some(part => part === '.' || part === '..');
+const validPath = path => typeof path === 'string' && /^\/__shipsite\/media\/[a-zA-Z0-9_./-]+$/.test(path) && !path.split('/').some(part => part === '.' || part === '..');
 const validSize = size => Number.isSafeInteger(size) && size > 0 && size <= 25 * 1024 * 1024;
 async function boundedBytes(stream, expected, signal) {
   const bytes = new Uint8Array(expected), reader = stream.getReader(); let offset = 0;

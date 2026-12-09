@@ -1,198 +1,243 @@
 {
-  "title": "Best Online Flashcard Maker — Free vs Paid, Compared",
-  "description": "Compare free and paid flashcard makers: Knowt and RemNote beside this site's free converter, prices read from each provider's pricing page.",
-  "h1": "Best Online Flashcard Maker — Free vs Paid, Compared",
-  "heroText": "“Best” depends on the job: a free converter that turns your notes into a cited deck without an account, or a paid AI suite inside a study app. This page reads each provider's own pricing page (free tiers, AI lock-ins, published prices), so you can judge which is the best online flashcard maker for your term.",
+  "title": "What Is the Best Online Flashcard Maker? 4 Compared (2026)",
+  "description": "The best online flashcard maker depends on your job. Compare free browser tools with Knowt and RemNote plans, AI card generation, and CSV and Anki export.",
+  "h1": "The best online flashcard maker for turning notes into cards",
+  "heroText": "There is no single best online flashcard maker — the right one depends on what your notes are and how you study. If your job is turning lecture notes into cards quickly, without paying or creating an account, a tool that runs in your browser is the shortest route: [make flashcards from your notes now](/). If you want a full study platform with quizzes, schedules and AI tutors around your cards, Knowt or RemNote will fit better. This page compares both kinds, with prices and free limits read from each tool's own pages on 5 December 2026.",
   "ctas": [
     {
-      "label": "Use the free converter now",
+      "label": "Make flashcards from my notes",
       "href": "/",
       "primary": true
     },
     {
-      "label": "The plans, coming soon",
-      "href": "/pricing/"
+      "label": "See the pricing",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "method",
-      "title": "What “best” has to mean here",
-      "body": "Searches for the best online flashcard maker usually stand for one of three jobs, and “best” answers a different question for each. This page keeps to facts each provider publishes on its own pricing page, read on 6 December 2026; where a provider does not publish a figure (per-deck AI counts, export details), the page says so rather than fill the gap with a guess.",
+      "id": "rivals",
+      "title": "What each tool is actually for",
+      "body": "The tools in this comparison are not substitutes; they solve different study jobs. The profiles below say what each one is built for, so the table means something.",
       "items": [
         {
-          "title": "Does the free tier finish a deck?",
-          "body": "Not a demo: full files accepted, cards written, review and export included, nothing held behind a trial."
+          "title": "Knowt",
+          "body": "A study platform first. Its AI summarizers handle PDFs, slides, images, videos and lecture recordings, and its free plan covers file creation at no charge. [Read Knowt's plans page](https://www.knowt.com/plans) (read 5 Dec 2026)."
         },
         {
-          "title": "Where does AI sit?",
-          "body": "On the free plan, or behind a paid one, with the paid plan's cost stated plainly."
+          "title": "RemNote",
+          "body": "A note-and-memory tool where flashcards grow inside your notes. AI card generation from text, PDFs and PPTs is capped on the free tier, so regular use needs a paid plan. [See RemNote's pricing](https://www.remnote.com/pricing) (read 5 Dec 2026)."
         },
         {
-          "title": "What can you leave with?",
-          "body": "Whether cards carry the source they came from, and whether the deck exports to the formats you already study in."
+          "title": "AI Flashcard Maker From Notes",
+          "body": "Built for one job: turning notes into question, definition and fill-in-the-blank cards in the browser, free, no sign-up, with every card anchored to the line it came from."
+        },
+        {
+          "title": "NotesAnkify",
+          "body": "Converts PDF notes to Anki cards with fixed rules, no AI model in the middle. Deterministic and predictable — some students prefer that over AI output they have to check themselves."
+        },
+        {
+          "title": "Keepmind",
+          "body": "An AI-powered tool for flashcards and quizzes from notes, announced on Show HN in July 2025. New and small, so treat it as an early-stage option rather than a settled one."
+        },
+        {
+          "title": "Do-it-yourself prompts",
+          "body": "Open-source prompt collections, such as a study-notes quiz generator repo on GitHub, show the free-hands route: reusable prompts that turn your material into summaries, MCQs and revision packs."
         }
       ]
     },
     {
-      "id": "compare",
-      "title": "The comparison at a glance",
-      "body": "Every cell below is read from the provider's own pricing page on 6 December 2026: [Knowt's pricing page](https://www.knowt.com/pricing) and [RemNote's pricing page](https://www.remnote.com/pricing). Where a provider publishes no number, the cell carries what they do publish instead.",
+      "id": "table",
+      "title": "Prices and free limits side by side",
+      "body": "Figures were read from each tool's own pricing page on 5 December 2026 and can change without notice. Where a tool has not stated a figure, the row says so instead of guessing.",
       "table": {
-        "caption": "Free tiers, AI lock-ins and prices as each provider publishes them",
+        "caption": "Flashcard tools compared by free use, paid entry price and where your notes go",
         "columns": [
-          "This site (free converter)",
-          "Knowt",
-          "RemNote"
+          "Tool",
+          "Free use",
+          "Paid from",
+          "Export",
+          "Where your notes go"
         ],
-        "lastCheckedAt": "2026-12-06",
         "rows": [
           {
-            "label": "Free tier price",
             "cells": [
-              "$0 for the full converter, no account",
-              "$0 (Basic plan)",
-              "$0"
-            ]
+              "AI Flashcard Maker From Notes",
+              "Full tool in your browser, no sign-up",
+              "$1.99 first month, then $7.99/mo",
+              "CSV and Anki .apkg",
+              "Free runs on your device; paid conversions send input to the server"
+            ],
+            "status": "working",
+            "recordKey": "row-aiflashcardmakerfromnotes",
+            "evidenceRefs": [
+              "ev_018"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://github.com/mengchenshi9-boop/ai-flashcard-maker-from-notes"
           },
           {
-            "label": "What the free tier does",
             "cells": [
-              "Text PDFs, PPTX, TXT, MD, photos of printed pages (on-device OCR) and recordings up to five minutes, 10 MB per recording",
-              "No published cap on the flashcard files you create and store; every AI feature sits behind Ultra",
-              "Notes and flashcards free; 3 annotated PDFs"
-            ]
+              "Knowt",
+              "Free plan, file creation at no charge",
+              "$7.99/mo (Ultra annual, billed $95.99 upfront)",
+              "Within Knowt",
+              "Uploaded to Knowt's servers"
+            ],
+            "status": "working",
+            "recordKey": "row-knowt",
+            "evidenceRefs": [
+              "ev_022"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://www.knowt.com/plans"
           },
           {
-            "label": "AI card generation",
             "cells": [
-              "Not needed on the free path: cards are written on your device from your own notes",
-              "Paid only: every AI feature is Ultra's",
-              "The full AI suite is the Pro with AI plan"
-            ]
+              "RemNote",
+              "3 annotated PDFs, 5 AI cards from text",
+              "$8/mo (Pro, $96 billed yearly)",
+              "Within RemNote",
+              "Uploaded to RemNote's servers"
+            ],
+            "status": "working",
+            "recordKey": "row-remnote",
+            "evidenceRefs": [
+              "ev_023"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://www.remnote.com/pricing"
           },
           {
-            "label": "Source on each card",
             "cells": [
-              "Every card carries the page, slide or line it came from",
-              "Not published on their pricing page",
-              "Not published on their pricing page"
-            ]
+              "NotesAnkify",
+              "Not stated",
+              "Not stated",
+              "Anki format",
+              "Not stated"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "row-notesankify",
+            "evidenceRefs": [
+              "ev_011"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://notesankify.com/"
           },
           {
-            "label": "The plan that carries the AI suite",
             "cells": [
-              "This site: Pro, $8 a month for 80 AI card generations (coming soon)",
-              "Ultra: $7.99 a month on annual billing ($95.88 a year), or $24.99 month to month",
-              "RemNote Pro with AI: $18 a month"
-            ]
+              "Keepmind",
+              "Not stated",
+              "Not stated",
+              "Not stated",
+              "Not stated"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "row-keepmind",
+            "evidenceRefs": [
+              "ev_010"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://www.keepmind.ai/"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-05"
       }
     },
     {
-      "id": "paid-tiers",
-      "title": "What the paid tiers cost",
-      "body": "Paid tiers at these tools buy AI, not the basics: each provider above already takes your notes and keeps cards for free at some level. The prices below are the providers' own published rates.",
+      "id": "choose",
+      "title": "Which one fits your job",
+      "body": "Pick by the outcome you want from tonight's study session, not by feature lists. Three situations cover most visitors:",
       "items": [
         {
-          "title": "Knowt Ultra: $7.99 a month, billed annually",
-          "body": "Ultra is the only tier with AI: $95.88 a year on annual billing, or $24.99 month to month. Knowt's free Basic tier puts no published cap on the files you create or store, but every AI feature sits behind Ultra, and the pricing page does not publish how much AI a plan includes. Source: [Knowt's pricing page](https://www.knowt.com/pricing)."
+          "title": "You want cards now, free",
+          "body": "Use a browser tool: nothing to install, no account, no upload. For a PDF specifically, the dedicated [flashcards from PDF](/flashcards-from-pdf/) page shows the same tool preset for pdf to flashcards."
         },
         {
-          "title": "RemNote Pro with AI: $18 a month",
-          "body": "RemNote's free plan covers notes and flashcards free, plus 3 annotated PDFs. RemNote Pro with AI is $18 a month; RemNote Pro on its own is $8 a month. Source: [RemNote's pricing page](https://www.remnote.com/pricing)."
+          "title": "You want a study platform",
+          "body": "Knowt's free plan and AI summarizers suit daily coursework; RemNote suits building a long-term note memory you keep revising. Both upload your files to their servers."
         },
         {
-          "title": "This site's plans: coming soon",
-          "body": "This site's Pro is $8 a month for 80 AI card generations (yearly billing: $6.67 a month, save 17%, billed $80 yearly). This site's Studio is $18 a month for 400 (yearly billing: $15 a month, billed $180 yearly). Neither plan is on sale yet; until then the free converter is the whole product. Details: [the pricing page](/pricing/)."
+          "title": "You want cards you can check",
+          "body": "Whichever tool you pick, prefer one that keeps a link from each card back to your notes, so you can trust a card before you memorise it. [The how-to guide](/how-to-make-flashcards-from-notes/) shows what good cards look like."
         }
       ]
     },
     {
-      "id": "free-case",
-      "title": "Where a free converter changes the math",
-      "body": "The converter on this site's home page is the free tier, whole. Paste notes or drop files, and it reads them in your browser and writes cards from your notes. There is no account to create and no daily cap to watch. Files go to a server only on the paid tier, when AI generation reads your text in the cloud. Export the deck as CSV or as an Anki file (.apkg, the format [Anki](https://apps.ankiweb.net/) imports) and keep studying where you already study."
-    },
-    {
-      "id": "how-to-choose",
-      "title": "Which one fits your term",
-      "items": [
-        {
-          "title": "Notes in, cited deck out, for nothing",
-          "body": "Typed notes, text PDFs, slides, photos of printed pages, short recordings: the free converter here handles all of them in your browser, no account, and hands you a deck you can edit and export."
-        },
-        {
-          "title": "You want a study ecosystem, and you will pay for AI",
-          "body": "Knowt is the nearer fit: its free Basic tier takes files without a published cap, while practice tests and AI study aids are Ultra's, $7.99 a month on annual billing. Check what a plan includes on [Knowt's pricing page](https://www.knowt.com/pricing); per-plan AI counts are not published."
-        },
-        {
-          "title": "You live in spaced repetition and want AI inside it",
-          "body": "RemNote pairs spaced repetition with an AI suite: RemNote Pro is $8 a month and the AI tier, RemNote Pro with AI, is $18 a month; see [RemNote's pricing page](https://www.remnote.com/pricing). Decks from this site export as .apkg, so they can come along."
-        }
-      ]
+      "id": "faq",
+      "title": "Questions this comparison gets",
+      "body": "A few questions the profiles and table above do not settle on their own."
     }
   ],
   "faq": [
     {
-      "question": "What is the best online flashcard maker?",
-      "answer": "The one that fits the job. For turning the notes you already have into a cited deck for free, with no account, the converter on this site's home page does it in your browser. For AI-written practice tests inside a study ecosystem, that is a paid tier at Knowt or RemNote; the published numbers are compared above, with each provider's pricing page as the source."
+      "question": "Which tool is completely free to start with?",
+      "answer": "AI Flashcard Maker From Notes is free with no sign-up: the whole job runs in your browser and your file never leaves it. Knowt has a free plan for daily study. RemNote's free tier caps AI card generation at 5 cards from text (as of 5 Dec 2026)."
     },
     {
-      "question": "Which flashcard makers are actually free?",
-      "answer": "This site's converter: the full tool, free, no account, export included. Knowt's Basic plan is $0 but keeps every AI feature behind Ultra. RemNote's free plan makes notes and flashcards free, with 3 annotated PDFs. Free should mean free to finish a deck, not free to try."
+      "question": "Which one makes a practice quiz from my notes?",
+      "answer": "RemNote's AI plan generates flashcards, quizzes and summaries from a PDF. Knowt's paid plans add AI tutors and exam-prep material rather than plain quizzes. This site's tool makes flashcards only; a CSV export moves your deck into any quiz tool that imports that format."
     },
     {
-      "question": "How much does Knowt's Ultra cost?",
-      "answer": "$7.99 a month when billed annually — $95.88 a year — or $24.99 month to month. Knowt's pricing page does not publish how many AI generations a plan includes, so check what you need it for before you subscribe."
+      "question": "Can I move my cards into Anki?",
+      "answer": "Yes. The tool exports an Anki-compatible .apkg deck, and Anki's import also accepts plain CSV files. Once imported, Anki's own scheduler handles your spaced-repetition reviews (see [Anki's manual](https://docs.ankiweb.net/#/importing))."
     },
     {
-      "question": "What does RemNote's AI cost?",
-      "answer": "It is bundled, not metered: the whole AI suite comes with the Pro with AI tier, and plain Pro runs the editor and spaced repetition without it. Both tiers are priced in the comparison above, straight from [RemNote's pricing page](https://www.remnote.com/pricing)."
+      "question": "Is my study material uploaded anywhere?",
+      "answer": "With AI Flashcard Maker From Notes, the free result is produced on your own device and the file never leaves it. Each paid cloud conversion does send your input to the site's server, because a stronger model runs there. Knowt and RemNote process uploaded files on their servers."
     },
     {
-      "question": "When do the paid plans here open?",
-      "answer": "Checkout turns on when the site's own domain goes live — that is the only thing the plans are waiting on. Nothing charges before it, the buy links appear on the pricing page first, and the free converter never becomes a trial that expires."
+      "question": "Will these prices still be current when I read this?",
+      "answer": "The figures in the table were read from each tool's own pricing page on 5 December 2026, and tools change prices without notice. Check the linked pricing page before you pay anyone, including us."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Article",
-        "headline": "Best Online Flashcard Maker — Free vs Paid, Compared",
-        "description": "Free tiers, AI lock-ins and published prices compared: this site's free converter beside Knowt and RemNote, read from their own pricing pages on 6 December 2026.",
-        "datePublished": "2026-12-06",
-        "dateModified": "2026-12-06",
-        "author": {
-          "@type": "Organization",
-          "name": "AI Flashcard Maker From Notes",
-          "url": "https://site.example/"
-        }
-      },
-      {
-        "@type": "ItemList",
-        "name": "Free and paid online flashcard makers compared",
+        "@type": "BreadcrumbList",
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
-            "name": "AI Flashcard Maker From Notes",
-            "url": "https://site.example/"
+            "name": "Home",
+            "item": "https://aiflashcardmakerfromnotes.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Knowt",
-            "url": "https://www.knowt.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "RemNote",
-            "url": "https://www.remnote.com/"
+            "name": "Best online flashcard makers compared",
+            "item": "https://aiflashcardmakerfromnotes.com/best-online-flashcard-maker/"
           }
         ]
+      },
+      {
+        "@type": "Article",
+        "headline": "The best online flashcard maker for turning notes into cards",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Flashcard Maker From Notes"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Flashcard Maker From Notes"
+        },
+        "url": "https://aiflashcardmakerfromnotes.com/best-online-flashcard-maker/",
+        "datePublished": "2026-12-05"
+      },
+      {
+        "@type": "Product",
+        "name": "AI Flashcard Maker From Notes",
+        "description": "Free browser tool that turns notes into flashcards, with paid cloud conversions from $1.99 for the first month.",
+        "url": "https://aiflashcardmakerfromnotes.com/",
+        "offers": {
+          "@type": "AggregateOffer",
+          "lowPrice": "1.99",
+          "highPrice": "14.99",
+          "priceCurrency": "USD",
+          "offerCount": 5
+        }
       }
     ]
   }
