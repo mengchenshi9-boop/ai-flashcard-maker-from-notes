@@ -1,1 +1,8 @@
-{}
+{
+  "/images/notes-hero.png": {
+    "src": "/images/derived/share/notes-hero.b62520fc.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "b62520fc5eca4b312dd6e18d560b6469d973656c2a54eb056e30665d431a4e79"
+  }
+}

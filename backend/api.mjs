@@ -226,8 +226,8 @@ async function metered(request, env, route, fn) {
   if (!env.LLM_API_KEY && route === "generate") {
     return json({ error: "llm_not_connected", detail: "The site owner has not added the model key yet." }, 503);
   }
-  if (!env.OPENAI_API_KEY && route === "transcribe") {
-    return json({ error: "openai_not_connected", detail: "The site owner has not added the transcription key yet." }, 503);
+  if (!env.LLM_API_KEY && route === "transcribe") {
+    return json({ error: "llm_not_connected", detail: "The site owner has not added the model key yet." }, 503);
   }
   const result = await fn({ env, email: session.account_email, tier });
   if (result.ok && env.DB) {
@@ -270,19 +270,30 @@ async function handleTranscribe(request, env) {
     const form = await request.formData();
     const file = form.get("file");
     if (!(file instanceof File)) return { ok: false, response: json({ error: "file_required" }, 400) };
-    const maxMinutes = Number(form.get("max_minutes") ?? 5);
-    const upstream = new FormData();
-    upstream.set("file", file, file.name || "recording.mp3");
-    upstream.set("model", "whisper-1");
-    upstream.set("response_format", "json");
-    const res = await fetch("https://api.openai.com/v1/audio/transcriptions", {
-      method: "POST",
-      headers: { authorization: `Bearer ${env.OPENAI_API_KEY}` },
-      body: upstream,
-    });
+    const maxMinutes = Math.min(Number(form.get("max_minutes") ?? 5) || 5, 20);
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    let binary = "";
+    for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(env.LLM_API_KEY)}`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          contents: [
+            {
+              parts: [
+                { text: "Transcribe this recording. Answer ONLY with the transcript text, no commentary." },
+                { inline_data: { mime_type: file.type || "audio/mpeg", data: btoa(binary) } },
+              ],
+            },
+          ],
+        }),
+      },
+    );
     if (!res.ok) return { ok: false, response: json({ error: "transcription_error" }, 502) };
     const data = await res.json();
-    const text = typeof data?.text === "string" ? data.text : "";
+    const text = typeof data?.candidates?.[0]?.content?.parts?.[0]?.text === "string" ? data.candidates[0].content.parts[0].text.trim() : "";
     return { ok: Boolean(text), response: json({ ok: Boolean(text), transcript: text, max_minutes: maxMinutes }) };
   });
 }

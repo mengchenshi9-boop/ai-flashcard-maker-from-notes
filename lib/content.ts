@@ -58,6 +58,9 @@ export type PageSection = {
   id: string;
   title: string;
   body: string;
+  kind?: "text" | "cards" | "steps" | "points";
+  lead?: string;
+  cards?: { title: string; body: string }[];
   items?: { title: string; body: string }[];
   image?: PageImage;
   video?: PageVideo;
