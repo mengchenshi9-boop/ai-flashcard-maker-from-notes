@@ -230,9 +230,9 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
           ref={fileRef}
           id="afm-notes-file"
           type="file"
-          data-tool-input="file"
+          data-tool-input="source"
           aria-label={strings.toolFileFieldLabel}
-          accept=".pdf,.pptx,.txt,.md,.markdown,.png,.jpg,.jpeg,.webp,.gif,.bmp,image/*"
+          accept=".pdf,.pptx,.txt,.md,.markdown,.csv,.tsv,.png,.jpg,.jpeg,.webp,.gif,.bmp,image/*,text/plain,text/csv"
           className="visually-hidden-input"
           onChange={(event) => pickFile(event.target.files?.[0] ?? null)}
         />

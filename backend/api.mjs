@@ -11,12 +11,25 @@ const SESSION_DAYS = 30;
 
 // The tiers the pricing contract sells. Free works today; paid plans open at
 // launch (publicSalesAllowed is false until the owner connects payments).
+const PAID_TIERS = ["pro", "pro-annual", "studio", "studio-annual", "exam-pass"];
+// The pricing contract's tiers. Free runs on-device only (no cloud
+// conversions); paid plans add cloud conversions per month. exam-pass is a
+// one-time purchase whose 40 conversions are counted over 30 days.
 const TIER_LIMITS = {
-  free: { generations: 0, transcription_minutes: 0 },
-  pro: { generations: 80, transcription_minutes: 60 },
-  studio: { generations: 400, transcription_minutes: 300 },
+  free: { conversions: 0, pdf_pages: 25 },
+  pro: { conversions: 300, pdf_pages: 100 },
+  "pro-annual": { conversions: 300, pdf_pages: 100 },
+  studio: { conversions: 1000, pdf_pages: 300 },
+  "studio-annual": { conversions: 1000, pdf_pages: 300 },
+  "exam-pass": { conversions: 40, pdf_pages: 100, window_days: 30 },
 };
-const PRICES = { pro: { month: 8, year: 80 }, studio: { month: 18, year: 180 } };
+const PRICES = {
+  pro: { month: 7.99, intro_first_month: 1.99 },
+  "pro-annual": { year: 79.99 },
+  studio: { month: 14.99 },
+  "studio-annual": { year: 149.99 },
+  "exam-pass": { once: 1.49 },
+};
 
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
@@ -163,7 +176,14 @@ async function handleAuthMe(request, env) {
   if (!session) return json({ signed_in: false, email: null, tier: "free" });
   const tier = await tierFor(env, session.account_email);
   const limits = TIER_LIMITS[tier] ?? TIER_LIMITS.free;
-  return json({ signed_in: true, email: session.account_email, tier, generations_remaining: limits.generations });
+  return json({
+    signed_in: true,
+    email: session.account_email,
+    tier,
+    plan: tier,
+    generations_remaining: limits.conversions,
+    conversions_remaining: limits.conversions,
+  });
 }
 
 async function handleLogout(request, env) {
@@ -179,19 +199,33 @@ async function handleLogout(request, env) {
 }
 
 // --- plan entitlements ---------------------------------------------------------
-function handlePayPlan() {
+async function handlePayPlan(request, env) {
+  if (!rateLimit(`plan:${ipKey(request)}`, 60, 60_000)) return json({ error: "rate_limited" }, 429);
   const plans = {};
   for (const [tier, limits] of Object.entries(TIER_LIMITS)) {
     plans[tier] = { limits, prices: PRICES[tier] ?? { month: 0, year: 0 } };
   }
+  const session = await currentSession(request, env);
+  const tier = session ? await tierFor(env, session.account_email) : "free";
+  const limits = TIER_LIMITS[tier] ?? TIER_LIMITS.free;
+  const allowance = limits.conversions ?? 0;
+  let used = 0;
+  if (session && env.DB) {
+    const row = await env.DB
+      .prepare("SELECT used FROM usage_counts WHERE id = ?")
+      .bind(`${session.account_email}:convert:${currentPeriod()}`)
+      .first();
+    if (row) used = row.used;
+  }
+  const remaining = Math.max(0, allowance - used);
   return json({
-    paid: false,
-    plan: "free",
-    tier: "free",
-    limits: { generations: 0, transcription_minutes: 0 },
-    used: { generations: 0, transcription_minutes: 0 },
-    generations: { allowance: 0, used: 0, remaining: 0 },
-    transcription_minutes: { allowance: 0, used: 0, remaining: 0 },
+    paid: tier !== "free",
+    plan: tier,
+    tier,
+    limits: { conversions: allowance, pdf_pages: limits.pdf_pages ?? 0 },
+    used: { conversions: used },
+    conversions: { allowance, used, remaining },
+    generations: { allowance, used, remaining },
     plans,
   });
 }
@@ -202,101 +236,154 @@ function currentPeriod() {
   return `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
 }
 
-async function metered(request, env, route, fn) {
+async function metered(request, env, fn) {
   const session = await currentSession(request, env);
-  const tier = session ? await tierFor(env, session.account_email) : "free";
-  if (!session || tier === "free") {
+  if (!session) {
+    return json({
+      error: "sign_in_required",
+      detail: "Sign in with Google to run a cloud conversion. The free tools on this site already run on your device without an account.",
+    }, 401);
+  }
+  const tier = await tierFor(env, session.account_email);
+  const limits = TIER_LIMITS[tier] ?? TIER_LIMITS.free;
+  if (!limits.conversions) {
     return json({
       error: "upgrade_required",
-      detail: `${route === "generate" ? "AI card writing" : "Cloud transcription"} is part of the paid plans, which open at launch. The free tools on this site already work without an account.`,
-    }, 402);
+      detail: "Cloud conversions are part of the paid plans, which open at launch. The free tools on this site already work without an account.",
+    }, 403);
   }
-  const limits = TIER_LIMITS[tier] ?? TIER_LIMITS.free;
-  const allowance = route === "generate" ? limits.generations : limits.transcription_minutes;
+  const allowance = limits.conversions;
   const period = currentPeriod();
   const key = request.headers.get("idempotency-key");
-  const meterId = key ? `${session.account_email}:${route}:${period}:${key}` : `${session.account_email}:${route}:${period}`;
+  const meterId = key ? `${session.account_email}:convert:${period}:${key}` : `${session.account_email}:convert:${period}`;
   if (env.DB) {
     const row = await env.DB.prepare("SELECT used FROM usage_counts WHERE id = ?").bind(meterId).first();
-    if (row && row.used >= allowance) return json({ error: "allowance_used", detail: "This period's allowance is used up." }, 429);
+    if (row && row.used >= allowance) return json({ error: "allowance_exhausted", detail: "This period's allowance is used up.", resets_at: nextPeriodStart() }, 429);
     if (key && row) {
       return json({ ok: true, replay: true, used: row.used, remaining: Math.max(0, allowance - row.used) });
     }
   }
-  if (!env.LLM_API_KEY && route === "generate") {
-    return json({ error: "llm_not_connected", detail: "The site owner has not added the model key yet." }, 503);
-  }
-  if (!env.LLM_API_KEY && route === "transcribe") {
+  if (!env.LLM_API_KEY) {
     return json({ error: "llm_not_connected", detail: "The site owner has not added the model key yet." }, 503);
   }
   const result = await fn({ env, email: session.account_email, tier });
+  let remaining = null;
   if (result.ok && env.DB) {
     await env.DB.prepare(
       "INSERT INTO usage_counts (id, account_email, visitor_id, route, period, used) VALUES (?, ?, NULL, ?, ?, 1) ON CONFLICT(id) DO UPDATE SET used = used + 1"
-    ).bind(meterId, session.account_email, route, period).run();
+    ).bind(meterId, session.account_email, "convert", period).run();
+    const row = await env.DB.prepare("SELECT used FROM usage_counts WHERE id = ?").bind(meterId).first();
+    if (row) remaining = Math.max(0, allowance - row.used);
   }
-  return result.response;
+  if (remaining === null) return result.response;
+  // Add the metered remaining count to the JSON body this metered call returns.
+  try {
+    const body = await result.response.json();
+    return new Response(JSON.stringify({ ...body, remaining }), {
+      status: result.response.status,
+      headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+    });
+  } catch {
+    return result.response;
+  }
 }
 
-async function handleGenerate(request, env) {
+async function callLlm(e, prompt) {
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(e.LLM_API_KEY)}`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
+  });
+  if (!res.ok) return null;
+  const data = await res.json();
+  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+  return typeof text === "string" ? text : null;
+}
+
+// POST /api/convert — notes text in, flashcards out (metered, 7-day retention)
+async function handleConvert(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  if (!rateLimit(`generate:${ipKey(request)}`, 30, 60_000)) return json({ error: "rate_limited" }, 429);
-  return metered(request, env, "generate", async ({ env: e }) => {
+  if (!rateLimit(`convert:${ipKey(request)}`, 30, 60_000)) return json({ error: "rate_limited" }, 429);
+  return metered(request, env, async ({ env: e, email }) => {
     let body;
     try {
       body = await request.json();
     } catch {
-      return { ok: false, response: json({ error: "invalid_json" }, 400) };
+      return { ok: false, response: json({ error: "bad_request", detail: "The request body must be JSON." }, 400) };
     }
-    const notes = typeof body?.notes === "string" ? body.notes.slice(0, 20_000) : "";
-    if (!notes.trim()) return { ok: false, response: json({ error: "notes_required" }, 400) };
-    const prompt = `Turn the student notes below into flashcards. Answer ONLY with a JSON array of objects {"front","back","source_line"}. Notes:\n${notes}`;
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(e.LLM_API_KEY)}`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
-    });
-    if (!res.ok) return { ok: false, response: json({ error: "llm_error" }, 502) };
-    const data = await res.json();
-    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
-    return { ok: Boolean(text), response: json({ ok: Boolean(text), cards_text: text }) };
+    const sourceText = typeof body?.source_text === "string" ? body.source_text.slice(0, 200_000) : "";
+    const deckName = typeof body?.deck_name === "string" ? body.deck_name.trim().slice(0, 200) : "";
+    const maxCards = Math.min(Math.max(Number(body?.max_cards) || 40, 1), 200);
+    if (!sourceText.trim()) return { ok: false, response: json({ error: "bad_request", detail: "source_text is required." }, 400) };
+    const conversionId = "cnv_" + crypto.randomUUID().replaceAll("-", "").slice(0, 20);
+    const prompt = `Turn the student notes below into at most ${maxCards} flashcards. Answer ONLY with a JSON array of objects {"type":"qa"|"cloze","front","back","source_anchor"}, where source_anchor quotes the few words of the notes the card came from.\nNotes:\n${sourceText}`;
+    const text = await callLlm(e, prompt);
+    if (text === null) return { ok: false, response: json({ error: "llm_error", detail: "The card-writing model failed. Try again." }, 502) };
+    let cards = [];
+    try {
+      const parsed = JSON.parse(text.replace(/^```(?:json)?\s*|```\s*$/g, "").trim());
+      if (Array.isArray(parsed)) {
+        cards = parsed
+          .filter((c) => c && typeof c.front === "string")
+          .slice(0, maxCards)
+          .map((c) => ({ type: c.type === "cloze" ? "cloze" : "qa", front: String(c.front), back: String(c.back ?? ""), source_anchor: String(c.source_anchor ?? "") }));
+      }
+    } catch {
+      return { ok: false, response: json({ error: "llm_error", detail: "The model's answer could not be read as cards. Try again." }, 502) };
+    }
+    if (!cards.length) return { ok: false, response: json({ error: "llm_error", detail: "The model produced no cards. Try again." }, 502) };
+    const now = Date.now();
+    if (e.DB) {
+      try {
+        await e.DB.prepare(
+          "INSERT INTO conversions (id, account_email, deck_name, source_text, cards_json, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        )
+          .bind(conversionId, email, deckName, sourceText, JSON.stringify(cards), new Date(now).toISOString(), new Date(now + 7 * 86_400_000).toISOString())
+          .run();
+        await e.DB.prepare("DELETE FROM conversions WHERE expires_at < ?").bind(new Date(now).toISOString()).run();
+      } catch (err) {
+        console.error("conversion_store_failed", err instanceof Error ? err.message : String(err));
+      }
+    }
+    return { ok: true, response: json({ conversion_id: conversionId, cards }) };
   });
 }
 
-async function handleTranscribe(request, env) {
-  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  if (!rateLimit(`transcribe:${ipKey(request)}`, 30, 60_000)) return json({ error: "rate_limited" }, 429);
-  return metered(request, env, "transcribe", async () => {
-    const form = await request.formData();
-    const file = form.get("file");
-    if (!(file instanceof File)) return { ok: false, response: json({ error: "file_required" }, 400) };
-    const maxMinutes = Math.min(Number(form.get("max_minutes") ?? 5) || 5, 20);
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    let binary = "";
-    for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(env.LLM_API_KEY)}`,
-      {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          contents: [
-            {
-              parts: [
-                { text: "Transcribe this recording. Answer ONLY with the transcript text, no commentary." },
-                { inline_data: { mime_type: file.type || "audio/mpeg", data: btoa(binary) } },
-              ],
-            },
-          ],
-        }),
-      },
-    );
-    if (!res.ok) return { ok: false, response: json({ error: "transcription_error" }, 502) };
-    const data = await res.json();
-    const text = typeof data?.candidates?.[0]?.content?.parts?.[0]?.text === "string" ? data.candidates[0].content.parts[0].text.trim() : "";
-    return { ok: Boolean(text), response: json({ ok: Boolean(text), transcript: text, max_minutes: maxMinutes }) };
-  });
+// GET /api/auth/config — what sign-in methods this Worker offers
+async function handleAuthConfig(request, env) {
+  void request;
+  const configured = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+  return json({ google: { method: "google", configured }, connected: configured });
 }
+
+// GET /api/convert/:id — a stored conversion, optional ?format=csv
+async function handleConvertGet(request, env) {
+  const url = new URL(request.url);
+  const id = url.pathname.split("/").filter(Boolean)[2] ?? "";
+  if (!env.DB || !id) return json({ error: "not_found" }, 404);
+  let row = null;
+  try {
+    row = await env.DB.prepare("SELECT id, deck_name, cards_json, created_at, expires_at FROM conversions WHERE id = ?").bind(id).first();
+  } catch {
+    return json({ error: "not_found" }, 404);
+  }
+  if (!row) return json({ error: "not_found" }, 404);
+  if (new Date(row.expires_at).getTime() < Date.now()) return json({ error: "expired" }, 410);
+  const cards = JSON.parse(row.cards_json ?? "[]");
+  if (url.searchParams.get("format") === "csv") {
+    const rows = [["type", "front", "back", "source_anchor"].join(",")];
+    for (const c of cards) {
+      const cell = (v) => `"${String(v ?? "").replaceAll('"', '""')}"`;
+      rows.push([c.type, cell(c.front), cell(c.back), cell(c.source_anchor)].join(","));
+    }
+    return new Response(rows.join("\n"), {
+      headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="${row.deck_name || row.id}.csv"`, "cache-control": "no-store" },
+    });
+  }
+  return json({ conversion_id: row.id, deck_name: row.deck_name, cards, created_at: row.created_at });
+}
+
+
 
 // --- contact form ---------------------------------------------------------------
 async function handleContact(request, env) {
@@ -505,7 +592,7 @@ async function handlePayWebhook(request, env) {
   const plan = String(meta.shipsite_tier_id ?? meta.tier ?? obj?.plan ?? "").toLowerCase();
   const period = String(meta.shipsite_period ?? obj?.period ?? (String(obj?.plan_id ?? "").includes("year") ? "annual" : "monthly"));
   const email = String(obj?.customer_email ?? obj?.payer?.email_address ?? obj?.subscriber?.email_address ?? meta.email ?? "");
-  if (!plan || !["pro", "studio"].includes(plan)) return json({ ok: false, error: "unknown_plan" }, 400);
+  if (!PAID_TIERS.includes(plan)) return json({ ok: false, error: "unknown_plan" }, 400);
   await recordCheckoutCompleted(env, plan, period === "annual" ? "annual" : "monthly", email, meta.period_end ?? meta.current_period_end ?? null);
   return json({ ok: true });
 }
@@ -528,7 +615,7 @@ async function handlePayReturn(request, env) {
   }
   const plan = String(session?.metadata?.shipsite_tier_id ?? "").toLowerCase();
   const period = String(session?.metadata?.shipsite_period ?? "monthly") === "annual" ? "annual" : "monthly";
-  if (!["pro", "studio"].includes(plan)) return payBrowser(request, "Checkout return");
+  if (!PAID_TIERS.includes(plan)) return payBrowser(request, "Checkout return");
   await recordCheckoutCompleted(env, plan, period, String(session?.customer_details?.email ?? ""), session?.current_period_end ?? null);
   return new Response(null, { status: 307, headers: { location: new URL(request.url).origin + "/pricing/", "cache-control": "no-store" } });
 }
@@ -559,13 +646,14 @@ export async function handleApi(request, env) {
     if (path === "/api/auth/google/callback" && method === "GET") return await handleAuthCallback(request, env);
     if (path === "/api/auth/me" && method === "GET") return await handleAuthMe(request, env);
     if (path === "/api/auth/logout" && method === "POST") return await handleLogout(request, env);
-    if (path === "/api/pay/plan" && method === "GET") return handlePayPlan();
+    if (path === "/api/pay/plan" && method === "GET") return handlePayPlan(request, env);
     if (path === "/api/pay/checkout" && method === "GET") return payBrowser(request, "Checkout");
     if (path === "/api/pay/return" && method === "GET") return await handlePayReturn(request, env);
     if (path === "/api/pay/portal" && method === "GET") return payBrowser(request, "Billing");
     if (path === "/api/pay/webhook" && method === "POST") return await handlePayWebhook(request, env);
-    if (path === "/api/generate" && method === "POST") return await handleGenerate(request, env);
-    if (path === "/api/transcribe" && method === "POST") return await handleTranscribe(request, env);
+    if (path === "/api/auth/config" && method === "GET") return await handleAuthConfig(request, env);
+    if (path === "/api/convert" && method === "POST") return await handleConvert(request, env);
+    if (path.startsWith("/api/convert/") && method === "GET") return await handleConvertGet(request, env);
     return json({ error: "not_found" }, 404);
   } catch (err) {
     return json({ error: "internal_error", detail: String(err?.message ?? err) }, 500);

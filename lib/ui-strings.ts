@@ -26,7 +26,7 @@ const primary = {
   toolExtract: "Extract cards",
   toolExtractWorking: "Extracting cards…",
   toolNotReady: "Add notes or a file first",
-  toolErrorEmpty: "Add your notes or choose a file first.",
+  toolErrorEmpty: "Add a file or paste some notes to make flashcards.",
   toolResultIdle: "Give me your notes or a file, then press Extract cards — your deck appears here.",
   toolBrandLine: "Every card shows where it came from.",
   toolPdfWorking: "Reading the PDF…",

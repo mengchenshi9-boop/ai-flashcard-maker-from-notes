@@ -174,7 +174,7 @@ export function FaqSection({ title, faq }: { title: string; faq: NonNullable<Pag
         {faq.map((item) => (
           <details className="faq-item" key={item.question}>
             <summary>{item.question}</summary>
-            <p>{item.answer}</p>
+            <p>{renderCopy(item.answer)}</p>
           </details>
         ))}
       </div>
