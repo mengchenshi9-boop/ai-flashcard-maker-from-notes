@@ -179,9 +179,11 @@ async function handleAuthMe(request, env) {
 }
 
 // GET /api/auth/config — probe-safe: whether Google sign-in is set up.
+// sign_in_ready is the readiness key owner-accounts.md requires; auth_methods
+// names the sign-in method this site's auth-required routes use.
 function handleAuthConfig(env) {
   const configured = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
-  return json({ google_enabled: configured, configured });
+  return json({ sign_in_ready: configured, google_enabled: configured, configured, auth_methods: configured ? ["google"] : [] });
 }
 
 async function handleLogout(request, env) {

@@ -154,6 +154,9 @@ export function PricingPlans({
           </a>
         </article>
       </div>
+      <p className="plans-manage">
+        <a href="/api/pay/portal" data-shipsite-billing-portal>Manage or cancel your plan</a>
+      </p>
     </div>
   );
 }
