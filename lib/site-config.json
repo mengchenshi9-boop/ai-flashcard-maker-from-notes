@@ -384,12 +384,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/printable-flashcard-maker/",
+      "contentKey": "printable-flashcard-maker",
+      "role": "tool_variant",
+      "title": "Printable Flashcard Maker — Print Flashcards from Notes",
+      "description": "Turn your notes into printable flashcards, free and without sign-up. A4 & Letter sheets with cut lines, duplex or single-sided. Paste notes and print from your browser.",
+      "index": true,
+      "navLabel": "Printable",
+      "lastModified": "2026-12-11",
+      "canonical": "/printable-flashcard-maker/"
     }
   ],
   "nav": [
     {
       "label": "Make Flashcards",
       "href": "/"
+    },
+    {
+      "label": "Printable",
+      "href": "/printable-flashcard-maker/"
     },
     {
       "label": "Pricing",
@@ -403,6 +418,10 @@
         {
           "label": "PDF to Flashcards",
           "href": "/flashcards-from-pdf/"
+        },
+        {
+          "label": "Printable Flashcards",
+          "href": "/printable-flashcard-maker/"
         },
         {
           "label": "How It Works",
@@ -1915,6 +1934,10 @@
         {
           "label": "PDF to Flashcards",
           "href": "/flashcards-from-pdf/"
+        },
+        {
+          "label": "Printable",
+          "href": "/printable-flashcard-maker/"
         },
         {
           "label": "Pricing",

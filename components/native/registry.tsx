@@ -12,6 +12,7 @@ import CookiesPage from "./CookiesPage";
 import FlashcardsFromPdfPage from "./FlashcardsFromPdfPage";
 import HowItWorksPage from "./HowItWorksPage";
 import HowToMakeFlashcardsFromNotesPage from "./HowToMakeFlashcardsFromNotesPage";
+import PrintableFlashcardMakerPage from "./PrintableFlashcardMakerPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
@@ -38,6 +39,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/how-it-works/": HowItWorksPage,
   "/how-to-make-flashcards-from-notes/": HowToMakeFlashcardsFromNotesPage,
   "/pricing/": PricingPage,
+  "/printable-flashcard-maker/": PrintableFlashcardMakerPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
   "/refunds/": RefundsPage,

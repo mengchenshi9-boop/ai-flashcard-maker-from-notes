@@ -12,10 +12,13 @@ export function LegalDocument({
   content,
   config,
   path,
+  related,
 }: {
   content: PageContent;
   config: SiteConfig;
   path: string;
+  /** Optional related-page links for one legal page, beside the back link. */
+  related?: { label: string; href: string }[];
 }) {
   const strings = uiStringsFor(config.language);
   const modified =
@@ -55,6 +58,11 @@ export function LegalDocument({
                 <a className="link-quiet" href="/">
                   {strings.backToTool}
                 </a>
+                {(related ?? []).map((link) => (
+                  <a className="link-quiet" href={link.href} key={link.href}>
+                    {link.label}
+                  </a>
+                ))}
               </p>
             </article>
           </div>

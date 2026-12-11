@@ -1,0 +1,110 @@
+{
+  "title": "Printable Flashcard Maker — Print Flashcards from Notes",
+  "description": "Turn your notes into printable flashcards, free and without sign-up. A4 & Letter sheets with cut lines, duplex or single-sided. Paste notes and print from your browser.",
+  "h1": "Printable Flashcard Maker: Turn Your Notes into Printable Flashcards",
+  "heroText": "Paste your notes into the tool on this page and this printable flashcard maker splits them into question-and-answer cards, then lays them out on A4 or Letter sheets with cut lines ready for the scissors. Print double-sided so the backs line up, or single-sided with one card per row — straight from your browser, no account, and your notes never leave your device.",
+  "ctas": [
+    {
+      "label": "Make my printable flashcards",
+      "href": "/printable-flashcard-maker/",
+      "primary": true
+    },
+    {
+      "label": "See how it works",
+      "href": "/how-it-works/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "From pasted notes to a printable sheet",
+      "body": "The tool on this page is already set up for printing. Paste your notes — or type them — and the AI splits them into questions and answers you can revise before anything hits paper. Then choose Print instead of Download, and the deck becomes a laid-out sheet at a standard paper size. If your material is a PDF rather than typed notes, the [PDF flow](/flashcards-from-pdf/) works the same way and ends at the same print step.",
+      "items": [
+        {
+          "title": "Paste or type your notes",
+          "body": "Lecture notes, a summary you wrote, definitions you collected anywhere — the text goes into the box and stays in your browser."
+        },
+        {
+          "title": "The AI splits it into Q&A",
+          "body": "Testable points become question cards; definitions become term-and-answer cards. You see the whole deck before printing and can edit or delete any of them."
+        },
+        {
+          "title": "Choose Print instead of Download",
+          "body": "Where the PDF flow exports a file, this page hands you a printable sheet. Your browser's print dialog does the rest — nothing to install, no account to make."
+        }
+      ]
+    },
+    {
+      "id": "print-modes",
+      "title": "Two ways to print",
+      "body": "Pick the mode that matches how you study and how much paper you have.",
+      "items": [
+        {
+          "title": "Double-sided (duplex)",
+          "body": "Questions on the front, answers on the back, aligned so every answer lands behind its own question after folding-proof printing. Set your printer to flip on the long edge and the pairs stay matched. Best when you want a deck that works exactly like a bought pack."
+        },
+        {
+          "title": "Single-sided, one card per row",
+          "body": "Each row is one card on plain single-sided sheets — handy if your printer can't do duplex, or if you want to fold or cover answers rather than flip cards. Slightly more paper, slightly less fiddly."
+        }
+      ]
+    },
+    {
+      "id": "sample-sheet",
+      "title": "What comes off the printer",
+      "body": "Here is what a finished sheet looks like before and after cutting.",
+      "items": [
+        {
+          "title": "Grid with cut lines",
+          "body": "Cards are laid out edge to edge with thin cut lines between them, so a straight cut with scissors or a craft knife separates the whole sheet in a few strokes."
+        },
+        {
+          "title": "Sized for standard paper",
+          "body": "Sheets fit A4 and US Letter, the two sizes home and library printers actually take, so nothing gets scaled awkwardly or clipped at the margins."
+        },
+        {
+          "title": "Black text, white ground",
+          "body": "Cards print as plain text on white, which reads well at a desk and keeps ink use down — no coloured fills or heavy borders."
+        }
+      ]
+    },
+    {
+      "id": "browser-only",
+      "title": "Everything happens in your browser",
+      "body": "Parsing, card generation and the print layout all run locally on your device. Your notes are never uploaded, which is why there is no sign-up step and no quota between you and the print button.",
+      "items": [
+        {
+          "title": "No account",
+          "body": "There is nothing to register for. Open the page, paste, print."
+        },
+        {
+          "title": "Print or export, your choice",
+          "body": "If you change your mind about paper, the same deck can be downloaded as an Anki-compatible .apkg or a CSV instead — printing and exporting are two doors out of the same room."
+        }
+      ]
+    },
+    {
+      "id": "print-now",
+      "title": "Cut your first deck today",
+      "body": "The tool at the top of this page is ready with printing already selected. Paste your notes, check the cards it makes, and print your flashcards — a sheet of real, cuttable cards is minutes away."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What paper sizes can I print on?",
+      "answer": "A4 and US Letter. Pick the one your printer takes and the sheet lays out to fit it — no custom sizing needed."
+    },
+    {
+      "question": "How do I get the double-sided cards to line up?",
+      "answer": "Choose the duplex layout on this page, then in your printer's settings turn on double-sided printing with the option to flip on the long edge. The backs are positioned to match, so each answer ends up behind its own question."
+    },
+    {
+      "question": "How many flashcards fit on one sheet?",
+      "answer": "It depends on your paper size and the card size, so the print preview shows you the exact grid and count before anything is printed — adjust the size and watch the sheet change."
+    },
+    {
+      "question": "Any tips to save ink?",
+      "answer": "The sheets are plain black text on white by design, which already keeps ink use low. Print in your printer's draft or economy mode for practice decks, and save the best-quality pass for a deck you will keep using."
+    }
+  ]
+}
