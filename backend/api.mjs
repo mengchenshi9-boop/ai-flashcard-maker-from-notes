@@ -98,6 +98,13 @@ async function tierFor(env, email) {
 // --- Google sign-in -----------------------------------------------------------
 async function handleAuthStart(request, env) {
   const origin = new URL(request.url).origin;
+  // One rule for a signed-out caller: a browser opening the Sign in link is
+  // handed to Google (302 when configured, the honest 501 page until the
+  // owner's client is saved); a script's call (fetch, Accept application/json)
+  // gets 401 with a JSON error — never a redirect it would silently follow.
+  if (!wantsHtml(request)) {
+    return json({ error: "unauthorized", detail: "Sign-in starts in the browser: use the page's Sign in link." }, 401);
+  }
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
     const body = "<h1>Sign-in is not set up yet</h1><p>Sign-in comes with the paid plans, which open at launch. The free converter needs no account — <a href=\"/\">start making flashcards</a>.</p>";
     return wantsHtml(request) ? htmlPage("Sign in — AI Flashcard Maker From Notes", body, 501) : json({ error: "google_auth_not_configured", detail: "The site owner has not saved the Google client yet." }, 501);
@@ -125,14 +132,19 @@ async function handleAuthCallback(request, env) {
   const url = new URL(request.url);
   const origin = url.origin;
   const notConfigured = () => json({ error: "google_auth_not_configured" }, 501);
-  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return notConfigured();
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
   const expected = getCookie(request, STATE_COOKIE);
   if (!code || !state || state !== expected) {
+    // A script's tokenless call gets 401 with a JSON error; a browser opening
+    // the callback link gets the honest 501 until the owner's client is saved,
+    // then the 401 expired-link page.
+    if (!wantsHtml(request)) return json({ error: "unauthorized", detail: "Sign-in completes in the browser: use the page's Sign in link." }, 401);
+    if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return notConfigured();
     const body = "<h1>That sign-in link expired</h1><p>Go back and choose Sign in again.</p>";
-    return wantsHtml(request) ? htmlPage("Sign-in failed", body, 401) : json({ error: "invalid_state" }, 401);
+    return htmlPage("Sign-in failed", body, 401);
   }
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return notConfigured();
   const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
