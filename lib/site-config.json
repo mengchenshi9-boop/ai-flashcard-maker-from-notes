@@ -185,11 +185,11 @@
       "path": "/flashcards-from-pdf/",
       "contentKey": "flashcards-from-pdf",
       "role": "tool_variant",
-      "title": "Flashcard Maker From PDF — Free, Works in Your Browser",
-      "description": "Turn a text-based PDF lecture or handout into flashcards free, right in your browser. No sign-up, every card cites its source, export to CSV or Anki.",
+      "title": "PDF to Flashcards — Free Flashcard Maker From PDF",
+      "description": "Turn a text PDF into flashcards in your browser — free, no sign-up. Every card cites its page; export to CSV or Anki.",
       "index": true,
       "navLabel": "PDF to flashcards",
-      "lastModified": "2026-11-29",
+      "lastModified": "2026-12-12",
       "canonical": "/flashcards-from-pdf/"
     },
     {
