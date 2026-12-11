@@ -29,7 +29,7 @@
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Checkout opens only when the site's own domain goes live; until then nothing on this page charges anyone. Every price below is flat — no intro discount is offered. Yearly billing saves 17% on either paid plan: two months free.",
+      "body": "Checkout opens only when the site's own domain goes live; until then nothing on this page charges anyone. Every price below is flat — no intro discount is offered. Use the billing toggle under either paid plan to see its yearly rate.",
       "items": [
         {
           "title": "Free",

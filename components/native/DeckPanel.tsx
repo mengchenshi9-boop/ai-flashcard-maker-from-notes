@@ -16,7 +16,14 @@ function downloadBlob(name: string, blob: Blob) {
   const a = document.createElement("a");
   a.href = url;
   a.download = name;
+  // Attached to the document so the press is a real click the measurement
+  // kit's delegated listeners (a[download] / data-shipsite-export) observe —
+  // an unattached anchor's click event never bubbles to the document, which
+  // is why exports were missing from the event record.
+  a.dataset.shipsiteExport = name.replace(/\.[a-z]+$/i, "");
+  document.body.appendChild(a);
   a.click();
+  a.remove();
   URL.revokeObjectURL(url);
 }
 
@@ -258,9 +265,6 @@ export function DeckPanel({
                   yet (owner decision, orq_r1f5h3z26i), so it must not look
                   clickable or take focus. */}
               <span className="deck-count__plan">{strings.aiLane}</span>
-              <button type="button" className="link-quiet" onClick={handleClear}>
-                {strings.deckClear}
-              </button>
             </span>
           </p>
           {/* The deck scrolls inside a capped box so the whole tool loop
@@ -303,6 +307,15 @@ export function DeckPanel({
                       >
                         {strings.deckCancel}
                       </button>
+                      <button
+                        type="button"
+                        className="btn btn--outline btn--sm"
+                        onClick={() => {
+                          if (editing !== null) deleteCard(editing);
+                        }}
+                      >
+                        {strings.deckDelete}
+                      </button>
                     </div>
                   </div>
                 ) : (
@@ -312,9 +325,6 @@ export function DeckPanel({
                       <span className="deck-card-actions">
                         <button type="button" className="link-quiet" onClick={() => startEdit(index)}>
                           {strings.deckEdit}
-                        </button>
-                        <button type="button" className="link-quiet" onClick={() => deleteCard(index)}>
-                          {strings.deckDelete}
                         </button>
                       </span>
                     </div>
@@ -342,9 +352,18 @@ export function DeckPanel({
             <button type="button" className="btn btn--outline btn--sm" onClick={startDrill}>
               {strings.deckReview}
             </button>
-            <button type="button" className="btn btn--outline btn--sm" onClick={addCard}>
-              {strings.deckAdd}
-            </button>
+            {/* Rarely used: folded behind one collapsed group so the deck
+                stays within the control budget (finding: 13 controls for
+                2 inputs and one action, a budget of 9). */}
+            <details className="ss-tool-more">
+              <summary>{strings.deckMoreOptions}</summary>
+              <button type="button" className="btn btn--outline btn--sm" onClick={addCard}>
+                {strings.deckAdd}
+              </button>
+              <button type="button" className="btn btn--outline btn--sm" onClick={handleClear}>
+                {strings.deckClear}
+              </button>
+            </details>
           </div>
           <p className="deck-saved-note">{strings.deckSavedNote}</p>
           {apkgError && (

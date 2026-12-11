@@ -17,7 +17,7 @@ const primary = {
   // notes-to-deck
   toolNotesField: "Your notes",
   toolNotesPlaceholder: "Paste a lecture handout, a summary, or a set of definitions and dates…",
-  toolUploadLine1: "Drop a PDF, PPTX, TXT, MD or a photo of the board",
+  toolUploadLine1: "Drop a PDF, PPTX, photo or text file",
   toolUploadLine2: "or press Choose file",
   toolChooseFile: "Choose file",
   toolFileFieldLabel: "Notes file: PDF, PPTX, TXT, MD or a photo",
@@ -86,7 +86,7 @@ const primary = {
 
   // Real, credited example inputs (sample material a visitor can run in one click)
   toolExampleNotesLabel: "Try a real example — the opening of “The Gift of the Magi”",
-  toolExampleNotesCredit: "Excerpt from “The Gift of the Magi” by O. Henry (1905), public domain. Text: Project Gutenberg, gutenberg.org.",
+  toolExampleNotesCredit: "“The Gift of the Magi,” O. Henry, 1905 — public domain.",
   toolExampleAudioLabel: "Try a real example — Lincoln’s Gettysburg Address",
   toolExampleAudioCredit: "“The Gettysburg Address”, Abraham Lincoln (1863). Read by Mark F. Smith for LibriVox, librivox.org. Public domain.",
 
@@ -113,7 +113,7 @@ const primary = {
   planFreeForever: "forever",
   planRecommended: "Best value",
   planUseFree: "Use it now",
-  homeLede: "Turn this week's notes into a review deck in minutes — paste, drop in a PDF or deck, snap the board. Free, nothing uploaded.",
+  homeLede: "Turn this week's notes into a review deck in minutes — free, right in your browser.",
   faqHeading: "Frequently asked questions",
   compareFeatureLabel: "What you get",
   tableChecked: "Checked {date}",
@@ -149,6 +149,7 @@ const primary = {
   deckCancel: "Cancel",
   deckDelete: "Delete",
   deckAdd: "Add a card",
+  deckMoreOptions: "More options",
   deckEditFrontLabel: "Front of the card",
   deckEditBackLabel: "Back of the card",
   deckAnchorAdded: "Added by you",
