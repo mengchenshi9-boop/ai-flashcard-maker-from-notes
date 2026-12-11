@@ -160,7 +160,7 @@ async function handleAuthCallback(request, env) {
 async function handleAuthMe(request, env) {
   if (!rateLimit(`me:${ipKey(request)}`, 60, 60_000)) return json({ error: "rate_limited" }, 429);
   const session = await currentSession(request, env);
-  if (!session) return json({ signed_in: false, email: null, tier: "free" });
+  if (!session) return json({ signed_in: false, error: "auth-token-required" }, 401);
   const tier = await tierFor(env, session.account_email);
   const limits = TIER_LIMITS[tier] ?? TIER_LIMITS.free;
   return json({ signed_in: true, email: session.account_email, tier, generations_remaining: limits.generations });
