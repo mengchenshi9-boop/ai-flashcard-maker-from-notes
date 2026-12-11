@@ -1490,6 +1490,7 @@
   },
   "analyticsTags": {
     "ga4": "G-ZMVHF3DRX5",
+    "cloudflare": "04b8b423791b45d9bfaec3b618a24196",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "aiflashcardmakerfromnotes.com"
