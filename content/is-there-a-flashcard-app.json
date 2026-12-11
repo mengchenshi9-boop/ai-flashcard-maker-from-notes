@@ -1,0 +1,128 @@
+{
+  "title": "Is There a Flashcard App? Yes — Here's the Kind You Need",
+  "description": "Yes, flashcard apps exist in three kinds: write-your-own, make-from-your-notes, and review. Match the app to the notes you already have and start in your browser.",
+  "h1": "Yes, there is a flashcard app — pick the kind that fits your notes",
+  "heroText": "Yes — there are flashcard apps, and more of them than any exam season needs. The real question is which kind fits you, because they do different jobs. Some make you type every card yourself, some turn the notes, PDFs, photos and recordings you already have into cards, and some just review decks you already own. Match the app to your material and you can be reviewing within minutes; pick the wrong kind and you'll spend your evening retyping what your notes already say.",
+  "ctas": [
+    {
+      "label": "Turn your notes into cards",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "three-kinds",
+      "title": "The three kinds of flashcard app",
+      "body": "\"Flashcard app\" covers three different tools that get lumped together. Knowing which is which is half the answer.",
+      "items": [
+        {
+          "title": "Write-your-own apps",
+          "body": "A blank grid and a keyboard: you type every front and back yourself. These are fine when you have a short list of terms, but for a course's worth of material they make you do the slowest part of exam prep by hand — transcribing your own notes one card at a time."
+        },
+        {
+          "title": "Make-from-material apps",
+          "body": "You hand over what you already have — typed notes, a lecture PDF, slides, a photo of the whiteboard, a class recording — and the app reads it and writes the cards for you. This is the kind that fits a student mid-exam-prep, because the material already exists; the only job left is turning it into something reviewable."
+        },
+        {
+          "title": "Review apps",
+          "body": "Spaced-repetition players like Anki take a finished deck and schedule it — showing you cards at the moment you're about to forget them. They are excellent at reviewing and do almost nothing about making the deck. Most of them expect a file you made elsewhere."
+        }
+      ]
+    },
+    {
+      "id": "which-fits",
+      "title": "Which kind fits the notes you already have",
+      "body": "Look at what's actually in your folder. Each note form maps to one input path — and a make-from-material app that runs in your browser handles all of them, on your phone or your desktop, with nothing to install.",
+      "items": [
+        {
+          "title": "Typed notes or pasted text",
+          "body": "Anything you wrote in a doc, a notes app or a chat window pastes straight into a make-from-material tool. The text is already machine-readable, so this is the fastest path from notes to cards."
+        },
+        {
+          "title": "PDFs and slides",
+          "body": "Lecture handouts and slide decks drop in as files. A browser-based tool parses them on the spot — if PDFs are your main material, [Flashcard Maker From PDF](/flashcards-from-pdf/) walks through that path in detail."
+        },
+        {
+          "title": "Photos of whiteboards or printed pages",
+          "body": "Snap the board before it's erased or the chapter before you return the book. On-device OCR reads the printed or neatly written text in the photo and feeds the same card-writing step."
+        },
+        {
+          "title": "Class recordings",
+          "body": "A lecture you recorded but never re-listened to can be transcribed and turned into cards too. The audio goes through on-device transcription, so it's the same paste-or-drop flow as everything else."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Make-from-your-notes apps, compared honestly",
+      "body": "If you're mid-exam-prep, four questions separate the apps worth your evening from the ones worth deleting. Ask them of every option before you commit your notes to it.",
+      "items": [
+        {
+          "title": "Does it work without sign-up?",
+          "body": "Many apps put account creation in front of the first card. With an exam days away, a tool that asks you to register before showing you anything is asking you to gamble time you don't have. The honest ones let you paste your notes and see cards first."
+        },
+        {
+          "title": "Does it process on your device?",
+          "body": "A browser tool that parses your notes locally keeps them on your machine — nothing uploaded, nothing stored on someone else's server. That matters both for privacy and because it's why a tool can be genuinely free: there's no server bill to pay."
+        },
+        {
+          "title": "Does it cite where each card came from?",
+          "body": "An app that generates cards without showing where each one came from is asking you to trust it blindly before an exam. A source label — the page or the exact line of your notes — turns every card into something you can check in seconds instead of something you hope is right."
+        },
+        {
+          "title": "Can you edit and export?",
+          "body": "Generated cards are a first draft. You need to rewrite a front, merge two cards, delete a dud — and then take the deck with you. If the app keeps your deck hostage inside its own format, the deck isn't yours."
+        }
+      ]
+    },
+    {
+      "id": "must-do",
+      "title": "What a good notes-to-cards app must do",
+      "body": "Cut the comparison down to a checklist. Three capabilities make a notes-to-cards app trustworthy for real exam prep; anything missing one is a dead end for your deck.",
+      "items": [
+        {
+          "title": "It lets you edit every card",
+          "body": "No generator reads your notes perfectly, so every card must be editable — reword, split, merge, delete. Editing is not a nice-to-have; it's the step where a generated draft becomes a deck you'd stake an exam on."
+        },
+        {
+          "title": "It cites the card's source",
+          "body": "Each card should carry its origin: the page of the PDF or the quote from your notes it came from. When a card reads wrong, the citation is how you check it against the original in seconds — and how you catch the rare card the generator got wrong."
+        },
+        {
+          "title": "It exports to CSV and Anki",
+          "body": "Export to CSV or an Anki file (.apkg) means the deck is yours and travels — into Anki's spaced repetition, into a shared folder for your study group, into a backup that outlives any single app. A deck locked inside one tool is a deck you'll have to remake."
+        }
+      ]
+    },
+    {
+      "id": "try-now",
+      "title": "Try it now, with your own notes",
+      "body": "The converter on this site's home page is the make-from-material kind, and it passes the checklist above. It runs in your browser, with no sign-up: paste your notes or drag in a PDF, slides, a photo or a recording, and it parses them locally into cards — each with its source — that you can edit and export as CSV or Anki. Because the work happens on your device, your notes never leave it and the first conversion costs nothing.",
+      "items": [
+        {
+          "title": "Start from the home page",
+          "body": "[Open the tool](/) and paste or drop your material — the first screen is the tool itself, so you'll have cards to look at before you've created an account, because no account is needed."
+        },
+        {
+          "title": "Going deeper",
+          "body": "If you want the step-by-step before you start, [how to make flashcards from notes](/how-to-make-flashcards-from-notes/) walks the full workflow with worked examples, and [Flashcard Maker From PDF](/flashcards-from-pdf/) covers the PDF path specifically."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I still need a review app like Anki if I use a make-from-material app?",
+      "answer": "Not necessarily — it depends on how you like to study. A make-from-material app that includes review covers the whole loop in one place; if you'd rather keep your scheduling in Anki, export the deck as .apkg and import it there. The deck works either way."
+    },
+    {
+      "question": "Is a browser app as good as a downloaded app?",
+      "answer": "For this job, it's usually better. There's nothing to install, it opens the same on your phone and your laptop, and a browser tool that processes locally keeps your notes on whichever device you're holding — no sync, no upload, no install permissions to grant."
+    },
+    {
+      "question": "What if my notes are messy or half-finished?",
+      "answer": "Messy typed notes convert fine — a stray bullet or missing capital rarely breaks a card. The safety net is the source label on each card: anything that reads oddly, check it against the line of notes it cites, then edit or delete it."
+    }
+  ]
+}

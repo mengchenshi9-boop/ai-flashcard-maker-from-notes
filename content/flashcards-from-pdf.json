@@ -65,7 +65,7 @@
     {
       "id": "export",
       "title": "Take the deck with you",
-      "body": "Download the deck as CSV or as an Anki (.apkg) file. Both are ordinary formats that Anki and any tool importing them will open — so the deck keeps working whether you stay on this site or move it into the study app you already use. Nothing about the deck is locked to this page."
+      "body": "Download the deck as CSV or as an Anki (.apkg) file. Both are ordinary formats that Anki and any tool importing them will open — so the deck keeps working whether you stay on this site or move it into the study app you already use. Nothing about the deck is locked to this page. Not sure which app to move it into? [Is there a flashcard app?](/is-there-a-flashcard-app/) sorts the kinds so you can pick the one that fits your notes."
     },
     {
       "id": "privacy-and-cost",

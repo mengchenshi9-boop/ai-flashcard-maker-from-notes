@@ -224,6 +224,17 @@
       "navLabel": "Free vs paid",
       "lastModified": "2026-12-06",
       "canonical": "/best-online-flashcard-maker/"
+    },
+    {
+      "path": "/is-there-a-flashcard-app/",
+      "contentKey": "is-there-a-flashcard-app",
+      "role": "guide",
+      "title": "Is There a Flashcard App? Yes — Here's the Kind You Need",
+      "description": "Yes, flashcard apps exist in three kinds: write-your-own, make-from-your-notes, and review. Match the app to the notes you already have and start in your browser.",
+      "index": true,
+      "navLabel": "Is there a flashcard app?",
+      "lastModified": "2026-12-11",
+      "canonical": "/is-there-a-flashcard-app/"
     }
   ],
   "nav": [
@@ -1447,6 +1458,23 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "Is there a flashcard app?",
+          "href": "/is-there-a-flashcard-app/"
+        },
+        {
+          "label": "How to make flashcards from notes",
+          "href": "/how-to-make-flashcards-from-notes/"
+        },
+        {
+          "label": "How it works",
+          "href": "/how-it-works/"
         }
       ]
     },
