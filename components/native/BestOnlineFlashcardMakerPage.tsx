@@ -148,6 +148,9 @@ export default function BestOnlineFlashcardMakerPage({
                   <a className="link-quiet" href="/how-it-works/">
                     Related: How it works — from notes to flashcards in your browser
                   </a>
+                  <a className="link-quiet" href="/is-there-a-flashcard-app/">
+                    Related: Is there a flashcard app? Pick the kind that fits your notes
+                  </a>
                 </div>
                 <p className="page-updated">
                   {strings.pageUpdatedLabel}{" "}
