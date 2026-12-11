@@ -21,6 +21,9 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7731e861-f3a-ai-flashcard-ma.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+# The site launches free first: no auth method is active, so the auth routes
+# answer the honest 501. Flip to "1" when sign-in opens (with the client saved).
+SIGN_IN_ENABLED = "0"
 
 [env.preview]
 name = "shipsite-site-prj-7731e861-f3a-ai-flashcard-ma-preview"
@@ -41,6 +44,8 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7731e861-f3a-ai-flashcard-ma.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+# See [vars]: free-first launch, auth routes answer 501 until sign-in opens.
+SIGN_IN_ENABLED = "0"
 
 [env.production]
 name = "shipsite-site-prj-7731e861-f3a-ai-flashcard-ma"
@@ -61,6 +66,8 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://aiflashcardmakerfromnotes.com"
 SHIPSITE_ENVIRONMENT = "production"
+# See [vars]: free-first launch, auth routes answer 501 until sign-in opens.
+SIGN_IN_ENABLED = "0"
 # The owner's analytics tags (lib/site-config.json analyticsTags) load only on
 # the production build, so the enforced script-src allowlist is production-only.
 CSP_SCRIPT_SRC = "enforce"
