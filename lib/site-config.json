@@ -42,7 +42,7 @@
       "copyContractRef": "copy:f6d4252514f3197b1aa165153f81e71c23c370e9878e0974cd57364a9f338494",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-28"
+      "lastModified": "2026-12-12"
     },
     {
       "path": "/pricing/",
@@ -200,7 +200,7 @@
       "description": "Turn notes into flashcards free, in your browser — no sign-up. Sort Q&A, definition and fill-in-the-blank cards, review by mistakes, export CSV or Anki.",
       "index": true,
       "navLabel": "From Notes",
-      "lastModified": "2026-11-29",
+      "lastModified": "2026-12-12",
       "canonical": "/how-to-make-flashcards-from-notes/"
     },
     {
@@ -222,7 +222,7 @@
       "description": "Compare free and paid flashcard makers: Knowt and RemNote beside this site's free converter, prices read from each provider's pricing page.",
       "index": true,
       "navLabel": "Free vs paid",
-      "lastModified": "2026-12-06",
+      "lastModified": "2026-12-12",
       "canonical": "/best-online-flashcard-maker/"
     },
     {

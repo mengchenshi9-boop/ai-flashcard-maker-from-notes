@@ -73,7 +73,7 @@
       "items": [
         {
           "title": "PDF to flashcards",
-          "body": "Text-based PDFs: lecture handouts, chapters, papers. Scanned-image-only PDFs are the limit of this path."
+          "body": "Text-based PDFs: lecture handouts, chapters, papers. Scanned-image-only PDFs are the limit of this path. The [pdf to flashcards](/flashcards-from-pdf/) guide covers which PDFs convert best and what a good converter does."
         },
         {
           "title": "PowerPoint to flashcards",
