@@ -92,7 +92,28 @@
     {
       "id": "why-free",
       "title": "Why the full converter is free",
-      "body": "The established flashcard sites put their best tools behind a paywall: [Knowt's free tier locks all AI features behind its Ultra plan](https://www.knowt.com/plans) (read 28 Nov 2026), and [RemNote's free tier caps annotatable PDFs at 3](https://www.remnote.com/pricing) (read 28 Nov 2026). [Turbolearn's free tier includes notes, flashcards and quizzes with advanced AI behind a subscription](https://www.turbolearn.ai/) (read 28 Nov 2026). Here the basic converter — parsing, cards, review, export — runs on your device, so it costs nothing to give away. What stays paid is AI-written card quality, at launch: see the pricing page."
+      "body": "The established flashcard sites put their best tools behind a paywall. Here is where the free line sits at each one — and where it sits here.",
+      "table": {
+        "caption": "Free-tier limits on the established flashcard sites (each read 28 Nov 2026)",
+        "rows": [
+          {
+            "label": "Knowt",
+            "cells": ["Free tier locks all AI features behind its Ultra plan ([plans](https://www.knowt.com/plans))"]
+          },
+          {
+            "label": "RemNote",
+            "cells": ["Free tier caps annotatable PDFs at 3 ([pricing](https://www.remnote.com/pricing))"]
+          },
+          {
+            "label": "Turbolearn",
+            "cells": ["Free tier includes notes, flashcards and quizzes, with advanced AI behind a subscription ([turbolearn.ai](https://www.turbolearn.ai/))"]
+          },
+          {
+            "label": "This site",
+            "cells": ["The basic converter — parsing, cards, review, export — runs on your device, so it costs nothing to give away. What stays paid is AI-written card quality, at launch: see the pricing page."]
+          }
+        ]
+      }
     }
   ],
   "faq": [

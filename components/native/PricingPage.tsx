@@ -132,6 +132,39 @@ export default function PricingPage({ content, config }: { content: PageContent;
                 <div className="container">
                   <div className="section-copy">
                     <h2>{strings.faqHeading}</h2>
+                    <div className="table-wrap">
+                      <table className="compare-table">
+                        <caption>Where each step runs</caption>
+                        <thead>
+                          <tr>
+                            <th scope="col">Step</th>
+                            <th scope="col">Runs on</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <th scope="row">Reading your file and building the first cards</th>
+                            <td>Your browser — parsing and card extraction run on your device</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">Editing, reviewing and exporting the deck</th>
+                            <td>Your browser</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">Keeping the deck</th>
+                            <td>Your device — nothing is uploaded</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">AI card writing (paid plans, at launch)</th>
+                            <td>A cloud model — your note text is sent, and the cards it writes cite the lines they came from</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">Checkout and billing</th>
+                            <td>PayPal&apos;s hosted page — payment details never touch this site</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
                     <div className="faq">
                       {(content.faq ?? []).map((item) => (
                         <div className="faq-item" key={item.question}>
