@@ -15,9 +15,14 @@ export function UpgradePrompt({ usage }: { usage: AiGateResult }) {
       <p className="upgrade-prompt__text">
         You have used your free AI card generations for this month.
       </p>
+      {/* data-shipsite-cta (moment "limit"): the measurement kit's watcher
+          records the cta_click step when this is pressed; upgrade_clicked
+          stays as the site's own finer event. */}
       <Link
         href="/pricing/"
         className="btn btn--outline btn--sm upgrade-prompt__cta"
+        data-shipsite-cta
+        data-shipsite-moment="limit"
         onClick={() => track("upgrade_clicked", { used: usage.used, cap: usage.cap })}
       >
         See plans
