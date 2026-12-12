@@ -14,7 +14,7 @@
     {
       "id": "steps",
       "title": "From PDF to deck in five steps",
-      "body": "There is no account to create and no file to email to yourself first. The PDF you already have on your computer or phone is the only input, and the deck you get out is yours to edit before you study or export it. Here is exactly what happens between the drop and the deck:",
+      "body": "There is no account to create and no file to email to yourself first — the PDF on your computer or phone is the only input, and the deck you get out is yours to edit before you study or export it:",
       "items": [
         {
           "title": "Drop the PDF in",
@@ -97,31 +97,31 @@
     {
       "id": "better-decks",
       "title": "Getting a better deck out of the same PDF",
-      "body": "The converter writes the same three card shapes the site's notes guide describes — question-and-answer pairs, definitions and fill-in-the-blank sentences — so the PDFs that convert best are the ones whose text already sits in those shapes. Three small moves raise card quality before you drop the file in:",
+      "body": "The converter writes the same three card shapes the site's notes guide describes — question-and-answer pairs, definitions and fill-in-the-blank sentences — so text already sitting in those shapes converts best. Three small moves raise card quality (the guide has the full walkthrough):",
       "items": [
         {
           "title": "Keep one topic per section",
-          "body": "A section that opens with a claim — \"insulin lowers blood glucose by promoting uptake\" — becomes a question card; a term followed by its definition becomes a definition card. Slide decks with one topic per slide do this naturally."
+          "body": "A section that opens with a claim becomes a question card; a term followed by its definition becomes a definition card. Slide decks with one topic per slide do this naturally."
         },
         {
           "title": "Drop the pages with no card material",
-          "body": "The converter can only make cards from what it is given: a table of contents or a references list goes in as noise, so remove those pages or expect to delete their cards."
+          "body": "The converter makes cards only from what it is given: a table of contents or a references list goes in as noise, so remove those pages or expect to delete their cards."
         },
         {
           "title": "Edit with the anchors, not from memory",
-          "body": "The deck arrives editable, and every card carries its page and quote — rewrite the fronts that miss the point, delete the duds, and check a doubtful card against its source in one glance."
+          "body": "The deck arrives editable and every card carries its page and quote — rewrite the fronts that miss the point and check a doubtful card against its source in one glance."
         }
       ]
     },
     {
       "id": "export",
       "title": "Take the deck with you",
-      "body": "Download the deck as CSV or as an Anki (.apkg) file. Both are ordinary formats that Anki and any tool importing them will open — so the deck keeps working whether you stay on this site or move it into the study app you already use. Nothing about the deck is locked to this page. Not sure which app to move it into? [Is there a flashcard app?](/is-there-a-flashcard-app/) sorts the kinds so you can pick the one that fits your notes."
+      "body": "Download the deck as CSV or as an Anki (.apkg) file. Both open in Anki and any tool that imports them, so nothing about the deck is locked to this page — it keeps working in the study app you already use. Not sure which app to move it into? [Is there a flashcard app?](/is-there-a-flashcard-app/) sorts the kinds so you can pick the one that fits your notes."
     },
     {
       "id": "privacy-and-cost",
       "title": "Private by construction, free by design",
-      "body": "The entire conversion — parsing, card generation, OCR if it's needed — runs on your device, which is why there is nothing to sign up for and nothing to pay on this page: there is no server doing this work, so there is no cost to pass on to you. Files go to a server only on the paid tier, when AI generation reads your text in the cloud; the converter on this page never takes that step. And one limit said plainly: the basic mode promises no speed. The page shows progress while it works; how fast it finishes depends on your device, not on a queue you can pay to skip."
+      "body": "The entire conversion — parsing, card generation, OCR if it's needed — runs on your device, which is why there is nothing to sign up for and nothing to pay on this page: there is no server doing this work, so there is no cost to pass on to you. Files go to a server only on the paid tier, when AI generation reads your text in the cloud; the converter on this page never takes that step. One limit said plainly: the basic mode promises no speed — the page shows progress while it works, and how fast it finishes depends on your device, not on a queue you can pay to skip."
     },
     {
       "id": "other-inputs",
@@ -132,11 +132,11 @@
   "faq": [
     {
       "question": "What kinds of PDF work best?",
-      "answer": "The table above sorts the whole list, and it comes down to the text layer rather than the file extension. One limit beyond the table: a password-protected PDF gives the parser nothing to open — remove the password first, then drop it in."
+      "answer": "The table above sorts the whole list: it comes down to the text layer, not the file extension. One limit beyond it — a password-protected PDF gives the parser nothing to open, so remove the password first."
     },
     {
       "question": "Can I use a scanned PDF?",
-      "answer": "Not as a PDF — an image-only scan gives the text-layer parser nothing to read, so it is refused with the reason rather than half-processed. Photograph the page and drop the photo in instead: on-device OCR does the reading, and the table above says what it handles well and where it needs more editing."
+      "answer": "Not as a PDF — the scan row in the table above covers it: refused with the reason rather than half-processed. Photograph the page and drop the photo in instead."
     },
     {
       "question": "Is it really free, with no sign-up?",
@@ -144,11 +144,11 @@
     },
     {
       "question": "Where is my file processed?",
-      "answer": "In your browser, on your device — the privacy section above has the full detail. The short version: the file is read where it sits, and the only step that ever sends text to a server is the paid AI tier, which the converter on this page doesn't take."
+      "answer": "In your browser, on your device — the privacy section above has the detail. Only the paid AI tier ever sends text to a server, and this converter doesn't take that step."
     },
     {
       "question": "What can I export to?",
-      "answer": "CSV, for anything that reads spreadsheets or plain card lists, and Anki (.apkg), for Anki and tools that import Anki decks. The export page section above covers what each format is good for."
+      "answer": "CSV and Anki (.apkg) — the export section above covers what each is good for."
     }
   ]
 }
