@@ -132,7 +132,7 @@
   "faq": [
     {
       "question": "What kinds of PDF work best?",
-      "answer": "The table above sorts the whole list. One line settles most of it: if you can select and copy a page's text with your cursor, the tool reads that text layer cleanly."
+      "answer": "The table above sorts the whole list, and it comes down to the text layer rather than the file extension. One limit beyond the table: a password-protected PDF gives the parser nothing to open — remove the password first, then drop it in."
     },
     {
       "question": "Can I use a scanned PDF?",
