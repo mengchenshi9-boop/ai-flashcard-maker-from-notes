@@ -97,36 +97,17 @@
     {
       "id": "better-decks",
       "title": "Getting a better deck out of the same PDF",
-      "body": "The converter writes the same three card shapes the site's notes guide describes — question-and-answer pairs, definitions and fill-in-the-blank sentences — so text already sitting in those shapes converts best. Three small moves raise card quality (the guide has the full walkthrough):",
-      "items": [
-        {
-          "title": "Keep one topic per section",
-          "body": "A section that opens with a claim becomes a question card; a term followed by its definition becomes a definition card. Slide decks with one topic per slide do this naturally."
-        },
-        {
-          "title": "Drop the pages with no card material",
-          "body": "The converter makes cards only from what it is given: a table of contents or a references list goes in as noise, so remove those pages or expect to delete their cards."
-        },
-        {
-          "title": "Edit with the anchors, not from memory",
-          "body": "The deck arrives editable and every card carries its page and quote — rewrite the fronts that miss the point and check a doubtful card against its source in one glance."
-        }
-      ]
+      "body": "The converter writes the same three card shapes the site's notes guide describes — question-and-answer pairs, definitions and fill-in-the-blank sentences — so text already sitting in those shapes converts best. A section that opens with a claim becomes a question card; a term followed by its definition becomes a definition card; one topic per section is the pattern to keep, and pages with no card material — a table of contents, a references list — only add noise. The full walkthrough of shaping any source into these card types is in [how to make flashcards from notes](/how-to-make-flashcards-from-notes/)."
     },
     {
       "id": "export",
       "title": "Take the deck with you",
-      "body": "Download the deck as CSV or as an Anki (.apkg) file. Both open in Anki and any tool that imports them, so nothing about the deck is locked to this page — it keeps working in the study app you already use. Not sure which app to move it into? [Is there a flashcard app?](/is-there-a-flashcard-app/) sorts the kinds so you can pick the one that fits your notes."
+      "body": "Download the deck as CSV or as an Anki (.apkg) file — both open in Anki and any tool that imports them, so nothing about the deck is locked to this page. Not sure which app? [Is there a flashcard app?](/is-there-a-flashcard-app/) sorts the kinds so you can pick the one that fits your notes. The tool takes more than PDFs, too: pasted notes, slides, whiteboard photos and lecture recordings all become decks on the same free terms. And when you want AI-written cards that read your whole text and cite it — instead of the local basic cards this page makes — that's what the paid tier is for; [ai flashcard maker pricing](/pricing/) has the plans."
     },
     {
       "id": "privacy-and-cost",
       "title": "Private by construction, free by design",
       "body": "The entire conversion — parsing, card generation, OCR if it's needed — runs on your device, which is why there is nothing to sign up for and nothing to pay on this page: there is no server doing this work, so there is no cost to pass on to you. Files go to a server only on the paid tier, when AI generation reads your text in the cloud; the converter on this page never takes that step. One limit said plainly: the basic mode promises no speed — the page shows progress while it works, and how fast it finishes depends on your device, not on a queue you can pay to skip."
-    },
-    {
-      "id": "other-inputs",
-      "title": "The same tool takes more than PDFs",
-      "body": "This page is set up for PDFs, but the tool on the homepage also turns pasted notes, slides, photos of a whiteboard and lecture recordings into decks, on the same free terms. If your material is typed notes, [how to make flashcards from notes](/how-to-make-flashcards-from-notes/) walks through turning them into question-and-answer, definition and fill-in-the-blank cards. When you want AI-written cards that read your whole text and cite it — instead of the local basic cards this page makes — that's what the paid tier is for; [ai flashcard maker pricing](/pricing/) has the plans."
     }
   ],
   "faq": [
