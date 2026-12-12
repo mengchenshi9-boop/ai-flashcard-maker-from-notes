@@ -159,6 +159,13 @@ export function PricingPlans({
           </a>
         </article>
       </div>
+      <p className="plan-sub plan-portal">
+        Already subscribed?{" "}
+        <a href="/api/pay/portal" data-shipsite-billing-portal>
+          Manage or cancel your plan
+        </a>{" "}
+        — it opens PayPal's own subscription page, so cancelling needs no email to us.
+      </p>
     </div>
   );
 }

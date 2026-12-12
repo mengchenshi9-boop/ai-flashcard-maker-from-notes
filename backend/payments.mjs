@@ -97,7 +97,10 @@ function payBrowser(request, what) {
 // crawlers: a GET from one never opens a checkout session.
 function looksLikeCrawler(request) {
   const ua = request.headers.get("user-agent") ?? "";
-  return /(bot|crawl|spider|slurp|preview|monitor|uptime|lighthouse|headless)/i.test(ua);
+  // Real search/social crawler product names only. Generic words like
+  // "preview", "headless" or "monitor" also match visitors' browsers (a
+  // HeadlessChrome UA) and would lock real buyers out of checkout.
+  return /(Googlebot|bingbot|DuckDuckBot|YandexBot|Baiduspider|Sogou|Slurp|facebookexternalhit|Twitterbot|LinkedInBot|WhatsApp|TelegramBot|Bytespider|AhrefsBot|SemrushBot|MJ12bot|DotBot|PetalBot)/i.test(ua);
 }
 
 // --- PayPal API client ---------------------------------------------------------

@@ -99,15 +99,18 @@ async function tierFor(env, email) {
 
 // --- Google sign-in -----------------------------------------------------------
 // Sign-in hands off to Google only when the site's launch state has sign-in on
-// (wrangler.toml SIGN_IN_ENABLED = "1") AND the owner's client is saved. This
-// site launches free first — no auth method is active — so the routes answer
-// the honest 501 until the flag is flipped, even with the client present.
+// (wrangler.toml SIGN_IN_ENABLED = "1") AND the owner's client is saved. With
+// either missing a browser gets the honest 501 page. A script call (fetch with
+// Accept: application/json) is never handed to the provider — it cannot finish
+// a browser OAuth round trip — so it answers 401 unauthorized, configured or
+// not.
 function signInEnabled(env) {
   return env.SIGN_IN_ENABLED === "1" && !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET;
 }
 
 async function handleAuthStart(request, env) {
   const origin = new URL(request.url).origin;
+  if (!wantsHtml(request)) return json({ error: "unauthorized" }, 401);
   if (!signInEnabled(env)) {
     const body = "<h1>Sign-in is not set up yet</h1><p>Sign-in comes with the paid plans, which open at launch. The free converter needs no account — <a href=\"/\">start making flashcards</a>.</p>";
     return wantsHtml(request) ? htmlPage("Sign in — AI Flashcard Maker From Notes", body, 501) : json({ error: "google_auth_not_configured", detail: "The site owner has not saved the Google client yet." }, 501);
@@ -137,8 +140,10 @@ async function handleAuthStart(request, env) {
 async function handleAuthCallback(request, env) {
   const url = new URL(request.url);
   const origin = url.origin;
-  const notConfigured = () => json({ error: "google_auth_not_configured" }, 501);
-  if (!signInEnabled(env)) return notConfigured();
+  if (!wantsHtml(request)) return json({ error: "unauthorized" }, 401);
+  if (!signInEnabled(env)) {
+    return htmlPage("Sign-in is not set up yet", "<h1>Sign-in is not set up yet</h1><p>Try again in a moment, or <a href=\"/\">start making flashcards</a>.</p>", 501);
+  }
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
   const expected = getCookie(request, STATE_COOKIE);
