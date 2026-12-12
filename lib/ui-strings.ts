@@ -157,6 +157,15 @@ const primary = {
   aiLane: "AI-written cards come with the paid plans — coming soon",
   deckSavedNote: "This deck is saved in this browser — come back any time to keep studying or export it again.",
 
+  // Upgrade offers (limit + result moments). The bullets are the paid
+  // entitlements from the approved pricing contract, word for word.
+  paywallCtaPro: "Get Pro — $8/month",
+  paywallResultTitle: "Save hours — let AI make the deck from your notes",
+  paywallBulletGenerations: "80 AI flashcard generations per month",
+  paywallBulletQuality: "Higher-quality cards with source references back to your notes",
+  paywallBulletFaster: "Faster AI lane for lecture recordings",
+  paywallFine: "Cancel anytime. Free plan stays free.",
+
   // Legal pages
   backToTool: "Back to the flashcard maker",
   legalLastUpdated: "Last updated {date}",

@@ -151,6 +151,14 @@ img{max-width:100%;height:auto}
 .upgrade-prompt{margin-top:12px;background:var(--surface);border-radius:var(--r-card);padding:14px 16px;display:grid;gap:10px;box-shadow:inset 3px 0 0 var(--secondary)}
 .upgrade-prompt__text{margin:0;font-size:15px;line-height:1.5;color:var(--text)}
 .upgrade-prompt .btn{justify-self:start}
+/* Result-moment paywall card (experiment exp-paywall-instrument-1212):
+   one offer card after a deck exists, on the site's own variables. Never
+   rendered beside the limit-moment prompt — exactly one paid choice shows. */
+.paywall-card{margin-top:12px;background:var(--surface);border:2px solid var(--accent);border-radius:var(--r-card);padding:14px 16px;display:grid;gap:10px}
+.paywall-card__title{margin:0;font-family:var(--font-display);font-size:17px;font-weight:700;line-height:1.4;color:var(--text)}
+.paywall-card__list{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px;line-height:1.5;color:var(--text)}
+.paywall-card__cta{width:100%}
+.paywall-card__fine{margin:0;font-size:13px;color:var(--soft)}
 @media (max-width:640px){.deck-count__plan{white-space:normal}}
 @media (max-width:640px){.deck-count__links{margin-left:0;width:100%;justify-content:space-between}}
 .deck-meta{font-size:18px;font-weight:600;margin:0}
