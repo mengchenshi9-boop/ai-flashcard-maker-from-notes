@@ -191,7 +191,7 @@ export function DeckPanel({
 
   return (
     <div className="deck" data-lane={lane}>
-      {aiGate && !aiGate.allowed && <UpgradePrompt usage={aiGate} />}
+      {aiGate && !aiGate.allowed && <UpgradePrompt usage={aiGate} strings={strings} />}
       {drill ? (
         drill.queue.length === 0 ? (
           <div className="drill">
@@ -346,6 +346,36 @@ export function DeckPanel({
               {strings.deckAdd}
             </button>
           </div>
+          {/* Result-moment paywall (orq_rxevc4s6vw / exp-paywall-instrument-1212):
+              one offer after the deck exists, below the deck actions. Hidden
+              while the limit-moment prompt shows so exactly one paid choice
+              is visible per state. */}
+          {!(aiGate && !aiGate.allowed) && (
+            <aside className="paywall-card" data-shipsite-paywall data-shipsite-moment="result" data-shipsite-offer="pro">
+              <p className="paywall-card__title">{strings.paywallResultTitle}</p>
+              <ul className="paywall-card__list">
+                <li>{strings.paywallBulletGenerations}</li>
+                <li>{strings.paywallBulletQuality}</li>
+                <li>{strings.paywallBulletFaster}</li>
+              </ul>
+              {/* data-shipsite-checkout + data-shipsite-cta (moment "result"):
+                  the measurement kit's watcher records the cta_click and
+                  checkout steps, same convention as the pricing page's
+                  Pro buttons. */}
+              <a
+                className="btn btn--primary paywall-card__cta"
+                href="/api/pay/checkout?plan=pro"
+                data-shipsite-checkout
+                data-shipsite-cta
+                data-shipsite-moment="result"
+                data-shipsite-offer="pro"
+                data-product="pro"
+              >
+                {strings.paywallCtaPro}
+              </a>
+              <p className="paywall-card__fine">{strings.paywallFine}</p>
+            </aside>
+          )}
           <p className="deck-saved-note">{strings.deckSavedNote}</p>
           {apkgError && (
             <p className="tool-error-line" role="status">
