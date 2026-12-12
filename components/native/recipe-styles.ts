@@ -178,22 +178,24 @@ img{max-width:100%;height:auto}
 .section-body{max-width:var(--measure)}
 .section--cta{padding-bottom:72px}
 .cta-row{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
-.row-6-6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
-.row-7-5{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:start}
+.row-6-6{display:grid;grid-template-columns:minmax(0,var(--measure)) minmax(0,1fr);gap:32px;align-items:start}
+.row-7-5{display:grid;grid-template-columns:minmax(0,var(--measure)) minmax(0,1fr);gap:32px;align-items:start}
 .formats-side{display:grid;gap:18px;align-content:start}
 .steps{list-style:none;counter-reset:step;margin:var(--s-group) 0 0;padding:0;display:grid;gap:16px}
-.steps li{position:relative;padding-left:34px}
+/* Each step scans in two columns: the bold title holds a left rail, the body
+   reads beside it; line heights stay tight so an item reads as one block. */
+.steps li{position:relative;padding-left:34px;display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:18px;align-items:baseline;line-height:1.55}
 .steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:7px;background:var(--secondary);color:var(--text);font:700 14px/24px var(--font-display);text-align:center}
-.steps h3{font-size:17px}
-.steps p{margin:4px 0 0;font-size:15px;line-height:1.55;color:var(--soft)}
-.steps__body{display:block;margin-top:2px}
+.steps h3,.steps strong{font-size:17px;line-height:1.35}
+.steps p,.steps__body{margin:0;font-size:15px;line-height:1.55;color:var(--soft)}
+.steps__body{display:block}
 /* Mobile header nav: the inline links fold behind a Menu toggle on phones. */
 .mobile-nav{display:none}
 .format-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:var(--s-group)}
 .format-panel{background:var(--surface);border-radius:var(--r-card);padding:16px}
 .format-panel h3{font-size:17px}
 .format-panel p{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--soft)}
-.contact-topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:var(--s-group)}
+.contact-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:var(--s-group)}
 .figure{margin:0}
 .figure img{display:block;width:100%;height:auto;object-fit:cover}
 .figure--43 img{aspect-ratio:4/3}
@@ -320,7 +322,7 @@ h1{font-size:clamp(25px,7vw,30px)}
 .section--cta{padding-bottom:48px}
 .format-grid{grid-template-columns:minmax(0,1fr)}
 .price-big{font-size:34px}
-.steps li{padding-left:30px}
+.steps li{grid-template-columns:minmax(0,1fr);padding-left:30px}
 .site-footer{margin-top:40px;padding:36px 0 24px}
 .footer-grid{grid-template-columns:1fr}
 }

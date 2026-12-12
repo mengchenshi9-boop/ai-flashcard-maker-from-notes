@@ -87,8 +87,8 @@ export default function HomePage({ content, config }: { content: PageContent; co
                         <ol className="steps">
                           {(section.steps ?? []).map((step) => (
                             <li key={step.title}>
-                              <h3>{renderCopy(step.title)}</h3>
-                              <p>{renderCopy(step.body)}</p>
+                              <strong>{renderCopy(step.title)}</strong>
+                              <span className="steps__body">{renderCopy(step.body)}</span>
                             </li>
                           ))}
                         </ol>
@@ -123,12 +123,34 @@ export default function HomePage({ content, config }: { content: PageContent; co
                 );
               }
               if (section.id === "why-free") {
+                const table = section.table;
                 return (
                   <section className="section" id="why-free" key={section.id}>
                     <div className="container row-7-5">
                       <div>
                         <h2>{renderCopy(section.title)}</h2>
                         <p className="section-body">{renderCopy(section.body ?? "")}</p>
+                        {table && (
+                          <div className="table-wrap">
+                            <table className="compare-table">
+                              <caption>{renderCopy(table.caption ?? "")}</caption>
+                              <thead>
+                                <tr>
+                                  <th scope="col">Site</th>
+                                  <th scope="col">Its free tier</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {table.rows.map((row) => (
+                                  <tr key={row.label ?? row.cells[0]}>
+                                    <th scope="row">{renderCopy(row.label ?? row.cells[0])}</th>
+                                    <td>{renderCopy(row.cells[0] ?? "")}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        )}
                       </div>
                       {section.image && <CaptionedImage image={section.image} aspect="43" />}
                     </div>
