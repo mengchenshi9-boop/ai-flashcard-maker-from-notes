@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import type { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { PageViewTracker } from "./PageViewTracker";
+import { SiteEvents } from "@/components/SiteEvents";
 
 // The shared chrome: the header every page opens under (transparent, because
 // every page opens on the ink-blue stage) and the ink-blue footer. This module
@@ -124,6 +125,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         </p>
       </div>
       <PageViewTracker />
+      <SiteEvents />
     </footer>
   );
 }

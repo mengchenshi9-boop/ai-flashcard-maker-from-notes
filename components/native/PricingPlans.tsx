@@ -104,7 +104,16 @@ export function PricingPlans({
           </a>
         </article>
 
-        <article className="plan-card plan-card--rec">
+        {/* Selling-funnel marks (owner-accounts "selling funnel"): the paid
+            cards are the page's offer, so seeing one is the paywall_shown
+            step and pressing its buy link is cta_click — the measurement
+            kit's watcher (lib/shipsite-funnel.js) reads these marks. */}
+        <article
+          className="plan-card plan-card--rec"
+          data-shipsite-paywall
+          data-shipsite-moment="page"
+          data-shipsite-offer="pro"
+        >
           <h3 className="plan-name">
             <span className="mark">{pro?.title ?? "Pro"}</span>
           </h3>
@@ -119,6 +128,9 @@ export function PricingPlans({
             className="btn btn--primary plan-cta plan-cta--monthly"
             href="/api/pay/checkout?plan=pro"
             data-shipsite-checkout
+            data-shipsite-cta
+            data-shipsite-moment="page"
+            data-shipsite-offer="pro"
             data-product="pro"
           >
             {buyLabel(pro?.title ?? "Pro", "monthly")}
@@ -127,13 +139,21 @@ export function PricingPlans({
             className="btn btn--primary plan-cta plan-cta--annual"
             href="/api/pay/checkout?plan=pro-annual"
             data-shipsite-checkout
+            data-shipsite-cta
+            data-shipsite-moment="page"
+            data-shipsite-offer="pro-annual"
             data-product="pro-annual"
           >
             {buyLabel(pro?.title ?? "Pro", "annual")}
           </a>
         </article>
 
-        <article className="plan-card">
+        <article
+          className="plan-card"
+          data-shipsite-paywall
+          data-shipsite-moment="page"
+          data-shipsite-offer="studio"
+        >
           <h3 className="plan-name">{studio?.title ?? "Studio"}</h3>
           <p className="plan-price">
             <span className="price-big">{studioPrice}</span>{" "}
@@ -145,6 +165,9 @@ export function PricingPlans({
             className="btn btn--primary plan-cta plan-cta--monthly"
             href="/api/pay/checkout?plan=studio"
             data-shipsite-checkout
+            data-shipsite-cta
+            data-shipsite-moment="page"
+            data-shipsite-offer="studio"
             data-product="studio"
           >
             {buyLabel(studio?.title ?? "Studio", "monthly")}
@@ -153,6 +176,9 @@ export function PricingPlans({
             className="btn btn--primary plan-cta plan-cta--annual"
             href="/api/pay/checkout?plan=studio-annual"
             data-shipsite-checkout
+            data-shipsite-cta
+            data-shipsite-moment="page"
+            data-shipsite-offer="studio-annual"
             data-product="studio-annual"
           >
             {buyLabel(studio?.title ?? "Studio", "annual")}
