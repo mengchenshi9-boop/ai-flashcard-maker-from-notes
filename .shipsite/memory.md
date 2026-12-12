@@ -29,7 +29,7 @@ _(none yet)_
 - 2026-11-28 · 设计方向定为 Marker and ink：整幅 #2447E0 墨蓝舞台 + 白卡 + #E4F27A 荧光划痕标出每张卡的原文出处；底色 #F1F4EC、墨 #0E1A3C；标题 Schibsted Grotesk、正文 Instrument Sans。 — why: 配色不是行业习惯色，而是取自冻结文案自带的 /images/notes-hero.png（蓝笔 + 浅绿便利贴），荧光划痕就是产品差异点（每卡带原文锚点）的视觉形态；换色换图前先看这条，否则整站会退回 SaaS 模板。 (from run_77260a4c-bc0-design)
 
 ## Open issues
-_(none yet)_
+- 2026-12-12 · 站长平台还没有 Bot 接日常例行任务；站长要求这类活先由协调者（帝江）在对话里直接办，收款平台密钥步骤优先发起。 — why: 站长明确说了 Bot 尚未设置，例行活不能等 Bot，需要我主动跟进。 (from dijiang:turn_d0e2a730334141ad8b3b)
 
 ## Lessons
 - 2026-12-11 · downloadBlob in components/native/DeckPanel.tsx must append its <a download> to document.body before click() — a detached anchor can fire the site's export event but yield "DOWNLOAD NONE" in Playwright and unreliable vis — why: B6 post-launch finding: preview event record held no export despite track("export") existing since ver_11dc7c8e; root cause was the detached anchor, fixed and verified (D1 row format csv, csv 1752 bytes/13 rows). (from run_aa15eabc-14b)
