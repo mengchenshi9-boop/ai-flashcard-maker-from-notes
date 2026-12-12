@@ -51,7 +51,40 @@
           "title": "Class recordings",
           "body": "A lecture you recorded but never re-listened to can be transcribed and turned into cards too. The audio goes through on-device transcription, so it's the same paste-or-drop flow as everything else."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Each note form's input path",
+        "columns": [
+          "Input path"
+        ],
+        "rows": [
+          {
+            "label": "Typed notes or pasted text",
+            "cells": [
+              "Pastes straight in — the fastest path from notes to cards"
+            ]
+          },
+          {
+            "label": "PDFs and slides",
+            "cells": [
+              "Drop in as files and are parsed on the spot"
+            ]
+          },
+          {
+            "label": "Photos of whiteboards or printed pages",
+            "cells": [
+              "On-device OCR reads the printed or neatly written text"
+            ]
+          },
+          {
+            "label": "Class recordings",
+            "cells": [
+              "On-device transcription, the same paste-or-drop flow"
+            ]
+          }
+        ],
+        "labelHeader": "What you have"
+      }
     },
     {
       "id": "compare",
@@ -74,7 +107,40 @@
           "title": "Can you edit and export?",
           "body": "Generated cards are a first draft. You need to rewrite a front, merge two cards, delete a dud — and then take the deck with you. If the app keeps your deck hostage inside its own format, the deck isn't yours."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The four questions, answered",
+        "columns": [
+          "What a good answer looks like"
+        ],
+        "rows": [
+          {
+            "label": "Does it work without sign-up?",
+            "cells": [
+              "Paste your notes and see cards first — no registration in front of the first card"
+            ]
+          },
+          {
+            "label": "Does it process on your device?",
+            "cells": [
+              "Notes stay on your machine — nothing uploaded, no server bill"
+            ]
+          },
+          {
+            "label": "Does it cite where each card came from?",
+            "cells": [
+              "A source label — the page or the exact line — on every card, checkable in seconds"
+            ]
+          },
+          {
+            "label": "Can you edit and export?",
+            "cells": [
+              "Rewrite, merge, delete, then take the deck with you — not held hostage in one format"
+            ]
+          }
+        ],
+        "labelHeader": "Ask"
+      }
     },
     {
       "id": "must-do",
@@ -93,7 +159,34 @@
           "title": "It exports to CSV and Anki",
           "body": "Export to CSV or an Anki file (.apkg) means the deck is yours and travels — into Anki's spaced repetition, into a shared folder for your study group, into a backup that outlives any single app. A deck locked inside one tool is a deck you'll have to remake."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The checklist, in one place",
+        "columns": [
+          "What it means for your deck"
+        ],
+        "rows": [
+          {
+            "label": "It lets you edit every card",
+            "cells": [
+              "Reword, split, merge, delete — the draft becomes a deck you'd stake an exam on"
+            ]
+          },
+          {
+            "label": "It cites the card's source",
+            "cells": [
+              "Check any card against the original in seconds"
+            ]
+          },
+          {
+            "label": "It exports to CSV and Anki",
+            "cells": [
+              "The deck is yours and travels — into Anki, a study group, a backup"
+            ]
+          }
+        ],
+        "labelHeader": "A maker worth using"
+      }
     },
     {
       "id": "try-now",

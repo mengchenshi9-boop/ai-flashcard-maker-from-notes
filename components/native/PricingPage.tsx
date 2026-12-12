@@ -1,6 +1,7 @@
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { SitePicture } from "../site/media";
 import { renderCopy } from "../../lib/copy-render";
+import { CopyDataTable } from "../site/CopyDataTable";
 import { PricingPlans } from "./PricingPlans";
 import { formatDateLong, SITE_LAST_UPDATED } from "../../lib/dates";
 import { formatMessage, uiStringsFor } from "../../lib/ui-strings";
@@ -170,6 +171,7 @@ export default function PricingPage({ content, config }: { content: PageContent;
                         <div className="faq-item" key={item.question}>
                           <h3>{renderCopy(item.question)}</h3>
                           <p>{renderCopy(item.answer)}</p>
+                          {item.table ? <CopyDataTable table={item.table} fallbackLabel={strings.compareFeatureLabel} /> : null}
                         </div>
                       ))}
                     </div>

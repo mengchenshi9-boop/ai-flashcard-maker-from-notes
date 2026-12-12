@@ -119,7 +119,34 @@
   "faq": [
     {
       "question": "What counts as one AI generation?",
-      "answer": "One AI generation is one card-writing job for one set of notes — however many cards it produces. The monthly allowance of each paid plan is on its card above."
+      "answer": "One AI generation is one card-writing job for one set of notes — however many cards it produces. The monthly allowance of each paid plan is on its card above.",
+      "table": {
+        "caption": "AI card generations per month, by plan",
+        "columns": [
+          "Per month"
+        ],
+        "rows": [
+          {
+            "label": "Free converter",
+            "cells": [
+              "0 — cards are written on your device, with no AI"
+            ]
+          },
+          {
+            "label": "Pro, $8 a month",
+            "cells": [
+              "80 AI card generations"
+            ]
+          },
+          {
+            "label": "Studio, $18 a month",
+            "cells": [
+              "400 AI card generations"
+            ]
+          }
+        ],
+        "labelHeader": "Plan"
+      }
     },
     {
       "question": "What are the free converter's limits?",

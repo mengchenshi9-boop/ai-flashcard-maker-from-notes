@@ -97,12 +97,66 @@
     {
       "id": "better-decks",
       "title": "Getting a better deck out of the same PDF",
-      "body": "The converter writes the same three card shapes the site's notes guide describes — question-and-answer pairs, definitions and fill-in-the-blank sentences — so text already sitting in those shapes converts best. A section that opens with a claim becomes a question card; a term followed by its definition becomes a definition card; one topic per section is the pattern to keep, and pages with no card material — a table of contents, a references list — only add noise. The full walkthrough of shaping any source into these card types is in [how to make flashcards from notes](/how-to-make-flashcards-from-notes/)."
+      "body": "The converter writes the same three card shapes the site's notes guide describes — question-and-answer pairs, definitions and fill-in-the-blank sentences — so text already sitting in those shapes converts best. A section that opens with a claim becomes a question card; a term followed by its definition becomes a definition card; one topic per section is the pattern to keep, and pages with no card material — a table of contents, a references list — only add noise. The full walkthrough of shaping any source into these card types is in [how to make flashcards from notes](/how-to-make-flashcards-from-notes/).",
+      "table": {
+        "caption": "What each shape in your PDF becomes",
+        "columns": [
+          "What the converter writes"
+        ],
+        "rows": [
+          {
+            "label": "A section that opens with a claim",
+            "cells": [
+              "A question-and-answer card"
+            ]
+          },
+          {
+            "label": "A term followed by its definition",
+            "cells": [
+              "A definition card"
+            ]
+          },
+          {
+            "label": "A sentence that only works with one key word",
+            "cells": [
+              "A fill-in-the-blank sentence"
+            ]
+          },
+          {
+            "label": "A table of contents or references list",
+            "cells": [
+              "No card material — drop those pages before converting"
+            ]
+          }
+        ],
+        "labelHeader": "The shape in your PDF"
+      }
     },
     {
       "id": "export",
       "title": "Take the deck with you",
-      "body": "Download the deck as CSV or as an Anki (.apkg) file — both open in Anki and any tool that imports them, so nothing about the deck is locked to this page. Not sure which app? [Is there a flashcard app?](/is-there-a-flashcard-app/) sorts the kinds so you can pick the one that fits your notes."
+      "body": "Download the deck as CSV or as an Anki (.apkg) file — both open in Anki and any tool that imports them, so nothing about the deck is locked to this page. Not sure which app? [Is there a flashcard app?](/is-there-a-flashcard-app/) sorts the kinds so you can pick the one that fits your notes.",
+      "table": {
+        "caption": "Two export formats, both open in Anki",
+        "columns": [
+          "What each is good for"
+        ],
+        "rows": [
+          {
+            "label": "CSV",
+            "cells": [
+              "Opens in spreadsheets and any flashcard tool that imports text"
+            ]
+          },
+          {
+            "label": "Anki (.apkg)",
+            "cells": [
+              "Opens in Anki directly — nothing locked to this page"
+            ]
+          }
+        ],
+        "labelHeader": "The export"
+      }
     },
     {
       "id": "other-inputs",

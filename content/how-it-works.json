@@ -67,7 +67,34 @@
           "title": "Photos and recordings",
           "body": "A photo of the board or slides is read as text; a lecture recording is transcribed first, then split into cards the same way."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What the parser keeps from each source",
+        "columns": [
+          "What it keeps"
+        ],
+        "rows": [
+          {
+            "label": "Typed notes (TXT, MD, pasted text)",
+            "cells": [
+              "Headings and lists become card fronts and backs; definitions become definition and Q&A cards"
+            ]
+          },
+          {
+            "label": "PDF and PPTX",
+            "cells": [
+              "Page and slide numbers are kept — every card cites where it came from"
+            ]
+          },
+          {
+            "label": "Photos and recordings",
+            "cells": [
+              "Photos are read as text; recordings are transcribed first, then split into cards"
+            ]
+          }
+        ],
+        "labelHeader": "Your source"
+      }
     },
     {
       "id": "related",

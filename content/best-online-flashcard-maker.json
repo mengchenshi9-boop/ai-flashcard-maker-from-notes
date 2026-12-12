@@ -107,7 +107,29 @@
           "title": "This site's plans: coming soon",
           "body": "This site's Pro is $8 a month for 80 AI card generations (yearly billing: $6.67 a month, save 17%, billed $80 yearly). This site's Studio is $18 a month for 400 (yearly billing: $15 a month, billed $180 yearly). Neither plan is on sale yet; until then the free converter is the whole product. Details: [ai flashcard maker pricing](/pricing/)."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The paid tiers' published prices",
+        "columns": ["Published price"],
+        "rows": [
+          {
+            "label": "Knowt Ultra",
+            "cells": ["$7.99 a month on annual billing ($95.88 a year), or $24.99 month to month"]
+          },
+          {
+            "label": "RemNote Pro with AI",
+            "cells": ["$18 a month (plain RemNote Pro: $8 a month)"]
+          },
+          {
+            "label": "This site's Pro — coming soon",
+            "cells": ["$8 a month for 80 AI card generations; $6.67 a month on yearly billing, billed $80 yearly"]
+          },
+          {
+            "label": "This site's Studio — coming soon",
+            "cells": ["$18 a month for 400 AI card generations; $15 a month on yearly billing, billed $180 yearly"]
+          }
+        ]
+      }
     },
     {
       "id": "free-case",
@@ -130,7 +152,25 @@
           "title": "You live in spaced repetition and want AI inside it",
           "body": "RemNote pairs spaced repetition with an AI suite: RemNote Pro is $8 a month and the AI tier, RemNote Pro with AI, is $18 a month; see [RemNote's pricing page](https://www.remnote.com/pricing). Decks from this site export as .apkg, so they can come along."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Each fit, and what matches it",
+        "columns": ["Nearest fit"],
+        "rows": [
+          {
+            "label": "Notes in, cited deck out, for nothing",
+            "cells": ["The free converter on this site's home page — no account"]
+          },
+          {
+            "label": "A study ecosystem, and you will pay for AI",
+            "cells": ["Knowt: practice tests and AI study aids are Ultra's, $7.99 a month on annual billing"]
+          },
+          {
+            "label": "Spaced repetition with AI inside it",
+            "cells": ["RemNote Pro with AI, $18 a month — decks from this site export as .apkg and come along"]
+          }
+        ]
+      }
     }
   ],
   "faq": [
