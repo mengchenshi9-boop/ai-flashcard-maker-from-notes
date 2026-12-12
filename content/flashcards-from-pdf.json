@@ -102,7 +102,12 @@
     {
       "id": "export",
       "title": "Take the deck with you",
-      "body": "Download the deck as CSV or as an Anki (.apkg) file — both open in Anki and any tool that imports them, so nothing about the deck is locked to this page. Not sure which app? [Is there a flashcard app?](/is-there-a-flashcard-app/) sorts the kinds so you can pick the one that fits your notes. The tool takes more than PDFs, too: pasted notes, slides, whiteboard photos and lecture recordings all become decks on the same free terms. And when you want AI-written cards that read your whole text and cite it — instead of the local basic cards this page makes — that's what the paid tier is for; [ai flashcard maker pricing](/pricing/) has the plans."
+      "body": "Download the deck as CSV or as an Anki (.apkg) file — both open in Anki and any tool that imports them, so nothing about the deck is locked to this page. Not sure which app? [Is there a flashcard app?](/is-there-a-flashcard-app/) sorts the kinds so you can pick the one that fits your notes."
+    },
+    {
+      "id": "other-inputs",
+      "title": "The same tool takes more than PDFs",
+      "body": "This page is set up for PDFs, but the tool on the homepage also turns pasted notes, slides, whiteboard photos and lecture recordings into decks, on the same free terms. And when you want AI-written cards that read your whole text and cite it — instead of the local basic cards this page makes — that's what the paid tier is for; [ai flashcard maker pricing](/pricing/) has the plans."
     },
     {
       "id": "privacy-and-cost",
