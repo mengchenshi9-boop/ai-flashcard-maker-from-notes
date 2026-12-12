@@ -55,6 +55,9 @@ img{max-width:100%;height:auto}
 .hero-row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:18px}
 .hero-figure{margin:0;min-width:0}
 .hero-figure img{width:100%;height:auto;display:block}
+/* hero-after: the lede and hero figure sit under the tool (the first screen
+   keeps h1 + tool above the fold; the intro text reads below it). */
+.hero-after{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:18px}
 .stage .figure-caption,.stage .figure-credit{color:rgba(255,255,255,.88)}
 .stage .figure-credit a{color:var(--on-accent)}
 
@@ -261,6 +264,7 @@ table.compare-table td{padding:13px 16px;border-top:1px solid var(--sunk);vertic
 
 @media (max-width:1024px){
 .hero-row{grid-template-columns:minmax(0,1fr)}
+.hero-after{grid-template-columns:minmax(0,1fr)}
 .hero-figure{max-width:520px}
 .row-6-6,.row-7-5,.contact-grid{grid-template-columns:minmax(0,1fr)}
 .contact-topics{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
@@ -290,6 +294,7 @@ h1{font-size:clamp(25px,7vw,30px)}
 .lede{font-size:14px;line-height:1.5;max-width:46ch}
 .doc-h1{font-size:clamp(24px,6.4vw,30px)}
 .hero-row{margin-top:8px;gap:20px}
+.hero-after{margin-top:8px;gap:20px}
 .hero-figure{max-width:none}
 .tool-card{padding:12px 14px}
 .tool-card--compact{padding:12px 14px}

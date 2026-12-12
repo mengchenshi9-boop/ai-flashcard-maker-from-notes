@@ -47,10 +47,12 @@ export default function HomePage({ content, config }: { content: PageContent; co
           <div className="stage">
             <div className="container">
               <h1 className="hero-h1">{renderCopy(h1)}</h1>
-              <p className="lede">{strings.homeLede}</p>
             </div>
             <div className="container hero-row">
               <NotesToDeckTool strings={strings} />
+            </div>
+            <div className="container hero-after">
+              <p className="lede">{strings.homeLede}</p>
               {heroImage && (
                 <figure className="hero-figure">
                   <SitePicture src={heroImage.src} alt={heroImage.alt} eager />

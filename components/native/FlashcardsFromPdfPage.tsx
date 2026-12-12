@@ -103,10 +103,12 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
           <div className="stage">
             <div className="container">
               <h1 className="hero-h1">{renderCopy(content.h1)}</h1>
-              <p className="lede">{renderCopy(content.heroText)}</p>
             </div>
             <div className="container hero-row">
               <NotesToDeckTool strings={strings} />
+            </div>
+            <div className="container hero-after">
+              <p className="lede">{renderCopy(content.heroText)}</p>
             </div>
           </div>
           <div className="page-body">
