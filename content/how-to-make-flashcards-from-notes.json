@@ -31,6 +31,11 @@
       ]
     },
     {
+      "id": "shaping",
+      "title": "Shape the source, and the deck follows",
+      "body": "The converter reads those three shapes out of whatever you give it, so the input decides the deck. Material already in one shape per section converts best — a section that opens with a claim becomes a question card; a term followed by its definition becomes a definition card — so one topic per section (or per slide) is the pattern to aim for. Pages with no card material — a table of contents, a references list — go in as noise, so drop them before converting."
+    },
+    {
       "id": "steps",
       "title": "From notes to deck, step by step",
       "body": "The tool runs on this site's home page, in your browser. No sign-up, no account — paste or drop, and the first screen is already the tool. Once the deck exists, the next question is where it should live — [is there a flashcard app?](/is-there-a-flashcard-app/) picks the kind that fits the notes you study from.",
