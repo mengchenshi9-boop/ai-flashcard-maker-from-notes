@@ -135,7 +135,7 @@
     },
     {
       "question": "Is checkout secure?",
-      "answer": "Payments run through Stripe's hosted checkout: your card details go to Stripe and never touch this site."
+      "answer": "Payments run through PayPal's hosted checkout: your payment details go to PayPal and never touch this site."
     }
   ],
   "schema": {

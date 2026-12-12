@@ -42,6 +42,10 @@ img{max-width:100%;height:auto}
 .brand img,.brand svg{width:32px;height:32px;display:block;border-radius:7px}
 .site-nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .site-nav a{display:inline-block;color:var(--on-accent);text-decoration:none;font-weight:600;font-size:16px;line-height:1;padding:16px 12px;min-height:44px}
+.site-signin{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border:2px solid var(--on-accent);border-radius:var(--r-control);color:var(--on-accent);background:transparent;font:600 15px/1 var(--font-text);text-decoration:none;cursor:pointer;transition:background-color .18s ease,color .18s ease}
+.site-signin:hover{background:var(--on-accent);color:var(--accent)}
+.plans[data-period="monthly"] .plan-cta--annual{display:none}
+.plans[data-period="annual"] .plan-cta--monthly{display:none}
 .site-nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .site-nav a[aria-current='page']{text-decoration:underline;text-underline-offset:4px}
 .stage{background:var(--accent);color:var(--on-accent);padding:24px 0 40px}

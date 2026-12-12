@@ -21,9 +21,12 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7731e861-f3a-ai-flashcard-ma.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
-# The site launches free first: no auth method is active, so the auth routes
-# answer the honest 501. Flip to "1" when sign-in opens (with the client saved).
-SIGN_IN_ENABLED = "0"
+# Sign-in and selling are on (backend/payments.mjs): Google sign-in and the
+# PayPal checkout. PayPal's client ids and plan ids are recorded per
+# environment below; the client secrets are Workers secrets, never toml.
+SIGN_IN_ENABLED = "1"
+SHIPSITE_PROJECT_ID = "prj_7731e861-f3a"
+PAYMENT_PROVIDER = "paypal"
 
 [env.preview]
 name = "shipsite-site-prj-7731e861-f3a-ai-flashcard-ma-preview"
@@ -44,8 +47,17 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7731e861-f3a-ai-flashcard-ma.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
-# See [vars]: free-first launch, auth routes answer 501 until sign-in opens.
-SIGN_IN_ENABLED = "0"
+SIGN_IN_ENABLED = "1"
+SHIPSITE_PROJECT_ID = "prj_7731e861-f3a"
+PAYMENT_PROVIDER = "paypal"
+# PayPal sandbox catalog (scripts/paypal-setup.mjs --mode sandbox), tagged
+# shipsite_project_id=prj_7731e861-f3a; the preview charges test payments.
+PAYMENT_PRODUCT_PRO = "PROD-6GS28473BN849803S"
+PAYMENT_PRODUCT_STUDIO = "PROD-5JM12688E46521303"
+PAYMENT_PLAN_PRO = "P-97K207273B387801BNMOO2AA"
+PAYMENT_PLAN_PRO_ANNUAL = "P-7WM02078M8377090GNMOO2AA"
+PAYMENT_PLAN_STUDIO = "P-2T458772VT803534FNMOO2AI"
+PAYMENT_PLAN_STUDIO_ANNUAL = "P-9D4351381Y723314RNMOO2AQ"
 
 [env.production]
 name = "shipsite-site-prj-7731e861-f3a-ai-flashcard-ma"
@@ -66,11 +78,20 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://aiflashcardmakerfromnotes.com"
 SHIPSITE_ENVIRONMENT = "production"
-# See [vars]: free-first launch, auth routes answer 501 until sign-in opens.
-SIGN_IN_ENABLED = "0"
+SIGN_IN_ENABLED = "1"
+SHIPSITE_PROJECT_ID = "prj_7731e861-f3a"
+PAYMENT_PROVIDER = "paypal"
 # The owner's analytics tags (lib/site-config.json analyticsTags) load only on
 # the production build, so the enforced script-src allowlist is production-only.
 CSP_SCRIPT_SRC = "enforce"
+# PayPal live catalog (scripts/paypal-setup.mjs --mode live), tagged
+# shipsite_project_id=prj_7731e861-f3a; production charges real buyers.
+PAYMENT_PRODUCT_PRO = "PROD-6H553504Y5220064L"
+PAYMENT_PRODUCT_STUDIO = "PROD-3BR29105RR984901M"
+PAYMENT_PLAN_PRO = "P-93T41280GC828351NNMOO2DA"
+PAYMENT_PLAN_PRO_ANNUAL = "P-1P576263ST663640WNMOO2DA"
+PAYMENT_PLAN_STUDIO = "P-8PW30949L9243950PNMOO2DA"
+PAYMENT_PLAN_STUDIO_ANNUAL = "P-65Y85191461976217NMOO2DI"
 
 # D1: sessions, usage metering, contact messages, subscription tiers.
 [[env.preview.d1_databases]]
