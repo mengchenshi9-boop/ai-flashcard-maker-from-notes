@@ -2,7 +2,7 @@
   "title": "PDF to Flashcards — Free Flashcard Maker From PDF",
   "description": "Turn a text PDF into flashcards in your browser — free, no sign-up. Every card cites its page; export to CSV or Anki.",
   "h1": "Flashcard Maker From PDF — Free, Works in Your Browser",
-  "heroText": "Drag a text-based PDF lecture note or textbook chapter into the tool on this page and it becomes an editable flashcard deck. It runs free, with no sign-up, and nothing is uploaded to a server — the whole conversion happens in your browser, on your own device.",
+  "heroText": "Drag a text-based PDF lecture note or textbook chapter into the tool on this page and it becomes an editable flashcard deck — free, with no sign-up, converted right in your browser.",
   "ctas": [
     {
       "label": "Extract cards from your PDF",
@@ -59,8 +59,59 @@
     },
     {
       "id": "limits",
-      "title": "What it does well — and what it doesn't",
-      "body": "Text-based PDFs give the best results: a lecture export, a digital handout, a chapter with a real text layer. A scan without a text layer is refused with the reason rather than half-processed — the PDF path reads the text layer itself, and a page of pictures gives it nothing to read; photograph the page instead and drop the photo in, which goes through on-device OCR, though OCR reads printed text far better than handwriting or complex multi-column layouts. And one thing said plainly: the basic mode on this page promises no speed. The page shows progress while it works; how fast it finishes depends on your device, not on a queue you can pay to skip."
+      "title": "Which PDFs convert best — and which don't",
+      "body": "The PDF path reads the text layer itself, so the whole question is what that text layer is like. One test settles most of it: if you can select and copy a page's text with your cursor, the tool can read it. The table sorts the PDFs students actually bring by how they behave in the converter:",
+      "table": {
+        "caption": "How each kind of PDF behaves in the converter",
+        "columns": [
+          "What the converter does"
+        ],
+        "rows": [
+          {
+            "label": "Lecture export, digital handout or textbook chapter with selectable text",
+            "cells": [
+              "Converts cleanly — cards are built from the real text, each citing its page"
+            ]
+          },
+          {
+            "label": "Slides saved as PDF",
+            "cells": [
+              "Works; for a full lecture deck the homepage's PPTX path reads the slides directly instead"
+            ]
+          },
+          {
+            "label": "Two-column layout or dense tables",
+            "cells": [
+              "Text arrives in reading order, which can interleave columns — expect to fix those cards by hand"
+            ]
+          },
+          {
+            "label": "Image-only scan (no text layer)",
+            "cells": [
+              "Refused with the reason rather than half-processed — photograph the page and drop the photo in instead (on-device OCR)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "better-decks",
+      "title": "Getting a better deck out of the same PDF",
+      "body": "The converter writes the same three card shapes the site's notes guide describes — question-and-answer pairs, definitions and fill-in-the-blank sentences — so the PDFs that convert best are the ones whose text already sits in those shapes. Three small moves raise card quality before you drop the file in:",
+      "items": [
+        {
+          "title": "Keep one topic per section",
+          "body": "A section that opens with a claim — \"insulin lowers blood glucose by promoting uptake\" — becomes a question card; a term followed by its definition becomes a definition card. Slide decks with one topic per slide do this naturally."
+        },
+        {
+          "title": "Drop the pages with no card material",
+          "body": "The converter can only make cards from what it is given: a table of contents or a references list goes in as noise, so remove those pages or expect to delete their cards."
+        },
+        {
+          "title": "Edit with the anchors, not from memory",
+          "body": "The deck arrives editable, and every card carries its page and quote — rewrite the fronts that miss the point, delete the duds, and check a doubtful card against its source in one glance."
+        }
+      ]
     },
     {
       "id": "export",
@@ -70,7 +121,7 @@
     {
       "id": "privacy-and-cost",
       "title": "Private by construction, free by design",
-      "body": "The entire conversion — parsing, card generation, OCR if it's needed — runs on your device, which is why there is nothing to sign up for and nothing to pay on this page: there is no server doing this work, so there is no cost to pass on to you. Files go to a server only on the paid tier, when AI generation reads your text in the cloud; the converter on this page never takes that step."
+      "body": "The entire conversion — parsing, card generation, OCR if it's needed — runs on your device, which is why there is nothing to sign up for and nothing to pay on this page: there is no server doing this work, so there is no cost to pass on to you. Files go to a server only on the paid tier, when AI generation reads your text in the cloud; the converter on this page never takes that step. And one limit said plainly: the basic mode promises no speed. The page shows progress while it works; how fast it finishes depends on your device, not on a queue you can pay to skip."
     },
     {
       "id": "other-inputs",
@@ -81,11 +132,11 @@
   "faq": [
     {
       "question": "What kinds of PDF work best?",
-      "answer": "Any PDF with a real text layer: lecture exports, digital handouts, textbook chapters saved from a publisher or course site. If you can select and copy the text with your cursor, the tool will read it cleanly."
+      "answer": "The table above sorts the whole list. One line settles most of it: if you can select and copy a page's text with your cursor, the tool reads that text layer cleanly."
     },
     {
       "question": "Can I use a scanned PDF?",
-      "answer": "Not as a PDF. The PDF path reads the text layer itself, so an image-only scan is refused with the reason instead of half-processed — the tool tells you it found no card material to make a deck from. Photograph the page and drop the photo in instead: that goes through on-device OCR, which works well on clean printed pages and less well on handwriting or unusual layouts — expect to do more editing on those decks."
+      "answer": "Not as a PDF — an image-only scan gives the text-layer parser nothing to read, so it is refused with the reason rather than half-processed. Photograph the page and drop the photo in instead: on-device OCR does the reading, and the table above says what it handles well and where it needs more editing."
     },
     {
       "question": "Is it really free, with no sign-up?",
@@ -93,7 +144,7 @@
     },
     {
       "question": "Where is my file processed?",
-      "answer": "In your browser, on your device. The upload you're imagining doesn't happen: no copy of the file exists anywhere but your own machine."
+      "answer": "In your browser, on your device — the privacy section above has the full detail. The short version: the file is read where it sits, and the only step that ever sends text to a server is the paid AI tier, which the converter on this page doesn't take."
     },
     {
       "question": "What can I export to?",

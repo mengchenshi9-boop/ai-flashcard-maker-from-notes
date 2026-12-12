@@ -19,6 +19,51 @@ function splitAnchor(body: string): { answer: string; anchor: string } | null {
   return { answer: body.slice(0, at), anchor: body.slice(at + 1) };
 }
 
+// The same table markup the comparison page uses, for sections that carry a
+// table in their copy (e.g. "which PDFs convert best").
+function CopyTable({
+  table,
+  strings,
+  labelHeader,
+}: {
+  table: PageContent["sections"][number]["table"];
+  strings: ReturnType<typeof uiStringsFor>;
+  labelHeader?: string;
+}) {
+  if (!table) return null;
+  return (
+    <div className="table-wrap">
+      <table className="compare-table">
+        <caption>{renderCopy(table.caption ?? "")}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{labelHeader ?? strings.compareFeatureLabel}</th>
+            {table.columns.map((column) => (
+              <th scope="col" key={column}>
+                {renderCopy(column)}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row) => {
+            const label = row.label ?? row.cells[0];
+            const values = row.label ? row.cells : row.cells.slice(1);
+            return (
+              <tr key={label}>
+                <th scope="row">{renderCopy(label)}</th>
+                {table.columns.map((column, index) => (
+                  <td key={column}>{renderCopy(values[Math.min(index, values.length - 1)])}</td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function AnchorCard({ item }: { item: SectionItem }) {
   const split = splitAnchor(item.body);
   return (
@@ -109,6 +154,17 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
                     <div className="section-copy">
                       <h2>{renderCopy(section.title)}</h2>
                       {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
+                      <CopyTable table={section.table} strings={strings} labelHeader="The PDF you're holding" />
+                      {section.items && section.items.length > 0 ? (
+                        <div className="format-grid">
+                          {section.items.map((item) => (
+                            <div className="format-panel" key={item.title}>
+                              <h3>{renderCopy(item.title)}</h3>
+                              <p>{renderCopy(item.body)}</p>
+                            </div>
+                          ))}
+                        </div>
+                      ) : null}
                     </div>
                   </div>
                 </section>
