@@ -1,5 +1,6 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { renderCopy } from "../../lib/copy-render";
+import { CopyDataTable } from "../site/CopyDataTable";
 import { formatDateLong, SITE_LAST_UPDATED } from "../../lib/dates";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
@@ -42,7 +43,7 @@ function FlowList({ items }: { items: SectionItem[] }) {
   );
 }
 
-function CopySection({ section }: { section: Section }) {
+function CopySection({ section, strings }: { section: Section; strings: ReturnType<typeof uiStringsFor> }) {
   const items = section.items ?? [];
   return (
     <section className="section" id={section.id} key={section.id}>
@@ -51,6 +52,7 @@ function CopySection({ section }: { section: Section }) {
           <h2>{renderCopy(section.title)}</h2>
           {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
           {section.id === "try-now" ? <FlowList items={items} /> : <PanelGrid items={items} />}
+          {section.table ? <CopyDataTable table={section.table} fallbackLabel={strings.compareFeatureLabel} /> : null}
         </div>
       </div>
     </section>
@@ -85,7 +87,7 @@ export default function IsThereAFlashcardAppPage({
           </div>
           <div className="page-body">
             {content.sections.map((section) => (
-              <CopySection section={section} key={section.id} />
+              <CopySection section={section} strings={strings} key={section.id} />
             ))}
             {content.faq && content.faq.length > 0 && (
               <section className="section" id="faq">

@@ -156,7 +156,7 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
                     <div className="section-copy">
                       <h2>{renderCopy(section.title)}</h2>
                       {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
-                      <CopyTable table={section.table} strings={strings} labelHeader="The PDF you're holding" />
+                      <CopyTable table={section.table} strings={strings} labelHeader={section.table?.labelHeader ?? "The PDF you're holding"} />
                       {section.items && section.items.length > 0 ? (
                         <div className="format-grid">
                           {section.items.map((item) => (

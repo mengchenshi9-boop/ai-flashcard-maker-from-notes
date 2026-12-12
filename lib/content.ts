@@ -47,6 +47,7 @@ export type PageImage = { src: string; alt: string; caption?: string; credit?: s
 
 export type PageTable = {
   caption?: string;
+  labelHeader?: string;
   columns: string[];
   rows: { label?: string; cells: string[]; status?: "working" | "expired" | "unconfirmed"; recordKey?: string; evidenceRefs?: string[]; observedAt?: string; sourceUrl?: string }[];
   lastCheckedAt?: string;
@@ -73,7 +74,7 @@ export type PageContent = {
   heroText: string;
   ctas: PageCta[];
   sections: PageSection[];
-  faq?: { question: string; answer: string }[];
+  faq?: { question: string; answer: string; table?: PageTable }[];
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];
@@ -192,7 +193,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
         ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }
         : section.table,
     })),
-    faq: page.faq?.map((item) => ({ question: sanitizeHeading(item.question), answer: sanitizeProse(item.answer) })),
+    faq: page.faq?.map((item) => ({ question: sanitizeHeading(item.question), answer: sanitizeProse(item.answer), table: item.table })),
   };
 }
 

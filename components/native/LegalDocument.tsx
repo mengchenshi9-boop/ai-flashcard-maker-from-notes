@@ -1,5 +1,6 @@
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { renderCopy } from "../../lib/copy-render";
+import { CopyDataTable } from "../site/CopyDataTable";
 import { formatDateLong } from "../../lib/dates";
 import { formatMessage, uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
@@ -49,6 +50,7 @@ export function LegalDocument({
                       {item.body && <p>{renderCopy(item.body)}</p>}
                     </div>
                   ))}
+                  {section.table ? <CopyDataTable table={section.table} fallbackLabel={strings.compareFeatureLabel} /> : null}
                 </section>
               ))}
               <p className="doc-back">
