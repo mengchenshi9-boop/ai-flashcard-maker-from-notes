@@ -67,6 +67,9 @@ export function SiteHeader({ config, route }: { config: SiteConfig; route?: { pa
             );
           })}
         </nav>
+        <a className="site-signin" href="/api/auth/google/start" data-shipsite-google-login>
+          {strings.signInGoogle}
+        </a>
         <details className="mobile-nav">
           <summary>Menu</summary>
           <div className="mobile-nav-panel">

@@ -1232,9 +1232,9 @@
       "Transcribe a short lecture recording on-device with whisper.cpp WebAssembly (tiny model, with progress and a time estimate) and make basic flashcards; honestly refuse recordings too long for on-device transcription."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1508,14 +1508,6 @@
   "footerNote": "The free converter runs in your browser and your files stay on your device. This site is independent and not affiliated with, sponsored or endorsed by Anki, Quizlet, Knowt or RemNote.",
   "attribution": false,
   "contactEmail": "hello@aiflashcardmakerfromnotes.com",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-ZMVHF3DRX5",
     "cloudflare": "04b8b423791b45d9bfaec3b618a24196",

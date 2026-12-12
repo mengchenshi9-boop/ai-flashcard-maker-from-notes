@@ -1,3 +1,11 @@
+import {
+  handlePayCheckout,
+  handlePayReturn,
+  handlePayPortal,
+  handlePayStatus,
+  handlePayWebhook,
+} from "./payments.mjs";
+
 // AI Flashcard Maker From Notes — the site's own backend routes.
 //
 // Every route answers JSON for scripts and a human-readable page when a
@@ -7,6 +15,7 @@
 
 const SESSION_COOKIE = "shipsite_session";
 const STATE_COOKIE = "shipsite_oauth_state";
+const RETURN_COOKIE = "shipsite_return_to";
 const SESSION_DAYS = 30;
 
 // The tiers the pricing contract sells. Free works today; paid plans open at
@@ -70,7 +79,8 @@ function newToken() {
   return crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
 }
 
-async function currentSession(request, env) {
+// Exported for backend/payments.mjs (checkout and portal need the session too).
+export async function currentSession(request, env) {
   const token = getCookie(request, SESSION_COOKIE);
   if (!token || !env.DB) return null;
   const row = await env.DB.prepare("SELECT id, account_email, expires_at FROM sessions WHERE id = ?").bind(token).first();
@@ -79,26 +89,37 @@ async function currentSession(request, env) {
 }
 async function tierFor(env, email) {
   if (!env.DB || !email) return "free";
-  const row = await env.DB.prepare("SELECT tier FROM subscription_status WHERE account_email = ?").bind(email).first();
-  return row?.tier ?? "free";
+  const row = await env.DB.prepare("SELECT tier, period_end FROM subscription_status WHERE account_email = ?").bind(email).first();
+  if (!row?.tier || row.tier === "free") return "free";
+  // A cancelled or refunded subscription keeps its tier only to the end of the
+  // period that was paid; past that the visitor reads free.
+  if (row.period_end && Number(row.period_end) < Date.now()) return "free";
+  return row.tier;
 }
 
 // --- Google sign-in -----------------------------------------------------------
 // Sign-in hands off to Google only when the site's launch state has sign-in on
-// (wrangler.toml SIGN_IN_ENABLED = "1") AND the owner's client is saved. This
-// site launches free first — no auth method is active — so the routes answer
-// the honest 501 until the flag is flipped, even with the client present.
+// (wrangler.toml SIGN_IN_ENABLED = "1") AND the owner's client is saved. With
+// either missing a browser gets the honest 501 page. A script call (fetch with
+// Accept: application/json) is never handed to the provider — it cannot finish
+// a browser OAuth round trip — so it answers 401 unauthorized, configured or
+// not.
 function signInEnabled(env) {
   return env.SIGN_IN_ENABLED === "1" && !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET;
 }
 
 async function handleAuthStart(request, env) {
   const origin = new URL(request.url).origin;
+  if (!wantsHtml(request)) return json({ error: "unauthorized" }, 401);
   if (!signInEnabled(env)) {
     const body = "<h1>Sign-in is not set up yet</h1><p>Sign-in comes with the paid plans, which open at launch. The free converter needs no account — <a href=\"/\">start making flashcards</a>.</p>";
     return wantsHtml(request) ? htmlPage("Sign in — AI Flashcard Maker From Notes", body, 501) : json({ error: "google_auth_not_configured", detail: "The site owner has not saved the Google client yet." }, 501);
   }
   const state = newToken();
+  // A visitor who reached sign-in from checkout (or the billing portal) comes
+  // back to it after Google: only a same-origin path may follow sign-in.
+  const rawReturn = new URL(request.url).searchParams.get("return") ?? "";
+  const returnTo = rawReturn.startsWith("/") && !rawReturn.startsWith("//") ? rawReturn.slice(0, 300) : "";
   const params = new URLSearchParams({
     client_id: env.GOOGLE_CLIENT_ID,
     redirect_uri: `${origin}/api/auth/google/callback`,
@@ -107,21 +128,22 @@ async function handleAuthStart(request, env) {
     state,
     prompt: "select_account",
   });
-  return new Response(null, {
-    status: 302,
-    headers: {
-      location: `https://accounts.google.com/o/oauth2/v2/auth?${params}`,
-      "set-cookie": cookieFor(STATE_COOKIE, state, 600),
-      "cache-control": "no-store",
-    },
+  const headers = new Headers({
+    location: `https://accounts.google.com/o/oauth2/v2/auth?${params}`,
+    "cache-control": "no-store",
   });
+  headers.append("set-cookie", cookieFor(STATE_COOKIE, state, 600));
+  if (returnTo) headers.append("set-cookie", cookieFor(RETURN_COOKIE, returnTo, 600));
+  return new Response(null, { status: 302, headers });
 }
 
 async function handleAuthCallback(request, env) {
   const url = new URL(request.url);
   const origin = url.origin;
-  const notConfigured = () => json({ error: "google_auth_not_configured" }, 501);
-  if (!signInEnabled(env)) return notConfigured();
+  if (!wantsHtml(request)) return json({ error: "unauthorized" }, 401);
+  if (!signInEnabled(env)) {
+    return htmlPage("Sign-in is not set up yet", "<h1>Sign-in is not set up yet</h1><p>Try again in a moment, or <a href=\"/\">start making flashcards</a>.</p>", 501);
+  }
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
   const expected = getCookie(request, STATE_COOKIE);
@@ -159,9 +181,12 @@ async function handleAuthCallback(request, env) {
   if (env.DB) {
     await env.DB.prepare("INSERT INTO sessions (id, account_email, expires_at) VALUES (?, ?, ?)").bind(token, email, expiresAt).run();
   }
-  const headers = new Headers({ location: `${origin}/`, "cache-control": "no-store" });
+  const storedReturn = getCookie(request, RETURN_COOKIE) ?? "";
+  const destination = storedReturn.startsWith("/") && !storedReturn.startsWith("//") ? `${origin}${storedReturn}` : `${origin}/`;
+  const headers = new Headers({ location: destination, "cache-control": "no-store" });
   headers.append("set-cookie", cookieFor(SESSION_COOKIE, token, SESSION_DAYS * 86_400));
   headers.append("set-cookie", cookieFor(STATE_COOKIE, "", 0));
+  headers.append("set-cookie", cookieFor(RETURN_COOKIE, "", 0));
   return new Response(null, { status: 302, headers });
 }
 
@@ -187,19 +212,54 @@ async function handleLogout(request, env) {
 }
 
 // --- plan entitlements ---------------------------------------------------------
-function handlePayPlan() {
+async function handlePayPlan(request, env) {
+  const url = new URL(request.url);
+  const sid = (url.searchParams.get("session_id") ?? "").trim();
+  // A question about one known purchase (QA reads the owner's test purchase by
+  // its provider reference): the answer comes from the verified record, not
+  // from any browser claim.
+  if (sid) {
+    const row = env.DB
+      ? await env.DB.prepare("SELECT tier, period, status, period_end FROM provider_purchases WHERE provider_ref = ?")
+          .bind(sid)
+          .first()
+          .catch(() => null)
+      : null;
+    if (!row) return json({ ok: true, status: "unknown", plan: "free", paid: false });
+    const paid = row.status === "active" && (!row.period_end || Number(row.period_end) > Date.now());
+    return json({ ok: true, status: String(row.status), plan: paid ? String(row.tier) : "free", paid });
+  }
+  const session = await currentSession(request, env);
+  const email = session?.account_email ?? "";
+  const tier = email ? await tierFor(env, email) : "free";
+  const limits = TIER_LIMITS[tier] ?? TIER_LIMITS.free;
   const plans = {};
-  for (const [tier, limits] of Object.entries(TIER_LIMITS)) {
-    plans[tier] = { limits, prices: PRICES[tier] ?? { month: 0, year: 0 } };
+  for (const [name, planLimits] of Object.entries(TIER_LIMITS)) {
+    plans[name] = { limits: planLimits, prices: PRICES[name] ?? { month: 0, year: 0 } };
+  }
+  let used = { generations: 0, transcription_minutes: 0 };
+  if (email && env.DB) {
+    const rows = await env.DB.prepare("SELECT route, used FROM usage_counts WHERE account_email = ? AND period = ?")
+      .bind(email, currentPeriod())
+      .all()
+      .catch(() => ({ results: [] }));
+    for (const r of rows.results ?? []) {
+      if (r.route === "generate") used.generations = Number(r.used ?? 0);
+      if (r.route === "transcribe") used.transcription_minutes = Number(r.used ?? 0);
+    }
   }
   return json({
-    paid: false,
-    plan: "free",
-    tier: "free",
-    limits: { generations: 0, transcription_minutes: 0 },
-    used: { generations: 0, transcription_minutes: 0 },
-    generations: { allowance: 0, used: 0, remaining: 0 },
-    transcription_minutes: { allowance: 0, used: 0, remaining: 0 },
+    paid: tier !== "free",
+    plan: tier,
+    tier,
+    limits,
+    used,
+    generations: { allowance: limits.generations, used: used.generations, remaining: Math.max(0, limits.generations - used.generations) },
+    transcription_minutes: {
+      allowance: limits.transcription_minutes,
+      used: used.transcription_minutes,
+      remaining: Math.max(0, limits.transcription_minutes - used.transcription_minutes),
+    },
     plans,
   });
 }
@@ -419,118 +479,6 @@ async function handleEvent(request, env) {
   return json({ ok: true });
 }
 
-// --- payments (not live yet) -----------------------------------------------------
-function payBrowser(request, what) {
-  if (wantsHtml(request)) {
-    return new Response(null, { status: 307, headers: { location: new URL(request.url).origin + "/pricing/", "cache-control": "no-store" } });
-  }
-  return json({ error: "payments_not_ready", detail: `${what} opens when the paid plans go live.` }, 503);
-}
-
-/** The real checkout success path (strat-2026-12-05-1c3e04ff): once the
- * payment platform is connected and its webhook carries a verified
- * purchase-completed event, this records checkout_completed with the tier and
- * period into shipsite_events and grants the plan in subscription_status.
- * It is only ever called from handlePayWebhook after signature verification —
- * never from a click, a return redirect or any client path. */
-async function recordCheckoutCompleted(env, plan, period, email, periodEnd = null) {
-  if (!env.DB) return;
-  try {
-    await env.DB.prepare(
-      "INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)",
-    )
-      .bind(
-        "evt_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16),
-        "checkout_completed",
-        "/api/pay/webhook",
-        JSON.stringify({ plan, period, ...(email ? { account_email: email } : {}) }),
-        new Date().toISOString(),
-      )
-      .run();
-    if (email) {
-      await env.DB.prepare(
-        "INSERT INTO subscription_status (account_email, tier, period_end) VALUES (?, ?, ?) ON CONFLICT(account_email) DO UPDATE SET tier = excluded.tier, period_end = excluded.period_end",
-      )
-        .bind(email, plan, Number(periodEnd) || null)
-        .run();
-    }
-  } catch (err) {
-    console.error("checkout_completed_record_failed", err instanceof Error ? err.message : String(err));
-  }
-}
-
-// Signature check for the payment platform's webhook (Stripe-style
-// t=…,v1=… HMAC-SHA256 over `${timestamp}.${rawBody}` with the platform's
-// signing secret). The final event shape is confirmed when the owner connects
-// the provider; until then no secret exists and the route answers 400
-// payments_not_ready, exactly as today.
-async function webhookSignatureOk(request, env, rawBody) {
-  if (!env.PAYMENT_WEBHOOK_SECRET) return false;
-  const header = request.headers.get("stripe-signature") ?? request.headers.get("x-webhook-signature") ?? "";
-  const parts = Object.fromEntries(
-    header.split(",").map((pair) => pair.split("=").map((s) => s.trim())).filter((p) => p.length === 2),
-  );
-  if (!parts.t || !parts.v1) return false;
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.PAYMENT_WEBHOOK_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${parts.t}.${rawBody}`));
-  const expected = Array.from(new Uint8Array(mac), (b) => b.toString(16).padStart(2, "0")).join("");
-  return expected === parts.v1;
-}
-
-// Purchase-completed event names seen across providers; the tier comes from
-// the product metadata this site tags every price with (shipsite_tier_id).
-const PURCHASE_EVENTS = new Set(["checkout.session.completed", "payment_intent.succeeded", "invoice.paid", "payment.sale", "BILLING.SUBSCRIPTION.ACTIVATED"]);
-
-async function handlePayWebhook(request, env) {
-  const rawBody = await request.text();
-  if (!env.PAYMENT_PROVIDER || !env.PAYMENT_WEBHOOK_SECRET) {
-    return json({ error: "payments_not_ready", detail: "The paid plans open at launch; the payment platform is not connected yet." }, 400);
-  }
-  if (!(await webhookSignatureOk(request, env, rawBody))) {
-    return json({ error: "invalid_signature" }, 400);
-  }
-  let body;
-  try {
-    body = JSON.parse(rawBody);
-  } catch {
-    return json({ error: "invalid_json" }, 400);
-  }
-  const type = body?.type ?? body?.event_type ?? body?.event_version ?? "";
-  if (!PURCHASE_EVENTS.has(type)) return json({ ok: true, ignored: type || "unknown" });
-  const obj = body?.data?.object ?? body?.resource ?? body ?? {};
-  const meta = obj?.metadata ?? obj?.custom ?? {};
-  const plan = String(meta.shipsite_tier_id ?? meta.tier ?? obj?.plan ?? "").toLowerCase();
-  const period = String(meta.shipsite_period ?? obj?.period ?? (String(obj?.plan_id ?? "").includes("year") ? "annual" : "monthly"));
-  const email = String(obj?.customer_email ?? obj?.payer?.email_address ?? obj?.subscriber?.email_address ?? meta.email ?? "");
-  if (!plan || !["pro", "studio"].includes(plan)) return json({ ok: false, error: "unknown_plan" }, 400);
-  await recordCheckoutCompleted(env, plan, period === "annual" ? "annual" : "monthly", email, meta.period_end ?? meta.current_period_end ?? null);
-  return json({ ok: true });
-}
-
-// Browser return from a hosted checkout (client return path). Payments are
-// not open: the moment they are, this verifies the checkout's outcome with
-// the provider server-to-server before showing the paid state — a returning
-// browser's word is never the proof (strat-2026-12-05-1c3e04ff).
-async function handlePayReturn(request, env) {
-  if (!env.PAYMENT_PROVIDER || !env.PAYMENT_WEBHOOK_SECRET) return payBrowser(request, "Checkout return");
-  const sessionId = new URL(request.url).searchParams.get("session_id") ?? "";
-  if (!sessionId) return payBrowser(request, "Checkout return");
-  const res = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
-    headers: { authorization: `Bearer ${env.PAYMENT_SECRET_KEY ?? env.PAYMENT_KEY ?? ""}` },
-  });
-  if (!res.ok) return payBrowser(request, "Checkout return");
-  const session = await res.json();
-  if (session?.payment_status !== "paid" || session?.status !== "complete") {
-    return payBrowser(request, "Checkout return");
-  }
-  const plan = String(session?.metadata?.shipsite_tier_id ?? "").toLowerCase();
-  const period = String(session?.metadata?.shipsite_period ?? "monthly") === "annual" ? "annual" : "monthly";
-  if (!["pro", "studio"].includes(plan)) return payBrowser(request, "Checkout return");
-  await recordCheckoutCompleted(env, plan, period, String(session?.customer_details?.email ?? ""), session?.current_period_end ?? null);
-  return new Response(null, { status: 307, headers: { location: new URL(request.url).origin + "/pricing/", "cache-control": "no-store" } });
-}
-
-
 // The retention the contact page states: messages are kept for up to 12
 // months, then deleted. Runs on every stored message (so the promise holds
 // even if the cron is missed) and nightly from worker.mjs's scheduled().
@@ -556,10 +504,11 @@ export async function handleApi(request, env) {
     if (path === "/api/auth/google/callback" && method === "GET") return await handleAuthCallback(request, env);
     if (path === "/api/auth/me" && method === "GET") return await handleAuthMe(request, env);
     if (path === "/api/auth/logout" && method === "POST") return await handleLogout(request, env);
-    if (path === "/api/pay/plan" && method === "GET") return handlePayPlan();
-    if (path === "/api/pay/checkout" && method === "GET") return payBrowser(request, "Checkout");
+    if (path === "/api/pay/plan" && method === "GET") return await handlePayPlan(request, env);
+    if (path === "/api/pay/status" && method === "GET") return handlePayStatus(env);
+    if (path === "/api/pay/checkout" && method === "GET") return await handlePayCheckout(request, env);
     if (path === "/api/pay/return" && method === "GET") return await handlePayReturn(request, env);
-    if (path === "/api/pay/portal" && method === "GET") return payBrowser(request, "Billing");
+    if (path === "/api/pay/portal" && method === "GET") return await handlePayPortal(request, env);
     if (path === "/api/pay/webhook" && method === "POST") return await handlePayWebhook(request, env);
     if (path === "/api/generate" && method === "POST") return await handleGenerate(request, env);
     if (path === "/api/transcribe" && method === "POST") return await handleTranscribe(request, env);

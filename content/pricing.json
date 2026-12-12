@@ -127,7 +127,7 @@
     },
     {
       "question": "Can I cancel a paid plan?",
-      "answer": "Yes, cancel anytime. Cancelling stops future charges and your plan runs to the end of the period already paid for; the refund terms sit on the refunds page."
+      "answer": "Yes, cancel anytime from the billing portal: the \"Manage or cancel your plan\" link under the plans on this page opens PayPal's own subscription page (sign in if PayPal asks) — cancelling never needs an email to us. Cancelling stops future charges and your plan runs to the end of the period already paid for; the refund terms sit on the refunds page."
     },
     {
       "question": "Do I need an account?",
@@ -135,7 +135,7 @@
     },
     {
       "question": "Is checkout secure?",
-      "answer": "Payments run through Stripe's hosted checkout: your card details go to Stripe and never touch this site."
+      "answer": "Payments run through PayPal's hosted checkout: your payment details go to PayPal and never touch this site."
     }
   ],
   "schema": {

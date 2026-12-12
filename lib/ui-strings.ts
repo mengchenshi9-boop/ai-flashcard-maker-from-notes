@@ -13,6 +13,8 @@ const primary = {
   headerNavLabel: "Site",
   footerNavLabel: "Footer",
   signIn: "Sign in",
+  signInGoogle: "Sign in with Google",
+  managePlan: "Manage or cancel your plan",
 
   // notes-to-deck
   toolNotesField: "Your notes",
@@ -109,7 +111,7 @@ const primary = {
   planPerMonth: "per month",
   planBilledYearly: "billed {amount} yearly",
   planSave: "save {percent}%",
-  planComingSoon: "Coming soon",
+  planCtaBuy: "Get {plan}",
   planFreeForever: "forever",
   planRecommended: "Best value",
   planUseFree: "Use it now",
