@@ -148,9 +148,8 @@ img{max-width:100%;height:auto}
 .deck-count__links{margin-left:auto;display:inline-flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
 .deck-count__links .link-quiet,.deck-count__plan{white-space:nowrap}
 .deck-count__plan{color:var(--soft);font-size:13px;font-weight:500;line-height:1.3}
-.upgrade-prompt{margin-top:12px;background:var(--surface);border-radius:var(--r-card);padding:14px 16px;display:grid;gap:10px;box-shadow:inset 3px 0 0 var(--secondary)}
-.upgrade-prompt__text{margin:0;font-size:15px;line-height:1.5;color:var(--text)}
-.upgrade-prompt .btn{justify-self:start}
+.upgrade-prompt .paywall-card__title{margin-bottom:2px}
+.upgrade-prompt__dismiss{justify-self:start;font-size:13px;min-height:24px}
 /* Result-moment paywall card (experiment exp-paywall-instrument-1212):
    one offer card after a deck exists, on the site's own variables. Never
    rendered beside the limit-moment prompt — exactly one paid choice shows. */

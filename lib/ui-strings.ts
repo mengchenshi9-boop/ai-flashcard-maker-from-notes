@@ -159,6 +159,9 @@ const primary = {
 
   // Upgrade offers (limit + result moments). The bullets are the paid
   // entitlements from the approved pricing contract, word for word.
+  paywallLimitTitle: "You've used your free AI card generations for this month",
+  paywallBulletFree: "Free plan: {cap} AI card generations a month — {used} used so far",
+  paywallDismiss: "Not now",
   paywallCtaPro: "Get Pro — $8/month",
   paywallResultTitle: "Save hours — let AI make the deck from your notes",
   paywallBulletGenerations: "80 AI flashcard generations per month",
