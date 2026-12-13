@@ -1,4 +1,5 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { CopyDataTable } from "../site/CopyDataTable";
 import { renderCopy } from "../../lib/copy-render";
 import { formatDateLong, SITE_LAST_UPDATED } from "../../lib/dates";
 import { NotesToDeckTool } from "./NotesToDeckTool";
@@ -83,6 +84,11 @@ export default function HomePage({ content, config }: { content: PageContent; co
                           </div>
                         ))}
                       </div>
+                      {section.table ? (
+                        <div className="section-copy">
+                          <CopyDataTable table={section.table} fallbackLabel={strings.compareFeatureLabel} strings={strings} />
+                        </div>
+                      ) : null}
                     </div>
                   </section>
                 );

@@ -43,6 +43,15 @@
       "id": "editing",
       "title": "Edit before you trust it",
       "body": "No generated deck is final. Each card opens in place, so you can rewrite the question, tighten the answer, merge two near-duplicates or delete a card that does not earn its place.",
+      "table": {
+        "caption": "The edits you can make before you trust a deck",
+        "labelHeader": "Edit",
+        "columns": ["What it does"],
+        "rows": [
+          { "cells": ["Rewrite a card", "Edit the front and back inline; the source anchor stays attached while you edit."] },
+          { "cells": ["Check a source anchor", "Click it and the page shows the exact source text — the fastest way to catch a card the drafting got subtly wrong."] }
+        ]
+      },
       "items": [
         {
           "title": "Fix in one click",
@@ -58,6 +67,16 @@
       "id": "export",
       "title": "Export to your study stack",
       "body": "When the deck reads well, take it where you already study. The site supports csv export for spreadsheets and most flashcard apps, and Anki-compatible .apkg for Anki users who study with spaced repetition.",
+      "table": {
+        "caption": "Where an edited deck can go",
+        "labelHeader": "Export",
+        "columns": ["What you get", "Opens in"],
+        "rows": [
+          { "cells": ["CSV", "Front, back and tags columns any spreadsheet opens", "Most flashcard apps import it directly"] },
+          { "cells": ["Anki package (.apkg)", "Your edits and source anchors, kept", "Anki — drop it into an existing deck"] },
+          { "cells": ["Practice quiz", "The same deck, as questions to answer", "The browser, on the spot"] }
+        ]
+      },
       "items": [
         {
           "title": "CSV export",

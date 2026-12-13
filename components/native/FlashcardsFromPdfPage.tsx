@@ -1,4 +1,5 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { CopyDataTable } from "../site/CopyDataTable";
 import { renderCopy } from "../../lib/copy-render";
 import { formatDateLong, SITE_LAST_UPDATED } from "../../lib/dates";
 import { NotesToDeckTool } from "./NotesToDeckTool";
@@ -100,9 +101,9 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
         </section>
       );
     }
-    // Print sheets: prose and a plain two-column list — the live preview of
+    // Print sheets: prose and a two-column table — the live preview of
     // these sheets already sits in the tool's result, so this section only
-    // explains.
+    // explains, and the table gives the settings a shape a visitor can scan.
     if (section.id === "print-sheets") {
       return (
         <section className="section" id="print-sheets" key={section.id}>
@@ -110,14 +111,18 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
             <div className="section-copy">
               <h2>{renderCopy(section.title)}</h2>
               {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
-              <div className="prose-items">
-                {(section.items ?? []).map((item: SectionItem) => (
-                  <div key={item.title}>
-                    <h3>{renderCopy(item.title)}</h3>
-                    <p>{renderCopy(item.body)}</p>
-                  </div>
-                ))}
-              </div>
+              {section.table ? (
+                <CopyDataTable table={section.table} fallbackLabel={strings.compareFeatureLabel} strings={strings} />
+              ) : (
+                <div className="prose-items">
+                  {(section.items ?? []).map((item: SectionItem) => (
+                    <div key={item.title}>
+                      <h3>{renderCopy(item.title)}</h3>
+                      <p>{renderCopy(item.body)}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </section>
@@ -193,7 +198,7 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
               <div className="container">
                 <p className="closing-action">
                   <a className="link-quiet" href="#tool">
-                    Print your PDF deck now
+                    Extract cards from your PDF now
                   </a>
                 </p>
                 <p className="page-updated">

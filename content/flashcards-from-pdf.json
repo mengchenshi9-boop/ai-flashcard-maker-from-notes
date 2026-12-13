@@ -62,24 +62,17 @@
       "id": "print-sheets",
       "title": "Print and cut",
       "body": "Every deck prints as a physical sheet you cut into cards.",
-      "items": [
-        {
-          "title": "A4 or US Letter",
-          "body": "Choose the paper size you actually have; the layout fits it."
-        },
-        {
-          "title": "Cut guides",
-          "body": "Thin lines mark where to cut, so scissors or a paper trimmer both work."
-        },
-        {
-          "title": "Mirrored back pages",
-          "body": "Print double-sided and each answer lands behind its own question, in the right order."
-        },
-        {
-          "title": "Print dialog or PDF",
-          "body": "Print straight from the browser; the print dialog's Save-as-PDF gives you the same sheets as a file."
-        }
-      ]
+      "table": {
+        "caption": "What the print sheet does",
+        "labelHeader": "Setting",
+        "columns": ["What it does"],
+        "rows": [
+          { "cells": ["A4 or US Letter", "Choose the paper size you actually have; the layout fits it."] },
+          { "cells": ["Cut guides", "Thin lines mark where to cut, so scissors or a paper trimmer both work."] },
+          { "cells": ["Mirrored back pages", "Print double-sided and each answer lands behind its own question, in the right order."] },
+          { "cells": ["Print dialog or PDF", "Print straight from the browser; the print dialog's Save-as-PDF gives you the same sheets as a file."] }
+        ]
+      }
     },
     {
       "id": "when-cloud",

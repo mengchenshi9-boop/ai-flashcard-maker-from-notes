@@ -76,6 +76,17 @@
       "id": "choose",
       "title": "Which one to pick",
       "body": "Pick by how long you need to remember the material, and how much editing you accept.",
+      "table": {
+        "caption": "Pick by what you need",
+        "labelHeader": "If you want",
+        "columns": ["Pick"],
+        "rows": [
+          { "cells": ["Free for life, unmatched for long-term memory", "Anki — some learning curve to climb first"] },
+          { "cells": ["AI-drafted cards in the browser, free", "The tool on this site's home page"] },
+          { "cells": ["Study sets made from anything, AI on a paid plan", "Knowt, on the Ultra plan"] },
+          { "cells": ["Cards inside your note hierarchy", "RemNote — AI drafting beyond the 5 free cards is paid"] }
+        ]
+      },
       "items": [
         {
           "title": "Regular AI generation",

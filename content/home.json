@@ -43,6 +43,17 @@
       "id": "formats",
       "title": "What you can make cards from",
       "body": "One tool, four ways in.",
+      "table": {
+        "caption": "One tool, four ways in",
+        "labelHeader": "You add",
+        "columns": ["How it is read", "What comes back"],
+        "rows": [
+          { "cells": ["Pasted notes", "Parsed in your browser", "Question, definition and fill-in-the-blank cards"] },
+          { "cells": ["PDFs — slides, papers, scanned chapters", "Read on your device, no upload", "Cards anchored to the page they came from"] },
+          { "cells": ["PowerPoint decks", "Read the same way on your device", "A revision card per slide's core claim"] },
+          { "cells": ["Photos of handwriting", "On-device text recognition", "Typed cards from the handwritten page"] }
+        ]
+      },
       "items": [
         {
           "title": "Pasted notes",

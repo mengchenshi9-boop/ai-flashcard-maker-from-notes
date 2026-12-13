@@ -51,6 +51,15 @@ function wantsHtml(request) {
   return accept.includes("text/html");
 }
 
+// A JSON API call declares itself: it accepts application/json. A browser
+// navigation (sec-fetch-mode: navigate) and a plain fetch (Accept: */* or no
+// accept at all) are visitors for sign-in's purposes and must reach Google.
+function isJsonApiCall(request) {
+  const accept = request.headers.get("accept") ?? "";
+  if ((request.headers.get("sec-fetch-mode") ?? "") === "navigate") return false;
+  return accept.includes("application/json");
+}
+
 function htmlPage(title, body, status = 200) {
   const page = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>body{margin:0;background:#F1F4EC;color:#0E1A3C;font-family:system-ui,-apple-system,sans-serif}main{max-width:36rem;margin:14vh auto;padding:0 24px}h1{font-size:1.5rem;line-height:1.25}p{line-height:1.6;font-size:17px}a{color:#2447E0}</style></head><body><main>${body}</main></body></html>`;
   return new Response(page, {
@@ -112,17 +121,19 @@ async function tierFor(env, email) {
 // --- Google sign-in -----------------------------------------------------------
 // Sign-in hands off to Google only when the site's launch state has sign-in on
 // (wrangler.toml SIGN_IN_ENABLED = "1") AND the owner's client is saved. With
-// either missing a browser gets the honest 501 page. A script call (fetch with
-// Accept: application/json) is never handed to the provider — it cannot finish
-// a browser OAuth round trip — so it answers 401 unauthorized, configured or
-// not.
+// either missing a browser gets the honest 501 page. Only an explicit JSON API
+// call (fetch with Accept: application/json) is refused with 401 — it cannot
+// finish a browser OAuth round trip. Anything else that is not clearly a JSON
+// call (a browser navigation, a fetch with Accept: */*) is treated as a
+// visitor and handed to the provider, because a real sign-in click can arrive
+// with either shape.
 function signInEnabled(env) {
   return env.SIGN_IN_ENABLED === "1" && !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET;
 }
 
 async function handleAuthStart(request, env) {
   const origin = new URL(request.url).origin;
-  if (!wantsHtml(request)) return json({ error: "unauthorized" }, 401);
+  if (isJsonApiCall(request)) return json({ error: "unauthorized" }, 401);
   if (!signInEnabled(env)) {
     const body = "<h1>Sign-in is not set up yet</h1><p>Sign-in comes with the paid plans, which open at launch. The free converter needs no account — <a href=\"/\">start making flashcards</a>.</p>";
     return wantsHtml(request) ? htmlPage("Sign in — AI Flashcard Maker From Notes", body, 501) : json({ error: "google_auth_not_configured", detail: "The site owner has not saved the Google client yet." }, 501);
@@ -152,7 +163,7 @@ async function handleAuthStart(request, env) {
 async function handleAuthCallback(request, env) {
   const url = new URL(request.url);
   const origin = url.origin;
-  if (!wantsHtml(request)) return json({ error: "unauthorized" }, 401);
+  if (isJsonApiCall(request)) return json({ error: "unauthorized" }, 401);
   if (!signInEnabled(env)) {
     return htmlPage("Sign-in is not set up yet", "<h1>Sign-in is not set up yet</h1><p>Try again in a moment, or <a href=\"/\">start making flashcards</a>.</p>", 501);
   }
