@@ -1,0 +1,54 @@
+{
+  "title": "Refund Policy – AI Flashcard Maker From Notes",
+  "description": "Refund and cancellation terms for AI Flashcard Maker From Notes: cancel anytime, refunds on request within 15 days when a plan was barely used.",
+  "h1": "Refund policy",
+  "heroText": "Plans on AI Flashcard Maker From Notes are simple: Pro at $6 a month or $59 a year, and the Exam Pass at $4.99 for 30 days. You can cancel any subscription yourself at any time, and this page explains when money comes back.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancel-anytime",
+      "title": "Cancel any time",
+      "body": "A Pro subscription can be cancelled whenever you like, from your account's billing page or by writing to us through the [contact page](/contact/). Cancelling stops the next charge; the plan you already paid for keeps working until the end of that billing period, and unused cloud generations remain available through that same date."
+    },
+    {
+      "id": "when-we-refund",
+      "title": "When we refund",
+      "body": "Ask for a refund within 15 days of a charge and we refund it in full when the plan was barely used — roughly a quarter or less of its cloud generations. Past that, we still consider a refund if the tool did not work for you; tell us what happened and we will make it right.",
+      "items": [
+        {
+          "title": "Pro monthly ($6)",
+          "body": "Refundable within 15 days of purchase if 50 or fewer of the 200 monthly cloud generations were used."
+        },
+        {
+          "title": "Pro yearly ($59)",
+          "body": "Refundable within 15 days of purchase on the same usage basis; after 15 days, we refund the unused whole months remaining on the year."
+        },
+        {
+          "title": "Exam Pass ($4.99, 30 days)",
+          "body": "A one-time pass that never renews. Refundable in full within 15 days of purchase if no cloud generation was used with it."
+        }
+      ]
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask for a refund",
+      "body": "Use the message form on the [contact page](/contact/) and include the email address you paid with and the date of the charge, so we can find the receipt. We answer within two business days and refunds go back to the original payment method, usually within a week of approval. Plan details and prices are on the [pricing page](/pricing/), and the [terms of service](/terms/) cover the rest of the agreement."
+    },
+    {
+      "id": "what-refunds-dont-cover",
+      "title": "What this does not cover",
+      "body": "The free tool costs nothing and needs no refund. If a cloud result looked wrong, tell us with the input you used and what you expected — a refund is the last step, not the first; we would rather fix the result."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund policy",
+    "url": "https://aiflashcardmakerfromnotes.com/refund/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Flashcard Maker From Notes",
+      "url": "https://aiflashcardmakerfromnotes.com/"
+    }
+  }
+}

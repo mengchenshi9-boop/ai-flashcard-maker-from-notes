@@ -1,183 +1,151 @@
 {
-  "title": "AI Flashcard Maker Pricing — Free Now, AI Plans at Launch",
-  "description": "AI Flashcard Maker turns notes into flashcards free in your browser, no account. Pro ($8, 80 AI generations) and Studio ($18, 400) coming soon.",
-  "h1": "AI flashcard maker pricing: free now, paid plans at launch",
-  "heroText": "These plans are for students who turn each week's course material into a deck. The converter is free to every visitor, on your device, with no account. The paid plans buy the one thing your device cannot do: AI-written cards that read your whole text and cite it.",
+  "title": "Pricing – AI Flashcard Maker From Notes",
+  "description": "Free does the whole job in your browser. Pro adds a stronger cloud model from $4.92 a month, or an Exam Pass at $4.99 for 30 days. Cancel anytime.",
+  "h1": "Pricing",
+  "heroText": "Plans for people turning their own notes into flashcards. The free tier does the whole job in your browser — make, edit, review, export, print cut-out sheets — and never asks you to sign up. Paid plans add a stronger cloud model for cleaner cards and higher limits. Every price below is what you pay today.",
   "ctas": [
     {
-      "label": "Use the free converter now",
+      "label": "Start free",
       "href": "/",
-      "primary": true
-    },
-    {
-      "label": "Refunds",
-      "href": "/refunds/",
       "primary": false
     },
     {
-      "label": "Contact",
-      "href": "/contact/",
-      "primary": false
+      "label": "Get Pro — $6 a month",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "paypal"
     },
     {
-      "label": "Privacy",
-      "href": "/privacy/",
-      "primary": false
+      "label": "Get Pro yearly — $4.92 a month",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "paypal"
+    },
+    {
+      "label": "Get Exam Pass — $4.99 once",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "exam-pass",
+      "provider": "paypal"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "The plans",
-      "body": "Checkout opens only when the site's own domain goes live; until then nothing on this page charges anyone. Every price below is flat — no intro discount is offered. Yearly billing saves 17% on either paid plan: two months free.",
+      "title": "Plans",
+      "body": "",
       "items": [
         {
-          "title": "Free",
-          "body": "$0. The full converter in your browser: files, photos, pasted notes, review loop, CSV and Anki export. No account, no daily count.",
-          "includes": [
-            "The full converter in your browser",
-            "Files, photos and pasted notes",
-            "Review loop, CSV and Anki export",
-            "No account, no daily count"
-          ]
+          "title": "Free — the whole job, on your device",
+          "body": "$0. Parse PDFs, slides, images and pasted notes in your browser, edit the cards, review with spaced repetition, export CSV and .apkg, print cut-out sheets. No account, no watermark."
         },
         {
-          "title": "Pro",
-          "body": "$8 a month. 80 AI card generations per month, where one generation writes cards for one set of notes. AI cards cite the exact line of your notes, and your recordings are processed sooner than on the free path. Yearly billing: $6.67 a month, save 17%, billed $80 yearly.",
-          "includes": [
-            "80 AI card generations per month",
-            "AI cards cite the exact line of your notes",
-            "Recordings processed sooner than on the free path"
-          ]
+          "title": "Pro — sharper questions from a stronger cloud model",
+          "body": "$6 a month. Everything in Free, plus the stronger cloud model that drafts cleaner questions and needs fewer fixes. Recommended if you generate from new material every week."
         },
         {
-          "title": "Studio",
-          "body": "$18 a month. 400 AI card generations per month for the heaviest term load, with the same source-cited cards and sooner recording processing. Yearly billing: $15 a month, save 17%, billed $180 yearly.",
-          "includes": [
-            "400 AI card generations per month",
-            "Everything in Pro, for the heaviest term load"
-          ]
+          "title": "Pro yearly — about two months free",
+          "body": "$4.92 a month, billed $59 yearly — save 18% against monthly. Same as Pro, for a year of study you already know is coming."
+        },
+        {
+          "title": "Exam Pass — exam week, then it ends",
+          "body": "$4.99 once. All of Pro for 30 days, and it ends by itself: nothing renews, nothing to cancel. Built for a final you can see on the calendar."
         }
       ],
-      "image": {
-        "src": "/images/plan-choice.png",
-        "alt": "Person holding a phone while reading a book",
-        "caption": "Choosing a plan during a study session.",
-        "credit": "RDNE Stock project via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/person-holding-black-mobile-phone-while-reading-a-book-8500276/"
+      "table": {
+        "caption": "What separates the plans",
+        "columns": [
+          "Plan",
+          "Cloud generations",
+          "Documents a month",
+          "Max file size",
+          "Term"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "0",
+              "10",
+              "10 MB",
+              "Ongoing, no account"
+            ],
+            "status": "working",
+            "recordKey": "free"
+          },
+          {
+            "cells": [
+              "Pro",
+              "200 a month",
+              "60",
+              "50 MB",
+              "Monthly billing"
+            ],
+            "status": "working",
+            "recordKey": "pro"
+          },
+          {
+            "cells": [
+              "Pro (yearly)",
+              "200 a month",
+              "60",
+              "50 MB",
+              "Billed yearly"
+            ],
+            "status": "working",
+            "recordKey": "pro-annual"
+          },
+          {
+            "cells": [
+              "Exam Pass",
+              "100 over 30 days",
+              "60",
+              "50 MB",
+              "30 days, then it ends"
+            ],
+            "status": "working",
+            "recordKey": "exam-pass"
+          }
+        ],
+        "lastCheckedAt": "2026-12-05"
       }
     },
     {
       "id": "comparison",
-      "title": "What separates the plans",
-      "body": "Only these rows differ between the tiers.",
-      "table": {
-        "caption": "Plan differences",
-        "columns": [
-          "Free",
-          "Pro",
-          "Studio"
-        ],
-        "rows": [
-          {
-            "label": "AI cards that cite your notes",
-            "cells": [
-              "Not included",
-              "Included",
-              "Included"
-            ],
-            "status": "working",
-            "recordKey": "ai-cards-that-cite-your-notes",
-            "observedAt": "2026-11-28T09:18:19.968Z"
-          },
-          {
-            "label": "Recordings processed sooner",
-            "cells": [
-              "Not included",
-              "Included",
-              "Included"
-            ],
-            "status": "working",
-            "recordKey": "faster-lane-for-recordings",
-            "observedAt": "2026-11-28T09:18:19.968Z"
-          },
-          {
-            "label": "Device converter, review loop, CSV and Anki export",
-            "cells": [
-              "Included",
-              "Included",
-              "Included"
-            ],
-            "status": "working",
-            "recordKey": "device-converter-review-loop-csv-and-anki-export",
-            "observedAt": "2026-11-28T09:18:19.968Z"
-          }
-        ]
-      }
+      "title": "One line for each plan",
+      "body": "Pick by how often you will want the stronger model: never — Free; every week — Pro; all year — Pro yearly; one exam — Exam Pass."
     }
   ],
   "faq": [
     {
-      "question": "What counts as one AI generation?",
-      "answer": "One AI generation is one card-writing job for one set of notes — however many cards it produces. The monthly allowance of each paid plan is on its card above.",
-      "table": {
-        "caption": "AI card generations per month, by plan",
-        "columns": [
-          "Per month"
-        ],
-        "rows": [
-          {
-            "label": "Free converter",
-            "cells": [
-              "0 — cards are written on your device, with no AI"
-            ]
-          },
-          {
-            "label": "Pro, $8 a month",
-            "cells": [
-              "80 AI card generations"
-            ]
-          },
-          {
-            "label": "Studio, $18 a month",
-            "cells": [
-              "400 AI card generations"
-            ]
-          }
-        ],
-        "labelHeader": "Plan"
-      }
+      "question": "How am I charged?",
+      "answer": "At checkout, by PayPal or card. Pro renews at the price on its card until you cancel; Exam Pass is a single payment that never renews."
     },
     {
-      "question": "What are the free converter's limits?",
-      "answer": "Only the ones of the browser: a recording can be 10 MB at most and five minutes at most, and the PDF path needs a text layer — a scanned page is refused with the reason rather than half-processed. Deck size, deck count and exports are uncapped. Starting from a PDF? [Flashcard Maker From PDF](/flashcards-from-pdf/) presets this converter for PDF files."
+      "question": "Can I cancel?",
+      "answer": "Yes, any time, through your PayPal account. You keep what you paid for until the end of the period — a cancelled month of Pro still runs to the end of that month."
     },
     {
-      "question": "Can I cancel a paid plan?",
-      "answer": "Yes, cancel anytime from the billing portal: the \"Manage or cancel your plan\" link under the plans on this page opens PayPal's own subscription page (sign in if PayPal asks) — cancelling never needs an email to us. Cancelling stops future charges and your plan runs to the end of the period already paid for; the refund terms sit on the refunds page."
+      "question": "Do you give refunds?",
+      "answer": "The terms are on the [refund policy](/refunds/) page. In short: a subscription you did not use can be refunded; a generation you used has been delivered."
     },
     {
-      "question": "Do I need an account?",
-      "answer": "Not to use the converter — it runs without any sign-in, and no deck is ever attached to an identity. An account exists for one thing: metering a paid AI allowance against the customer who bought it. Comparing tools first? [Best Online Flashcard Maker — Free vs Paid, Compared](/best-online-flashcard-maker/) reads the published free tiers and AI prices across sites."
+      "question": "What counts as a generation?",
+      "answer": "Each run of the stronger cloud model on one document. Everything on your device — parsing, the free draft, editing, export, printing — never counts and never runs out of its monthly allowance."
     },
     {
-      "question": "Is checkout secure?",
-      "answer": "Payments run through PayPal's hosted checkout: your payment details go to PayPal and never touch this site."
+      "question": "What happens when my generations run out?",
+      "answer": "The stronger cloud model pauses until your next billing month, or ends with the pass after 30 days. The free path keeps working either way, and any result you already have stays yours. If something looks off with a charge, [write to us](/contact/); to see the free flow first, [how it works](/how-it-works/) has the steps."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Product",
-        "name": "AI Flashcard Maker From Notes — Pro",
-        "description": "80 AI flashcard generations per month with source-referenced cards.",
-        "offers": {
-          "@type": "Offer",
-          "price": "8",
-          "priceCurrency": "USD"
-        }
-      },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -185,15 +153,35 @@
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://site.example/"
+            "item": "https://aiflashcardmakerfromnotes.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Pricing",
-            "item": "https://site.example/pricing/"
+            "item": "https://aiflashcardmakerfromnotes.com/pricing/"
           }
         ]
+      },
+      {
+        "@type": "Product",
+        "name": "AI Flashcard Maker From Notes — Pro",
+        "description": "Monthly plan: 200 cloud generations and 60 documents a month with the stronger cloud model.",
+        "offers": {
+          "@type": "Offer",
+          "price": "6.00",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "AI Flashcard Maker From Notes — Exam Pass",
+        "description": "One-time pass: all of Pro for 30 days, 100 cloud generations, no renewal.",
+        "offers": {
+          "@type": "Offer",
+          "price": "4.99",
+          "priceCurrency": "USD"
+        }
       }
     ]
   }

@@ -1,127 +1,187 @@
 {
-  "title": "How It Works — From Notes to Flashcards in Your Browser",
-  "h1": "How It Works — From Notes to Flashcards in Your Browser",
-  "heroText": "From a pasted note or a dropped file to a review deck you can edit, check against its source, and export — the whole path, step by step.",
+  "title": "How It Works – AI Flashcard Maker From Notes",
+  "description": "See how AI Flashcard Maker From Notes turns your notes, PDFs and slides into flashcards: local parsing, editing, CSV and Anki export, and print-ready sheets.",
+  "h1": "How AI Flashcard Maker From Notes Works",
+  "heroText": "This page walks through the whole path, from a messy page of lecture notes to a deck you can export, review or print. Parsing and card drafting run on your own device, so your file never leaves the browser on the free path. When you want the AI to read harder material, a paid cloud pass does that part.",
   "ctas": [
     {
-      "label": "Open the flashcard maker",
+      "label": "Make flashcards now",
       "href": "/",
       "primary": true
     },
     {
-      "label": "How to make flashcards from notes",
-      "href": "/how-to-make-flashcards-from-notes/"
-    },
-    {
-      "label": "PDF to flashcards",
-      "href": "/flashcards-from-pdf/"
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "intro",
-      "title": "Five steps, one page",
-      "body": "The maker takes whatever you studied this week and returns cards you can trust. Each step below names what happens and what you control. Files go to a server only on the paid tier, when AI generation reads your text in the cloud."
-    },
-    {
-      "id": "steps",
-      "title": "From notes to flashcards, step by step",
-      "body": "Add material → parse → edit → check the citation → review and export.",
+      "id": "from-notes-to-deck",
+      "title": "From notes to deck",
+      "body": "The tool reads four kinds of input, and each one turns into question cards, definition cards and fill-in-the-blank cards. Every card keeps a source anchor, so you can jump back to the line it came from and check the wording against your own material.",
       "items": [
         {
-          "title": "Add your material",
-          "body": "Paste typed notes into the text box, or drop a PDF, PPTX, TXT or MD file, a photo of the board or slides, or a lecture recording. Several sources in one session are fine — the maker merges what it reads into a single deck."
+          "title": "Typed notes",
+          "body": "Paste lecture notes, a study summary or your own outline. The parser splits headings, bullets and numbered lists into candidate cards, then drafts a question and answer for each."
         },
         {
-          "title": "Your file is parsed in your browser",
-          "body": "Text, slides and images are read by JavaScript in this tab, just enough to build the deck. A large lecture PDF parses quickly, because the free tier has no queue to wait in."
+          "title": "PDF to flashcards",
+          "body": "A text-based PDF, such as a journal article or slide handout, is read page by page in your browser. Cards carry the page they came from, so pdf to flashcards stays traceable even on a long paper. The PDF route has its own page with a worked example at [flashcards from PDF](/flashcards-from-pdf/)."
         },
         {
-          "title": "Edit the deck it proposes",
-          "body": "The parser proposes question, definition and fill-in-the-blank cards. Edit any front or back, delete a card that repeats another, or add your own before you commit to the deck."
+          "title": "Slides",
+          "body": "A PowerPoint deck is unpacked locally, one card per slide's core claim, with the slide number as its anchor."
         },
         {
-          "title": "Every card cites its page and quote",
-          "body": "Each card carries the page or slide it came from and the exact quote behind it, so checking a card against the source takes one glance instead of a search through your notes."
-        },
-        {
-          "title": "Review by your mistakes, then export",
-          "body": "Review mode shows you the cards you got wrong more often. When the deck is ready, download it as CSV or as an Anki deck (.apkg) and keep studying in the app you already use."
+          "title": "Photos",
+          "body": "A picture of handwritten notes is read on your device by an on-board text recognition model before cards are drafted, so the image itself is never uploaded on the free path."
         }
       ]
     },
     {
-      "id": "sources",
-      "title": "What each source gives you",
-      "body": "The parser adapts to the file type: structure matters more than format.",
+      "id": "editing",
+      "title": "Edit before you trust it",
+      "body": "No generated deck is final. Each card opens in place, so you can rewrite the question, tighten the answer, merge two near-duplicates or delete a card that does not earn its place.",
       "items": [
         {
-          "title": "Typed notes (TXT, MD, pasted text)",
-          "body": "Headings and list structure become card fronts and backs; definitions and cause–effect sentences become definition and Q&A cards."
+          "title": "Fix in one click",
+          "body": "Edit the front and back of any card inline. The source anchor stays attached while you edit, so your rewording still points at the original line."
         },
         {
-          "title": "PDF and PPTX",
-          "body": "Page and slide numbers are kept, so every card cites where it came from — the citation step works on file sources too."
-        },
-        {
-          "title": "Photos and recordings",
-          "body": "A photo of the board or slides is read as text; a lecture recording is transcribed first, then split into cards the same way."
+          "title": "Check the anchors",
+          "body": "Cards that drifted from your notes are easy to spot: click an anchor and the page shows the exact source text. This is the fastest way to catch a card the drafting got subtly wrong. If you would rather draft cards by hand from your notes first, the guide at [how to make flashcards from notes](/how-to-make-flashcards-from-notes/) compares both ways."
         }
-      ],
-      "table": {
-        "caption": "What the parser keeps from each source",
-        "columns": [
-          "What it keeps"
-        ],
-        "rows": [
-          {
-            "label": "Typed notes (TXT, MD, pasted text)",
-            "cells": [
-              "Headings and lists become card fronts and backs; definitions become definition and Q&A cards"
-            ]
-          },
-          {
-            "label": "PDF and PPTX",
-            "cells": [
-              "Page and slide numbers are kept — every card cites where it came from"
-            ]
-          },
-          {
-            "label": "Photos and recordings",
-            "cells": [
-              "Photos are read as text; recordings are transcribed first, then split into cards"
-            ]
-          }
-        ],
-        "labelHeader": "Your source"
-      }
+      ]
     },
     {
-      "id": "related",
-      "title": "Go deeper",
-      "body": "Two guides continue from here: [How to make flashcards from notes](/how-to-make-flashcards-from-notes/) covers study habits and card wording, and [PDF to flashcards](/flashcards-from-pdf/) covers long documents in detail. To see how the free and paid tiers of the big flashcard sites compare, [Best Online Flashcard Maker — Free vs Paid, Compared](/best-online-flashcard-maker/) reads each provider's published numbers."
+      "id": "export",
+      "title": "Export to your study stack",
+      "body": "When the deck reads well, take it where you already study. The site supports csv export for spreadsheets and most flashcard apps, and Anki-compatible .apkg for Anki users who study with spaced repetition.",
+      "items": [
+        {
+          "title": "CSV export",
+          "body": "csv export gives you front, back and tags columns that any spreadsheet opens, and most apps import directly."
+        },
+        {
+          "title": "Anki package",
+          "body": "The .apkg download keeps your edits and source anchors, ready to drop into an existing deck."
+        },
+        {
+          "title": "Practice quiz",
+          "body": "Turn the same deck into a practice quiz in the browser and answer on the spot, which is a quick way to find the cards that still need work before an exam."
+        }
+      ]
+    },
+    {
+      "id": "print-sheets",
+      "title": "Print and cut a real deck",
+      "body": "If you study better on paper, the edited deck renders as cut-out sheets in A4 or US Letter. Cut guides mark every card boundary, and the back pages are mirrored so double-sided printing lands each answer behind its question.",
+      "steps": [
+        {
+          "title": "Choose a paper size",
+          "body": "Pick A4 or US Letter to match your printer. The sheet layout adjusts to the size you chose."
+        },
+        {
+          "title": "Print double-sided",
+          "body": "Turn on your printer's double-sided setting. The mirrored back pages align answers with questions automatically."
+        },
+        {
+          "title": "Cut along the guides",
+          "body": "Thin cut guides show where to trim. Scissors or a paper trimmer both follow them, and the finished cards match the deck you edited on screen."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-cloud",
+      "title": "Free on your device, cloud when you need it",
+      "body": "Everything above runs in your browser: parsing, drafting, editing, export and the print sheets. No sign-up, no install, and your file is never uploaded on this path. Some dense material, like a scanned textbook chapter, drafts better with a stronger cloud model; that pass sends your input to the site's server and is part of the paid plans.",
+      "items": [
+        {
+          "title": "The free path",
+          "body": "Runs on your device, costs nothing, needs no account, and the file you open stays on it."
+        },
+        {
+          "title": "The cloud pass",
+          "body": "Sold on the plans, not given free. See the pricing page for what it costs and how many passes each plan includes. The [FAQ page](/is-there-a-flashcard-app/) answers more questions about apps that make cards for you, and anything about a charge goes through the [contact form](/contact/)."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What it does not do",
+      "body": "Stated plainly, so you can decide before you start.",
+      "items": [
+        {
+          "title": "Scanned PDFs",
+          "body": "A PDF made of page images without a text layer falls back to on-device recognition, which is slower and less accurate on low-quality scans than on clean handwriting."
+        },
+        {
+          "title": "Fact-checking",
+          "body": "The tool drafts cards from your material, so a wrong line in your notes becomes a wrong card. Read the anchors before an exam."
+        },
+        {
+          "title": "Audio and video",
+          "body": "Lecture recordings are not an input. Transcribe first, then paste the text."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Does anything leave my device?",
-      "answer": "No, not on the free tier. Parsing, card writing and export all run in this tab, and the paid tier's cloud step is the one exception named in the note above."
+      "question": "Do my notes or PDF leave my computer?",
+      "answer": "On the free path, no. Parsing, drafting and export all run in your browser, and the file you open is never uploaded. Only a paid cloud pass sends your input to the site's server, and that is stated again on the pricing page so you know what you are buying."
     },
     {
-      "question": "How many cards does one deck hold?",
-      "answer": "As many as your material supports — a one-page summary can make five cards, a full lecture several hundred. The deck editor scrolls, so long decks stay usable."
+      "question": "Can I use the cards in Anki?",
+      "answer": "Yes. Export the deck as an Anki-compatible .apkg file and import it like any other package. Your edits and the source anchors survive the export, so you can keep checking cards against your notes inside Anki."
     },
     {
-      "question": "What export formats are there?",
-      "answer": "CSV for spreadsheets and any flashcard app that imports it, and Anki (.apkg) for Anki itself. Both downloads save a complete deck with front, back and citation."
+      "question": "What if the cards are wrong?",
+      "answer": "Every card carries a link back to the line it came from. Click it, compare the wording with your notes and rewrite anything that drifted. The tool drafts from what you give it, so it inherits your material's mistakes."
     },
     {
-      "question": "Can I fix a card the parser got wrong?",
-      "answer": "Yes. Every card is editable before and after export: change the front or back, delete it, or add your own. Your edits are kept in the deck you download."
+      "question": "Is there a card limit?",
+      "answer": "The on-device path has no card count to watch: it runs in your browser with no sign-in. The paid cloud passes are counted per plan, and each plan's number is on its pricing card."
     },
     {
-      "question": "Do I need an account?",
-      "answer": "No. The maker runs free without sign-up, and your deck stays on your device until you choose to export it."
+      "question": "Does it work on a phone?",
+      "answer": "Pasting typed notes and reviewing cards works well on a phone. Photo recognition and double-sided print sheets are most reliable on a desktop browser such as Chrome or Edge."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How AI Flashcard Maker From Notes Works",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Flashcard Maker From Notes"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Flashcard Maker From Notes"
+        },
+        "url": "https://aiflashcardmakerfromnotes.com/how-it-works/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://aiflashcardmakerfromnotes.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "How it works",
+            "item": "https://aiflashcardmakerfromnotes.com/how-it-works/"
+          }
+        ]
+      }
+    ]
+  }
 }

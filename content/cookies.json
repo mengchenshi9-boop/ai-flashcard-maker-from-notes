@@ -1,0 +1,60 @@
+{
+  "title": "Cookie Policy – AI Flashcard Maker From Notes",
+  "description": "How AI Flashcard Maker From Notes uses cookies and browser storage: what is kept on your device, what a purchase sets, and how to control it.",
+  "h1": "Cookie policy",
+  "heroText": "This site runs its free flashcard tool on your own device, so it stores very little and tracks nothing about your notes. This page lists everything the site can set in your browser and how to clear it.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-store",
+      "title": "What we keep in your browser",
+      "body": "The free tool parses text PDFs, PPTX decks and pasted notes right in your browser, so making powerpoint to flashcards decks or cards from a PDF never uploads the file. To remember your work between visits, the tool keeps two small entries in your browser's local storage.",
+      "items": [
+        {
+          "title": "Your edited deck",
+          "body": "When you edit flashcards after a generation — fixing a question, tightening an answer — those changes are saved in your browser so they survive a page refresh. Clearing site data removes them."
+        },
+        {
+          "title": "Tool preferences",
+          "body": "Card size and sheet settings you last used are remembered on your device. They are never sent to us."
+        }
+      ]
+    },
+    {
+      "id": "cookies-we-set",
+      "title": "Cookies the site sets",
+      "body": "The site itself sets no advertising or tracking cookies. Two situations involve a cookie written by another party:",
+      "items": [
+        {
+          "title": "Buying a plan",
+          "body": "Checkout is handled by our payment provider, which sets its own cookies during payment for fraud prevention. Those cookies belong to the provider and follow its privacy terms."
+        },
+        {
+          "title": "Cloud generations",
+          "body": "A paid plan's cloud generation sends your input to our server to do what your device cannot. The server keeps only what the [privacy policy](/privacy/) describes, and sets no tracking cookie in return."
+        }
+      ]
+    },
+    {
+      "id": "no-ads",
+      "title": "No ad trackers",
+      "body": "We run no advertising network and no third-party analytics scripts on the free tool, so no ad profile is built from your study notes. The CSV export is plain text you can import into Quizlet or anywhere else; nothing about that export is reported back to us. See the [flashcard maker](/) itself to judge how little it asks of you."
+    },
+    {
+      "id": "control",
+      "title": "How to control cookies and site data",
+      "body": "Every major browser lets you clear cookies and site data for one site. In Chrome, Edge or Firefox, open the lock icon in the address bar, choose Site settings or Clear cookies and data, and confirm. Clearing this site's data also deletes your saved deck edits and preferences, so export your deck first if you want to keep it. If something looks off after clearing, write to us on the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie policy",
+    "url": "https://aiflashcardmakerfromnotes.com/cookies/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Flashcard Maker From Notes",
+      "url": "https://aiflashcardmakerfromnotes.com/"
+    }
+  }
+}

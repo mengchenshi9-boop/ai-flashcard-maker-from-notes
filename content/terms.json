@@ -1,81 +1,51 @@
 {
-  "title": "Terms of Service — AI Flashcard Maker From Notes",
-  "description": "Terms of Service for AI Flashcard Maker From Notes: data practices, commitments, and how to reach the operator.",
+  "title": "Terms of Service – AI Flashcard Maker From Notes",
+  "description": "The terms of use for AI Flashcard Maker From Notes: the free on-device tool, the paid cloud passes, acceptable input, and the limits of the service.",
   "h1": "Terms of Service",
-  "heroText": "Practices change only after this page is updated.",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "acceptable-use",
-      "title": "Acceptable Use",
-      "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe anyone else's copyright or other rights, do not try to disrupt, overload or get around how the site works, and do not scrape it at volume with automated tools. Use that breaks these rules may be blocked."
+      "id": "the-service",
+      "title": "What the service is",
+      "body": "AI Flashcard Maker From Notes is an independent site that turns notes, PDFs, slides and photos into flashcards in your browser, with export to CSV and Anki-compatible files and print-ready cut-out sheets. The free path runs on your device; cloud drafting passes are sold on the plans listed on the pricing page.",
+      "items": [
+        {
+          "title": "Independent site",
+          "body": "This site is run independently by its owner and is not affiliated with Anki, Quizlet, Knowt, RemNote or any other study product named in its comparison pages."
+        }
+      ]
     },
     {
-      "id": "user-warranty-of-rights-to-uploaded-material",
-      "title": "User Warranty Of Rights To Uploaded Material",
-      "body": "You confirm that the notes, files and images you paste or upload are yours to process, and that turning them into study flashcards does not infringe anyone's rights. You stay responsible for the material you bring and for checking that you are allowed to use it before you upload it."
+      "id": "your-input",
+      "title": "Your material",
+      "body": "You keep the rights to whatever you feed in, and the cards it produces are yours to use. You confirm you have the right to use the material you upload or paste, and you do not use the service to process material you are not allowed to copy or share.",
+      "items": [
+        {
+          "title": "Accuracy is your check",
+          "body": "Cards are drafted from your material automatically. They can be wrong, and the source anchors exist so you can verify them before you rely on them in an exam."
+        }
+      ]
     },
     {
-      "id": "ai-output-provided-as-is-accuracy-disclaimed",
-      "title": "AI Output Provided As-Is, Accuracy Disclaimed",
-      "body": "The site is provided “as is”, without warranties of any kind, express or implied, including accuracy of results, fitness for a particular purpose, or uninterrupted availability. Treat results as a starting point and check them before relying on them for anything important."
+      "id": "paid-plans",
+      "title": "Paid plans",
+      "body": "Cloud drafting passes are sold as monthly, yearly and short-term plans, each with the generation count stated on its pricing card. A plan lasts for the period you paid for; allowances reset as the pricing page states and unused allowance does not carry over unless the plan says so.",
+      "items": [
+        {
+          "title": "Prices and changes",
+          "body": "Prices are those shown on the pricing page when you buy. Renewal continues at the then-current price until you cancel."
+        }
+      ]
     },
     {
-      "id": "warranty-boundary",
-      "title": "Warranty Boundary",
-      "body": "No promise on this page adds a warranty beyond what the law requires, and nothing here takes away rights your local law does not allow to be waived. Where the law forbids a disclaimer, the law wins and this page does not apply to that part."
-    },
-    {
-      "id": "liability-limitation",
-      "title": "Liability Limitation",
-      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files."
-    },
-    {
-      "id": "termination-and-account-deletion",
-      "title": "Termination And Account Deletion",
-      "body": "You can stop using the site at any time. The operator may suspend or end access for use that breaks these terms, and may change or close the site or any feature of it; what happens to the remaining period of a paid plan is set out in the refund policy."
-    },
-    {
-      "id": "terms",
-      "title": "Terms",
-      "body": "By using AI Flashcard Maker From Notes you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use on your own device, with no account and no usage count. A paid plan's price, renewal and refund are as stated on the pricing page and in the refund policy. You cancel a paid plan through the billing portal: the \"Manage or cancel your plan\" link under the plans on the pricing page opens PayPal's own subscription page, and cancelling stops future charges while the plan runs to the end of the period already paid.",
-      "table": {
-        "caption": "Where each paid-plan rule is stated",
-        "labelHeader": "The rule",
-        "columns": ["Stated"],
-        "rows": [
-          { "label": "The basic tool", "cells": ["Free to use on your own device — no account, no usage count"] },
-          { "label": "Price, renewal and refund", "cells": ["On the pricing page and in the refund policy"] },
-          { "label": "Cancelling a paid plan", "cells": ["Through the billing portal — the \"Manage or cancel your plan\" link under the plans on the pricing page opens PayPal's own subscription page"] },
-          { "label": "After cancelling", "cells": ["Future charges stop; the plan runs to the end of the period already paid"] }
-        ]
-      }
-    },
-    {
-      "id": "your-content",
-      "title": "Your Content",
-      "body": "Files, text and settings you provide stay yours. The site uses them only to do the processing you asked for, and processing that runs in your browser does not send your content to the operator. You are responsible for the content you provide and for how you use the results."
-    },
-    {
-      "id": "intellectual-property",
-      "title": "Intellectual Property",
-      "body": "The site's text, design, code and images belong to the operator of AI Flashcard Maker From Notes or its licensors. You may use the results you create with the site's tools for personal or commercial purposes; you may not copy or resell the site itself without permission."
-    },
-    {
-      "id": "changes-to-these-terms",
-      "title": "Changes To These Terms",
-      "body": "These terms may change as the site changes. The updated terms are published on this page and apply from then on; continuing to use the site after an update means you accept them."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "liability",
+      "title": "Limits of liability",
+      "body": "The service is provided as is. The owner is not liable for exam results, lost study time or decisions made from generated cards. Nothing in these terms takes away rights you have under consumer law that cannot be waived."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Service",
-    "dateModified": "2026-11-28"
+    "@type": "WebPage"
   }
 }

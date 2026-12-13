@@ -29,7 +29,7 @@ _(none yet)_
 - 2026-11-28 · 设计方向定为 Marker and ink：整幅 #2447E0 墨蓝舞台 + 白卡 + #E4F27A 荧光划痕标出每张卡的原文出处；底色 #F1F4EC、墨 #0E1A3C；标题 Schibsted Grotesk、正文 Instrument Sans。 — why: 配色不是行业习惯色，而是取自冻结文案自带的 /images/notes-hero.png（蓝笔 + 浅绿便利贴），荧光划痕就是产品差异点（每卡带原文锚点）的视觉形态；换色换图前先看这条，否则整站会退回 SaaS 模板。 (from run_77260a4c-bc0-design)
 
 ## Open issues
-- 2026-12-12 · QA keeps finding: semantic:backend:auth-not-configured:auth route without auth_methods answered HTTP 302, sign-in hands off to provider (accounts.google.com), expected the honest 501 — why: it blocked 4 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 4×] (from run_76180b37-77c-infra-qa)
+- 2026-12-13 · 首页首屏草稿已写好并通过 self_check_draft，但 render_draft 连续两次（跨天）因 owner_browser_unavailable:daily_allowance_spent 无法出图；下一轮浏览器恢复后对已存草稿发空 edits 重发即可。 — why: 渲染通道额度是按天计的，契约本身已通过 check_design（passes:true），只差首屏渲染这一步。 (from run_63d0d411-7d1-design)
 
 ## Lessons
 - 2026-12-11 · downloadBlob in components/native/DeckPanel.tsx must append its <a download> to document.body before click() — a detached anchor can fire the site's export event but yield "DOWNLOAD NONE" in Playwright and unreliable vis — why: B6 post-launch finding: preview event record held no export despite track("export") existing since ver_11dc7c8e; root cause was the detached anchor, fixed and verified (D1 row format csv, csv 1752 bytes/13 rows). (from run_aa15eabc-14b)

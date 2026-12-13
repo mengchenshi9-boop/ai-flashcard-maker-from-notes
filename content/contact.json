@@ -1,45 +1,55 @@
 {
-  "title": "Contact AI Flashcard Maker From Notes",
-  "description": "Write to the owner of AI Flashcard Maker From Notes: a card that looks wrong, a file that fails, or a privacy or billing question.",
-  "h1": "Contact",
-  "heroText": "The site's message form below reaches its owner directly, and every message is read. Tell me what you were doing, and for a wrong result paste the note the card came from plus the card you expected.",
+  "title": "Contact – AI Flashcard Maker From Notes",
+  "description": "Write to AI Flashcard Maker From Notes about a card result that looks wrong, a missing feature, billing or a privacy request. Every message is read by the site's owner.",
+  "h1": "Contact AI Flashcard Maker From Notes",
+  "heroText": "This site is run independently by its owner. The message form below reaches that owner directly, and every message gets a reply.",
   "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What to write about",
-      "body": "Three kinds of message are most useful. Whichever you send, include what you put in and what you saw.",
+      "title": "What to include",
+      "body": "Write through the form on this page. What you add depends on what you are writing about.",
       "items": [
         {
-          "title": "A card that looks wrong",
-          "body": "Paste the line of notes it came from and say what the card should say. I fix extraction problems by hand where the rule was at fault."
+          "title": "A result that looks wrong",
+          "body": "Tell us what you put in, what came out and what you expected instead. With the input and the expected answer, a wrong card can usually be traced and fixed."
         },
         {
-          "title": "A file that fails",
-          "body": "Say the file type and what happened on screen. Text-based PDFs, PPTX and common images are supported; scans and exotic formats are the usual suspects."
+          "title": "A missing feature or an input format",
+          "body": "Say what you were trying to turn into cards and what stopped you. Requests shape what gets built next."
         },
         {
-          "title": "Privacy or billing",
-          "body": "Ask for details or deletion of anything the site holds about you. Once paid plans are live, include the email on your receipt for anything about a charge."
+          "title": "Billing or a plan question",
+          "body": "Include the email address you paid with and the plan in question, so the charge can be found."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say what data you are asking about. Requests are answered from the site's own records and handled per the privacy policy."
         }
-      ],
-      "image": {
-        "src": "/images/contact-desk.png",
-        "alt": "Woman typing on a laptop at a workspace",
-        "caption": "Messages go straight to the site's owner.",
-        "credit": "Monstera Production via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/woman-typing-on-laptop-keyboard-at-workspace-6282022/"
-      }
+      ]
     },
     {
-      "id": "limits",
-      "title": "What I cannot help with",
-      "body": "Your decks live only on your device — nothing is stored on the site's servers — so a deck you deleted is gone and cannot be recovered. I also don't write essays or coursework for anyone."
+      "id": "what-we-cannot-help",
+      "title": "What this site cannot help with",
+      "body": "A few things fall outside what the owner can act on, said once here.",
+      "items": [
+        {
+          "title": "Your study material itself",
+          "body": "The owner cannot teach your course, write your cards by hand or judge whether your notes are exam-ready. The tool drafts from what you give it."
+        },
+        {
+          "title": "Other flashcard apps",
+          "body": "Questions about Anki's own settings, syncing or add-ons belong to Anki's support, not here. Export questions about this site's own files are welcome."
+        },
+        {
+          "title": "Copyright claims about your sources",
+          "body": "You remain responsible for having the right to use the material you feed in. Claims between you and a rights holder are not something this site can settle."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact AI Flashcard Maker From Notes"
+    "@type": "WebPage"
   }
 }

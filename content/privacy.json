@@ -1,40 +1,58 @@
 {
-  "title": "Privacy Policy",
-  "description": "How AI Flashcard Maker From Notes handles your notes, cards and messages.",
-  "h1": "Privacy policy",
-  "heroText": "The short version: the free converter runs in your browser and your material never reaches a server. This page states what the site does hold and how it behaves.",
+  "title": "Privacy Policy – AI Flashcard Maker From Notes",
+  "description": "How AI Flashcard Maker From Notes handles your data: files parsed on your device never upload; a paid cloud pass sends your input to the site's server for generation only.",
+  "h1": "Privacy Policy",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "data",
-      "title": "What the site processes",
-      "body": "On the free tier, your files and notes are read and turned into cards entirely on your device; the site's servers never receive them. When paid AI card-writing opens at launch, that single step sends your note text to a cloud model to write cards; the note text is used for that generation and not sold or shared further.",
+      "id": "free-path",
+      "title": "The free path stays on your device",
+      "body": "Parsing, card drafting, editing, export and the print sheets run entirely in your browser. The file you open is never uploaded, and no copy of it is kept anywhere by this site.",
       "items": [
         {
-          "title": "Messages",
-          "body": "A message through the contact form is kept for up to 12 months so the owner can read and answer it, and is deleted after that."
+          "title": "No account required",
+          "body": "The free path works with no sign-up, so there is no account record tied to your use of it."
         },
         {
-          "title": "Payments, once live",
-          "body": "Purchases at launch carry the email on the receipt and the billing reference needed to keep the plan working."
+          "title": "Local processing only",
+          "body": "Text extraction, recognition of photos of handwritten notes and deck building happen on your device. Nothing about the content is transmitted on this path."
         }
       ]
     },
     {
-      "id": "rights",
-      "title": "Your rights",
-      "body": "You can ask anything about the data this site holds about you through the contact form.",
+      "id": "cloud-path",
+      "title": "What a cloud pass sends",
+      "body": "A paid cloud pass sends the input you chose to the site's server so a stronger cloud model can draft the cards. The input is used to produce your result and is not sold or shared with advertisers.",
       "items": [
         {
-          "title": "Access and deletion",
-          "body": "Ask to see what is held about you, or to have it deleted, and it is done. Age rule: the site is for 13 and up, and under 18 only with a parent's or guardian's permission."
+          "title": "Only the input you chose",
+          "body": "The request carries the material you selected for that pass and nothing else from your device."
+        },
+        {
+          "title": "Billing data",
+          "body": "Payments are handled by the payment provider. The site keeps the records it needs to confirm a plan is active, and no card number is stored on this site."
         }
       ]
+    },
+    {
+      "id": "requests",
+      "title": "Your requests",
+      "body": "For a question about data, a copy of what a paid use stored, or a deletion request, write through the form on the contact page and say what you are asking about. Requests are answered from the site's own records."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are my notes stored after a cloud pass?",
+      "answer": "The input is used to produce your result. For anything beyond that, such as how long records are kept or a deletion request, write through the contact form and the owner will answer from the site's own records."
+    },
+    {
+      "question": "Does the site use cookies to track me?",
+      "answer": "The free path needs no account and sends nothing about your material. The cookie notice in the footer covers the site's own functional cookies."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy"
+    "@type": "WebPage"
   }
 }
