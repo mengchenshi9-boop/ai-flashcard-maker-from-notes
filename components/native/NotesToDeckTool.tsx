@@ -15,7 +15,7 @@ import {
   fetchPlanState,
   getDocsUsed,
   recordDocUsed,
-  proOffer,
+  examPassOffer,
   FREE_DOCS_CAP,
   FREE_FILE_MB,
   HARD_FILE_MB,
@@ -156,7 +156,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
       setErrorCode(reason);
       setState("error");
       if (reason === "file_limit") {
-        trackOnce("paywall_shown:file_limit", "paywall_shown", { where: "free_limit", offer: "pro" });
+        trackOnce("paywall_shown:file_limit", "paywall_shown", { where: "free_limit", offer: "exam-pass" });
       }
       track("task_error", { tool: "notes-to-deck", reason, attempt_id: attemptId() });
       return;
@@ -164,7 +164,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
     if (!plan.paid && docsUsed >= plan.docsPerMonth) {
       setErrorCode("docs_limit");
       setState("error");
-      trackOnce("paywall_shown:docs_limit", "paywall_shown", { where: "free_limit", offer: "pro" });
+      trackOnce("paywall_shown:docs_limit", "paywall_shown", { where: "free_limit", offer: "exam-pass" });
       track("task_error", { tool: "notes-to-deck", reason: "docs_limit", attempt_id: attemptId() });
       return;
     }
@@ -280,7 +280,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
         setErrorCode(reason);
         setState("error");
         if (reason === "file_limit") {
-          trackOnce("paywall_shown:file_limit", "paywall_shown", { where: "free_limit", offer: "pro" });
+          trackOnce("paywall_shown:file_limit", "paywall_shown", { where: "free_limit", offer: "exam-pass" });
         }
       } else {
         setErrorCode(null);
@@ -377,7 +377,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
       </label>
       {errorCode === "file_limit" && limitFile && (
         <LimitCard
-          offer={proOffer(strings.paywallCtaPro, strings.paywallFine)}
+          offer={examPassOffer(strings.paywallCtaPass, strings.paywallTermsPass)}
           title={formatMessage(strings.limitFileTitle, {
             size: Math.max(1, Math.round(limitFile.size / (1024 * 1024))),
           })}
@@ -439,10 +439,11 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
       </div>
         {errorCode === "docs_limit" && (
           /* The limit card sits directly under the control that met the
-             free allowance (the 11th document). Paid: Pro, 60 documents
-             a month (pricing contract). */
+             free allowance (the 11th document). The entry offer is Exam
+             Pass — Pro's allowances (60 documents a month) for 30 days,
+             per the pricing contract. */
           <LimitCard
-            offer={proOffer(strings.paywallCtaPro, strings.paywallFine)}
+            offer={examPassOffer(strings.paywallCtaPass, strings.paywallTermsPass)}
             title={formatMessage(strings.limitDocsTitle, { used: docsUsed })}
             limit={{ free: plan.docsPerMonth, paid: 60, unit: "document" }}
             freeLabel={strings.limitFreeLabel}

@@ -187,7 +187,7 @@ const primary = {
   limitDocsTitle: "That's {used} documents this month — the free plan's monthly limit.",
   limitDocsWorkaround: "Paste just the pages you still need — and your saved decks keep working.",
   limitFreeLabel: "Free",
-  limitPaidLabel: "Pro",
+  limitPaidLabel: "Paid",
   printTitle: "Print cut-out sheets",
   printHint: "Cut along the dashed lines. Double-sided printing puts each answer behind its question.",
   printPaperLabel: "Paper",
@@ -197,17 +197,21 @@ const primary = {
   printButton: "Print sheets",
   deckSavedNote: "This deck is saved in this browser — come back any time to keep studying or export it again.",
 
-  // Upgrade offers (limit + result moments). The bullets are the paid
-  // entitlements from the approved pricing contract, word for word; the
+  // Upgrade offers (limit + result moments). Every card leads with the
+  // entry offer the pricing contract gives — Exam Pass, the cheapest paid
+  // way in ($4.99 once; the contract has no intro price and no trial) and
+  // the one tier whose limits (60 documents, 50 MB, 100 generations) meet
+  // every moment. Its bullets are the Pass's contract entitlements word
+  // for word; Pro stays the comparison on the pricing page. The
   // free-workaround line states the free plan's real limits.
   paywallBulletFree: "The free tool keeps working in this browser — 10 documents a month, and nothing uploads.",
   paywallDismiss: "Not now",
-  paywallCtaPro: "Get Pro — $6/month",
-  paywallResultTitle: "Save hours — let AI make the deck from your notes",
-  paywallBulletGenerations: "200 AI flashcard generations a month",
-  paywallBulletQuality: "Higher-quality cards with source references back to your notes",
-  paywallBulletFaster: "60 documents a month and 50 MB per file",
-  paywallFine: "Cancel anytime. Free plan stays free.",
+  paywallCtaPass: "Get Exam Pass — $4.99",
+  paywallTermsPass: "One-time $4.99 — valid 30 days, no renewal.",
+  paywallResultTitle: "Sharper questions, fewer fixes — from a stronger AI model",
+  paywallBulletEverything: "Everything in Pro for 30 days — built for exam week",
+  paywallBulletPassWindow: "100 stronger-AI generations in your pass window",
+  paywallBulletNoRenewal: "No renewal, it just ends",
 
   // Legal pages
   backToTool: "Back to the flashcard maker",

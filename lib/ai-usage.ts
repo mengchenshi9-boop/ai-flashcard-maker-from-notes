@@ -102,9 +102,12 @@ export async function fetchPlanState(): Promise<PlanState> {
   }
 }
 
-/** The entry offer the pricing contract gives for the tool's paywall moments:
- * Pro, the cheapest paid way in ($6 a month; the contract has no intro
- * period). The words come from lib/ui-strings, never a literal here. */
-export function proOffer(button: string, terms: string) {
-  return { id: "pro", tierId: "pro", button, terms, href: "/api/pay/checkout?plan=pro" };
+/** The entry offer the pricing contract gives for the tool's paywall
+ * moments: Exam Pass, the cheapest paid way in ($4.99 once — the contract
+ * has no intro price and no trial) and the one tier whose limits (60
+ * documents a month, 50 MB files, 100 generations) meet every moment.
+ * Pro stays the comparison on the pricing page. The words come from
+ * lib/ui-strings, never a literal here. */
+export function examPassOffer(button: string, terms: string) {
+  return { id: "exam-pass", tierId: "exam-pass", button, terms, href: "/api/pay/checkout?plan=exam-pass" };
 }

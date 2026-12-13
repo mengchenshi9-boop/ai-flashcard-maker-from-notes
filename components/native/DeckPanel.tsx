@@ -15,7 +15,7 @@ import { buildApkg } from "../../lib/apkg";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { attemptId, track, trackOnce } from "../../lib/events";
 import { OfferCard } from "../Paywall";
-import { proOffer } from "../../lib/ai-usage";
+import { examPassOffer } from "../../lib/ai-usage";
 import { PrintSheets } from "./PrintSheets";
 
 const RATINGS = ["again", "hard", "good", "easy"] as const;
@@ -72,7 +72,7 @@ export function DeckPanel({
   // pricing contract's moment) once a deck exists, for free-plan visitors.
   useEffect(() => {
     if (lane === "cards" && typeof sourceText === "string" && cards.length > 0 && strength && !planPaid) {
-      trackOnce("paywall_shown:result", "paywall_shown", { where: "result", offer: "pro" });
+      trackOnce("paywall_shown:result", "paywall_shown", { where: "result", offer: "exam-pass" });
     }
   }, [lane, sourceText, cards.length, strength, planPaid]);
 
@@ -288,7 +288,7 @@ export function DeckPanel({
     }
   };
 
-  const offer = proOffer(strings.paywallCtaPro, strings.paywallFine);
+  const offer = examPassOffer(strings.paywallCtaPass, strings.paywallTermsPass);
   const paidLaneOpen = lane === "cards" && typeof sourceText === "string";
 
   return (
@@ -462,9 +462,9 @@ export function DeckPanel({
                   offer={offer}
                   title={strings.paywallResultTitle}
                   bullets={[
-                    strings.paywallBulletGenerations,
-                    strings.paywallBulletQuality,
-                    strings.paywallBulletFaster,
+                    strings.paywallBulletEverything,
+                    strings.paywallBulletPassWindow,
+                    strings.paywallBulletNoRenewal,
                   ]}
                   workaround={strings.paywallBulletFree}
                 />
