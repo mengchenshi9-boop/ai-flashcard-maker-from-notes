@@ -52,7 +52,7 @@ function CopySection({ section, strings }: { section: Section; strings: ReturnTy
           <h2>{renderCopy(section.title)}</h2>
           {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
           {section.id === "try-now" ? <FlowList items={items} /> : <PanelGrid items={items} />}
-          {section.table ? <CopyDataTable table={section.table} fallbackLabel={strings.compareFeatureLabel} /> : null}
+          {section.table ? <CopyDataTable table={section.table} fallbackLabel={strings.compareFeatureLabel} strings={strings} /> : null}
         </div>
       </div>
     </section>
@@ -119,9 +119,6 @@ export default function IsThereAFlashcardAppPage({
                       {renderCopy(cta.label)}
                     </a>
                   ))}
-                  <a className="link-quiet" href="/best-online-flashcard-maker/">
-                    Related: Best online flashcard maker — free vs paid, compared
-                  </a>
                 </div>
                 <p className="page-updated">
                   {strings.pageUpdatedLabel}{" "}

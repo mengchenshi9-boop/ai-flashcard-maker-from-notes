@@ -1,6 +1,7 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { renderCopy } from "../../lib/copy-render";
 import { CopyDataTable } from "../site/CopyDataTable";
+import { SitePicture } from "../site/media";
 import { formatDateLong, SITE_LAST_UPDATED } from "../../lib/dates";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
@@ -27,27 +28,54 @@ function StepList({ items }: { items: SectionItem[] }) {
   );
 }
 
+// The one photograph this page carries: the study-night desk the copy's first
+// stage is about — notes open beside the browser while the deck is built.
+// Derived sizes are prebuilt from public/images/study-night.png.
+function StudyNightPhoto() {
+  return (
+    <figure className="page-photo">
+      <SitePicture
+        src="/images/study-night.png"
+        alt="Someone studying at night at a desk with a laptop, open books, papers and a lit lamp"
+        sizes="(min-width: 1080px) 400px, 92vw"
+      />
+      <figcaption>The moment the tool is for: notes open beside the browser, late at night.</figcaption>
+    </figure>
+  );
+}
+
 function CopySection({ section, strings }: { section: Section; strings: ReturnType<typeof uiStringsFor> }) {
   const items = section.items ?? [];
   const isSteps = section.id === "steps";
+  const isParsing = section.id === "from-notes-to-deck";
+  const copy = (
+    <div className="section-copy">
+      <h2>{renderCopy(section.title)}</h2>
+      {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
+      {isSteps ? (
+        <StepList items={items} />
+      ) : (
+        items.map((item) => (
+          <div key={item.title}>
+            <h3>{renderCopy(item.title)}</h3>
+            <p className="section-body">{renderCopy(item.body)}</p>
+          </div>
+        ))
+      )}
+      {section.table ? <CopyDataTable table={section.table} fallbackLabel={strings.compareFeatureLabel} strings={strings} /> : null}
+    </div>
+  );
   return (
     <section className="section" id={section.id} key={section.id}>
       <div className="container">
-        <div className="section-copy">
-          <h2>{renderCopy(section.title)}</h2>
-          {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
-          {isSteps ? (
-            <StepList items={items} />
-          ) : (
-            items.map((item) => (
-              <div key={item.title}>
-                <h3>{renderCopy(item.title)}</h3>
-                <p className="section-body">{renderCopy(item.body)}</p>
-              </div>
-            ))
-          )}
-          {section.table ? <CopyDataTable table={section.table} fallbackLabel={strings.compareFeatureLabel} /> : null}
-        </div>
+        {isParsing ? (
+          <div className="row-7-5">
+            {copy}
+            <StudyNightPhoto />
+          </div>
+        ) : (
+          copy
+        )}
       </div>
     </section>
   );

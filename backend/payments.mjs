@@ -1,13 +1,17 @@
 // PayPal selling for AI Flashcard Maker From Notes.
 //
 // The owner's payment platform is PayPal. Each paid tier on the pricing page
-// (pro $8/mo, pro-annual $80/yr, studio $18/mo, studio-annual $180/yr — the
-// page's amounts, unchanged) is one PayPal plan on one product per tier; the
-// plan ids live in wrangler.toml (PAYMENT_PLAN_*, per environment), made by
+// (pro $6/mo, pro-annual $59/yr, exam-pass $4.99 once for 30 days) maps to
+// PayPal: the two subscriptions are plans on one product per tier, and the
+// Exam Pass is a one-time PayPal order charged at the contract's $4.99 with
+// no renewal agreement. Legacy plans (pro $8, studio) are no longer sold; a
+// buyer who still has one keeps their granted tier. The subscription plan
+// ids live in wrangler.toml (PAYMENT_PLAN_*, per environment), made by
 // scripts/paypal-setup.mjs. Checkout hands the signed-in visitor to PayPal's
-// hosted approve page; the plan is granted only here, from PayPal's webhook
-// after PayPal's own verify-webhook-signature — never from the returning
-// browser. The preview charges PayPal's sandbox with the PAYMENT_TEST_* keys;
+// hosted approve page; a plan is granted only from PayPal's own record —
+// the signature-verified webhook, and for the Exam Pass the
+// server-to-server order capture — never from the returning browser. The
+// preview charges PayPal's sandbox with the PAYMENT_TEST_* keys;
 // production charges real buyers with the live PAYMENT_* keys. The Worker
 // picks its keys, API base and plan ids by SHIPSITE_ENVIRONMENT, never by
 // which key it happens to find.
@@ -17,6 +21,13 @@ import { currentSession } from "./api.mjs";
 const PLAN_PERIODS = {
   pro: { tier: "pro", period: "monthly" },
   "pro-annual": { tier: "pro", period: "annual" },
+  "exam-pass": { tier: "exam-pass", period: "one-time" },
+};
+// Plans the site no longer sells. A buyer who still has one keeps their
+// granted tier (subscription_status rows keep saying studio and its renewals
+// keep extending), so the webhook still recognises these keys; checkout
+// never offers them.
+const LEGACY_PLAN_PERIODS = {
   studio: { tier: "studio", period: "monthly" },
   "studio-annual": { tier: "studio", period: "annual" },
 };
@@ -26,6 +37,7 @@ const PAYPAL_EVENT_TYPES = [
   "BILLING.SUBSCRIPTION.CANCELLED",
   "PAYMENT.SALE.COMPLETED",
   "PAYMENT.SALE.REFUNDED",
+  "PAYMENT.CAPTURE.COMPLETED",
 ];
 
 // Same JSON answer as backend/api.mjs's json(): always no-store.
@@ -69,7 +81,7 @@ function payPlanIds(env) {
 }
 
 function payProducts(env) {
-  return { pro: env.PAYMENT_PRODUCT_PRO ?? "", studio: env.PAYMENT_PRODUCT_STUDIO ?? "" };
+  return { pro: env.PAYMENT_PRODUCT_PRO ?? "", "exam-pass": env.PAYMENT_PRODUCT_EXAM_PASS ?? "" };
 }
 
 function planKeyForPlanId(env, planId) {
@@ -231,6 +243,9 @@ async function handlePayCheckout(request, env) {
       },
     });
   }
+  if (planKey === "exam-pass") {
+    return await startExamPassCheckout(request, env, origin, session);
+  }
   const planId = payPlanIds(env)[planKey];
   if (!planId) {
     return json({ error: "payments_not_ready", detail: "The paid plans are not registered with the payment platform yet." }, 503);
@@ -282,8 +297,65 @@ async function handlePayCheckout(request, env) {
   return new Response(null, { status: 302, headers: { location: approve, "cache-control": "no-store" } });
 }
 
+// Exam Pass is a one-time $4.99 payment, not a subscription: PayPal's Orders
+// API charges once and creates no renewal agreement, and the 30-day tier is
+// granted only from PayPal's own record — the PAYMENT.CAPTURE.COMPLETED
+// webhook, with the server-to-server capture on the return hop as the
+// second, equally server-side proof.
+async function startExamPassCheckout(request, env, origin, session) {
+  const created = await payApi(env, "POST", "/v2/checkout/orders", {
+    intent: "CAPTURE",
+    purchase_units: [
+      {
+        reference_id: "exam-pass",
+        description: "Exam Pass — AI Flashcard Maker From Notes (30 days)",
+        custom_id: `${env.SHIPSITE_PROJECT_ID ?? ""}:exam-pass:${session.account_email}`,
+        amount: { currency_code: "USD", value: "4.99" },
+      },
+    ],
+    application_context: {
+      brand_name: "AI Flashcard Maker From Notes",
+      locale: "en-US",
+      shipping_preference: "NO_SHIPPING",
+      user_action: "PAY_NOW",
+      payment_method: { payer_selected: "PAYPAL", payee_preferred: "IMMEDIATE_PAYMENT_REQUIRED" },
+      return_url: `${origin}/api/pay/return?plan=exam-pass`,
+      cancel_url: `${origin}/pricing/?checkout=cancelled`,
+    },
+  });
+  if (!created.ok) {
+    console.error("paypal_checkout_failed", created.status, JSON.stringify(created.data).slice(0, 400));
+    return json({ error: "checkout_failed", detail: "PayPal refused the checkout. Please try again in a moment." }, 502);
+  }
+  const approve = (created.data?.links ?? []).find((l) => l?.rel === "approve")?.href ?? "";
+  const ref = String(created.data?.id ?? "");
+  if (!approve || !ref) return json({ error: "checkout_failed", detail: "PayPal did not return a checkout page." }, 502);
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)",
+    )
+      .bind(
+        "evt_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16),
+        "checkout_started",
+        "/api/pay/checkout",
+        JSON.stringify({
+          plan: "exam-pass",
+          tier_id: "exam-pass",
+          period: "one-time",
+          account_email: session.account_email,
+          ...(request.headers.get("x-shipsite-probe") ? { probe: 1 } : {}),
+        }),
+        new Date().toISOString(),
+      )
+      .run();
+  } catch {
+    // Analytics never blocks the checkout.
+  }
+  return new Response(null, { status: 302, headers: { location: approve, "cache-control": "no-store" } });
+}
+
 /** GET /api/pay/return — the browser PayPal sends back after approval. The
- * webhook is the proof of payment; this only checks the subscription
+ * webhook is the proof of payment; this only checks the purchase
  * server-to-server so the page the visitor lands on is honest, and sends
  * them back to /pricing/. */
 async function handlePayReturn(request, env) {
@@ -296,8 +368,38 @@ async function handlePayReturn(request, env) {
     if (wantsHtml(request)) return new Response(null, { status: 307, headers: { location: dest, "cache-control": "no-store" } });
     return payBrowser(request, "Checkout return");
   }
+  if ((url.searchParams.get("plan") ?? "") === "exam-pass") {
+    // One-time order: capture server-to-server (the buyer is charged when
+    // this succeeds) and grant the 30-day tier from PayPal's own COMPLETED
+    // status. The PAYMENT.CAPTURE.COMPLETED webhook is the second grant
+    // path; both records are idempotent upserts.
+    const captured = await payApi(env, "POST", `/v2/checkout/orders/${encodeURIComponent(ref)}/capture`, {}).catch(() => null);
+    const already = String(captured?.data?.details?.[0]?.issue ?? "") === "ORDER_ALREADY_CAPTURED";
+    if (captured?.ok && captured.data?.status === "COMPLETED") {
+      await grantExamPassFromCapture(env, captured.data);
+    } else if (already) {
+      const check = await payApi(env, "GET", `/v2/checkout/orders/${encodeURIComponent(ref)}`).catch(() => null);
+      if (check?.ok && check.data?.status === "COMPLETED") await grantExamPassFromCapture(env, check.data);
+    }
+    return new Response(null, { status: 307, headers: { location: `${dest}?checkout=exam-pass`, "cache-control": "no-store" } });
+  }
   await payApi(env, "GET", `/v1/billing/subscriptions/${encodeURIComponent(ref)}`).catch(() => null);
   return new Response(null, { status: 307, headers: { location: dest, "cache-control": "no-store" } });
+}
+
+// Grants the Exam Pass from a captured PayPal order. custom_id carries
+// "<project>:exam-pass:<email>" (written by startExamPassCheckout); the
+// 30 days run from the capture, and the pass ends by itself — no renewal.
+async function grantExamPassFromCapture(env, order) {
+  const unit = order?.purchase_units?.[0];
+  const parts = String(unit?.custom_id ?? "").split(":");
+  const email = parts.length >= 3 ? parts.slice(2).join(":") : "";
+  const capture = unit?.payments?.captures?.[0];
+  const ref = String(capture?.id ?? order?.id ?? "");
+  if (!email || !ref) return;
+  const periodEnd = Date.now() + 30 * 86_400_000;
+  await recordProviderPurchase(env, ref, email, "exam-pass", "one-time", "captured", periodEnd);
+  await recordCheckoutCompleted(env, "exam-pass", "one-time", email, periodEnd, { provider: "paypal" });
 }
 
 /** GET /api/pay/portal — the provider's own subscription page for the signed-in
@@ -330,7 +432,8 @@ async function handlePayPortal(request, env) {
 
 /** GET /api/pay/status — what QA and the owner's Studio read: are the payment
  * keys bound, which mode do they charge in, which project and which ids
- * checkout charges with. */
+ * checkout charges with. products lists exactly what checkout charges: the
+ * two subscription plans and the Exam Pass one-time order (no plan id). */
 function handlePayStatus(env) {
   const ready = payReady(env);
   return json({
@@ -338,7 +441,13 @@ function handlePayStatus(env) {
     mode: payConfig(env).mode,
     provider: env.PAYMENT_PROVIDER ?? "paypal",
     project: env.SHIPSITE_PROJECT_ID ?? "",
-    products: ready ? payPlanIds(env) : {},
+    products: ready
+      ? {
+          pro: env.PAYMENT_PLAN_PRO ?? "",
+          "pro-annual": env.PAYMENT_PLAN_PRO_ANNUAL ?? "",
+          "exam-pass": "order",
+        }
+      : {},
     catalog: payProducts(env),
   });
 }
@@ -349,7 +458,9 @@ function tierFromCustom(custom, projectId) {
   // custom_id = "<project id>:<tier id>:<email>"
   const parts = String(custom ?? "").split(":");
   if (parts.length < 3 || parts[0] !== projectId) return null;
-  const chosen = PLAN_PERIODS[parts[1]];
+  // Legacy plan keys (studio) still resolve so an existing buyer's granted
+  // tier keeps working; checkout only ever writes the current ladder's keys.
+  const chosen = PLAN_PERIODS[parts[1]] ?? LEGACY_PLAN_PERIODS[parts[1]];
   if (!chosen) return null;
   return { planKey: parts[1], tier: chosen.tier, period: chosen.period, email: parts.slice(2).join(":") };
 }
@@ -429,6 +540,31 @@ async function handlePayWebhook(request, env) {
       amount_usd: resource?.amount?.value ?? null,
     });
     await recordProviderPurchase(env, ref, String(row.account_email), String(row.tier), String(row.period), "active", periodEnd);
+    return json({ ok: true });
+  }
+
+  if (type === "PAYMENT.CAPTURE.COMPLETED") {
+    // The Exam Pass's one-time order. PayPal does not capture an order by
+    // itself — the Worker captured it server-to-server on /api/pay/return —
+    // so this verified capture is the second record of the same $4.99
+    // payment. Grant the 30-day tier once; the pass then ends by itself.
+    if (String(resource?.status ?? "") !== "COMPLETED") return json({ ok: true, ignored: "not_completed" });
+    const chosen = tierFromCustom(resource?.custom_id, projectId);
+    if (!chosen || chosen.tier !== "exam-pass") return json({ ok: true, ignored: "not_exam_pass" });
+    const captureId = String(resource?.id ?? "");
+    const startedAt = Date.parse(String(resource?.create_time ?? "")) || Date.now();
+    const end = startedAt + 30 * 86_400_000;
+    const existing = env.DB
+      ? await env.DB.prepare("SELECT status FROM provider_purchases WHERE provider_ref = ?")
+          .bind(captureId)
+          .first()
+          .catch(() => null)
+      : null;
+    if (existing) return json({ ok: true, ignored: "already_granted" });
+    await recordProviderPurchase(env, captureId, chosen.email, "exam-pass", "one-time", "captured", end);
+    await recordCheckoutCompleted(env, "exam-pass", "one-time", chosen.email, end, {
+      amount_usd: resource?.amount?.value ?? null,
+    });
     return json({ ok: true });
   }
 

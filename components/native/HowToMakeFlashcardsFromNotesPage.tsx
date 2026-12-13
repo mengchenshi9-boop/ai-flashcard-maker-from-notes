@@ -42,7 +42,15 @@ function StepList({ items }: { items: SectionItem[] }) {
   );
 }
 
-function CopySection({ section, strings }: { section: Section; strings: ReturnType<typeof uiStringsFor> }) {
+function CopySection({
+  section,
+  strings,
+  faq,
+}: {
+  section: Section;
+  strings: ReturnType<typeof uiStringsFor>;
+  faq: { question: string; answer: string }[];
+}) {
   const items = section.items ?? [];
   return (
     <section className="section" id={section.id} key={section.id}>
@@ -50,12 +58,37 @@ function CopySection({ section, strings }: { section: Section; strings: ReturnTy
         <div className="section-copy">
           <h2>{renderCopy(section.title)}</h2>
           {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
-          {section.id === "steps" ? <StepList items={items} /> : <CardTypeGrid items={items} />}
-          {section.table ? <CopyDataTable table={section.table} fallbackLabel={strings.compareFeatureLabel} /> : null}
+          {section.id === "steps" ? <StepList items={items} /> : null}
+          {section.id === "faq" ? (
+            <div className="faq">
+              {faq.map((item) => (
+                <div className="faq-item" key={item.question}>
+                  <h3>{renderCopy(item.question)}</h3>
+                  <p>{renderCopy(item.answer)}</p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <CardTypeGrid items={items} />
+          )}
+          {section.table ? <CopyDataTable table={section.table} fallbackLabel={strings.compareFeatureLabel} strings={strings} /> : null}
         </div>
       </div>
     </section>
   );
+}
+
+// The guide's Q&A lives in its schema FAQPage (the content file carries no
+// separate faq array): render the same questions visibly under the faq
+// section heading, so the section never promises questions it does not show.
+function faqFromSchema(schema: Record<string, unknown> | undefined): { question: string; answer: string }[] {
+  if (!schema) return [];
+  const faqPage = schema.faqPage as
+    | { mainEntity?: { name?: string; acceptedAnswer?: { text?: string } }[] }
+    | undefined;
+  return (faqPage?.mainEntity ?? [])
+    .map((entry) => ({ question: entry.name ?? "", answer: entry.acceptedAnswer?.text ?? "" }))
+    .filter((entry) => entry.question && entry.answer);
 }
 
 export default function HowToMakeFlashcardsFromNotesPage({
@@ -70,6 +103,7 @@ export default function HowToMakeFlashcardsFromNotesPage({
   const strings = uiStringsFor(config.language);
   const primaryCta = content.ctas.find((cta) => cta.primary) ?? content.ctas[0];
   const quietCtas = content.ctas.filter((cta) => cta !== primaryCta);
+  const faq = content.faq && content.faq.length > 0 ? content.faq : faqFromSchema(content.schema);
   const updated = route.lastModified ?? SITE_LAST_UPDATED;
 
   return (
@@ -86,7 +120,7 @@ export default function HowToMakeFlashcardsFromNotesPage({
           </div>
           <div className="page-body">
             {content.sections.map((section) => (
-              <CopySection section={section} strings={strings} key={section.id} />
+              <CopySection section={section} strings={strings} faq={faq} key={section.id} />
             ))}
             {content.faq && content.faq.length > 0 && (
               <section className="section" id="faq">

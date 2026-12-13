@@ -1,69 +1,110 @@
-// Free-tier AI card generation metering (strat-2026-12-05-685b2767).
-//
-// The pricing contract: AI card generations are the paid feature
-// (Pro 80/mo, Studio 400/mo). The free tier converts files, photos and
-// pasted notes in the browser with no daily or monthly count — only the
-// AI-generation path is capped, and the free cap for it is 0 until the
-// paid plans open. The file/photo/pasted-notes converter is never capped
-// here; nothing in this module touches it.
-//
-// Everything is wrapped so measurement and storage can never break the tool.
+// The tool's plan state (GET /api/pay/plan; the backend reads the signed-in
+// visitor's tier) and the free plan's monthly document allowance.
+// Approved pricing contract: Free — 10 documents a month, 10 MB per file, 0
+// stronger-AI generations. Pro $6/month — 60 documents, 50 MB, 200
+// generations; Pro yearly $59; Exam Pass $4.99 once for 30 days — 100
+// generations. Decks made in the browser never leave it, so the monthly
+// document count lives only in this browser; the server meters the paid
+// cloud generations it serves (backend/api.mjs).
+import { trackOnce } from "./events";
 
-import { track, trackOnce } from "./events";
+export const FREE_DOCS_CAP = 10;
+export const FREE_FILE_MB = 10;
+export const HARD_FILE_MB = 50; // the paid plan's cap and the converter's backstop
 
-/** The free tier's monthly AI-generation allowance. AI writing is the paid
- * feature, so a free visitor has none until plans open. */
-export const FREE_AI_CAP = 0;
+const MONTH_PREFIX = "afm_docs_";
+const KEYS_PREFIX = "afm_doc_keys_";
 
-function monthKey(): string {
-  const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-}
-
-function storageKey(): string {
-  return `afm_ai_gen_${monthKey()}`;
-}
-
-/** How many AI generations this browser has attempted this month. */
-export function getAiUsage(): number {
-  if (typeof window === "undefined") return 0;
+function safeStore(): Storage | null {
   try {
-    const raw = window.localStorage.getItem(storageKey());
-    const n = Number.parseInt(raw ?? "0", 10);
-    return Number.isFinite(n) && n > 0 ? n : 0;
+    return typeof window === "undefined" ? null : window.localStorage;
   } catch {
-    return 0;
+    return null;
   }
 }
 
-function setAiUsage(used: number) {
+function monthKey(now: Date = new Date()): string {
+  return `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
+}
+
+/** One document's identity: the same notes or file run again is the same
+ * document, so a retry never burns the monthly allowance twice. */
+export function docKey(file: File | null, notes: string): string {
+  const basis = file ? `${file.name}:${file.size}` : `notes:${notes.length}:${notes.slice(0, 800)}`;
+  let hash = 0;
+  for (let i = 0; i < basis.length; i += 1) hash = (hash * 31 + basis.charCodeAt(i)) | 0;
+  return String(hash);
+}
+
+/** Distinct documents turned into decks this calendar month, from this browser. */
+export function getDocsUsed(store: Storage | null = safeStore()): number {
+  const used = Number.parseInt(store?.getItem(MONTH_PREFIX + monthKey()) ?? "", 10);
+  return Number.isFinite(used) && used > 0 ? used : 0;
+}
+
+function seenKeys(store: Storage | null): Set<string> {
   try {
-    window.localStorage.setItem(storageKey(), String(used));
+    const raw = JSON.parse(store?.getItem(KEYS_PREFIX + monthKey()) ?? "[]") as unknown;
+    return Array.isArray(raw)
+      ? new Set(raw.filter((key): key is string => typeof key === "string"))
+      : new Set();
   } catch {
-    /* storage unavailable (private mode): the cap then simply never trips */
+    return new Set();
   }
 }
 
-export type AiGateResult = {
-  allowed: boolean;
-  used: number;
-  cap: number;
-};
-
-/** Called at the top of the AI-generation path, before any generation runs.
- * Counts the attempt, enforces the free cap and reports paywall_shown once
- * per page load when the visitor is out of free generations. */
-export function requestAiGeneration(): AiGateResult {
-  const used = getAiUsage() + 1;
-  setAiUsage(used);
-  const allowed = used <= FREE_AI_CAP;
-  track("ai_generation_attempt", { used, cap: FREE_AI_CAP, allowed });
-  if (!allowed) {
-    trackOnce("paywall_shown:free_limit", "paywall_shown", {
-      reason: "free_limit",
-      used,
-      cap: FREE_AI_CAP,
-    });
+/** Record one document made this month; returns the new distinct count. The
+ * same document again is free — it was already counted. */
+export function recordDocUsed(file: File | null, notes: string, store: Storage | null = safeStore()): number {
+  const key = docKey(file, notes);
+  const seen = seenKeys(store);
+  if (seen.has(key)) return getDocsUsed(store);
+  seen.add(key);
+  const used = getDocsUsed(store) + 1;
+  try {
+    store?.setItem(MONTH_PREFIX + monthKey(), String(used));
+    store?.setItem(KEYS_PREFIX + monthKey(), JSON.stringify([...seen].slice(-200)));
+  } catch {
+    /* private mode: the count lives only on this page */
   }
-  return { allowed, used, cap: FREE_AI_CAP };
+  if (used >= FREE_DOCS_CAP) {
+    trackOnce(`free_limit_reached:${monthKey()}`, "free_limit_reached", { used, cap: FREE_DOCS_CAP });
+  }
+  return used;
+}
+
+export type PlanState = { paid: boolean; maxFileMb: number; docsPerMonth: number };
+
+/** The visitor's plan from the site's backend. Anonymous visitors read the
+ * free limits; any failure falls back to them (never the other way round). */
+export async function fetchPlanState(): Promise<PlanState> {
+  const fallback: PlanState = { paid: false, maxFileMb: FREE_FILE_MB, docsPerMonth: FREE_DOCS_CAP };
+  if (typeof window === "undefined") return fallback;
+  try {
+    const res = await fetch("/api/pay/plan", { headers: { accept: "application/json" } });
+    if (!res.ok) return fallback;
+    const data = (await res.json()) as {
+      paid?: boolean;
+      plan?: string;
+      limits?: { documents_per_month?: number; max_file_mb?: number };
+    };
+    const paid = data.paid === true || (typeof data.plan === "string" && data.plan !== "free");
+    const limits = data.limits ?? {};
+    const docs = Number(limits.documents_per_month);
+    const mb = Number(limits.max_file_mb);
+    return {
+      paid,
+      docsPerMonth: Number.isFinite(docs) && docs > 0 ? docs : FREE_DOCS_CAP,
+      maxFileMb: Number.isFinite(mb) && mb > 0 ? mb : paid ? HARD_FILE_MB : FREE_FILE_MB,
+    };
+  } catch {
+    return fallback;
+  }
+}
+
+/** The entry offer the pricing contract gives for the tool's paywall moments:
+ * Pro, the cheapest paid way in ($6 a month; the contract has no intro
+ * period). The words come from lib/ui-strings, never a literal here. */
+export function proOffer(button: string, terms: string) {
+  return { id: "pro", tierId: "pro", button, terms, href: "/api/pay/checkout?plan=pro" };
 }

@@ -2,6 +2,7 @@ import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { renderCopy } from "../../lib/copy-render";
 import { formatDateLong, SITE_LAST_UPDATED } from "../../lib/dates";
 import { formatMessage, uiStringsFor } from "../../lib/ui-strings";
+import { tableSources } from "../site/CopyDataTable";
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
 
@@ -33,6 +34,7 @@ function PanelGrid({ items }: { items: SectionItem[] }) {
 function CopySection({ section, strings }: { section: Section; strings: UiStrings }) {
   const items = section.items ?? [];
   const table = section.table;
+  const sources = table ? tableSources(table, true) : [];
   return (
     <section className="section" id={section.id} key={section.id}>
       <div className="container">
@@ -75,6 +77,19 @@ function CopySection({ section, strings }: { section: Section; strings: UiString
                   </tbody>
                 </table>
               </div>
+              {sources.length ? (
+                <p className="table-sources">
+                  {strings.tableSourcesLabel}:{" "}
+                  {sources.map(([url, label], index) => (
+                    <span key={url}>
+                      <a href={url} rel="noopener">
+                        {label}
+                      </a>
+                      {index < sources.length - 1 ? ", " : ""}
+                    </span>
+                  ))}
+                </p>
+              ) : null}
             </>
           ) : items.length ? (
             <PanelGrid items={items} />

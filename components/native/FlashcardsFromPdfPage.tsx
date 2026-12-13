@@ -7,78 +7,37 @@ import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
 
 type Section = PageContent["sections"][number];
+type Step = NonNullable<Section["steps"]>[number];
 type SectionItem = NonNullable<Section["items"]>[number];
 
-// A source-anchor example's body reads "<answer> — page N: "<quote>"". The
-// page renders those words as written; only the anchor half after " — page "
-// gets the site's highlight mark — the visual form every exported card's
-// source line takes. The characters themselves are never changed.
-function splitAnchor(body: string): { answer: string; anchor: string } | null {
-  const at = body.indexOf(" — page ");
-  if (at < 0) return null;
-  return { answer: body.slice(0, at), anchor: body.slice(at + 1) };
-}
-
-// The same table markup the comparison page uses, for sections that carry a
-// table in their copy (e.g. "which PDFs convert best").
-function CopyTable({
-  table,
-  strings,
-  labelHeader,
-}: {
-  table: PageContent["sections"][number]["table"];
-  strings: ReturnType<typeof uiStringsFor>;
-  labelHeader?: string;
-}) {
-  if (!table) return null;
+// The one photograph this page carries: the lecture hall the page's PDFs come
+// from (the composition intent sets it beside the steps, caption at its left
+// edge). Derived sizes are prebuilt from public/images/lecture-hall.png.
+function LectureHallPhoto() {
   return (
-    <div className="table-wrap">
-      <table className="compare-table">
-        <caption>{renderCopy(table.caption ?? "")}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{labelHeader ?? strings.compareFeatureLabel}</th>
-            {table.columns.map((column) => (
-              <th scope="col" key={column}>
-                {renderCopy(column)}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {table.rows.map((row) => {
-            const label = row.label ?? row.cells[0];
-            const values = row.label ? row.cells : row.cells.slice(1);
-            return (
-              <tr key={label}>
-                <th scope="row">{renderCopy(label)}</th>
-                {table.columns.map((column, index) => (
-                  <td key={column}>{renderCopy(values[Math.min(index, values.length - 1)])}</td>
-                ))}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-function AnchorCard({ item }: { item: SectionItem }) {
-  const split = splitAnchor(item.body);
-  return (
-    <div className="format-panel">
-      <h3>{renderCopy(item.title)}</h3>
-      <p>
-        {split ? (
-          <>
-            {renderCopy(split.answer)} <span className="mark">{split.anchor}</span>
-          </>
-        ) : (
-          renderCopy(item.body)
-        )}
-      </p>
-    </div>
+    <figure className="page-photo">
+      <picture>
+        <source
+          type="image/avif"
+          srcSet="/images/derived/lecture-hall.w480.avif 480w, /images/derived/lecture-hall.w960.avif 960w, /images/derived/lecture-hall.w1440.avif 1440w"
+          sizes="(min-width: 1080px) 400px, 92vw"
+        />
+        <source
+          type="image/webp"
+          srcSet="/images/derived/lecture-hall.w480.webp 480w, /images/derived/lecture-hall.w960.webp 960w, /images/derived/lecture-hall.w1440.webp 1440w"
+          sizes="(min-width: 1080px) 400px, 92vw"
+        />
+        <img
+          src="/images/lecture-hall.png"
+          alt="Students taking notes in a lecture hall"
+          width={1880}
+          height={1253}
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+      <figcaption>Students in a lecture hall — the notes this page turns into a deck start here.</figcaption>
+    </figure>
   );
 }
 
@@ -93,6 +52,88 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
   const primaryCta = content.ctas.find((cta) => cta.primary) ?? content.ctas[0];
   const quietCtas = content.ctas.filter((cta) => cta !== primaryCta);
   const updated = route.lastModified ?? SITE_LAST_UPDATED;
+
+  const renderSection = (section: Section) => {
+    if (section.id === "steps") {
+      const steps: Step[] = section.steps ?? [];
+      return (
+        <section className="section" id="steps" key={section.id}>
+          <div className="container">
+            <div className="split-row">
+              <div className="section-copy">
+                <h2>{renderCopy(section.title)}</h2>
+                {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
+                <ol className="steps">
+                  {steps.map((step) => (
+                    <li key={step.title}>
+                      <h3>{renderCopy(step.title)}</h3>
+                      <p>{renderCopy(step.body)}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <LectureHallPhoto />
+            </div>
+          </div>
+        </section>
+      );
+    }
+    // The three card types are drawn as the product's own object: index cards
+    // with a magenta tab and a cut corner, not a row of generic feature cards.
+    if (section.id === "card-types") {
+      return (
+        <section className="section" id="card-types" key={section.id}>
+          <div className="container">
+            <div className="section-copy">
+              <h2>{renderCopy(section.title)}</h2>
+              {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
+              <div className="flashcard-tabs">
+                {(section.items ?? []).map((item: SectionItem) => (
+                  <div className="card-tab" key={item.title}>
+                    <h3>{renderCopy(item.title)}</h3>
+                    <p>{renderCopy(item.body)}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+    // Print sheets: prose and a plain two-column list — the live preview of
+    // these sheets already sits in the tool's result, so this section only
+    // explains.
+    if (section.id === "print-sheets") {
+      return (
+        <section className="section" id="print-sheets" key={section.id}>
+          <div className="container">
+            <div className="section-copy">
+              <h2>{renderCopy(section.title)}</h2>
+              {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
+              <div className="prose-items">
+                {(section.items ?? []).map((item: SectionItem) => (
+                  <div key={item.title}>
+                    <h3>{renderCopy(item.title)}</h3>
+                    <p>{renderCopy(item.body)}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+    return (
+      <section className="section" id={section.id} key={section.id}>
+        <div className="container">
+          <div className="section-copy">
+            <h2>{renderCopy(section.title)}</h2>
+            {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
+          </div>
+        </div>
+      </section>
+    );
+  };
 
   return (
     <>
@@ -109,69 +150,26 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
             </div>
             <div className="container hero-after">
               <p className="lede">{renderCopy(content.heroText)}</p>
+              <div className="cta-row">
+                {primaryCta && (
+                  <a
+                    className="btn btn--primary"
+                    href={primaryCta.href}
+                    data-jtbd-action={primaryCta.href.startsWith("#") ? "" : undefined}
+                  >
+                    {renderCopy(primaryCta.label)}
+                  </a>
+                )}
+                {quietCtas.map((cta) => (
+                  <a className="link-quiet" href={cta.href} key={cta.href}>
+                    {renderCopy(cta.label)}
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
-          <div className="page-body">
-            {content.sections.map((section) => {
-              if (section.id === "steps") {
-                return (
-                  <section className="section" id="steps" key={section.id}>
-                    <div className="container">
-                      <div className="section-copy">
-                        <h2>{renderCopy(section.title)}</h2>
-                        {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
-                        <ol className="steps">
-                          {(section.items ?? []).map((item) => (
-                            <li key={item.title}>
-                              <h3>{renderCopy(item.title)}</h3>
-                              <p>{renderCopy(item.body)}</p>
-                            </li>
-                          ))}
-                        </ol>
-                      </div>
-                    </div>
-                  </section>
-                );
-              }
-              if (section.id === "source-anchors") {
-                return (
-                  <section className="section" id="source-anchors" key={section.id}>
-                    <div className="container">
-                      <div className="section-copy">
-                        <h2>{renderCopy(section.title)}</h2>
-                        {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
-                        <div className="format-grid">
-                          {(section.items ?? []).map((item) => (
-                            <AnchorCard item={item} key={item.title} />
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </section>
-                );
-              }
-              return (
-                <section className="section" id={section.id} key={section.id}>
-                  <div className="container">
-                    <div className="section-copy">
-                      <h2>{renderCopy(section.title)}</h2>
-                      {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
-                      <CopyTable table={section.table} strings={strings} labelHeader={section.table?.labelHeader ?? "The PDF you're holding"} />
-                      {section.items && section.items.length > 0 ? (
-                        <div className="format-grid">
-                          {section.items.map((item) => (
-                            <div className="format-panel" key={item.title}>
-                              <h3>{renderCopy(item.title)}</h3>
-                              <p>{renderCopy(item.body)}</p>
-                            </div>
-                          ))}
-                        </div>
-                      ) : null}
-                    </div>
-                  </div>
-                </section>
-              );
-            })}
+          <article className="page-body">
+            {content.sections.map(renderSection)}
             {content.faq && content.faq.length > 0 && (
               <section className="section" id="faq">
                 <div className="container">
@@ -189,40 +187,22 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
                 </div>
               </section>
             )}
-            <section className="section section--cta">
+            {/* The page ends back at the tool: one action, the tool's own
+                verb, scrolled to the instrument at the top. */}
+            <section className="section" id="back-to-tool">
               <div className="container">
-                <div className="cta-row">
-                  {primaryCta && (
-                    <a
-                      className="btn btn--primary"
-                      href={primaryCta.href}
-                      data-jtbd-action={primaryCta.href.startsWith("#") ? "" : undefined}
-                    >
-                      {renderCopy(primaryCta.label)}
-                    </a>
-                  )}
-                  {quietCtas.map((cta) => (
-                    <a className="link-quiet" href={cta.href} key={cta.href}>
-                      {renderCopy(cta.label)}
-                    </a>
-                  ))}
-                  <a className="link-quiet" href="/how-to-make-flashcards-from-notes/">
-                    Related: How to make flashcards from notes — the step-by-step guide
+                <p className="closing-action">
+                  <a className="link-quiet" href="#tool">
+                    Print your PDF deck now
                   </a>
-                  <a className="link-quiet" href="/how-it-works/">
-                    Related: How it works — from notes to flashcards in your browser
-                  </a>
-                  <a className="link-quiet" href="/is-there-a-flashcard-app/">
-                    Related: Is there a flashcard app? Pick the kind that fits your notes
-                  </a>
-                </div>
+                </p>
                 <p className="page-updated">
                   {strings.pageUpdatedLabel}{" "}
                   <time dateTime={updated}>{formatDateLong(updated)}</time>
                 </p>
               </div>
             </section>
-          </div>
+          </article>
         </main>
       </div>
       <SiteFooter config={config} />

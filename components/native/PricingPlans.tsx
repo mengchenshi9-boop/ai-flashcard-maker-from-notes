@@ -1,197 +1,139 @@
 "use client";
 
+// The pricing ladder exactly as the contract sells it: Free on the device,
+// Pro at $6 a month, Pro yearly at $59 a year (about $4.92 a month), Exam
+// Pass at $4.99 once. The billing toggle switches which Pro card shows —
+// both stay in the page's HTML, so every tier's checkout link is present in
+// either state. Every price word comes from the approved copy: the card
+// splits the body into the big figure and the rest, changing no word.
 import { useState } from "react";
-import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { renderCopy } from "../../lib/copy-render";
-const PRO_MONTHLY = 8;
-const PRO_ANNUAL = 80;
-const STUDIO_MONTHLY = 18;
-const STUDIO_ANNUAL = 180;
+import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 
-type PlanItem = { title: string; body: string; includes?: string[]; yearlyNote?: string };
+const MONTHLY_USD = 6;
+const YEARLY_USD = 59;
+const SAVE_USD = `$${MONTHLY_USD * 12 - YEARLY_USD}`;
+const SAVE_PERCENT = Math.round(((MONTHLY_USD * 12 - YEARLY_USD) / (MONTHLY_USD * 12)) * 100);
 
-function perMonthPrice(annual: number): string {
-  const per = annual / 12;
-  return `$${Number.isInteger(per) ? per : per.toFixed(2)}`;
+type PlanItem = { title: string; body: string };
+type PlanCta = { label: string; href: string; primary?: boolean; action?: string; product?: string };
+
+/** The URL a plan's own call to action charges: that tier's checkout, never a page. */
+function checkoutHref(cta: PlanCta): string {
+  return cta.action === "checkout" && cta.product
+    ? `/api/pay/checkout?plan=${encodeURIComponent(cta.product)}`
+    : cta.href;
 }
 
-function savePercent(monthly: number, annual: number): number {
-  const fullYear = monthly * 12;
-  return Math.round(((fullYear - annual) / fullYear) * 100);
+/** Splits a plan body's price clause into the big figure and its note — every word kept. */
+function splitPrice(body: string): { price: string; note: string; rest: string } {
+  const end = body.indexOf(". ");
+  const clause = end === -1 ? body : body.slice(0, end + 1);
+  const rest = end === -1 ? "" : body.slice(end + 1).replace(/^ /, "");
+  const match = clause.match(/^\$([\d.]+)\s*([\s\S]*)\.$/);
+  if (!match) return { price: "", note: "", rest: body };
+  return { price: `$${match[1]}`, note: match[2], rest };
 }
 
-function PlanIncludes({ item }: { item?: PlanItem }) {
-  if (item?.includes?.length) {
-    return (
-      <ul className="plan-includes">
-        {item.includes.map((line) => (
-          <li key={line}>{renderCopy(line)}</li>
-        ))}
-      </ul>
-    );
-  }
-  return <p className="plan-body">{renderCopy(item?.body ?? "")}</p>;
-}
-
-export function PricingPlans({
-  items,
+function PlanCard({
+  item,
+  cta,
+  rec,
+  save,
+  hidden,
   strings,
-  freeHref,
-  freeLabel,
 }: {
-  items: PlanItem[];
+  item: PlanItem;
+  cta: PlanCta;
+  rec?: boolean;
+  save?: string;
+  hidden?: boolean;
   strings: UiStrings;
-  freeHref: string;
-  freeLabel: string;
 }) {
-  const [annual, setAnnual] = useState(false);
-  const byName = new Map(items.map((item) => [item.title, item]));
-  const free = byName.get("Free");
-  const pro = byName.get("Pro");
-  const studio = byName.get("Studio");
+  const { price, note, rest } = splitPrice(item.body);
+  const funnel: Record<string, string> =
+    cta.action === "checkout" && cta.product
+      ? {
+          "data-shipsite-checkout": "",
+          "data-product": cta.product,
+          "data-shipsite-cta": "",
+          "data-shipsite-moment": "page",
+          "data-shipsite-offer": cta.product,
+        }
+      : {};
+  return (
+    <div className={rec ? "plan-card plan-card--rec" : "plan-card"} hidden={hidden || undefined}>
+      {rec ? <span className="plan-flag">{strings.planRecommended}</span> : null}
+      <h3 className="plan-name">{renderCopy(item.title)}</h3>
+      <p className="plan-price">
+        <span className="price-big">{price || renderCopy(item.body)}</span>
+        <span className="plan-sub">{note || strings.planFreeForever}</span>
+      </p>
+      <div className="plan-body">{rest ? <p className="plan-sub">{renderCopy(rest)}</p> : null}</div>
+      <a
+        className={rec ? "btn btn--primary plan-cta" : "btn btn--outline plan-cta"}
+        href={checkoutHref(cta)}
+        {...funnel}
+      >
+        {renderCopy(cta.label)}
+      </a>
+      {save ? <p className="plan-save">{save}</p> : null}
+    </div>
+  );
+}
 
-  const billedPro =
-    pro?.yearlyNote ?? formatMessage(strings.planBilledYearly, { amount: `$${PRO_ANNUAL}` });
-  const billedStudio =
-    studio?.yearlyNote ?? formatMessage(strings.planBilledYearly, { amount: `$${STUDIO_ANNUAL}` });
-
-  const proPrice = annual ? perMonthPrice(PRO_ANNUAL) : `$${PRO_MONTHLY}`;
-  const studioPrice = annual ? perMonthPrice(STUDIO_ANNUAL) : `$${STUDIO_MONTHLY}`;
-  const proSub = annual
-    ? `${billedPro} (${formatMessage(strings.planSave, { percent: savePercent(PRO_MONTHLY, PRO_ANNUAL) })})`
-    : `${billedPro} (${perMonthPrice(PRO_ANNUAL)} ${strings.planPerMonth})`;
-  const studioSub = annual
-    ? `${billedStudio} (${formatMessage(strings.planSave, { percent: savePercent(STUDIO_MONTHLY, STUDIO_ANNUAL) })})`
-    : `${billedStudio} (${perMonthPrice(STUDIO_ANNUAL)} ${strings.planPerMonth})`;
-
-  // Paid plans checkout: each tier's own call to action, one per tier id, both
-  // the monthly and the annual set in the page's HTML — the toggle only
-  // switches which set shows (CSS on .plans[data-period]). Checkout itself is
-  // the Worker's /api/pay/checkout route: PayPal's hosted page, nothing
-  // granted from the browser.
-  const buyLabel = (tier: string, period: string) =>
-    formatMessage(strings.planCtaBuy, { plan: period === "monthly" ? tier : `${tier} — ${strings.pricingAnnual}` });
+export function PricingPlans({ items, ctas, strings }: { items: PlanItem[]; ctas: PlanCta[]; strings: UiStrings }) {
+  const [yearly, setYearly] = useState(false);
+  const item = (prefix: string) =>
+    items.find((i) => i.title === prefix) ?? items.find((i) => i.title.startsWith(`${prefix} —`));
+  const free = item("Free");
+  const pro = items.find((i) => i.title.startsWith("Pro —"));
+  const proYearly = items.find((i) => i.title.startsWith("Pro yearly"));
+  const exam = item("Exam Pass");
+  const ctaFree = ctas.find((cta) => cta.action !== "checkout") ?? ctas[0];
+  const ctaPro = ctas.find((cta) => cta.product === "pro");
+  const ctaYearly = ctas.find((cta) => cta.product === "pro-annual");
+  const ctaExam = ctas.find((cta) => cta.product === "exam-pass");
 
   return (
-    <div>
-      <div className="seg" role="group" aria-label={strings.pricingLegend}>
-        <button
-          type="button"
-          className={annual ? "seg-btn" : "seg-btn seg-btn--on"}
-          aria-pressed={!annual}
-          onClick={() => setAnnual(false)}
-        >
-          {strings.pricingMonthly}
-        </button>
-        <button
-          type="button"
-          className={annual ? "seg-btn seg-btn--on" : "seg-btn"}
-          aria-pressed={annual}
-          onClick={() => setAnnual(true)}
-        >
-          {strings.pricingAnnual}
-        </button>
+    <div className="plans-block">
+      <div className="plans-head">
+        <div className="seg" role="group" aria-label={strings.pricingLegend}>
+          <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>
+            {strings.pricingMonthly}
+          </button>
+          <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>
+            {formatMessage(strings.pricingAnnualSave, { percent: String(SAVE_PERCENT) })}
+          </button>
+        </div>
+        <p className="plan-portal">
+          <a href="/api/pay/portal">{strings.managePlan}</a>
+        </p>
       </div>
-      <div className="plans" data-period={annual ? "annual" : "monthly"}>
-        <article className="plan-card">
-          <h3 className="plan-name">{free?.title ?? "Free"}</h3>
-          <p className="plan-price">
-            <span className="price-big">$0</span> <span className="price-note">{strings.planFreeForever}</span>
-          </p>
-          <PlanIncludes item={free} />
-          <a className="btn btn--primary plan-cta" href={freeHref}>
-            {freeLabel}
-          </a>
-        </article>
-
-        {/* Selling-funnel marks (owner-accounts "selling funnel"): the paid
-            cards are the page's offer, so seeing one is the paywall_shown
-            step and pressing its buy link is cta_click — the measurement
-            kit's watcher (lib/shipsite-funnel.js) reads these marks. */}
-        <article
-          className="plan-card plan-card--rec"
-          data-shipsite-paywall
-          data-shipsite-moment="page"
-          data-shipsite-offer="pro"
-        >
-          <h3 className="plan-name">
-            <span className="mark">{pro?.title ?? "Pro"}</span>
-          </h3>
-          <p className="plan-price">
-            <span className="price-big">{proPrice}</span>{" "}
-            <span className="price-note">{strings.planPerMonth}</span>
-          </p>
-          <p className="plan-flag">{strings.planRecommended}</p>
-          <p className="plan-sub">{proSub}</p>
-          <PlanIncludes item={pro} />
-          <a
-            className="btn btn--primary plan-cta plan-cta--monthly"
-            href="/api/pay/checkout?plan=pro"
-            data-shipsite-checkout
-            data-shipsite-cta
-            data-shipsite-moment="page"
-            data-shipsite-offer="pro"
-            data-product="pro"
-          >
-            {buyLabel(pro?.title ?? "Pro", "monthly")}
-          </a>
-          <a
-            className="btn btn--primary plan-cta plan-cta--annual"
-            href="/api/pay/checkout?plan=pro-annual"
-            data-shipsite-checkout
-            data-shipsite-cta
-            data-shipsite-moment="page"
-            data-shipsite-offer="pro-annual"
-            data-product="pro-annual"
-          >
-            {buyLabel(pro?.title ?? "Pro", "annual")}
-          </a>
-        </article>
-
-        <article
-          className="plan-card"
-          data-shipsite-paywall
-          data-shipsite-moment="page"
-          data-shipsite-offer="studio"
-        >
-          <h3 className="plan-name">{studio?.title ?? "Studio"}</h3>
-          <p className="plan-price">
-            <span className="price-big">{studioPrice}</span>{" "}
-            <span className="price-note">{strings.planPerMonth}</span>
-          </p>
-          <p className="plan-sub">{studioSub}</p>
-          <PlanIncludes item={studio} />
-          <a
-            className="btn btn--primary plan-cta plan-cta--monthly"
-            href="/api/pay/checkout?plan=studio"
-            data-shipsite-checkout
-            data-shipsite-cta
-            data-shipsite-moment="page"
-            data-shipsite-offer="studio"
-            data-product="studio"
-          >
-            {buyLabel(studio?.title ?? "Studio", "monthly")}
-          </a>
-          <a
-            className="btn btn--primary plan-cta plan-cta--annual"
-            href="/api/pay/checkout?plan=studio-annual"
-            data-shipsite-checkout
-            data-shipsite-cta
-            data-shipsite-moment="page"
-            data-shipsite-offer="studio-annual"
-            data-product="studio-annual"
-          >
-            {buyLabel(studio?.title ?? "Studio", "annual")}
-          </a>
-        </article>
+      <div className="plans">
+        {free && ctaFree ? <PlanCard item={free} cta={ctaFree} strings={strings} /> : null}
+        {pro && ctaPro ? (
+          <PlanCard
+            item={pro}
+            cta={ctaPro}
+            rec
+            strings={strings}
+            hidden={yearly}
+            save={formatMessage(strings.planYearlyHint, { amount: SAVE_USD })}
+          />
+        ) : null}
+        {proYearly && ctaYearly ? (
+          <PlanCard
+            item={proYearly}
+            cta={ctaYearly}
+            strings={strings}
+            hidden={!yearly}
+            save={formatMessage(strings.planSaveCompared, { amount: SAVE_USD })}
+          />
+        ) : null}
+        {exam && ctaExam ? <PlanCard item={exam} cta={ctaExam} strings={strings} /> : null}
       </div>
-      <p className="plan-sub plan-portal">
-        Already subscribed?{" "}
-        <a href="/api/pay/portal" data-shipsite-billing-portal>
-          Manage or cancel your plan
-        </a>{" "}
-        — it opens PayPal's own subscription page, so cancelling needs no email to us.
-      </p>
+      <p className="plans-trust">{strings.pricingTrust}</p>
     </div>
   );
 }

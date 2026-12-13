@@ -35,7 +35,7 @@
         },
         {
           "title": "Print it",
-          "body": "Send the edited deck to the print dialog as cut-out sheets, or download a PDF of the sheets to print later."
+          "body": "Send the edited deck to the print dialog as cut-out sheets — the print dialog's own Save-as-PDF is your file to print later."
         }
       ]
     },
@@ -77,14 +77,14 @@
         },
         {
           "title": "Print dialog or PDF",
-          "body": "Print straight from the browser, or download the sheet PDF and print it anywhere."
+          "body": "Print straight from the browser; the print dialog's Save-as-PDF gives you the same sheets as a file."
         }
       ]
     },
     {
       "id": "when-cloud",
       "title": "When the stronger cloud model helps",
-      "body": "Most typed PDFs read fine on your device. Dense scans and messy handwriting are where Pro's stronger cloud model drafts cleaner questions — see [pricing](/pricing/). The free result is always complete either way: edit, export and print are never held back."
+      "body": "Most typed PDFs read fine on your device. Dense scans and messy handwriting are where Pro's stronger cloud model drafts cleaner questions — see [ai flashcard maker pricing](/pricing/). The free result is always complete either way: edit, export and print are never held back."
     }
   ],
   "faq": [

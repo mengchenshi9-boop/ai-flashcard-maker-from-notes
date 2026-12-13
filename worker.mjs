@@ -21,7 +21,7 @@
 // observable.
 const cspManifestCache = new WeakMap();
 
-import { handleApi, purgeExpiredContactMessages } from "./backend/api.mjs";
+import { handleApi, purgeExpiredContactMessages, purgeExpiredGenerations } from "./backend/api.mjs";
 
 function loadCspManifest(env, requestUrl) {
   let cached = cspManifestCache.get(env.ASSETS);
@@ -188,11 +188,19 @@ export default {
 
   // The contact page states a 12-month retention; this nightly purge is what
   // makes that true, on top of the purge that runs on every stored message.
+  // The privacy policy's "Your Files" promise is kept the same way: a stored
+  // input from a paid cloud pass is deleted after at most 7 days, and
+  // purgeExpiredGenerations records each deletion, so it is checkable.
   async scheduled(controller, env, ctx) {
     ctx.waitUntil(
       purgeExpiredContactMessages(env)
         .then((deleted) => { if (deleted > 0) console.log(`contact-retention-purge: deleted ${deleted}`); })
         .catch((error) => console.error(`contact-retention-purge-failed: ${error?.message ?? error}`)),
+    );
+    ctx.waitUntil(
+      purgeExpiredGenerations(env)
+        .then((deleted) => { if (deleted > 0) console.log(`generations-retention-purge: deleted ${deleted}`); })
+        .catch((error) => console.error(`generations-retention-purge-failed: ${error?.message ?? error}`)),
     );
   },
 };

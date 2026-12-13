@@ -7,12 +7,14 @@ import type { PageContent } from "../../lib/content";
 import HomePage from "./HomePage";
 import BestOnlineFlashcardMakerPage from "./BestOnlineFlashcardMakerPage";
 import ContactPage from "./ContactPage";
+import CookiesPage from "./CookiesPage";
 import FlashcardsFromPdfPage from "./FlashcardsFromPdfPage";
 import HowItWorksPage from "./HowItWorksPage";
 import HowToMakeFlashcardsFromNotesPage from "./HowToMakeFlashcardsFromNotesPage";
 import IsThereAFlashcardAppPage from "./IsThereAFlashcardAppPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
+import RefundPage from "./RefundPage";
 import RefundsPage from "./RefundsPage";
 import TermsPage from "./TermsPage";
 
@@ -30,12 +32,14 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/best-online-flashcard-maker/": BestOnlineFlashcardMakerPage,
   "/contact/": ContactPage,
+  "/cookies/": CookiesPage,
   "/flashcards-from-pdf/": FlashcardsFromPdfPage,
-  "/how-to-make-flashcards-from-notes/": HowToMakeFlashcardsFromNotesPage,
   "/how-it-works/": HowItWorksPage,
+  "/how-to-make-flashcards-from-notes/": HowToMakeFlashcardsFromNotesPage,
   "/is-there-a-flashcard-app/": IsThereAFlashcardAppPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
+  "/refund/": RefundPage,
   "/refunds/": RefundsPage,
   "/terms/": TermsPage,
 };

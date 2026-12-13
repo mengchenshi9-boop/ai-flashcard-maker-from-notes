@@ -50,9 +50,22 @@ export function LegalDocument({
                       {item.body && <p>{renderCopy(item.body)}</p>}
                     </div>
                   ))}
-                  {section.table ? <CopyDataTable table={section.table} fallbackLabel={strings.compareFeatureLabel} /> : null}
+                  {section.table ? <CopyDataTable table={section.table} fallbackLabel={strings.compareFeatureLabel} strings={strings} /> : null}
                 </section>
               ))}
+              {content.faq && content.faq.length > 0 ? (
+                <section className="doc-section" id="faq">
+                  <h2>{strings.faqHeading}</h2>
+                  <div className="faq">
+                    {content.faq.map((item) => (
+                      <div className="faq-item" key={item.question}>
+                        <h3>{renderCopy(item.question)}</h3>
+                        <p>{renderCopy(item.answer)}</p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              ) : null}
               <p className="doc-back">
                 <a className="link-quiet" href="/">
                   {strings.backToTool}

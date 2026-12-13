@@ -18,14 +18,26 @@ const STATE_COOKIE = "shipsite_oauth_state";
 const RETURN_COOKIE = "shipsite_return_to";
 const SESSION_DAYS = 30;
 
-// The tiers the pricing contract sells. Free works today; paid plans open at
-// launch (publicSalesAllowed is false until the owner connects payments).
+// The ladder the pricing contract sells: Free does the whole job in the
+// browser (10 documents a month, 10 MB each, no cloud generations); Pro
+// ($6 a month) and Pro yearly ($59 a year) add the stronger cloud model;
+// Exam Pass ($4.99 once) is all of Pro for 30 days and then ends by itself.
+// Legacy tiers keep reading so every buyer's granted plan keeps working
+// (a studio subscription maps to Pro's allowances).
 const TIER_LIMITS = {
-  free: { generations: 0, transcription_minutes: 0 },
-  pro: { generations: 80, transcription_minutes: 60 },
-  studio: { generations: 400, transcription_minutes: 300 },
+  free: { documents_per_month: 10, max_file_mb: 10, cloud_generations_per_month: 0 },
+  pro: { documents_per_month: 60, max_file_mb: 50, cloud_generations_per_month: 200 },
+  "pro-annual": { documents_per_month: 60, max_file_mb: 50, cloud_generations_per_month: 200 },
+  "exam-pass": { documents_per_month: 60, max_file_mb: 50, cloud_generations_per_month: 100 },
 };
-const PRICES = { pro: { month: 8, year: 80 }, studio: { month: 18, year: 180 } };
+const PRICES = { pro: { month: 6 }, "pro-annual": { year: 59 }, "exam-pass": { once: 4.99, days: 30 } };
+const LEGACY_TIER_LIMITS = {
+  studio: TIER_LIMITS.pro,
+  "studio-annual": TIER_LIMITS.pro,
+};
+function limitsFor(tier) {
+  return TIER_LIMITS[tier] ?? LEGACY_TIER_LIMITS[tier] ?? TIER_LIMITS.free;
+}
 
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
@@ -190,13 +202,35 @@ async function handleAuthCallback(request, env) {
   return new Response(null, { status: 302, headers });
 }
 
+// GET /api/auth/config (backend contract): the sign-in provider this Worker
+// is wired to and whether its client id is present. probe_safe: scripts get
+// JSON; a browser that opens the address directly is redirected to the home
+// page instead of being handed raw JSON.
+async function handleAuthConfig(request, env) {
+  if (!rateLimit(`authconfig:${ipKey(request)}`, 120, 60_000)) return json({ error: "rate_limited" }, 429);
+  const config = { provider: "google", client_id_present: Boolean(env.GOOGLE_CLIENT_ID) };
+  const mode = request.headers.get("sec-fetch-mode") ?? "";
+  const accept = request.headers.get("accept") ?? "";
+  if (mode === "navigate" || (!mode && accept.includes("text/html"))) {
+    return Response.redirect(new URL("/", request.url).toString(), 307);
+  }
+  return json(config);
+}
+
 async function handleAuthMe(request, env) {
   if (!rateLimit(`me:${ipKey(request)}`, 60, 60_000)) return json({ error: "rate_limited" }, 429);
   const session = await currentSession(request, env);
-  if (!session) return json({ signed_in: false, error: "auth-token-required" }, 401);
+  if (!session) return json({ signed_in: false, error: "not_signed_in" }, 401);
   const tier = await tierFor(env, session.account_email);
-  const limits = TIER_LIMITS[tier] ?? TIER_LIMITS.free;
-  return json({ signed_in: true, email: session.account_email, tier, generations_remaining: limits.generations });
+  const limits = limitsFor(tier);
+  return json({
+    signed_in: true,
+    email: session.account_email,
+    account: { email: session.account_email, tier },
+    tier,
+    limits,
+    generations_remaining: limits.cloud_generations_per_month,
+  });
 }
 
 async function handleLogout(request, env) {
@@ -232,39 +266,38 @@ async function handlePayPlan(request, env) {
   const session = await currentSession(request, env);
   const email = session?.account_email ?? "";
   const tier = email ? await tierFor(env, email) : "free";
-  const limits = TIER_LIMITS[tier] ?? TIER_LIMITS.free;
-  const plans = {};
-  for (const [name, planLimits] of Object.entries(TIER_LIMITS)) {
-    plans[name] = { limits: planLimits, prices: PRICES[name] ?? { month: 0, year: 0 } };
-  }
-  let used = { generations: 0, transcription_minutes: 0 };
+  const limits = limitsFor(tier);
+  const plans = {
+    free: { tier: "free", price_usd: 0, period: "free", limits: limitsFor("free") },
+    pro: { tier: "pro", price_usd: 6, period: "monthly", limits: limitsFor("pro") },
+    "pro-annual": { tier: "pro-annual", price_usd: 59, period: "annual", limits: limitsFor("pro-annual") },
+    "exam-pass": { tier: "exam-pass", price_usd: 4.99, period: "one-time", days: 30, limits: limitsFor("exam-pass") },
+  };
+  let used = { generations: 0 };
   if (email && env.DB) {
     const rows = await env.DB.prepare("SELECT route, used FROM usage_counts WHERE account_email = ? AND period = ?")
       .bind(email, currentPeriod())
       .all()
       .catch(() => ({ results: [] }));
     for (const r of rows.results ?? []) {
-      if (r.route === "generate") used.generations = Number(r.used ?? 0);
-      if (r.route === "transcribe") used.transcription_minutes = Number(r.used ?? 0);
+      if (r.route === "generate") used.generations += Number(r.used ?? 0);
     }
   }
+  const remaining = Math.max(0, limits.cloud_generations_per_month - used.generations);
   return json({
     paid: tier !== "free",
     plan: tier,
     tier,
     limits,
     used,
-    generations: { allowance: limits.generations, used: used.generations, remaining: Math.max(0, limits.generations - used.generations) },
-    transcription_minutes: {
-      allowance: limits.transcription_minutes,
-      used: used.transcription_minutes,
-      remaining: Math.max(0, limits.transcription_minutes - used.transcription_minutes),
-    },
+    remaining_cloud_generations: remaining,
+    generations: { allowance: limits.cloud_generations_per_month, used: used.generations, remaining },
+    documents: { per_month: limits.documents_per_month, max_file_mb: limits.max_file_mb },
     plans,
   });
 }
 
-// --- paid generation + transcription (metered on D1) ---------------------------
+// --- paid cloud generation (metered on D1) --------------------------------------
 function currentPeriod() {
   const now = new Date();
   return `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
@@ -273,31 +306,35 @@ function currentPeriod() {
 async function metered(request, env, route, fn) {
   const session = await currentSession(request, env);
   const tier = session ? await tierFor(env, session.account_email) : "free";
-  if (!session || tier === "free") {
+  if (!session) {
     return json({
-      error: "upgrade_required",
-      detail: `${route === "generate" ? "AI card writing" : "Cloud transcription"} is part of the paid plans, which open at launch. The free tools on this site already work without an account.`,
-    }, 402);
+      error: "not_signed_in",
+      detail: "Sign in with Google to use the stronger cloud model. The free tools on this site already work without an account.",
+    }, 401);
   }
-  const limits = TIER_LIMITS[tier] ?? TIER_LIMITS.free;
-  const allowance = route === "generate" ? limits.generations : limits.transcription_minutes;
+  if (tier === "free") {
+    return json({
+      error: "plan_required",
+      detail: "AI card writing is part of the paid plans: Pro ($6 a month), Pro yearly ($59 a year) or the Exam Pass ($4.99 once). The free tools on this site already work without an account.",
+    }, 403);
+  }
+  const limits = limitsFor(tier);
+  const allowance = limits.cloud_generations_per_month;
   const period = currentPeriod();
   const key = request.headers.get("idempotency-key");
   const meterId = key ? `${session.account_email}:${route}:${period}:${key}` : `${session.account_email}:${route}:${period}`;
   if (env.DB) {
     const row = await env.DB.prepare("SELECT used FROM usage_counts WHERE id = ?").bind(meterId).first();
-    if (row && row.used >= allowance) return json({ error: "allowance_used", detail: "This period's allowance is used up." }, 429);
+    if (row && row.used >= allowance) return json({ error: "quota_exceeded", detail: "This period's allowance is used up." }, 429);
     if (key && row) {
       return json({ ok: true, replay: true, used: row.used, remaining: Math.max(0, allowance - row.used) });
     }
   }
-  if (!env.LLM_API_KEY && route === "generate") {
-    return json({ error: "llm_not_connected", detail: "The site owner has not added the model key yet." }, 503);
+  const modelKey = env.GEMINI_API_KEY ?? env.LLM_API_KEY;
+  if (!modelKey) {
+    return json({ error: "GEMINI_API_KEY_not_connected", detail: "The site owner has not added the model key yet." }, 503);
   }
-  if (!env.OPENAI_API_KEY && route === "transcribe") {
-    return json({ error: "openai_not_connected", detail: "The site owner has not added the transcription key yet." }, 503);
-  }
-  const result = await fn({ env, email: session.account_email, tier });
+  const result = await fn({ env, email: session.account_email, tier, modelKey });
   if (result.ok && env.DB) {
     await env.DB.prepare(
       "INSERT INTO usage_counts (id, account_email, visitor_id, route, period, used) VALUES (?, ?, NULL, ?, ?, 1) ON CONFLICT(id) DO UPDATE SET used = used + 1"
@@ -306,10 +343,44 @@ async function metered(request, env, route, fn) {
   return result.response;
 }
 
+function parseCards(text) {
+  if (!text) return [];
+  const start = text.indexOf("[");
+  const end = text.lastIndexOf("]");
+  if (start === -1 || end <= start) return [];
+  try {
+    const raw = JSON.parse(text.slice(start, end + 1));
+    if (!Array.isArray(raw)) return [];
+    const kinds = new Set(["question", "definition", "fill-in-blank"]);
+    const cards = [];
+    for (const item of raw) {
+      const question = typeof item?.front === "string" ? item.front.trim() : "";
+      const answer = typeof item?.back === "string" ? item.back.trim() : "";
+      if (!question || !answer) continue;
+      const kind = kinds.has(item?.kind) ? item.kind : "question";
+      const anchor = typeof item?.source_line === "string" ? item.source_line.trim().slice(0, 300) : "";
+      cards.push({ kind, question, answer, source_anchor: anchor });
+    }
+    return cards.slice(0, 40);
+  } catch {
+    return [];
+  }
+}
+
+async function usedGenerations(env, email) {
+  const row = await env.DB.prepare(
+    "SELECT SUM(used) AS n FROM usage_counts WHERE account_email = ? AND period = ? AND route = 'generate'",
+  )
+    .bind(email, currentPeriod())
+    .first()
+    .catch(() => null);
+  return Number(row?.n ?? 0);
+}
+
 async function handleGenerate(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   if (!rateLimit(`generate:${ipKey(request)}`, 30, 60_000)) return json({ error: "rate_limited" }, 429);
-  return metered(request, env, "generate", async ({ env: e }) => {
+  return metered(request, env, "generate", async ({ env: e, email, tier, modelKey }) => {
     let body;
     try {
       body = await request.json();
@@ -318,8 +389,22 @@ async function handleGenerate(request, env) {
     }
     const notes = typeof body?.notes === "string" ? body.notes.slice(0, 20_000) : "";
     if (!notes.trim()) return { ok: false, response: json({ error: "notes_required" }, 400) };
-    const prompt = `Turn the student notes below into flashcards. Answer ONLY with a JSON array of objects {"front","back","source_line"}. Notes:\n${notes}`;
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(e.LLM_API_KEY)}`, {
+    const mode = body?.mode === "definitions" || body?.mode === "fill-in-blank" ? body.mode : "mixed";
+    const maxCards = Math.min(Math.max(Number(body?.max_cards) || 20, 1), 40);
+    // The privacy policy's "Your Files" section: the switch beside the
+    // upload control is on by default — with it on, the input is kept at
+    // most 7 days for quality testing and then deleted automatically; with
+    // it off, nothing beyond this job is kept. Either way the site's own
+    // record of the job is an anonymous summary (length, kind, success),
+    // never the notes' content or a file's name.
+    const retain = body?.retain !== false;
+    const prompt =
+      `Turn the student notes below into flashcards. Answer ONLY with a valid JSON array — no markdown fences, no commentary. ` +
+      `Each item is {"kind","front","back","source_line"}: kind is "question", "definition" or "fill-in-blank"; front is the question or term; ` +
+      `back is the answer or definition; source_line quotes the exact sentence from the notes the card came from. ` +
+      `At most ${maxCards} cards${mode === "mixed" ? ", mixing question, definition and fill-in-the-blank forms" : mode === "definitions" ? ", all definition cards" : ", all fill-in-the-blank cards"}.` +
+      `\nNotes:\n${notes}`;
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(modelKey)}`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
@@ -327,31 +412,40 @@ async function handleGenerate(request, env) {
     if (!res.ok) return { ok: false, response: json({ error: "llm_error" }, 502) };
     const data = await res.json();
     const text = data?.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
-    return { ok: Boolean(text), response: json({ ok: Boolean(text), cards_text: text }) };
-  });
-}
-
-async function handleTranscribe(request, env) {
-  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  if (!rateLimit(`transcribe:${ipKey(request)}`, 30, 60_000)) return json({ error: "rate_limited" }, 429);
-  return metered(request, env, "transcribe", async () => {
-    const form = await request.formData();
-    const file = form.get("file");
-    if (!(file instanceof File)) return { ok: false, response: json({ error: "file_required" }, 400) };
-    const maxMinutes = Number(form.get("max_minutes") ?? 5);
-    const upstream = new FormData();
-    upstream.set("file", file, file.name || "recording.mp3");
-    upstream.set("model", "whisper-1");
-    upstream.set("response_format", "json");
-    const res = await fetch("https://api.openai.com/v1/audio/transcriptions", {
-      method: "POST",
-      headers: { authorization: `Bearer ${env.OPENAI_API_KEY}` },
-      body: upstream,
-    });
-    if (!res.ok) return { ok: false, response: json({ error: "transcription_error" }, 502) };
-    const data = await res.json();
-    const text = typeof data?.text === "string" ? data.text : "";
-    return { ok: Boolean(text), response: json({ ok: Boolean(text), transcript: text, max_minutes: maxMinutes }) };
+    const cards = parseCards(text);
+    if (!cards.length) {
+      return { ok: false, response: json({ error: "llm_error", detail: "The model returned no usable cards." }, 502) };
+    }
+    const generationId = "gen_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+    if (retain && e.DB) {
+      try {
+        await e.DB.prepare(
+          "INSERT INTO generations (id, account_email, input_text, mode, created_at, purge_after) VALUES (?, ?, ?, ?, ?, ?)",
+        )
+          .bind(generationId, email, notes, mode, new Date().toISOString(), Date.now() + 7 * 24 * 60 * 60 * 1000)
+          .run();
+      } catch (err) {
+        console.error("generation_input_store_failed", err instanceof Error ? err.message : String(err));
+      }
+    }
+    if (e.DB) {
+      try {
+        await e.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)")
+          .bind(
+            "evt_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16),
+            "cloud_generation",
+            "/api/generate",
+            JSON.stringify({ chars: notes.length, mode, cards: cards.length, ok: true, retained: Boolean(retain) }),
+            new Date().toISOString(),
+          )
+          .run();
+      } catch {
+        /* the quality summary must never break the job */
+      }
+    }
+    const used = (await usedGenerations(e, email)) + 1;
+    const remaining = Math.max(0, limitsFor(tier).cloud_generations_per_month - used);
+    return { ok: true, response: json({ generation_id: generationId, cards, remaining }) };
   });
 }
 
@@ -414,7 +508,7 @@ async function handleContact(request, env) {
   } catch (err) {
     console.error("contact_retention_purge_failed", err instanceof Error ? err.message : String(err));
   }
-  return json({ ok: true });
+  return json({ ok: true, status: "received" });
 }
 
 /**
@@ -491,6 +585,34 @@ export async function purgeExpiredContactMessages(env) {
   return Number(result?.meta?.changes ?? 0);
 }
 
+// The privacy policy's "Your Files" retention: a cloud pass's stored input is
+// deleted automatically after at most 7 days. Runs nightly from worker.mjs's
+// scheduled(); each purge that deletes something is recorded as an anonymous
+// event, so the "deleted automatically with the deletion checked" promise is
+// verifiable.
+export async function purgeExpiredGenerations(env) {
+  const result = await env.DB.prepare("DELETE FROM generations WHERE purge_after < ?")
+    .bind(Date.now())
+    .run();
+  const deleted = Number(result?.meta?.changes ?? 0);
+  if (deleted > 0 && env.DB) {
+    try {
+      await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)")
+        .bind(
+          "evt_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16),
+          "generations_purged",
+          "/api/generate",
+          JSON.stringify({ deleted }),
+          new Date().toISOString(),
+        )
+        .run();
+    } catch {
+      /* never break the purge */
+    }
+  }
+  return deleted;
+}
+
 export async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || url.pathname;
@@ -502,6 +624,7 @@ export async function handleApi(request, env) {
     if (path === "/api/_site/events" && method === "POST") return await handleEvent(request, env);
     if (path === "/api/auth/google/start" && method === "GET") return await handleAuthStart(request, env);
     if (path === "/api/auth/google/callback" && method === "GET") return await handleAuthCallback(request, env);
+    if (path === "/api/auth/config" && method === "GET") return await handleAuthConfig(request, env);
     if (path === "/api/auth/me" && method === "GET") return await handleAuthMe(request, env);
     if (path === "/api/auth/logout" && method === "POST") return await handleLogout(request, env);
     if (path === "/api/pay/plan" && method === "GET") return await handlePayPlan(request, env);
@@ -511,7 +634,6 @@ export async function handleApi(request, env) {
     if (path === "/api/pay/portal" && method === "GET") return await handlePayPortal(request, env);
     if (path === "/api/pay/webhook" && method === "POST") return await handlePayWebhook(request, env);
     if (path === "/api/generate" && method === "POST") return await handleGenerate(request, env);
-    if (path === "/api/transcribe" && method === "POST") return await handleTranscribe(request, env);
     return json({ error: "not_found" }, 404);
   } catch (err) {
     return json({ error: "internal_error", detail: String(err?.message ?? err) }, 500);

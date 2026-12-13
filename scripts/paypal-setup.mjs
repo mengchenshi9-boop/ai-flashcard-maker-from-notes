@@ -1,17 +1,22 @@
 #!/usr/bin/env node
-// Sets up this site's PayPal catalog: one product per paid tier family
-// (Pro, Studio), one plan per tier id on the pricing page (pro $8/mo,
-// pro-annual $80/yr, studio $18/mo, studio-annual $180/yr — the page's
-// amounts, never repriced here), tagged with the site's project id and tier
-// id so later runs and QA can find and reuse them. Optionally registers the
-// site's webhook (--webhook-url). Credentials come from the environment
-// (the owner's saved values), never from this file.
+// Sets up this site's PayPal catalog: one product per paid tier (Pro,
+// Exam Pass), one plan per subscription tier id on the pricing page (pro
+// $6/mo, pro-annual $59/yr — the page's amounts, never repriced here), tagged
+// with the site's project id and tier id so later runs and QA can find and
+// reuse them. The Exam Pass ($4.99 once) is a product record only: the
+// Worker charges it as a one-time PayPal order, so it has no plan and no
+// renewal agreement. A price change makes a new plan and retires the stale
+// one; a buyer's own subscription keeps renewing on their plan either way.
+// Optionally registers the site's webhook (--webhook-url), adding the
+// order-capture event type when it is missing. Credentials come from the
+// environment (the owner's saved values), never from this file.
 //
 //   node scripts/paypal-setup.mjs --mode sandbox
 //   node scripts/paypal-setup.mjs --mode live
 //   node scripts/paypal-setup.mjs --mode live --webhook-url https://aiflashcardmakerfromnotes.com/api/pay/webhook
 //
-// Prints JSON: { products: {pro,studio}, plans: {pro,"pro-annual",studio,"studio-annual"}, webhook? }
+// Prints JSON: { mode, products: {pro, exam-pass}, plans: {pro, pro-annual},
+//   retired: [stale plan ids], webhook? }
 
 const mode = process.argv.includes("--mode") ? process.argv[process.argv.indexOf("--mode") + 1] : "sandbox";
 const webhookUrlIdx = process.argv.indexOf("--webhook-url");
@@ -32,17 +37,24 @@ if (!projectId) {
   process.exit(1);
 }
 
-// The tiers the pricing page sells, exactly what each page states. No intro
-// offers: the page states none.
+// The subscription tiers the pricing page sells, exactly what each page
+// states. No intro offers: the page states none.
 const TIERS = [
-  { id: "pro", product: "pro", name: "Pro", period: "monthly", amount: "8.00", unit: "MONTH", count: 1, cycles: 0 },
-  { id: "pro-annual", product: "pro", name: "Pro", period: "annual", amount: "80.00", unit: "YEAR", count: 1, cycles: 0 },
-  { id: "studio", product: "studio", name: "Studio", period: "monthly", amount: "18.00", unit: "MONTH", count: 1, cycles: 0 },
-  { id: "studio-annual", product: "studio", name: "Studio", period: "annual", amount: "180.00", unit: "YEAR", count: 1, cycles: 0 },
+  { id: "pro", product: "pro", name: "Pro", period: "monthly", amount: "6.00", unit: "MONTH", count: 1, cycles: 0 },
+  { id: "pro-annual", product: "pro", name: "Pro", period: "annual", amount: "59.00", unit: "YEAR", count: 1, cycles: 0 },
 ];
+// Exam Pass is a one-time $4.99 payment: a product record only — the Worker
+// charges it as a PayPal order, so it has no plan.
 const PRODUCT_FAMILIES = [
-  { id: "pro", name: "AI Flashcard Maker From Notes — Pro" },
-  { id: "studio", name: "AI Flashcard Maker From Notes — Studio" },
+  { id: "pro", name: "AI Flashcard Maker From Notes — Pro", description: "Pro subscriptions: $6 a month or $59 a year." },
+  { id: "exam-pass", name: "AI Flashcard Maker From Notes — Exam Pass", description: "One-time Exam Pass: $4.99, 30 days, no renewal." },
+];
+const WEBHOOK_EVENTS = [
+  "BILLING.SUBSCRIPTION.ACTIVATED",
+  "BILLING.SUBSCRIPTION.CANCELLED",
+  "PAYMENT.SALE.COMPLETED",
+  "PAYMENT.SALE.REFUNDED",
+  "PAYMENT.CAPTURE.COMPLETED",
 ];
 
 let token = "";
@@ -74,7 +86,7 @@ token = (await tokenRes.json()).access_token;
 const tag = (tierId) => `shipsite_project_id=${projectId} shipsite_tier_id=${tierId}`;
 const hasTag = (text, tierId) => String(text ?? "").includes(`shipsite_tier_id=${tierId}`);
 
-const result = { mode, products: {}, plans: {}, webhook: null };
+const result = { mode, products: {}, plans: {}, retired: [], webhook: null };
 
 // --- products ------------------------------------------------------------
 const productList = await api("GET", "/v1/catalogs/products?page_size=20&page=1");
@@ -89,20 +101,22 @@ for (const family of PRODUCT_FAMILIES) {
   }
   const created = await api("POST", "/v1/catalogs/products", {
     name: family.name,
-    description: `Flashcard plans for AI Flashcard Maker From Notes. ${tag(family.id)}`,
+    description: `${family.description} ${tag(family.id)}`,
     type: "SERVICE",
     category: "SOFTWARE",
   });
   result.products[family.id] = created.id;
 }
 
-// --- plans ---------------------------------------------------------------
+// --- plans (subscriptions) ------------------------------------------------
+const amountOf = (p) => String(p?.billing_cycles?.[0]?.pricing_scheme?.fixed_price?.value ?? "");
 for (const tier of TIERS) {
   const plans = await api(
     "GET",
     `/v1/billing/plans?product_id=${encodeURIComponent(result.products[tier.product])}&page_size=20&page=1`,
   );
-  const existing = (plans.plans ?? []).find((p) => p.status === "ACTIVE" && hasTag(p.description, tier.id));
+  const mine = (plans.plans ?? []).filter((p) => hasTag(p.description, tier.id));
+  const existing = mine.find((p) => p.status === "ACTIVE" && amountOf(p) === tier.amount);
   if (existing) {
     result.plans[tier.id] = existing.id;
     continue;
@@ -129,6 +143,17 @@ for (const tier of TIERS) {
     },
   });
   result.plans[tier.id] = created.id;
+  // A price change makes a new plan and retires the old one, so no checkout
+  // anywhere can still charge the stale price. A buyer's own subscription
+  // keeps renewing on their plan either way.
+  for (const stale of mine.filter((p) => p.status === "ACTIVE")) {
+    try {
+      await api("POST", `/v1/billing/plans/${encodeURIComponent(stale.id)}/deactivate`, {});
+      result.retired.push(stale.id);
+    } catch (err) {
+      result.retired.push(`${stale.id} (retire failed: ${String(err.message).slice(0, 140)})`);
+    }
+  }
 }
 
 // --- webhook (only when asked for) ---------------------------------------
@@ -136,16 +161,22 @@ if (webhookUrl) {
   const webhooks = await api("GET", "/v1/notifications/webhooks");
   const existing = (webhooks.webhooks ?? []).find((w) => w.url === webhookUrl);
   if (existing) {
-    result.webhook = { id: existing.id, existing: true };
+    const have = new Set((existing.event_types ?? []).map((e) => e.name));
+    const missing = WEBHOOK_EVENTS.filter((name) => !have.has(name));
+    if (missing.length) {
+      await api(
+        "PATCH",
+        `/v1/notifications/webhooks/${encodeURIComponent(existing.id)}`,
+        missing.map((name) => ({ op: "add", path: "/event_types", value: { name } })),
+      );
+      result.webhook = { id: existing.id, existing: true, added: missing };
+    } else {
+      result.webhook = { id: existing.id, existing: true };
+    }
   } else {
     const created = await api("POST", "/v1/notifications/webhooks", {
       url: webhookUrl,
-      event_types: [
-        { name: "BILLING.SUBSCRIPTION.ACTIVATED" },
-        { name: "BILLING.SUBSCRIPTION.CANCELLED" },
-        { name: "PAYMENT.SALE.COMPLETED" },
-        { name: "PAYMENT.SALE.REFUNDED" },
-      ],
+      event_types: WEBHOOK_EVENTS.map((name) => ({ name })),
     });
     result.webhook = { id: created.id, existing: false };
   }

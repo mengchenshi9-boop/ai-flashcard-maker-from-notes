@@ -20,7 +20,7 @@ export class ExtractError extends Error {
   }
 }
 
-const MAX_FILE_BYTES = 25 * 1024 * 1024;
+const MAX_FILE_BYTES = 50 * 1024 * 1024; // the paid plan's 50 MB; the tool gates the free plan's 10 MB first
 const MAX_LINES = 4000;
 
 export type StageReporter = (label: string, note?: string) => void;

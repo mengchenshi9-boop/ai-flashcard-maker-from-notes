@@ -2,9 +2,10 @@
 
 import { usePathname } from "next/navigation";
 import type { siteConfig } from "@/lib/site-config";
-import { uiStringsFor } from "@/lib/ui-strings";
+import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import { PageViewTracker } from "./PageViewTracker";
 import { SiteEvents } from "@/components/SiteEvents";
+import { AccountArea } from "../AccountArea";
 
 // The shared chrome: the header every page opens under (transparent, because
 // every page opens on the ink-blue stage) and the ink-blue footer. This module
@@ -26,13 +27,13 @@ export function SkipLink({ label }: { label?: string }) {
 }
 
 function BrandMark({ className }: { className?: string }) {
-  // The brand mark: an ink-blue card with lime highlight lines, drawn in code.
+  // The brand mark: a magenta card with yellow highlight lines, drawn in code.
   return (
     <svg className={className} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
       <path d="M16 9H43L55 22V46A9 9 0 0 1 46 55H16A9 9 0 0 1 7 46V18A9 9 0 0 1 16 9Z" fill="var(--accent)" />
-      <rect x="15" y="20" width="22" height="4.5" rx="2.25" fill="var(--secondary)" />
-      <rect x="15" y="27.5" width="30" height="4.5" rx="2.25" fill="var(--secondary)" />
-      <rect x="15" y="36" width="34" height="8" rx="4" fill="var(--secondary)" />
+      <rect x="15" y="20" width="22" height="4.5" rx="2.25" fill="var(--highlight)" />
+      <rect x="15" y="27.5" width="30" height="4.5" rx="2.25" fill="var(--highlight)" />
+      <rect x="15" y="36" width="34" height="8" rx="4" fill="var(--highlight)" />
     </svg>
   );
 }
@@ -51,6 +52,21 @@ export function SiteHeader({ config, route }: { config: SiteConfig; route?: { pa
   const strings = uiStringsFor(config.language);
   const pathname = usePathname();
   const currentPath = pathname ?? route?.path ?? "/";
+  const planNames: Record<string, string> = {
+    free: strings.planNameFree,
+    pro: strings.planNamePro,
+    "pro-annual": strings.planNameProYearly,
+    "exam-pass": strings.planNameExamPass,
+  };
+  const accountLabels = {
+    signIn: strings.signIn,
+    comingSoon: strings.accountComingSoon,
+    signOut: strings.accountSignOut,
+    manage: strings.managePlan,
+    upgrade: strings.accountUpgrade,
+    account: strings.accountLabel,
+    plan: (name: string) => formatMessage(strings.accountPlanLine, { plan: name }),
+  };
   return (
     <header className="site-header">
       <div className="container site-header-row">
@@ -67,12 +83,35 @@ export function SiteHeader({ config, route }: { config: SiteConfig; route?: { pa
               </a>
             );
           })}
+          {(config.navGroups ?? []).map((group) => {
+            const groupCurrent = group.items.some((item) =>
+              item.href === "/" ? currentPath === "/" : currentPath.startsWith(item.href)
+            );
+            return (
+              <details className="nav-menu" key={group.label}>
+                <summary aria-current={groupCurrent ? "true" : undefined}>
+                  {group.label}
+                  <svg className="nav-caret" viewBox="0 0 12 8" aria-hidden="true" focusable="false">
+                    <path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </summary>
+                <div className="nav-menu-panel">
+                  {group.items.map((item) => {
+                    const isCurrent = item.href === "/" ? currentPath === "/" : currentPath.startsWith(item.href);
+                    return (
+                      <a key={item.href} href={item.href} aria-current={isCurrent ? "page" : undefined}>
+                        {item.label}
+                      </a>
+                    );
+                  })}
+                </div>
+              </details>
+            );
+          })}
         </nav>
-        <a className="site-signin" href="/api/auth/google/start" data-shipsite-google-login>
-          {strings.signInGoogle}
-        </a>
+        <AccountArea layout="menu" labels={accountLabels} planName={(id) => planNames[id] ?? id} />
         <details className="mobile-nav">
-          <summary>Menu</summary>
+          <summary>{strings.menuLabel}</summary>
           <div className="mobile-nav-panel">
             {config.nav.map((item) => {
               const isCurrent = item.href === "/" ? currentPath === "/" : currentPath.startsWith(item.href);
@@ -82,6 +121,17 @@ export function SiteHeader({ config, route }: { config: SiteConfig; route?: { pa
                 </a>
               );
             })}
+            {(config.navGroups ?? []).map((group) => (
+              <div className="mobile-nav-group" key={group.label}>
+                <span className="mobile-nav-group-title">{group.label}</span>
+                {group.items.map((item) => (
+                  <a key={item.href} href={item.href}>
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+            ))}
+            <AccountArea layout="list" labels={accountLabels} planName={(id) => planNames[id] ?? id} />
           </div>
         </details>
       </div>

@@ -240,7 +240,7 @@ async function chromiumRun() {
   if (pdfFile) {
     const t0 = Date.now();
     try {
-      await page.setInputFiles('input[data-tool-input="file"]', pdfFile);
+      await page.setInputFiles('input[data-tool-input="files"]', pdfFile);
       const shown = await page.locator(".dropzone-file, .rec-name, " + NOTES_SECTION).first().textContent();
       await page.locator(`${NOTES_SECTION} button.primary`).first().click();
       await waitForDeckOrError(page, NOTES_SECTION, 180000, "PDF extraction");

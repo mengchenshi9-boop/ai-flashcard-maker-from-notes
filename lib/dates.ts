@@ -1,6 +1,6 @@
 /** The date the site's content was last meaningfully updated (rendered as the
  * pages' last-updated marker; bump it whenever page copy or plan facts change). */
-export const SITE_LAST_UPDATED = "2026-11-28";
+export const SITE_LAST_UPDATED = "2026-12-13";
 
 /** A date as the site's language writes it ("28 November 2026" for en). */
 export function formatDateLong(iso: string, language = "en"): string {

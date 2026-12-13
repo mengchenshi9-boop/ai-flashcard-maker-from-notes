@@ -5,29 +5,37 @@
 // card names the line it came from. Everything runs on the device.
 import { useEffect, useRef, useState } from "react";
 import { GIFT_OF_THE_MAGI_EXCERPT } from "../../lib/examples";
-import {
-  capabilityById,
-  capabilityRunners,
-} from "../../lib/capabilities";
 import { extractCards, type AnchorFn, type Flashcard, type SourceLine } from "../../lib/cards";
 import { textLines, extractLinesFromFile, ExtractError } from "../../lib/notes-file";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { DeckPanel } from "./DeckPanel";
-import { attemptId, createToolJob, track, type ToolJob } from "../../lib/events";
+import { attemptId, createToolJob, track, trackOnce, type ToolJob } from "../../lib/events";
 import { clearNotesDeck, loadNotesDeck, saveNotesDeck } from "../../lib/deck-storage";
+import {
+  fetchPlanState,
+  getDocsUsed,
+  recordDocUsed,
+  proOffer,
+  FREE_DOCS_CAP,
+  FREE_FILE_MB,
+  HARD_FILE_MB,
+  type PlanState,
+} from "../../lib/ai-usage";
+import { LimitCard } from "../Paywall";
 
 // The tool's own opening example: the first acceptance sample's notes value,
 // so the page opens ready for one press (the DOM hook contract requires every
 // input to open filled with the first sample's value).
 const OPENING_NOTES =
-  "Photosynthesis — the process by which plants turn light into glucose.\n" +
-  "Osmosis is the movement of water across a membrane.";
+  "Mitochondria are the powerhouse of the cell. Photosynthesis converts " +
+  "carbon dioxide and water into glucose using light energy.";
 
 type ToolState = "idle" | "working" | "success" | "error";
 
 export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
   const [notes, setNotes] = useState(OPENING_NOTES);
-  const [file, setFile] = useState<File | null>(null);
+  const [files, setFiles] = useState<File[]>([]);
+  const [limitFile, setLimitFile] = useState<File | null>(null);
   const [state, setState] = useState<ToolState>("idle");
   const [stageLabel, setStageLabel] = useState("");
   const [stageNote, setStageNote] = useState<string | null>(null);
@@ -35,12 +43,20 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
   const [deck, setDeck] = useState<Flashcard[] | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
+  // The visitor's plan (free limits until the backend says otherwise) and this
+  // month's document count from this browser. The retain switch beside the
+  // upload control governs the cloud pass only — the device path uploads
+  // nothing either way.
+  const [plan, setPlan] = useState<PlanState>({ paid: false, maxFileMb: FREE_FILE_MB, docsPerMonth: FREE_DOCS_CAP });
+  const [docsUsed, setDocsUsed] = useState(0);
+  const [retain, setRetain] = useState(true);
+  const [sourceText, setSourceText] = useState("");
 
   // One job record per run, reported as tool_job at the first thing the
   // visitor does after the result or the failure (never the notes text or a
   // file name — only the extension, the card count and the timing).
   const [job] = useState(() => createToolJob("notes-to-deck"));
-  const jobInput = useRef<{ file: File | null; notes: string } | null>(null);
+  const jobInput = useRef<{ files: File[]; notes: string } | null>(null);
 
   useEffect(() => job.listen(), []);
 
@@ -62,8 +78,12 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
     if (deck && deck.length > 0) saveNotesDeck(deck);
     else clearNotesDeck();
   }, [deck]);
+  useEffect(() => {
+    void fetchPlanState().then(setPlan);
+    setDocsUsed(getDocsUsed());
+  }, []);
 
-  const hasInput = notes.trim().length > 0 || file !== null;
+  const hasInput = notes.trim().length > 0 || files.length > 0;
   const invalid = errorCode === "empty" || errorCode === "none";
 
   const errorMessage = () => {
@@ -75,7 +95,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
       case "unsupported":
         return strings.toolFileUnsupported;
       case "too_big":
-        return strings.toolErrorTooBig;
+        return strings.toolFileTooBig;
       case "pdf":
         return strings.toolErrorPdf;
       case "pptx":
@@ -98,10 +118,10 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
     // The previous job's outcome is reported by whatever the visitor does
     // first with it: the same input again is a retry, other input another job.
     if (job.hasPending() && jobInput.current) {
-      const same = jobInput.current.file === file && jobInput.current.notes === notes;
+      const same = jobInput.current.files === files && jobInput.current.notes === notes;
       job.next(same ? "retry" : "another");
     }
-    void runWith(file, notes);
+    void runWith(files, notes);
   };
 
   // One click on the example line pastes a real, credited public-domain excerpt
@@ -109,20 +129,53 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
   const runExample = async () => {
     if (state === "working") return;
     if (job.hasPending()) job.next("another");
-    setFile(null);
+    setFiles([]);
+    setLimitFile(null);
     if (fileRef.current) fileRef.current.value = "";
     setNotes(GIFT_OF_THE_MAGI_EXCERPT);
     setErrorCode(null);
-    void runWith(null, GIFT_OF_THE_MAGI_EXCERPT);
+    void runWith([], GIFT_OF_THE_MAGI_EXCERPT);
   };
 
-  const runWith = async (file: File | null, notes: string) => {
+  // The plan gates (approved pricing contract): the free plan takes 10 MB
+  // files and 10 documents a month — over them the LimitCard names the limit
+  // beside what the paid plan allows, with the free workaround; over 50 MB
+  // even a paid plan's converter can't run.
+  const fileMbError = (f: File): "too_big" | "file_limit" | null => {
+    const mb = f.size / (1024 * 1024);
+    if (mb > HARD_FILE_MB) return "too_big";
+    if (!plan.paid && mb > plan.maxFileMb) return "file_limit";
+    return null;
+  };
+
+  const runWith = async (files: File[], notes: string) => {
+    const over = files.find((candidate) => fileMbError(candidate) !== null);
+    if (over) {
+      const reason = fileMbError(over)!;
+      setLimitFile(over);
+      setErrorCode(reason);
+      setState("error");
+      if (reason === "file_limit") {
+        trackOnce("paywall_shown:file_limit", "paywall_shown", { where: "free_limit", offer: "pro" });
+      }
+      track("task_error", { tool: "notes-to-deck", reason, attempt_id: attemptId() });
+      return;
+    }
+    if (!plan.paid && docsUsed >= plan.docsPerMonth) {
+      setErrorCode("docs_limit");
+      setState("error");
+      trackOnce("paywall_shown:docs_limit", "paywall_shown", { where: "free_limit", offer: "pro" });
+      track("task_error", { tool: "notes-to-deck", reason: "docs_limit", attempt_id: attemptId() });
+      return;
+    }
     setState("working");
-    track("task_start", { tool: "notes-to-deck", input: file ? "file" : "pasted", attempt_id: attemptId() });
+    track("task_start", { tool: "notes-to-deck", input: files.length ? "file" : "pasted", attempt_id: attemptId() });
     const ext =
-      file && file.name.includes(".") ? (file.name.split(".").pop() as string).toLowerCase() : "";
+      files[0] && files[0].name.includes(".")
+        ? (files[0].name.split(".").pop() as string).toLowerCase()
+        : "";
     job.begin(ext ? { fmt: ext } : {});
-    jobInput.current = { file, notes };
+    jobInput.current = { files, notes };
     setErrorCode(null);
     setDeck(null);
     setStageLabel(strings.toolExtractWorking);
@@ -130,37 +183,45 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
     try {
       let lines: SourceLine[];
       let anchor: AnchorFn;
-      if (file) {
-        lines = await extractLinesFromFile(
-          file,
-          (label, note) => {
-            setStageLabel(label);
-            setStageNote(note ?? null);
-          },
-          {
-            pdf: strings.toolPdfWorking,
-            pptx: strings.toolPptxWorking,
-            photo: strings.toolPhotoWorking,
-            photoNote: strings.toolPhotoNote,
+      if (files.length) {
+        // Several files (photos of every board in a lecture, two PDFs) make one
+        // deck: lines are renumbered through the files in the order picked, and
+        // each anchor still names the file it came from.
+        const meta: { name: string; isPdf: boolean }[] = [];
+        lines = [];
+        for (const one of files) {
+          const part = await extractLinesFromFile(
+            one,
+            (label, note) => {
+              setStageLabel(label);
+              setStageNote(note ?? null);
+            },
+            {
+              pdf: strings.toolPdfWorking,
+              pptx: strings.toolPptxWorking,
+              photo: strings.toolPhotoWorking,
+              photoNote: strings.toolPhotoNote,
+            }
+          );
+          for (const line of part) {
+            meta.push({ name: one.name, isPdf: /\.pdf$/i.test(one.name) });
+            lines.push({ ...line, number: lines.length + 1 });
           }
-        );
-        const name = file.name;
-        const isPdf = /\.pdf$/i.test(name);
-        anchor = (line: SourceLine) =>
-          line.context
-            ? isPdf
-              ? formatMessage(strings.fromLinePage, { line: line.number, source: name, page: line.context })
-              : formatMessage(strings.fromLineSlide, { line: line.number, source: name, slide: line.context })
-            : formatMessage(strings.fromLineOf, { line: line.number, source: name });
+        }
+        anchor = (line: SourceLine) => {
+          const from = meta[line.number - 1];
+          if (line.context) {
+            return from.isPdf
+              ? formatMessage(strings.fromLinePage, { line: line.number, source: from.name, page: line.context })
+              : formatMessage(strings.fromLineSlide, { line: line.number, source: from.name, slide: line.context });
+          }
+          return formatMessage(strings.fromLineOf, { line: line.number, source: from.name });
+        };
       } else {
-        const contract = capabilityById("notes-cleanup")!;
-        const result = await capabilityRunners["notes-cleanup"](
-          { notes },
-          { params: contract.params }
-        );
-        const cleaned = result.text ?? notes;
-        const looksMarkdown = /(^|\n)\s{0,3}#{1,6}\s|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\)/.test(cleaned);
-        lines = textLines(cleaned, looksMarkdown);
+        // The notes are read where they are: no model, no upload — the same
+        // line-splitting the file path ends at, straight on the pasted text.
+        const looksMarkdown = /(^|\n)\s{0,3}#{1,6}\s|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\)/.test(notes);
+        lines = textLines(notes, looksMarkdown);
         anchor = (line: SourceLine) => formatMessage(strings.fromLine, { line: line.number });
       }
       // One paint so the working state is real before the (usually fast)
@@ -178,6 +239,17 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
       setState("success");
       track("task_complete", { tool: "notes-to-deck", cards: cards.length, attempt_id: attemptId() });
       job.end("ok", undefined, { cards: cards.length });
+      // Keep the source text for the stronger-model pass, and count the
+      // document (the same notes or file again is the same document — free).
+      setSourceText(lines.map((line) => line.text).join("\n"));
+      if (!plan.paid) {
+        // Each picked file (or the pasted notes) counts as one document of the
+        // month; the same file again is the same document — free.
+        let used = docsUsed;
+        if (files.length) for (const one of files) used = recordDocUsed(one, "");
+        else used = recordDocUsed(null, notes);
+        setDocsUsed(used);
+      }
     } catch (err) {
       const code = err instanceof ExtractError ? err.code : "runtime";
       setErrorCode(code);
@@ -194,11 +266,30 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
     setStageNote(null);
   };
 
-  const pickFile = (next: File | null) => {
-    setFile(next);
-    setErrorCode(null);
-    setState("idle");
+  const pickFiles = (next: File[]) => {
+    setFiles(next);
     setDeck(null);
+    setLimitFile(null);
+    if (next.length) {
+      const over = next.find((candidate) => fileMbError(candidate) !== null);
+      if (over) {
+        // Named at the control that met it: the LimitCard renders directly
+        // under the dropzone.
+        const reason = fileMbError(over)!;
+        setLimitFile(over);
+        setErrorCode(reason);
+        setState("error");
+        if (reason === "file_limit") {
+          trackOnce("paywall_shown:file_limit", "paywall_shown", { where: "free_limit", offer: "pro" });
+        }
+      } else {
+        setErrorCode(null);
+        setState("idle");
+      }
+    } else {
+      setErrorCode(null);
+      setState("idle");
+    }
     job.next("adjust");
   };
 
@@ -206,9 +297,11 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
     <section
       id="tool"
       className="tool-card"
+      data-tool="notes-to-deck"
       data-capability="notes-to-deck"
       data-operation="tool-spec"
       data-state={state}
+      data-error={errorCode ?? undefined}
       aria-label={strings.toolAriaLabel}
     >
       <div
@@ -221,27 +314,32 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
         onDrop={(event) => {
           event.preventDefault();
           setDragging(false);
-          const dropped = event.dataTransfer.files?.[0];
-          if (dropped) pickFile(dropped);
+          const dropped = Array.from(event.dataTransfer.files ?? []);
+          if (dropped.length) pickFiles(dropped);
         }}
       >
         <input
           ref={fileRef}
           id="afm-notes-file"
           type="file"
-          data-tool-input="file"
+          data-tool-input="files"
+          multiple
           aria-label={strings.toolFileFieldLabel}
           accept=".pdf,.pptx,.txt,.md,.markdown,.png,.jpg,.jpeg,.webp,.gif,.bmp,image/*"
           className="visually-hidden-input"
-          onChange={(event) => pickFile(event.target.files?.[0] ?? null)}
+          onChange={(event) => pickFiles(Array.from(event.target.files ?? []))}
         />
         <div className="dropzone-main">
           <span className="dropzone-line1">
-            {file ? file.name : strings.toolUploadLine1}
+            {files.length === 1
+              ? files[0].name
+              : files.length > 1
+                ? formatMessage(strings.toolFilesCount, { count: files.length })
+                : strings.toolUploadLine1}
           </span>
-          {file && (
+          {files.length > 0 && (
             <span className="dropzone-line2">
-              {`${Math.max(1, Math.round(file.size / 1024))} KB`}
+              {`${Math.max(1, Math.round(files.reduce((sum, one) => sum + one.size, 0) / 1024))} KB`}
             </span>
           )}
         </div>
@@ -250,14 +348,47 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
           className="btn btn--outline btn--sm"
           onClick={() => fileRef.current?.click()}
         >
-          {file ? strings.toolReplaceFile : strings.toolChooseFile}
+          {files.length ? strings.toolReplaceFile : strings.toolChooseFile}
         </button>
-        {file && (
-          <button type="button" className="link-quiet link-quiet--ink" onClick={() => pickFile(null)}>
+        {files.length > 0 && (
+          <button
+            type="button"
+            className="link-quiet link-quiet--ink"
+            onClick={() => {
+              if (fileRef.current) fileRef.current.value = "";
+              pickFiles([]);
+            }}
+          >
             {strings.toolRemoveFile}
           </button>
         )}
       </div>
+
+      {/* The retain switch sits beside the upload control (privacy, "Your
+          Files"): while it is on, a cloud pass keeps the input at most 7
+          days; the device path uploads nothing either way. */}
+      <label className="retain-switch">
+        <input
+          type="checkbox"
+          checked={retain}
+          onChange={(event) => setRetain(event.target.checked)}
+        />
+        <span>{strings.retainLabel}</span>
+      </label>
+      {errorCode === "file_limit" && limitFile && (
+        <LimitCard
+          offer={proOffer(strings.paywallCtaPro, strings.paywallFine)}
+          title={formatMessage(strings.limitFileTitle, {
+            size: Math.max(1, Math.round(limitFile.size / (1024 * 1024))),
+          })}
+          limit={{ free: plan.maxFileMb, paid: HARD_FILE_MB, unit: "megabyte" }}
+          freeLabel={strings.limitFreeLabel}
+          paidLabel={strings.limitPaidLabel}
+          workaround={strings.limitFileWorkaround}
+          lang="en"
+          id="afm-limit-file"
+        />
+      )}
 
       <label className="field field--notes">
         <span className="field-label">{strings.toolNotesField}</span>
@@ -306,6 +437,22 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
               : strings.toolExtract}
         </button>
       </div>
+        {errorCode === "docs_limit" && (
+          /* The limit card sits directly under the control that met the
+             free allowance (the 11th document). Paid: Pro, 60 documents
+             a month (pricing contract). */
+          <LimitCard
+            offer={proOffer(strings.paywallCtaPro, strings.paywallFine)}
+            title={formatMessage(strings.limitDocsTitle, { used: docsUsed })}
+            limit={{ free: plan.docsPerMonth, paid: 60, unit: "document" }}
+            freeLabel={strings.limitFreeLabel}
+            paidLabel={strings.limitPaidLabel}
+            formatValue={(value) => `${value} ${value === 1 ? "document" : "documents"}`}
+            workaround={strings.limitDocsWorkaround}
+            lang="en"
+            id="afm-limit-docs"
+          />
+        )}
 
       <div data-tool-output>
         {state === "working" && (
@@ -318,20 +465,23 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
           </div>
         )}
         {state === "success" && deck && (
-          <DeckPanel
-            cards={deck}
-            strings={strings}
-            onClear={reset}
-            onCardsChange={setDeck}
-            lane="cards"
-            onJobNext={(next) => job.next(next)}
-          />
-        )}
-        {state === "error" && (
-          <p className="field-error" role="alert">
-            {errorMessage()}
-          </p>
-        )}
+            <DeckPanel
+              cards={deck}
+              strings={strings}
+              onClear={reset}
+              onCardsChange={setDeck}
+              lane="cards"
+              onJobNext={(next) => job.next(next)}
+              planPaid={plan.paid}
+              retain={retain}
+              sourceText={sourceText}
+            />
+          )}
+          {state === "error" && errorCode !== "file_limit" && errorCode !== "docs_limit" && (
+            <p className="field-error" role="alert">
+              {errorMessage()}
+            </p>
+          )}
       </div>
 
       <p className="tool-brandline">{strings.toolBrandLine}</p>
