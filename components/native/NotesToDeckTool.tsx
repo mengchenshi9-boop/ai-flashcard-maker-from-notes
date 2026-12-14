@@ -156,7 +156,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
       setErrorCode(reason);
       setState("error");
       if (reason === "file_limit") {
-        trackOnce("paywall_shown:file_limit", "paywall_shown", { where: "free_limit", offer: "exam-pass" });
+        trackOnce("paywall_shown:file_limit", "paywall_shown", { moment: "free_limit", offer_id: "pro", variant: "" });
       }
       track("task_error", { tool: "notes-to-deck", reason, attempt_id: attemptId() });
       return;
@@ -164,7 +164,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
     if (!plan.paid && docsUsed >= plan.docsPerMonth) {
       setErrorCode("docs_limit");
       setState("error");
-      trackOnce("paywall_shown:docs_limit", "paywall_shown", { where: "free_limit", offer: "exam-pass" });
+      trackOnce("paywall_shown:docs_limit", "paywall_shown", { moment: "free_limit", offer_id: "pro", variant: "" });
       track("task_error", { tool: "notes-to-deck", reason: "docs_limit", attempt_id: attemptId() });
       return;
     }
@@ -280,7 +280,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
         setErrorCode(reason);
         setState("error");
         if (reason === "file_limit") {
-          trackOnce("paywall_shown:file_limit", "paywall_shown", { where: "free_limit", offer: "exam-pass" });
+          trackOnce("paywall_shown:file_limit", "paywall_shown", { moment: "free_limit", offer_id: "pro", variant: "" });
         }
       } else {
         setErrorCode(null);
