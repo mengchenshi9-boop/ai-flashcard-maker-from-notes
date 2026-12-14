@@ -354,11 +354,6 @@ export function DeckPanel({
         <>
           <p className="deck-count">
             <span>{countLine}</span>
-            <span className="deck-count__links">
-              <button type="button" className="link-quiet" onClick={handleClear}>
-                {strings.deckClear}
-              </button>
-            </span>
           </p>
           {/* The deck scrolls inside a capped box so the whole tool loop
               (input → extract → result) stays in one desktop screen
@@ -436,13 +431,21 @@ export function DeckPanel({
             >
               {building ? strings.downloadApkgBuilding : strings.downloadApkg}
             </button>
-            <button type="button" className="btn btn--outline btn--sm" onClick={startDrill}>
-              {strings.deckReview}
-            </button>
-            <button type="button" className="btn btn--outline btn--sm" onClick={addCard}>
-              {strings.deckAdd}
-            </button>
           </div>
+          <details className="deck-more">
+            <summary>{strings.deckMoreActions}</summary>
+            <div className="deck-more__body">
+              <div className="capability-actions capability-actions--more">
+                <button type="button" className="btn btn--outline btn--sm" onClick={startDrill}>
+                  {strings.deckReview}
+                </button>
+                <button type="button" className="btn btn--outline btn--sm" onClick={addCard}>
+                  {strings.deckAdd}
+                </button>
+                <button type="button" className="link-quiet" onClick={handleClear}>
+                  {strings.deckClear}
+                </button>
+              </div>
           {paidLaneOpen && (
             <div className="deck-paid">
               <div className="deck-strength">
@@ -490,7 +493,9 @@ export function DeckPanel({
               )}
             </div>
           )}
-          <PrintSheets cards={cards} strings={strings} />
+              <PrintSheets cards={cards} strings={strings} />
+            </div>
+          </details>
           <p className="deck-saved-note">{strings.deckSavedNote}</p>
           {apkgError && (
             <p className="field-error" role="alert">

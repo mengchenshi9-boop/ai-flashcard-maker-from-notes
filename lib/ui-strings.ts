@@ -53,6 +53,7 @@ const primary = {
   toolPptxFail: "Couldn't read that PPTX. Make sure it is a PowerPoint file, not a .ppt.",
   toolNoCards: "No cards came out of this. Lines like “Term — definition”, “What is X? The answer.” or plain sentences work best.",
   deckClear: "Clear deck",
+  deckMoreActions: "More actions",
   deckCardsLabel: "The cards in this deck",
   downloadCsv: "Download CSV",
   downloadApkg: "Download Anki deck (.apkg)",

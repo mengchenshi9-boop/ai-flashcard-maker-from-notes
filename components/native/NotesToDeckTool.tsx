@@ -304,7 +304,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
       data-error={errorCode ?? undefined}
       aria-label={strings.toolAriaLabel}
     >
-      <div
+      <label
         className={`dropzone${dragging ? " dropzone--drag" : ""}`}
         onDragOver={(event) => {
           event.preventDefault();
@@ -343,13 +343,9 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
             </span>
           )}
         </div>
-        <button
-          type="button"
-          className="btn btn--outline btn--sm"
-          onClick={() => fileRef.current?.click()}
-        >
+        <span className="btn btn--outline btn--sm dropzone-choose" aria-hidden="true">
           {files.length ? strings.toolReplaceFile : strings.toolChooseFile}
-        </button>
+        </span>
         {files.length > 0 && (
           <button
             type="button"
@@ -362,7 +358,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
             {strings.toolRemoveFile}
           </button>
         )}
-      </div>
+      </label>
 
       {/* The retain switch sits beside the upload control (privacy, "Your
           Files"): while it is on, a cloud pass keeps the input at most 7

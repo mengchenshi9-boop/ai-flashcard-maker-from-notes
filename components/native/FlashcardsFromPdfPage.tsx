@@ -2,7 +2,6 @@ import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { CopyDataTable } from "../site/CopyDataTable";
 import { renderCopy } from "../../lib/copy-render";
 import { formatDateLong, SITE_LAST_UPDATED } from "../../lib/dates";
-import { NotesToDeckTool } from "./NotesToDeckTool";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
@@ -150,9 +149,6 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
             <div className="container">
               <h1 className="hero-h1">{renderCopy(content.h1)}</h1>
             </div>
-            <div className="container hero-row">
-              <NotesToDeckTool strings={strings} />
-            </div>
             <div className="container hero-after">
               <p className="lede">{renderCopy(content.heroText)}</p>
               <div className="cta-row">
@@ -197,7 +193,7 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
             <section className="section" id="back-to-tool">
               <div className="container">
                 <p className="closing-action">
-                  <a className="link-quiet" href="#tool">
+                  <a className="link-quiet" href="/">
                     Extract cards from your PDF now
                   </a>
                 </p>
