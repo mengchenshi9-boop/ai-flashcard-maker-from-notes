@@ -15,7 +15,7 @@ import { buildApkg } from "../../lib/apkg";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { attemptId, track, trackOnce } from "../../lib/events";
 import { OfferCard } from "../Paywall";
-import { examPassOffer } from "../../lib/ai-usage";
+import { paywallOffer } from "../../lib/ai-usage";
 import { PrintSheets } from "./PrintSheets";
 
 const RATINGS = ["again", "hard", "good", "easy"] as const;
@@ -288,7 +288,7 @@ export function DeckPanel({
     }
   };
 
-  const offer = examPassOffer(strings.paywallCtaPass, strings.paywallTermsPass);
+  const offer = paywallOffer(strings.paywallCtaPro, strings.paywallTermsPro);
   const paidLaneOpen = lane === "cards" && typeof sourceText === "string";
 
   return (
@@ -462,9 +462,10 @@ export function DeckPanel({
                   offer={offer}
                   title={strings.paywallResultTitle}
                   bullets={[
-                    strings.paywallBulletEverything,
-                    strings.paywallBulletPassWindow,
-                    strings.paywallBulletNoRenewal,
+                    strings.paywallBulletSharper,
+                    strings.paywallBulletGenerations,
+                    strings.paywallBulletDocs,
+                    strings.paywallBulletCancel,
                   ]}
                   workaround={strings.paywallBulletFree}
                 />

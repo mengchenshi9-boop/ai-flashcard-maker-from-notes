@@ -141,7 +141,10 @@ async function handleAuthStart(request, env) {
   const state = newToken();
   // A visitor who reached sign-in from checkout (or the billing portal) comes
   // back to it after Google: only a same-origin path may follow sign-in.
-  const rawReturn = new URL(request.url).searchParams.get("return") ?? "";
+  // The header's control sends the page as ?returnTo=…; the same value under
+  // either name is honoured.
+  const raw = new URL(request.url).searchParams;
+  const rawReturn = raw.get("return") ?? raw.get("returnTo") ?? "";
   const returnTo = rawReturn.startsWith("/") && !rawReturn.startsWith("//") ? rawReturn.slice(0, 300) : "";
   const params = new URLSearchParams({
     client_id: env.GOOGLE_CLIENT_ID,

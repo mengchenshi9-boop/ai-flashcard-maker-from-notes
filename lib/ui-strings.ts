@@ -198,20 +198,21 @@ const primary = {
   deckSavedNote: "This deck is saved in this browser — come back any time to keep studying or export it again.",
 
   // Upgrade offers (limit + result moments). Every card leads with the
-  // entry offer the pricing contract gives — Exam Pass, the cheapest paid
-  // way in ($4.99 once; the contract has no intro price and no trial) and
-  // the one tier whose limits (60 documents, 50 MB, 100 generations) meet
-  // every moment. Its bullets are the Pass's contract entitlements word
-  // for word; Pro stays the comparison on the pricing page. The
-  // free-workaround line states the free plan's real limits.
+  // entry offer the pricing contract gives — Pro, the subscription those
+  // moments target ($6 a month, cancel anytime; the contract's price
+  // band is $5–9). Its CTA names the entry price and its bullets are
+  // Pro's contract entitlements word for word. Exam Pass ($4.99 once,
+  // 30 days) stays the pricing page's second card. The free-workaround
+  // line states the free plan's real limits.
   paywallBulletFree: "The free tool keeps working in this browser — 10 documents a month, and nothing uploads.",
   paywallDismiss: "Not now",
-  paywallCtaPass: "Get Exam Pass — $4.99",
-  paywallTermsPass: "One-time $4.99 — valid 30 days, no renewal.",
+  paywallCtaPro: "Get Pro — $6 a month",
+  paywallTermsPro: "$6 a month, cancel anytime — 200 stronger-AI generations, 60 documents and 50 MB files every month.",
   paywallResultTitle: "Sharper questions, fewer fixes — from a stronger AI model",
-  paywallBulletEverything: "Everything in Pro for 30 days — built for exam week",
-  paywallBulletPassWindow: "100 stronger-AI generations in your pass window",
-  paywallBulletNoRenewal: "No renewal, it just ends",
+  paywallBulletSharper: "The stronger cloud AI model drafts cleaner questions, fewer fixes",
+  paywallBulletGenerations: "200 stronger-AI generations every month",
+  paywallBulletDocs: "60 documents a month, files up to 50 MB",
+  paywallBulletCancel: "Cancel anytime",
 
   // Legal pages
   backToTool: "Back to the flashcard maker",
