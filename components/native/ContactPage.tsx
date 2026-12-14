@@ -1,16 +1,20 @@
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { renderCopy } from "../../lib/copy-render";
 import { ContactForm } from "./ContactForm";
+import { formatDateLong, SITE_LAST_UPDATED } from "../../lib/dates";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
-import type { SiteConfig } from "../../lib/site-config";
+import type { Route, SiteConfig } from "../../lib/site-config";
 
 // /contact/: the working message form is the page's primary action, first
 // thing on the page, with what to include beside it; what the owner cannot
 // help with follows; one way back to the tool at the end. All words come from
-// content/contact.json and the shared strings.
-export default function ContactPage({ content, config }: { content: PageContent; config: SiteConfig }) {
+// content/contact.json and the shared strings. The page commits to showing
+// its last-updated date like every other doc page, so it renders the same
+// page-updated marker the siblings render.
+export default function ContactPage({ content, config, route }: { content: PageContent; config: SiteConfig; route: Route }) {
   const strings = uiStringsFor(config.language);
+  const updated = route.lastModified ?? SITE_LAST_UPDATED;
   const topics = content.sections.find((section) => section.id === "what-to-write");
   const cannot = content.sections.find((section) => section.id === "what-we-cannot-help");
 
@@ -68,10 +72,16 @@ export default function ContactPage({ content, config }: { content: PageContent;
               )}
 
               <section className="section section--cta">
-                <div className="container cta-row">
-                  <a className="btn btn--primary" href="/">
-                    {strings.contactCta}
-                  </a>
+                <div className="container">
+                  <div className="cta-row">
+                    <a className="btn btn--primary" href="/">
+                      {strings.contactCta}
+                    </a>
+                  </div>
+                  <p className="page-updated">
+                    {strings.pageUpdatedLabel}{" "}
+                    <time dateTime={updated}>{formatDateLong(updated)}</time>
+                  </p>
                 </div>
               </section>
             </article>

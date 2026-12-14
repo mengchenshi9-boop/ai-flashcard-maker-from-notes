@@ -304,6 +304,10 @@ button.link-quiet, button.link-quiet--ink { cursor: pointer; min-height: 44px; d
 .table-wrap th { text-align: left; background: #e7e3d8; font-weight: 600; }
 .table-wrap th, .table-wrap td { padding: 10px 12px; border: 1px solid #d8d2c4; vertical-align: top; }
 .compare-table { width: 100%; }
+/* The label column holds the row's noun ("PowerPoint decks"); squeezed to the
+   viewport's width it wraps mid-term on a phone, so it keeps a floor wide
+   enough for its longest label on one line. */
+.compare-table tbody th { min-width: 12em; }
 .table-checked { display: block; font-size: 13px; color: #57503f; margin-top: 8px; }
 .table-sources { display: block; font-size: 13px; color: #57503f; margin-top: 6px; }
 .contact-guide { display: grid; gap: 18px; align-content: start; }
