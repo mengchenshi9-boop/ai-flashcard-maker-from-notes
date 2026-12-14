@@ -121,6 +121,13 @@ a:hover { text-decoration-thickness: 2px; }
 
 .container { max-width: 1180px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 24px); }
 .section { padding-block: clamp(40px, 6vw, 64px); }
+/* One section rhythm: the section's own padding sets the room above its
+   content on every page — a heading's default top margin must not add a
+   second, page-dependent gap. */
+.section > .container > :first-child,
+.section .section-copy > :first-child {
+  margin-block-start: 0;
+}
 .section-copy { max-width: 68ch; }
 .section-lead { font-size: 17px; color: #57503f; margin: 8px 0 0; max-width: 62ch; }
 .section-body { margin-top: 14px; }
@@ -205,6 +212,9 @@ a:hover { text-decoration-thickness: 2px; }
 button.link-quiet, button.link-quiet--ink { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; justify-content: flex-start; }
 
 .capability-actions { margin-top: 18px; display: grid; gap: 10px; }
+/* A primary action is a button, not a banner: it keeps its own width in the
+   actions grid instead of stretching to the tool's full row. */
+.capability-actions > .btn--primary { justify-self: start; }
 
 /* ---- progress + result --------------------------------------------------- */
 
@@ -251,6 +261,20 @@ button.link-quiet, button.link-quiet--ink { cursor: pointer; min-height: 44px; d
 .deck-anchor { font-size: 13px; color: #a82452; }
 .deck-edit { font-size: 13px; color: #57503f; background: none; border: 0; padding: 4px 0; min-height: 24px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font: inherit; font-size: 13px; }
 .deck-count { font-size: 14px; font-weight: 600; }
+.deck-more { margin-top: 12px; }
+.deck-more summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #a82452;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.deck-more[open] summary { margin-bottom: 4px; }
+.deck-more__body { padding-top: 4px; }
+
 .deck-count__links { font-size: 13px; color: #57503f; font-weight: 400; }
 .deck-count__plan { font-size: 13px; color: #a82452; font-weight: 400; }
 .deck-saved-note { font-size: 13px; color: #57503f; margin: 8px 0 0; }
