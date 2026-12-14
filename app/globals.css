@@ -136,6 +136,9 @@ a:hover { text-decoration-thickness: 2px; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; align-items: center; }
 .row-7-5 { display: grid; grid-template-columns: 7fr 5fr; gap: 28px; align-items: start; }
 .row-6-6 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+/* prose + aside row (steps copy beside the lecture-hall photo, …): same kit
+   as .row-7-5 so a split section never leaves an empty half-screen column. */
+.split-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px; align-items: start; }
 /* .page-body is a neutral wrapper: every section it carries manages its own
    .container, so the page's copy shares the content edge the header and the
    footer read from. (Legal documents keep .doc, the centred reading column.) */
@@ -384,7 +387,7 @@ button.link-quiet, button.link-quiet--ink { cursor: pointer; min-height: 44px; d
 /* ---- responsive ----------------------------------------------------------------- */
 
 @media (max-width: 900px) {
-  .row-7-5, .row-6-6, .hero-row { grid-template-columns: 1fr; }
+  .row-7-5, .row-6-6, .hero-row, .split-row { grid-template-columns: 1fr; }
   .plans { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -459,7 +462,10 @@ td a, .figure-caption a, .legal-doc a {
 }
 
 /* ---- v2: home stage ---- */
-.hero-tool { max-width: 780px; margin: 0 auto; }
+/* The tool card is the first screen's subject: wide enough to hold ≥35% of
+   the 1440×900 viewport (advisory A3) while the intro, figure and badges sit
+   below it. */
+.hero-tool { max-width: 1020px; margin: 0 auto; }
 .closing-card { background: #ffffff; border-radius: 14px; padding: 28px; display: grid; gap: 12px; max-width: 780px; margin: 0 auto; }
 .closing-card h2, .closing-card p { margin: 0; }
 .page-end { margin-top: 8px; }
