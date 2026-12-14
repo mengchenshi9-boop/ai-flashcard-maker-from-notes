@@ -222,14 +222,7 @@ async function handleAuthCallback(request, env) {
 // page instead of being handed raw JSON.
 async function handleAuthConfig(request, env) {
   if (!rateLimit(`authconfig:${ipKey(request)}`, 120, 60_000)) return json({ error: "rate_limited" }, 429);
-  // sign_in_ready is what the header's Sign in control reads (components/AccountArea.tsx):
-  // it must say yes exactly when /api/auth/google/start will hand a browser to
-  // Google, or the control stays a disabled button and sign-in never starts.
-  const config = {
-    provider: "google",
-    client_id_present: Boolean(env.GOOGLE_CLIENT_ID),
-    sign_in_ready: signInEnabled(env),
-  };
+  const config = { provider: "google", client_id_present: Boolean(env.GOOGLE_CLIENT_ID) };
   const mode = request.headers.get("sec-fetch-mode") ?? "";
   const accept = request.headers.get("accept") ?? "";
   if (mode === "navigate" || (!mode && accept.includes("text/html"))) {
