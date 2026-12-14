@@ -19,7 +19,7 @@
     {
       "id": "methods",
       "title": "Four ways to make cards",
-      "body": "The right method depends on how much time you have and how well you already know the material.",
+      "body": "The right method depends on how much time you have and how well you already know the material. How to make flashcards from notes well is mostly an editing question either way: whichever maker drafts, you fix the wording. Where each tool's free tier ends, our comparison of the [best online flashcard maker](/best-online-flashcard-maker/) choices, checked against each maker's own terms, tells you before you commit.",
       "items": [
         {
           "title": "By hand, card by card",
@@ -138,7 +138,7 @@
             "name": "Do other AI flashcard tools charge for this?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Some do: Knowt reserves its AI generation for the paid Ultra plan. Here, building cards on your device is free, and paying only adds stronger cloud generations."
+              "text": "Some limit it: RemNote's free tier drafts just 5 AI cards a month, while Knowt drafts its AI cards free on its own site today. Here, building cards on your device is free, and paying only adds stronger cloud generations."
             }
           },
           {

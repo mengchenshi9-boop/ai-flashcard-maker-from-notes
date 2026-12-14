@@ -1,8 +1,8 @@
 {
   "title": "Is There a Flashcard App That Makes Cards for You?",
-  "description": "Yes — Knowt and RemNote generate cards from your material, both behind paid tiers. Here is what each free tier really gives, and the free browser alternative.",
+  "description": "Yes — Knowt and RemNote generate cards from your material, and what each free tier really gives differs. Here is the honest breakdown, and the free browser alternative.",
   "h1": "Is There a Flashcard App That Makes Cards for You?",
-  "heroText": "Yes. Several flashcard apps now draft the cards for you from your own notes, PDFs or slides. Knowt and RemNote both do it, and both keep their AI features behind a paid tier: Knowt's free tier leaves them out entirely, and RemNote's free tier caps annotated PDFs at three ([Knowt pricing](https://knowt.com/pricing), [RemNote pricing](https://www.remnote.com/pricing), both read 28 Nov 2026). There is also a free way: [this site's maker](/) runs the whole conversion in your browser, no account needed.",
+  "heroText": "Yes. Several flashcard apps now draft the cards for you from your own notes, PDFs or slides. Knowt and RemNote both do it: Knowt drafts its AI cards free on its own site today, while RemNote's free tier caps annotated PDFs at three (each maker's own pages, read 14 Dec 2026). There is also a free way: [this site's maker](/) runs the whole conversion in your browser, no account needed.",
   "ctas": [
     {
       "label": "Try it on your notes",
@@ -37,13 +37,13 @@
           {
             "cells": [
               "Knowt",
-              "Notes and uploads, on their servers",
-              "Study tools, but AI features are in paid tiers only",
-              "Ultra, $7.99 a month billed yearly ($24.99 monthly)"
+              "Notes, PDFs, slides and videos, on their servers",
+              "AI drafting and its study modes are free",
+              "Not verified — its pricing page no longer loads"
             ],
             "status": "working",
             "recordKey": "knowt",
-            "sourceUrl": "https://knowt.com/pricing"
+            "sourceUrl": "https://knowt.com/ai-flashcard-maker"
           },
           {
             "cells": [
@@ -106,7 +106,7 @@
     },
     {
       "question": "Do I have to pay to try one?",
-      "answer": "Not here: the full conversion, editing and export are free in your browser, no account. At Knowt and RemNote the card generation itself sits in paid tiers (as of 28 Nov 2026), so their free tiers let you study but not generate."
+      "answer": "Not here: the full conversion, editing and export are free in your browser, no account. At RemNote the free tier generates a little — five AI cards from text a month; at Knowt the AI drafting itself is free today (read 14 Dec 2026)."
     },
     {
       "question": "Can these apps read handwritten notes?",
@@ -123,7 +123,7 @@
       {
         "@type": "Article",
         "headline": "Is There a Flashcard App That Makes Cards for You?",
-        "description": "What flashcard apps really do for free, what Knowt and RemNote charge, and the free browser alternative.",
+        "description": "What flashcard apps really do for free, what each free tier gives, and the free browser alternative.",
         "author": {
           "@type": "Organization",
           "name": "AI Flashcard Maker From Notes"

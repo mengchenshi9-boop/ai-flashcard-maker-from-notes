@@ -2,7 +2,7 @@
   "title": "Best Online Flashcard Maker: An Honest Comparison",
   "description": "An honest comparison of online flashcard makers: Anki, Knowt, RemNote and a free browser tool that reads your notes, exports to Anki and prints cut-out cards.",
   "h1": "Best Online Flashcard Maker, Compared",
-  "heroText": "There is no single best online flashcard maker. Anki is free and unmatched for long-term memory but has a learning curve; Knowt and RemNote put AI behind paid plans; and this site's own tool, AI Flashcard Maker From Notes, turns your notes into editable cards in the browser and prints them on paper. Here is what each actually offers, checked against their own pages.",
+  "heroText": "There is no single best online flashcard maker. Anki is free and unmatched for long-term memory but has a learning curve; Knowt drafts its AI cards free and sells extra AI study tools around them, while RemNote puts AI drafting behind paid plans; and this site's own tool, AI Flashcard Maker From Notes, turns your notes into editable cards in the browser and prints them on paper. Here is what each actually offers, checked against their own pages.",
   "ctas": [
     {
       "label": "Try the free tool",
@@ -22,8 +22,16 @@
       "body": "We read each maker's own pricing or documentation pages before writing this, in November and December 2026, and where a rival is stronger we say so.",
       "items": [
         {
+          "title": "Anki",
+          "body": "The free, offline standard for long-term memory: the desktop app and AnkiDroid cost nothing, while the official iPhone app, AnkiMobile, is paid, and its purchases fund Anki's development, per its own site read 14 Dec 2026. Card-making is by hand and the interface has a learning curve."
+        },
+        {
+          "title": "Knowt",
+          "body": "Study sets with AI drafting built in. Its own pages, read 14 Dec 2026, offer AI flashcards drafted from notes, PDFs, slides and videos free, with unlimited free learn mode, practice tests and spaced repetition. Its pricing page no longer loads, so what its paid plan adds could not be checked. Where it goes furthest is breadth: lecture recordings, exam predictions and an AI chat tutor around the cards."
+        },
+        {
           "title": "RemNote",
-          "body": "Notes and flashcards in one hierarchy. Its free tier allows five AI-drafted cards from text, and full AI drafting sits in the paid Pro with AI plan, per its pricing page read 28 Nov 2026. It fits people who already take notes inside RemNote."
+          "body": "Notes and flashcards in one hierarchy. Its free tier drafts five AI cards from text a month; paid Pro raises that to 50 AI cards a month, and the Pro + AI Tutor tier to 1,000, per its pricing page read 14 Dec 2026. It fits people who already take notes inside RemNote."
         }
       ]
     },
@@ -44,7 +52,7 @@
             "cells": [
               "AI that drafts cards from your notes",
               "Not built in",
-              "Ultra plan only",
+              "Free AI drafting: notes, PDFs, slides, video",
               "5 AI cards free, full drafting paid"
             ],
             "status": "working",
@@ -53,8 +61,8 @@
               "ev_022",
               "ev_023"
             ],
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://knowt.com/pricing"
+            "observedAt": "2026-12-14",
+            "sourceUrl": "https://knowt.com/ai-flashcard-maker"
           },
           {
             "cells": [
@@ -73,9 +81,25 @@
       }
     },
     {
+      "id": "worked-example",
+      "title": "A worked example: notes in, cards out",
+      "body": "The left column is a real student's immunology notes, kept as typed. The right column is what this tool drafts from each line of it — question, definition and fill-in-the-blank cards — and every card keeps an anchor back to the sentence it came from, so checking the deck against the notes takes seconds. Try the [tool on the home page](/) with notes of your own.",
+      "table": {
+        "caption": "Before and after: one snippet, four cards",
+        "labelHeader": "Your notes say (before)",
+        "columns": ["The card it becomes (after)"],
+        "rows": [
+          { "cells": ["\"Antibodies are Y-shaped proteins made by B cells; each antibody binds one specific antigen via its variable region.\"", "Question card — Front: What makes antibodies, and what shape are they? Back: B cells do; an antibody is one of the Y-shaped immunoglobulin proteins a B cell secretes."] },
+          { "cells": ["\"IgG is the only antibody class that crosses the placenta, so a newborn starts life with the mother's antibodies.\"", "Fill-in-the-blank — Front: The only antibody class that crosses the placenta is [hidden on the card], which gives a newborn passive immunity for the first weeks of life. Answer: IgG"] },
+          { "cells": ["\"Memory B cells survive long after you recover, which is why you don't catch measles twice.\"", "Definition card — Memory B cells: long-lived B cells that persist after an infection and respond so fast on re-exposure that the same pathogen cannot make you ill again."] },
+          { "cells": ["\"A vaccine builds these memory cells without causing the disease.\"", "Question card — Front: How does a vaccine create immunity without causing the disease? Back: It shows the immune system a harmless form of the antigen, so the body builds memory B cells before any real infection."] }
+        ]
+      }
+    },
+    {
       "id": "choose",
       "title": "Which one to pick",
-      "body": "Pick by how long you need to remember the material, and how much editing you accept.",
+      "body": "Pick by how long you need to remember the material, and how much editing you accept. When two makers look close, one deck made from your own notes settles it.",
       "table": {
         "caption": "Pick by what you need",
         "labelHeader": "If you want",
@@ -83,7 +107,7 @@
         "rows": [
           { "cells": ["Free for life, unmatched for long-term memory", "Anki — some learning curve to climb first"] },
           { "cells": ["AI-drafted cards in the browser, free", "The tool on this site's home page"] },
-          { "cells": ["Study sets made from anything, AI on a paid plan", "Knowt, on the Ultra plan"] },
+          { "cells": ["AI-drafted cards, plus lecture recordings and exam predictions", "Knowt — its AI drafting and study modes are free today"] },
           { "cells": ["Cards inside your note hierarchy", "RemNote — AI drafting beyond the 5 free cards is paid"] }
         ]
       },
@@ -93,11 +117,6 @@
           "body": "Compare plans on price and allowance before you pay: this site's Pro is $6 a month for 200 cloud generations, against the paid plans above. [ai flashcard maker pricing](/pricing/)"
         }
       ]
-    },
-    {
-      "id": "start",
-      "title": "Try it yourself",
-      "body": "Reading a comparison only gets you so far; one deck made from your own notes settles it."
     }
   ],
   "faq": [
@@ -107,7 +126,7 @@
     },
     {
       "question": "What does Knowt's free plan include?",
-      "answer": "Basic study use without paying, while the AI generation features are reserved for the Ultra plan. That split is per [Knowt's pricing page](https://knowt.com/pricing), read 28 Nov 2026."
+      "answer": "More than you might expect: Knowt's own pages, read 14 Dec 2026, offer AI flashcards drafted from notes, PDFs, slides and videos free, with unlimited learn mode, practice tests and spaced repetition. Its pricing page no longer loads, so what its paid plan adds could not be checked; we list only what its own site showed us."
     },
     {
       "question": "Which flashcard maker is best on a tight budget?",
@@ -168,7 +187,7 @@
             "name": "What does Knowt's free plan include?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Basic study use without paying, while the AI generation features are reserved for the Ultra plan."
+              "text": "Knowt's own pages, read 14 Dec 2026, offer AI flashcards drafted from notes, PDFs, slides and videos free, with its study modes free too. What its paid plan adds could not be checked because its pricing page no longer loads."
             }
           },
           {

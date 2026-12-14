@@ -42,7 +42,7 @@
     {
       "id": "card-types",
       "title": "What comes out of a PDF",
-      "body": "Three card types, all editable.",
+      "body": "Three card types, all editable. Deciding before you upload which maker to trust? Our page on the [best online flashcard maker](/best-online-flashcard-maker/) options, checked against each maker's own terms, settles it.",
       "items": [
         {
           "title": "Question cards",
@@ -95,7 +95,7 @@
     },
     {
       "question": "Why is this free when other apps charge for it?",
-      "answer": "Because the whole conversion runs on your device, it costs this site nothing to serve. Apps whose card generation runs on their servers charge for it: [Knowt](https://knowt.com/pricing) keeps its AI features in a paid tier and [RemNote](https://www.remnote.com/pricing) caps its free tier at three annotated PDFs (both read 28 Nov 2026). If a card ever looks wrong, [tell us](/contact/) and it gets fixed."
+      "answer": "Because the whole conversion runs on your device, it costs this site nothing to serve. Apps whose card generation runs on their servers set their own limits: [Knowt](https://knowt.com/) drafts its AI cards free on its own site today (read 14 Dec 2026), while [RemNote](https://www.remnote.com/pricing) caps its free tier at three annotated PDFs (read 28 Nov 2026). If a card ever looks wrong, [tell us](/contact/) andd it gets fixed."
     }
   ],
   "schema": {
