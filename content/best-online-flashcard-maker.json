@@ -60,22 +60,69 @@
             "cells": [
               "Print cut-out sheets (A4/Letter)",
               "Via add-ons",
-              "Not confirmed",
-              "Not confirmed"
+              "No print-to-paper option documented (knowt.com checked 14 Dec 2026; its pricing and help pages returned 404)",
+              "Not offered on any plan (remnote.com/pricing read 14 Dec 2026)",
+              "Built in: cut-out sheets on A4 and Letter"
             ],
             "status": "working",
             "recordKey": "print-sheets",
-            "observedAt": "2026-12-05",
+            "observedAt": "2026-12-14",
             "sourceUrl": "https://aiflashcardmakerfromnotes.com/how-it-works/"
+          },
+          {
+            "cells": [
+              "Export a deck",
+              "Built in: .apkg, .colpkg and plain-text export (docs.ankiweb.net/exporting.html, read 14 Dec 2026)",
+              "Quizlet import supported; export to Anki not documented (knowt.com checked 14 Dec 2026)",
+              "Not confirmed on official pages (checked 14 Dec 2026)",
+              "Built in: .apkg and CSV, plus print cut-out sheets"
+            ],
+            "status": "working",
+            "recordKey": "export",
+            "observedAt": "2026-12-14",
+            "sourceUrl": "https://docs.ankiweb.net/exporting.html"
           }
         ],
-        "lastCheckedAt": "2026-12-05"
+        "lastCheckedAt": "2026-12-14"
       }
+    },
+    {
+      "id": "example",
+      "title": "A real example: notes in, cards out",
+      "body": "From two raw sentences in a student's notes — “Mitochondria are the powerhouse of the cell. Photosynthesis converts carbon dioxide and water into glucose using light energy.” — the tool drafts the cards below. Each one stays fully editable in the browser and keeps its source anchor pointing back at the sentence it came from.",
+      "items": [
+        {
+          "title": "Question card",
+          "body": "**Q:** What do mitochondria do for the cell? **A:** They are the powerhouse — the cell's main energy source."
+        },
+        {
+          "title": "Definition card",
+          "body": "**Q:** Photosynthesis **A:** The process that converts carbon dioxide and water into glucose using light energy."
+        },
+        {
+          "title": "Fill-in-the-blank card",
+          "body": "Photosynthesis converts carbon dioxide and ___ into glucose using light energy. **Answer:** water."
+        }
+      ]
+    },
+    {
+      "id": "export-facts",
+      "title": "Export and print, per each maker's own docs",
+      "items": [
+        {
+          "title": "Anki",
+          "body": "Desktop export is built in: **File > Export** writes .apkg, .colpkg or plain text, per [docs.ankiweb.net/exporting.html](https://docs.ankiweb.net/exporting.html), read 14 Dec 2026. Printing cut-out cards is a job for community add-ons, not the official app."
+        },
+        {
+          "title": "Knowt",
+          "body": "Knowt advertises making flashcards from PDFs, videos and notes on its own home page ([knowt.com](https://knowt.com), read 14 Dec 2026), but documents no export-to-Anki or print-to-paper path on its public pages."
+        }
+      ]
     },
     {
       "id": "choose",
       "title": "Which one to pick",
-      "body": "Pick by how long you need to remember the material, and how much editing you accept.",
+      "body": "There is no single best online flashcard maker, so pick by how long you need to remember the material and how much editing you accept. On a tight budget, Anki is the zero-cost default: it costs nothing and lasts for years. And if you want cards drafted from your notes without learning Anki's interface, the free tool here drafts them on your own device — you only pay when you want cloud-generated drafts.",
       "table": {
         "caption": "Pick by what you need",
         "labelHeader": "If you want",
@@ -108,10 +155,6 @@
     {
       "question": "What does Knowt's free plan include?",
       "answer": "Basic study use without paying, while the AI generation features are reserved for the Ultra plan. That split is per [Knowt's pricing page](https://knowt.com/pricing), read 28 Nov 2026."
-    },
-    {
-      "question": "Which flashcard maker is best on a tight budget?",
-      "answer": "Anki costs nothing and lasts for years, which makes it the default when money matters. If you want cards drafted from your notes without learning Anki's interface, the free tool here does that on your own device, and you only pay when you want cloud-generated drafts."
     },
     {
       "question": "Can I move a deck between tools?",
@@ -169,14 +212,6 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Basic study use without paying, while the AI generation features are reserved for the Ultra plan."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which flashcard maker is best on a tight budget?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Anki costs nothing and lasts for years. If you want cards drafted from your notes without learning Anki's interface, the free tool here does that on your own device."
             }
           },
           {
