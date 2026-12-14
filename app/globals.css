@@ -320,7 +320,7 @@ button.link-quiet, button.link-quiet--ink { cursor: pointer; min-height: 44px; d
 .plan-price { font-size: 34px; line-height: 1.1; margin: 0; }
 .price-big { font-size: 40px; line-height: 1; margin: 0; }
 .price-note { font-size: 13px; color: #57503f; }
-.plan-sub { font-size: 14px; color: #57503f; }
+.plan-sub { font-size: 14px; color: #57503f; text-wrap: balance; }
 .plan-includes { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; }
 .plan-body { display: grid; gap: 8px; flex: 1; align-content: start; }
 .plan-cta { margin-top: auto; width: 100%; }
