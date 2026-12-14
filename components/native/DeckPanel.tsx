@@ -72,7 +72,7 @@ export function DeckPanel({
   // pricing contract's moment) once a deck exists, for free-plan visitors.
   useEffect(() => {
     if (lane === "cards" && typeof sourceText === "string" && cards.length > 0 && strength && !planPaid) {
-      trackOnce("paywall_shown:result", "paywall_shown", { where: "result", offer: "exam-pass" });
+      trackOnce("paywall_shown:result", "paywall_shown", { moment: "result", offer_id: "pro", variant: "" });
     }
   }, [lane, sourceText, cards.length, strength, planPaid]);
 
