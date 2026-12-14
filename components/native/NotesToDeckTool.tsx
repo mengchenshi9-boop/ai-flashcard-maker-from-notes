@@ -15,7 +15,7 @@ import {
   fetchPlanState,
   getDocsUsed,
   recordDocUsed,
-  examPassOffer,
+  paywallOffer,
   FREE_DOCS_CAP,
   FREE_FILE_MB,
   HARD_FILE_MB,
@@ -377,7 +377,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
       </label>
       {errorCode === "file_limit" && limitFile && (
         <LimitCard
-          offer={examPassOffer(strings.paywallCtaPass, strings.paywallTermsPass)}
+          offer={paywallOffer(strings.paywallCtaPro, strings.paywallTermsPro)}
           title={formatMessage(strings.limitFileTitle, {
             size: Math.max(1, Math.round(limitFile.size / (1024 * 1024))),
           })}
@@ -439,11 +439,11 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
       </div>
         {errorCode === "docs_limit" && (
           /* The limit card sits directly under the control that met the
-             free allowance (the 11th document). The entry offer is Exam
-             Pass — Pro's allowances (60 documents a month) for 30 days,
-             per the pricing contract. */
+             free allowance (the 11th document). The entry offer leads:
+             Pro, $6 a month — 60 documents and 50 MB files a month, per
+             the pricing contract's limit moment (tier "pro"). */
           <LimitCard
-            offer={examPassOffer(strings.paywallCtaPass, strings.paywallTermsPass)}
+            offer={paywallOffer(strings.paywallCtaPro, strings.paywallTermsPro)}
             title={formatMessage(strings.limitDocsTitle, { used: docsUsed })}
             limit={{ free: plan.docsPerMonth, paid: 60, unit: "document" }}
             freeLabel={strings.limitFreeLabel}
