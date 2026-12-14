@@ -125,7 +125,8 @@ a:hover { text-decoration-thickness: 2px; }
    content on every page — a heading's default top margin must not add a
    second, page-dependent gap. */
 .section > .container > :first-child,
-.section .section-copy > :first-child {
+.section .section-copy > :first-child,
+.section > .container > div > :first-child {
   margin-block-start: 0;
 }
 .section-copy { max-width: 68ch; }
@@ -311,7 +312,7 @@ button.link-quiet, button.link-quiet--ink { cursor: pointer; min-height: 44px; d
 
 /* ---- pricing ---------------------------------------------------------------- */
 
-.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 8px; align-items: stretch; }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 8px; align-items: stretch; }
 .plan-card { background: #ffffff; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
 .plan-card--rec { outline: 2px solid #c22f63; outline-offset: -2px; }
 .plan-name { font-size: 18px; margin: 0; }
