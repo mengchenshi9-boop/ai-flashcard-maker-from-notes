@@ -177,7 +177,7 @@ a:hover { text-decoration-thickness: 2px; }
 .field-error { color: #9b1c31; font-size: 14px; margin: 0; }
 .field input, .field select, .field textarea, .contact-form input, .contact-form select, .contact-form textarea,
 .tool-card input[type="text"], .tool-card textarea, .tool-card select {
-  width: 100%; min-height: 48px; border: 1.5px solid #d8d2c4; border-radius: 10px; background: #ffffff;
+  width: 100%; min-height: 48px; border: 1.5px solid #8a8272; border-radius: 10px; background: #ffffff;
   padding: 12px 14px; font: inherit; font-size: 16px; color: #262019;
 }
 .field input:focus, .field select:focus, .field textarea:focus, .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus,
@@ -238,7 +238,7 @@ button.link-quiet, button.link-quiet--ink { cursor: pointer; min-height: 44px; d
 .transcript-block { max-height: 220px; overflow: auto; background: #f7f3e9; border-radius: 10px; padding: 12px 14px; margin-top: 10px; }
 .transcript-text { white-space: pre-wrap; font-size: 14px; line-height: 1.55; margin: 0; }
 
-.tool-brandline { font-size: 13px; color: #57503f; margin: 14px 0 0; }
+.tool-brandline { font-size: 13px; color: #57503f; margin: 14px auto 0; }
 .tool-error-line { color: #9b1c31; font-size: 14px; margin: 10px 0 0; }
 .tool-example { font-size: 13px; color: #57503f; margin: 10px 0 0; }
 .tool-example__credit { font-size: 13px; color: #57503f; margin: 4px 0 0; }
