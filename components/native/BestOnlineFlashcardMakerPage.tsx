@@ -91,9 +91,8 @@ function CopySection({ section, strings }: { section: Section; strings: UiString
                 </p>
               ) : null}
             </>
-          ) : items.length ? (
-            <PanelGrid items={items} />
           ) : null}
+          {items.length ? <PanelGrid items={items} /> : null}
         </div>
       </div>
     </section>
