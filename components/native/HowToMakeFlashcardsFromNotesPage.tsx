@@ -52,13 +52,18 @@ function CopySection({
   faq: { question: string; answer: string }[];
 }) {
   const items = section.items ?? [];
+  // The steps section's copy lives in section.steps (the type carries both);
+  // reading only items dropped every step body — and the citations inside
+  // them — off the built page (post-launch finding 8, 2026-12).
+  const steps = section.steps ?? [];
   return (
     <section className="section" id={section.id} key={section.id}>
       <div className="container">
         <div className="section-copy">
           <h2>{renderCopy(section.title)}</h2>
           {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
-          {section.id === "steps" ? <StepList items={items} /> : null}
+          {section.id === "steps" && steps.length > 0 ? <StepList items={steps} /> : null}
+          {section.id === "steps" && steps.length === 0 ? <StepList items={items} /> : null}
           {section.id === "faq" ? (
             <div className="faq">
               {faq.map((item) => (

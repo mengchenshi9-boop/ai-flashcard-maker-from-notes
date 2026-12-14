@@ -19,7 +19,7 @@
     {
       "id": "rivals",
       "title": "The makers, in brief",
-      "body": "We read each maker's own pricing or documentation pages before writing this, in November and December 2026, and where a rival is stronger we say so.",
+      "body": "We read each maker's own pricing or documentation pages before writing this, in November and December 2026, and where a rival is stronger we say so. The honest answer to what is the best online flashcard maker also depends on whether your cards must work on paper — only some of the makers below export or print at all.",
       "items": [
         {
           "title": "RemNote",
@@ -89,7 +89,7 @@
     {
       "id": "example",
       "title": "A real example: notes in, cards out",
-      "body": "From two raw sentences in a student's notes — “Mitochondria are the powerhouse of the cell. Photosynthesis converts carbon dioxide and water into glucose using light energy.” — the tool drafts the cards below. Each one stays fully editable in the browser and keeps its source anchor pointing back at the sentence it came from.",
+      "body": "From two raw sentences in a student's cell-biology notes, the tool drafts the cards below — a question, a definition and a fill in the blank. Each one stays fully editable in the browser and keeps its source anchor pointing back at the sentence it came from.",
       "items": [
         {
           "title": "Question card",
@@ -101,7 +101,7 @@
         },
         {
           "title": "Fill-in-the-blank card",
-          "body": "Photosynthesis converts carbon dioxide and ___ into glucose using light energy. **Answer:** water."
+          "body": "The process that releases energy from glucose is called ___. **Answer:** cellular respiration."
         }
       ]
     },
@@ -122,7 +122,7 @@
     {
       "id": "choose",
       "title": "Which one to pick",
-      "body": "There is no single best online flashcard maker, so pick by how long you need to remember the material and how much editing you accept. On a tight budget, Anki is the zero-cost default: it costs nothing and lasts for years. And if you want cards drafted from your notes without learning Anki's interface, the free tool here drafts them on your own device — you only pay when you want cloud-generated drafts.",
+      "body": "There is no single best online flashcard maker, so pick by how long you need to remember the material and how much editing you accept. On a tight budget, Anki is the zero-cost default: it costs nothing and lasts for years. And if you want cards drafted from your notes without learning Anki's interface, the free tool here drafts them on your own device — you only pay when you want cloud-generated drafts. Anyone asking what is the best online flashcard maker for their own material is really asking which tool fits how they study, and the table above answers that per habit.",
       "table": {
         "caption": "Pick by what you need",
         "labelHeader": "If you want",
@@ -144,7 +144,7 @@
     {
       "id": "start",
       "title": "Try it yourself",
-      "body": "Reading a comparison only gets you so far; one deck made from your own notes settles it."
+      "body": "Reading a comparison only gets you so far. If you are still asking what is the best online flashcard maker for your own notes, one deck made from them settles it."
     }
   ],
   "faq": [

@@ -19,7 +19,7 @@
     {
       "id": "methods",
       "title": "Four ways to make cards",
-      "body": "The right method depends on how much time you have and how well you already know the material.",
+      "body": "The right method depends on how much time you have and how well you already know the material. Whichever you pick, how to make flashcards from notes well comes down to one habit: a single question per card, answered in your own words.",
       "items": [
         {
           "title": "By hand, card by card",
@@ -58,18 +58,18 @@
         },
         {
           "title": "Export or print",
-          "body": "Save the deck as CSV, or as an Anki-compatible .apkg file, which Anki's own guide describes as its deck package format (Anki Docs, read 5 Dec 2026). For paper, print cut-out sheets in A4 or US Letter with cut guides and mirrored back pages, so each answer lines up behind its question on both sides."
+          "body": "Save the deck as CSV, or as an Anki-compatible .apkg file, which [Anki's own export guide](https://docs.ankiweb.net/exporting.html) describes as its deck package format (Anki Docs, read 5 Dec 2026). For paper, print cut-out sheets in A4 or US Letter with cut guides and mirrored back pages, so each answer lines up behind its question on both sides."
         },
         {
           "title": "Review on a schedule",
-          "body": "Cards work when you see each one again just before forgetting it. Anki schedules that automatically, as its site explains; with a paper box, review today's cards, then again in three days, a week, then a month."
+          "body": "Cards work when you see each one again just before forgetting it — Dunlosky and colleagues' [review of learning techniques](https://journals.sagepub.com/doi/10.1177/1529100612453266) ranks practice testing among the most effective (Sage Journals, read 5 Dec 2026). Anki schedules that spacing automatically, as its site explains; with a paper box, review today's cards, then again in three days, a week, then a month."
         }
       ]
     },
     {
       "id": "faq",
       "title": "Questions people ask",
-      "body": "Quick answers to what visitors ask before they make their first deck."
+      "body": "Quick answers to what visitors ask before they make their first deck — from how to make flashcards from notes quickly to what the finished deck exports to."
     }
   ],
   "schema": {

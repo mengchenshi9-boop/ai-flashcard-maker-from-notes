@@ -347,7 +347,11 @@ button.link-quiet, button.link-quiet--ink { cursor: pointer; min-height: 44px; d
 /* ---- steps, FAQ, docs -------------------------------------------------------- */
 
 .steps { margin: 16px 0 0; padding-left: 24px; display: grid; gap: 12px; }
-.steps__body { margin-top: 4px; }
+/* Each step's title sits on its own line above its body: strong and the body
+   span are adjacent inline elements, so without a block break their words run
+   straight into each other ("Add your materialPaste notes…"). */
+.steps li strong { display: block; }
+.steps__body { display: block; margin-top: 4px; }
 
 .faq { max-width: 68ch; margin-inline: auto; display: grid; gap: 8px; }
 .faq-item { background: #ffffff; border-radius: 10px; padding: 14px 16px; }
@@ -384,6 +388,11 @@ button.link-quiet, button.link-quiet--ink { cursor: pointer; min-height: 44px; d
   .plans { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* On a phone the label column's 12em floor pushes the whole table past the
+     viewport; drop the floor and let the cells wrap so every table, caption
+     and header fits the screen without scrolling sideways. */
+  .compare-table tbody th { min-width: 0; }
+  .table-wrap th, .table-wrap td { padding: 8px 9px; overflow-wrap: break-word; }
 }
 @media (max-width: 880px) {
   .site-nav { display: none; }
