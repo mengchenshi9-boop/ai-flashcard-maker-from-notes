@@ -141,7 +141,10 @@ async function handleAuthStart(request, env) {
   const state = newToken();
   // A visitor who reached sign-in from checkout (or the billing portal) comes
   // back to it after Google: only a same-origin path may follow sign-in.
-  const rawReturn = new URL(request.url).searchParams.get("return") ?? "";
+  // The header's control sends the page as ?returnTo=…; the same value under
+  // either name is honoured.
+  const raw = new URL(request.url).searchParams;
+  const rawReturn = raw.get("return") ?? raw.get("returnTo") ?? "";
   const returnTo = rawReturn.startsWith("/") && !rawReturn.startsWith("//") ? rawReturn.slice(0, 300) : "";
   const params = new URLSearchParams({
     client_id: env.GOOGLE_CLIENT_ID,
@@ -219,7 +222,14 @@ async function handleAuthCallback(request, env) {
 // page instead of being handed raw JSON.
 async function handleAuthConfig(request, env) {
   if (!rateLimit(`authconfig:${ipKey(request)}`, 120, 60_000)) return json({ error: "rate_limited" }, 429);
-  const config = { provider: "google", client_id_present: Boolean(env.GOOGLE_CLIENT_ID) };
+  // sign_in_ready is what the header's Sign in control reads (components/AccountArea.tsx):
+  // it must say yes exactly when /api/auth/google/start will hand a browser to
+  // Google, or the control stays a disabled button and sign-in never starts.
+  const config = {
+    provider: "google",
+    client_id_present: Boolean(env.GOOGLE_CLIENT_ID),
+    sign_in_ready: signInEnabled(env),
+  };
   const mode = request.headers.get("sec-fetch-mode") ?? "";
   const accept = request.headers.get("accept") ?? "";
   if (mode === "navigate" || (!mode && accept.includes("text/html"))) {
