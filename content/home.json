@@ -94,7 +94,7 @@
   "faq": [
     {
       "question": "How should I study with these cards?",
-      "answer": "Use them the way spaced repetition intends: review a deck often at first, then stretch the gaps as answers come easily. The .apkg export carries your deck into Anki, which schedules the reviews for you, and the CSV export works with any study app that reads a spreadsheet. You can also print a deck and quiz yourself away from a screen. The tool makes and edits the cards; the review schedule is whatever app or routine you already use."
+      "answer": "Use them the way spaced repetition intends: review a deck often at first, then stretch the gaps as answers come easily. The .apkg export carries your deck into [Anki](https://apps.ankiweb.net/), which schedules the reviews for you, and the CSV export works with any study app that reads a spreadsheet. You can also print a deck and quiz yourself away from a screen. The tool makes and edits the cards; the review schedule is whatever app or routine you already use."
     },
     {
       "question": "Are my notes uploaded to a server?",

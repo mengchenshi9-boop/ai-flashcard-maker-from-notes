@@ -33,7 +33,9 @@ export function LegalDocument({
               <p className="lede lede--doc">{renderCopy(content.heroText)}</p>
               {modified && (
                 <p className="doc-date">
-                  {formatMessage(strings.legalLastUpdated, { date: formatDateLong(modified, config.language) })}
+                  <time dateTime={modified}>
+                    {formatMessage(strings.legalLastUpdated, { date: formatDateLong(modified, config.language) })}
+                  </time>
                 </p>
               )}
             </div>
