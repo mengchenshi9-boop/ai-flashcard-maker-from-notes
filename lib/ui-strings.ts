@@ -136,7 +136,7 @@ const primary = {
   planSaveCompared: "Save {amount} compared to monthly",
       planCycleCaption: "The same plans, monthly or yearly",
       planCycleTier: "Plan",
-  planYearlyHint: "Yearly billing saves {amount} a year",
+  planYearlyHint: "Yearly billing: {amount} a year",
       planCyclePerMonthNote: "about {amount} a month",
   pricingTrust: "Checkout and card details run on PayPal's hosted page. Prices in USD.",
   planUseFree: "Use it now",

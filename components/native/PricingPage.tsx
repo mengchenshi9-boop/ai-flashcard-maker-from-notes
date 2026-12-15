@@ -1,10 +1,10 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { renderCopy } from "../../lib/copy-render";
-import { formatDateLong } from "../../lib/dates";
+import { formatDateLong, SITE_LAST_UPDATED } from "../../lib/dates";
 import { PricingPlans } from "./PricingPlans";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
-import type { SiteConfig } from "../../lib/site-config";
+import type { Route, SiteConfig } from "../../lib/site-config";
 
 type Section = PageContent["sections"][number];
 
@@ -12,8 +12,17 @@ type Section = PageContent["sections"][number];
 // copy with the billing toggle switching which Pro card shows, the copy's own
 // comparison table with its checked date beside it, the one-line picker, and
 // the billing FAQ collapsed.
-export default function PricingPage({ content, config }: { content: PageContent; config: SiteConfig }) {
+export default function PricingPage({
+  content,
+  config,
+  route,
+}: {
+  content: PageContent;
+  config: SiteConfig;
+  route: Route;
+}) {
   const strings = uiStringsFor(config.language);
+  const updated = route.lastModified ?? SITE_LAST_UPDATED;
   const plans = (content.sections ?? []).find((section: Section) => section.id === "plans");
   const comparison = (content.sections ?? []).find((section: Section) => section.id === "comparison");
   const trust = (content.sections ?? []).find((section: Section) => section.id === "trust");
@@ -117,10 +126,12 @@ export default function PricingPage({ content, config }: { content: PageContent;
                 <a className="link-quiet link-quiet--ink" href="/flashcards-from-pdf/">
                   {strings.pricingRelatedPdf}
                 </a>
+                <a className="link-quiet link-quiet--ink" href="/">
+                  {strings.planUseFree}
+                </a>
                 <span className="page-updated__date">
-                  <a className="link-quiet link-quiet--ink" href="/">
-                    {strings.planUseFree}
-                  </a>
+                  {strings.pricingUpdatedLabel}{" "}
+                  <time dateTime={updated}>{formatDateLong(updated)}</time>
                 </span>
               </p>
             </div>

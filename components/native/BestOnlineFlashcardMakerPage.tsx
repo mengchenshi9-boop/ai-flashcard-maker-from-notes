@@ -6,7 +6,6 @@ import { formatDateLong, SITE_LAST_UPDATED } from "../../lib/dates";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
-import { NotesToDeckTool } from "./NotesToDeckTool";
 
 type Section = PageContent["sections"][number];
 type SectionItem = NonNullable<Section["items"]>[number];
@@ -77,15 +76,6 @@ export default function BestOnlineFlashcardMakerPage({
               <p className="lede lede--doc">{renderCopy(content.heroText)}</p>
             </div>
           </div>
-          {/* The tool this page argues for, working on this page (id="tool";
-              the closing CTA hands back here). */}
-          <section className="section" id="tool">
-            <div className="container">
-              <div className="hero-tool">
-                <NotesToDeckTool strings={strings} />
-              </div>
-            </div>
-          </section>
           <div className="page-body">
             {content.sections.map((section) => (
               <CopySection section={section} strings={strings} key={section.id} />
@@ -111,9 +101,9 @@ export default function BestOnlineFlashcardMakerPage({
               <div className="container">
                 <div className="cta-row">
                   {primaryCta && (
-                    // The tool sits on this page (#tool above): the closing
-                    // action hands back to it here rather than leaving.
-                    <a className="btn btn--primary" href="#tool">
+                    // The tool lives on its own page (the home page's maker):
+                    // the closing action hands the reader there.
+                    <a className="btn btn--primary" href="/#tool">
                       {renderCopy(primaryCta.label)}
                     </a>
                   )}

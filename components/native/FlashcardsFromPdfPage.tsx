@@ -1,7 +1,6 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { renderCopy } from "../../lib/copy-render";
 import { formatDateLong, SITE_LAST_UPDATED } from "../../lib/dates";
-import { NotesToDeckTool } from "./NotesToDeckTool";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
@@ -16,8 +15,8 @@ type Props = {
   route: Route;
 };
 
-// The same tool as the home page, set up for PDFs: the file well leads, the
-// paste field waits below it. The page is the article around that one change.
+// The guide around the PDF job: it teaches the three steps and hands the
+// reader to the tool on its own page, already set up for PDFs.
 export default function FlashcardsFromPdfPage({ content, config, route }: Props) {
   const strings = uiStringsFor(config.language);
   const sections = content.sections ?? [];
@@ -42,10 +41,16 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
               <h1 className="hero-h1">{renderCopy(content.h1)}</h1>
             </div>
             <div className="container hero-after">
-              <div className="hero-tool" id="tool">
-                <NotesToDeckTool strings={strings} preset="pdf" />
-              </div>
               <p className="lede">{renderCopy(content.heroText)}</p>
+              {/* The tool lives on its own page: one call to action hands
+                  the reader there, already set up for PDFs. */}
+              <div className="cta-row">
+                {content.ctas[0] && (
+                  <a className="btn btn--primary" href={content.ctas[0].href}>
+                    {renderCopy(content.ctas[0].label)}
+                  </a>
+                )}
+              </div>
             </div>
           </div>
           <article className="page-body">
@@ -134,10 +139,10 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
               </section>
             )}
             {/* The page ends back at the tool: one action, the tool's own
-                verb, scrolled to the instrument at the top. */}
+                verb, on the tool's own page. */}
             <div className="container page-end">
               <p className="page-updated">
-                <a className="link-quiet link-quiet--ink" href="#tool">
+                <a className="link-quiet link-quiet--ink" href="/#tool">
                   Load your PDF and extract the cards
                 </a>
                 <span className="page-updated__date">
