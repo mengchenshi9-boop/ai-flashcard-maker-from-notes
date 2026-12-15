@@ -4,6 +4,10 @@
 // rendered head via React's stylesheet precedence, so the link lands beside
 // the site's recipe sheet.
 import "./globals.css";
+// The platform's frame kit (layout tokens, .ss-scroll table containment, media
+// rules). Imported globally so every page — not only /not-found — gets the kit;
+// its rules are layered and :where-weighted, so the site's own CSS keeps winning.
+import "./frame.css";
 import { siteConfig } from "../lib/site-config";
 import { AnalyticsTags } from "../components/site/AnalyticsTags";
 
