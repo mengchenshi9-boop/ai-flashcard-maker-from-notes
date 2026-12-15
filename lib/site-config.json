@@ -328,14 +328,14 @@
   {
     "path": "/refund/",
     "contentKey": "refund",
-    "title": "Refund and Cancellation Policy – AI Flashcard Maker From Notes",
-    "description": "The refund and cancellation policy has moved to /refunds/. Cancelling keeps your plan until the period you paid for ends; refunds are covered there.",
-    "index": false,
-    "canonical": "/refunds/",
+    "title": "Refund Policy – AI Flashcard Maker From Notes",
+    "description": "Refund Policy for AI Flashcard Maker From Notes: data practices, commitments, and how to reach the operator.",
+    "index": true,
+    "canonical": "/refund/",
     "navLabel": "Refund",
     "role": "legal",
     "routeArchetype": "legal",
-    "indexPolicy": "noindex",
+    "indexPolicy": "index",
     "routeCompositionRequired": true,
     "compositionIdOrTemplateFamily": null,
     "coverageMode": "inherited_template",
@@ -1225,7 +1225,7 @@
         "href": "/refunds/"
       },
       {
-        "label": "Refund policy (old link)",
+        "label": "Refund policy",
         "href": "/refund/"
       },
       {

@@ -1,7 +1,7 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { CopyFigure } from "../site/media";
 import { renderCopy } from "../../lib/copy-render";
 import { CopyDataTable } from "../site/CopyDataTable";
-import { SitePicture } from "../site/media";
 import { formatDateLong, SITE_LAST_UPDATED } from "../../lib/dates";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
@@ -10,72 +10,38 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 type Section = PageContent["sections"][number];
 type SectionItem = NonNullable<Section["items"]>[number];
 
-// /how-it-works/: the pipeline explained, in the same doc-page family as
-// /how-to-make-flashcards-from-notes/. The steps section renders as the
-// site's ol.steps list (5 numbered stages); the FAQ renders the shared
-// faq-item pattern; all words come from content/how-it-works.json and print
-// through the shared copy renderer.
-function StepList({ items }: { items: SectionItem[] }) {
+// /how-it-works/: the pipeline explained stage by stage, in the doc-page
+// family (shared header, footer, type, palette). Card kinds and export
+// formats render as the family's format panels; a stage's photo renders under
+// its text with the credit the content names. All words come from
+// content/how-it-works.json and print through the shared copy renderer.
+function PanelGrid({ items }: { items: SectionItem[] }) {
   return (
-    <ol className="steps">
+    <div className="format-grid">
       {items.map((item) => (
-        <li key={item.title}>
-          <strong>{renderCopy(item.title)}</strong>{" "}
-<span className="steps__body">{renderCopy(item.body)}</span>
-        </li>
+        <div className="format-panel" key={item.title}>
+          <h3>{renderCopy(item.title)}</h3>
+          <p>{renderCopy(item.body)}</p>
+        </div>
       ))}
-    </ol>
-  );
-}
-
-// The one photograph this page carries: the study-night desk the copy's first
-// stage is about — notes open beside the browser while the deck is built.
-// Derived sizes are prebuilt from public/images/study-night.png.
-function StudyNightPhoto() {
-  return (
-    <figure className="page-photo">
-      <SitePicture
-        src="/images/study-night.png"
-        alt="Someone studying at night at a desk with a laptop, open books, papers and a lit lamp"
-        sizes="(min-width: 1080px) 400px, 92vw"
-      />
-      <figcaption>The moment the tool is for: notes open beside the browser, late at night.</figcaption>
-    </figure>
+    </div>
   );
 }
 
 function CopySection({ section, strings }: { section: Section; strings: ReturnType<typeof uiStringsFor> }) {
   const items = section.items ?? [];
-  const isSteps = section.id === "steps";
-  const isParsing = section.id === "from-notes-to-deck";
-  const copy = (
-    <div className="section-copy">
-      <h2>{renderCopy(section.title)}</h2>
-      {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
-      {isSteps ? (
-        <StepList items={items} />
-      ) : (
-        items.map((item) => (
-          <div key={item.title}>
-            <h3>{renderCopy(item.title)}</h3>
-            <p className="section-body">{renderCopy(item.body)}</p>
-          </div>
-        ))
-      )}
-      {section.table ? <CopyDataTable table={section.table} fallbackLabel={strings.compareFeatureLabel} strings={strings} /> : null}
-    </div>
-  );
   return (
     <section className="section" id={section.id} key={section.id}>
       <div className="container">
-        {isParsing ? (
-          <div className="row-7-5">
-            {copy}
-            <StudyNightPhoto />
-          </div>
-        ) : (
-          copy
-        )}
+        <div className="section-copy">
+          <h2>{renderCopy(section.title)}</h2>
+          {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
+          {items.length > 0 ? <PanelGrid items={items} /> : null}
+          {section.table ? (
+            <CopyDataTable table={section.table} fallbackLabel={strings.compareFeatureLabel} strings={strings} />
+          ) : null}
+          {section.image ? <CopyFigure image={section.image} sizes="(min-width: 1080px) 720px, 92vw" /> : null}
+        </div>
       </div>
     </section>
   );

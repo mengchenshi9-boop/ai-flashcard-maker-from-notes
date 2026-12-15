@@ -23,12 +23,13 @@ import {
 } from "../../lib/ai-usage";
 import { LimitCard } from "../Paywall";
 
-// The tool's own opening example: the first acceptance sample's notes value,
-// so the page opens ready for one press (the DOM hook contract requires every
-// input to open filled with the first sample's value).
+// The tool's own opening example: exactly the first acceptance sample's notes
+// value, so the page opens ready for one press with the text the tool is
+// accepted on.
 const OPENING_NOTES =
-  "Mitochondria are the powerhouse of the cell. Photosynthesis converts " +
-  "carbon dioxide and water into glucose using light energy.";
+  "Photosynthesis is the process plants use sunlight to make glucose.\n" +
+  "Mitochondria: the powerhouse of the cell.\n" +
+  "Chlorophyll ___ is the green pigment that absorbs light.";
 
 type ToolState = "idle" | "working" | "success" | "error";
 
@@ -97,6 +98,8 @@ export function NotesToDeckTool({
     switch (errorCode) {
       case "empty":
         return pdf ? strings.toolErrorEmptyPdf : strings.toolErrorEmpty;
+      case "empty":
+        return pdf ? strings.toolNotReadyPdf : strings.toolNotReady;
       case "none":
         return strings.toolErrorNone;
       case "unsupported":
@@ -432,6 +435,7 @@ export function NotesToDeckTool({
         <button
           type="button"
           className={`btn btn--primary primary${!hasInput && state !== "working" ? " btn--notready" : ""}`}
+          aria-disabled={!hasInput && state !== "working" ? true : undefined}
           data-jtbd-action
           onClick={run}
         >
@@ -445,7 +449,7 @@ export function NotesToDeckTool({
         {errorCode === "docs_limit" && (
           /* The limit card sits directly under the control that met the
              free allowance (the 11th document). The entry offer leads:
-             Pro, $6 a month — 60 documents and 50 MB files a month, per
+             Pro, $4.99 a month — 60 documents and 50 MB files a month, per
              the pricing contract's limit moment (tier "pro"). */
           <LimitCard
             offer={paywallOffer(strings.paywallCtaPro, strings.paywallTermsPro)}

@@ -1,23 +1,24 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { CopyFigure } from "../site/media";
+import { CopyDataTable } from "../site/CopyDataTable";
 import { renderCopy } from "../../lib/copy-render";
 import { formatDateLong, SITE_LAST_UPDATED } from "../../lib/dates";
-import { formatMessage, uiStringsFor } from "../../lib/ui-strings";
-import { tableSources } from "../site/CopyDataTable";
+import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
+import { NotesToDeckTool } from "./NotesToDeckTool";
 
 type Section = PageContent["sections"][number];
 type SectionItem = NonNullable<Section["items"]>[number];
-type UiStrings = ReturnType<typeof uiStringsFor>;
 
-// The owner-requested comparison page ("Best Online Flashcard Maker — Free vs
-// Paid, Compared"): what each provider's own pricing page publishes about its
-// free tier, its AI lock-in and its prices. Same doc-page family as /pricing/
-// and the guides — shared header, footer, type and section components; the
-// words come from content/best-online-flashcard-maker.json and render as they
-// are, inline links included. Criteria, paid tiers and the choosing guide
-// render as format panels; the published-numbers table reuses the pricing
-// page's table markup (checked line, scroll wrap, scope-correct headers).
+// "Best online flashcard maker" — the comparison landing, in the doc-page
+// family (shared header, footer, type, palette). The promise is proven by
+// use, so the page carries the site's real working tool (the same component
+// the home uses, notes preset), then the five checks and the picks as format
+// panels, the comparison through the shared table renderer (checked date and
+// source links included), and the closing hands the reader back to the tool
+// on this page. All words come from content/best-online-flashcard-maker.json
+// and render as they are.
 function PanelGrid({ items }: { items: SectionItem[] }) {
   return (
     <div className="format-grid">
@@ -31,68 +32,19 @@ function PanelGrid({ items }: { items: SectionItem[] }) {
   );
 }
 
-function CopySection({ section, strings }: { section: Section; strings: UiStrings }) {
+function CopySection({ section, strings }: { section: Section; strings: ReturnType<typeof uiStringsFor> }) {
   const items = section.items ?? [];
-  const table = section.table;
-  const sources = table ? tableSources(table, true) : [];
   return (
     <section className="section" id={section.id} key={section.id}>
       <div className="container">
         <div className="section-copy">
           <h2>{renderCopy(section.title)}</h2>
           {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
-          {table ? (
-            <>
-              {table.lastCheckedAt ? (
-                <p className="table-checked">
-                  {formatMessage(strings.tableChecked, { date: formatDateLong(table.lastCheckedAt) })}
-                </p>
-              ) : null}
-              <div className="table-wrap">
-                <table className="compare-table">
-                  <caption>{renderCopy(table.caption ?? "")}</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">{strings.compareFeatureLabel}</th>
-                      {table.columns.map((column) => (
-                        <th scope="col" key={column}>
-                          {renderCopy(column)}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {table.rows.map((row) => {
-                      const label = row.label ?? row.cells[0];
-                      const values = row.label ? row.cells : row.cells.slice(1);
-                      return (
-                        <tr key={label}>
-                          <th scope="row">{renderCopy(label)}</th>
-                          {table.columns.map((column, index) => (
-                            <td key={column}>{renderCopy(values[Math.min(index, values.length - 1)])}</td>
-                          ))}
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-              {sources.length ? (
-                <p className="table-sources">
-                  {strings.tableSourcesLabel}:{" "}
-                  {sources.map(([url, label], index) => (
-                    <span key={url}>
-                      <a href={url} rel="noopener">
-                        {label}
-                      </a>
-                      {index < sources.length - 1 ? ", " : ""}
-                    </span>
-                  ))}
-                </p>
-              ) : null}
-            </>
+          {items.length > 0 ? <PanelGrid items={items} /> : null}
+          {section.table ? (
+            <CopyDataTable table={section.table} fallbackLabel={strings.compareFeatureLabel} strings={strings} />
           ) : null}
-          {items.length ? <PanelGrid items={items} /> : null}
+          {section.image ? <CopyFigure image={section.image} sizes="(min-width: 1080px) 720px, 92vw" /> : null}
         </div>
       </div>
     </section>
@@ -125,9 +77,18 @@ export default function BestOnlineFlashcardMakerPage({
               <p className="lede lede--doc">{renderCopy(content.heroText)}</p>
             </div>
           </div>
+          {/* The tool this page argues for, working on this page (id="tool";
+              the closing CTA hands back here). */}
+          <section className="section" id="tool">
+            <div className="container">
+              <div className="hero-tool">
+                <NotesToDeckTool strings={strings} />
+              </div>
+            </div>
+          </section>
           <div className="page-body">
             {content.sections.map((section) => (
-              <CopySection section={section} key={section.id} strings={strings} />
+              <CopySection section={section} strings={strings} key={section.id} />
             ))}
             {content.faq && content.faq.length > 0 && (
               <section className="section" id="faq">
@@ -150,7 +111,9 @@ export default function BestOnlineFlashcardMakerPage({
               <div className="container">
                 <div className="cta-row">
                   {primaryCta && (
-                    <a className="btn btn--primary" href={primaryCta.href}>
+                    // The tool sits on this page (#tool above): the closing
+                    // action hands back to it here rather than leaving.
+                    <a className="btn btn--primary" href="#tool">
                       {renderCopy(primaryCta.label)}
                     </a>
                   )}
@@ -159,12 +122,6 @@ export default function BestOnlineFlashcardMakerPage({
                       {renderCopy(cta.label)}
                     </a>
                   ))}
-                  <a className="link-quiet" href="/how-it-works/">
-                    Related: How it works — from notes to flashcards in your browser
-                  </a>
-                  <a className="link-quiet" href="/is-there-a-flashcard-app/">
-                    Related: Is there a flashcard app? Pick the kind that fits your notes
-                  </a>
                 </div>
                 <p className="page-updated">
                   {strings.pageUpdatedLabel}{" "}

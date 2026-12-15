@@ -1,4 +1,5 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { CopyFigure } from "../site/media";
 import { renderCopy } from "../../lib/copy-render";
 import { CopyDataTable } from "../site/CopyDataTable";
 import { formatDateLong, SITE_LAST_UPDATED } from "../../lib/dates";
@@ -9,14 +10,13 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 type Section = PageContent["sections"][number];
 type SectionItem = NonNullable<Section["items"]>[number];
 
-// "Does a flashcard app exist, and which kind?" — the pre-tool-choosers' page,
-// in the same doc-page family as /how-to-make-flashcards-from-notes/: the
-// shared header, footer, type, palette and section components; the words come
-// from content/is-there-a-flashcard-app.json and render as they are, inline
-// links included. The kinds, the note forms and the checklists render as the
-// family's format panels; the try-now section is a two-step flow, so it stays
-// stacked prose (a second card grid right before the CTA would read as
-// padding).
+// "Does a flashcard app exist, and which kind?" — the pre-tool-choosers'
+// page, in the doc-page family (shared header, footer, type, palette). The
+// kinds of app render as format panels; the four checks render as the
+// family's numbered step list; the paid-plans line stays one stacked
+// paragraph, not a grid card. All words come from
+// content/is-there-a-flashcard-app.json and render as they are, inline links
+// included.
 function PanelGrid({ items }: { items: SectionItem[] }) {
   return (
     <div className="format-grid">
@@ -30,6 +30,8 @@ function PanelGrid({ items }: { items: SectionItem[] }) {
   );
 }
 
+// One stacked item: title line with its body under it — for the single
+// paid-plans paragraph, which reads as padding in a grid of one.
 function FlowList({ items }: { items: SectionItem[] }) {
   return (
     <>
@@ -51,8 +53,24 @@ function CopySection({ section, strings }: { section: Section; strings: ReturnTy
         <div className="section-copy">
           <h2>{renderCopy(section.title)}</h2>
           {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
-          {section.id === "try-now" ? <FlowList items={items} /> : <PanelGrid items={items} />}
-          {section.table ? <CopyDataTable table={section.table} fallbackLabel={strings.compareFeatureLabel} strings={strings} /> : null}
+          {section.id === "how-to-choose" ? (
+            <ol className="steps">
+              {items.map((item) => (
+                <li key={item.title}>
+                  <strong>{renderCopy(item.title)}</strong>{" "}
+                  <span className="steps__body">{renderCopy(item.body)}</span>
+                </li>
+              ))}
+            </ol>
+          ) : section.id === "free-vs-paid" ? (
+            <FlowList items={items} />
+          ) : items.length > 0 ? (
+            <PanelGrid items={items} />
+          ) : null}
+          {section.table ? (
+            <CopyDataTable table={section.table} fallbackLabel={strings.compareFeatureLabel} strings={strings} />
+          ) : null}
+          {section.image ? <CopyFigure image={section.image} sizes="(min-width: 1080px) 720px, 92vw" /> : null}
         </div>
       </div>
     </section>

@@ -206,18 +206,19 @@ const primary = {
 
   // Upgrade offers (limit + result moments). Every card leads with the
   // entry offer the pricing contract gives — Pro, the subscription those
-  // moments target ($6 a month, cancel anytime; the contract's price
-  // band is $5–9). Its CTA names the entry price and its bullets are
-  // Pro's contract entitlements word for word. Exam Pass ($4.99 once,
-  // 30 days) stays the pricing page's second card. The free-workaround
-  // line states the free plan's real limits.
+  // moments target ($4.99 a month, cancel anytime). Its CTA names the
+  // entry price and its bullets are Pro's contract entitlements word
+  // for word: 30 cloud-model generations, 60 documents and 50 MB files
+  // every month. Studio ($7.99) is the comparison tier on the pricing
+  // page, never a paywall moment. The free-workaround line states the
+  // free plan's real limits.
   paywallBulletFree: "The free tool keeps working in this browser — 10 documents a month, and nothing uploads.",
   paywallDismiss: "Not now",
-  paywallCtaPro: "Get Pro — $6 a month",
-  paywallTermsPro: "$6 a month, cancel anytime — 200 stronger-AI generations, 60 documents and 50 MB files every month.",
+  paywallCtaPro: "Get Pro — $4.99 a month",
+  paywallTermsPro: "$4.99 a month, cancel anytime — 30 cloud-model generations, 60 documents and 50 MB files every month.",
   paywallResultTitle: "Sharper questions, fewer fixes — from a stronger AI model",
   paywallBulletSharper: "The stronger cloud AI model drafts cleaner questions, fewer fixes",
-  paywallBulletGenerations: "200 stronger-AI generations every month",
+  paywallBulletGenerations: "30 cloud-model generations every month",
   paywallBulletDocs: "60 documents a month, files up to 50 MB",
   paywallBulletCancel: "Cancel anytime",
 

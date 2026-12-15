@@ -109,6 +109,10 @@ a:hover { text-decoration-thickness: 2px; }
 
 .site-footer { background: #e2eae3; margin-top: 32px; padding: 48px 0 40px; }
 .footer-grid { display: grid; grid-template-columns: minmax(220px, 1fr) 2fr; gap: 32px; }
+/* Brand lockup stacked so its text (the wordmark) starts on the footer's
+   content edge, like every other footer block — the row lockup pushed the
+   wordmark 42px right of the shared edge. */
+.footer-brand .brand { flex-direction: column; align-items: flex-start; gap: 10px; }
 .footer-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .footer-group h3 { font-size: 14px; margin: 0 0 12px; }
 .footer-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -119,7 +123,13 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ---- page rhythm -------------------------------------------------------- */
 
-.container { max-width: 1180px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 24px); }
+.container { inline-size: min(var(--ss-feature), calc(100% - 2 * var(--ss-gutter))); margin-inline: auto; padding-inline: 0; }
+/* Header and footer sit outside the lines grid, so their .container recreates
+   the feature line itself (the kit's .ss-container geometry). Inside main the
+   frame already places children on the feature line, so a .container there
+   fills the track it is given — re-centring a narrower box put page sections
+   16px off the header's edge at 390px (33 vs 16). */
+main .container { inline-size: 100%; }
 .section { padding-block: clamp(40px, 6vw, 64px); }
 /* One section rhythm: the section's own padding sets the room above its
    content on every page — a heading's default top margin must not add a
@@ -390,7 +400,7 @@ button.link-quiet, button.link-quiet--ink { cursor: pointer; min-height: 44px; d
 .faq-item p { margin: 10px 0 0; font-size: 15px; }
 
 .doc { max-width: 68ch; margin-inline: auto; }
-.doc-head { margin-bottom: 24px; }
+.doc-head { max-width: 68ch; margin-inline: auto; margin-bottom: 24px; }
 .doc-h1 { font-size: clamp(1.8rem, 3.6vw, 2.4rem); margin: 0; }
 .doc-date { font-size: 13px; color: #4b5c54; margin: 8px 0 0; }
 .doc-back { display: inline-block; font-size: 14px; margin-bottom: 16px; }
@@ -428,10 +438,11 @@ button.link-quiet, button.link-quiet--ink { cursor: pointer; min-height: 44px; d
   .site-header-row { gap: 10px; }
 }
 @media (max-width: 420px) {
-  /* Narrow phones (320–420): let the wordmark shrink instead of pushing the row past the screen. */
+  /* Narrow phones (320–420): the logo carries the brand (its aria-label keeps the
+     name) so the row stays one short line: logo · sign-in state · Menu. */
   .site-header-row { gap: 8px; }
   .brand { gap: 8px; min-width: 0; }
-  .brand > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .brand > span { display: none; }
 }
 
 /* ---- Plan switches and the paid-lane affordances ---- */

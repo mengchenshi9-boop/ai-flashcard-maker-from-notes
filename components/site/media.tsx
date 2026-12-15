@@ -1,4 +1,5 @@
 import { imageDerivatives } from "../../lib/images";
+import type { PageImage } from "../../lib/content";
 
 /** A site image with its derived AVIF/WebP variants when the build made
  * them, falling back to the original file. */
@@ -37,5 +38,28 @@ export function SitePicture({
         fetchPriority={fetchPriority}
       />
     </picture>
+  );
+}
+
+/** A copy-carried photo: the section's image with the credit its content
+ * names (licence credit with the source link) as the caption. One renderer
+ * so every page's figure looks the same and no page keeps a figure rule. */
+export function CopyFigure({ image, sizes }: { image: PageImage; sizes?: string }) {
+  return (
+    <figure className="figure">
+      <SitePicture src={image.src} alt={image.alt} sizes={sizes} />
+      {image.credit ? (
+        <figcaption className="figure-caption">
+          Photo:{" "}
+          {image.sourceUrl ? (
+            <a href={image.sourceUrl} rel="noopener">
+              {image.credit}
+            </a>
+          ) : (
+            image.credit
+          )}
+        </figcaption>
+      ) : null}
+    </figure>
   );
 }
