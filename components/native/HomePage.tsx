@@ -56,8 +56,8 @@ export default function HomePage({ content, config }: { content: PageContent; co
                         <ol className="steps">
                           {(section.steps ?? []).map((step) => (
                             <li key={step.title}>
-                              <strong>{renderCopy(step.title)}</strong>
-                              <span className="steps__body">{renderCopy(step.body)}</span>
+                              <strong>{renderCopy(step.title)}</strong>{" "}
+<span className="steps__body">{renderCopy(step.body)}</span>
                             </li>
                           ))}
                         </ol>
