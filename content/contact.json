@@ -1,55 +1,51 @@
 {
   "title": "Contact – AI Flashcard Maker From Notes",
-  "description": "Write to AI Flashcard Maker From Notes about a card result that looks wrong, a missing feature, billing or a privacy request. Every message is read by the site's owner.",
-  "h1": "Contact AI Flashcard Maker From Notes",
-  "heroText": "This site is run independently by its owner. The message form below reaches that owner directly, and every message gets a reply.",
+  "description": "Write to the owner of AI Flashcard Maker From Notes: a result that looks wrong, a missing feature, a billing question or a privacy request.",
+  "h1": "Contact",
+  "heroText": "This page carries a message form that reaches the owner directly, and replies come back to the email address you write from. It helps to say what you were doing in the tool and what you expected, so the answer is an answer.",
   "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What to include",
-      "body": "Write through the form on this page. What you add depends on what you are writing about.",
+      "title": "What people write about",
+      "body": "Any of these, in plain words, is a good message.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Tell us what you put in, what came out and what you expected instead. With the input and the expected answer, a wrong card can usually be traced and fixed."
+          "body": "Include what you loaded or pasted and what you expected the card to say, so it can be reproduced and fixed."
         },
         {
-          "title": "A missing feature or an input format",
-          "body": "Say what you were trying to turn into cards and what stopped you. Requests shape what gets built next."
+          "title": "A missing feature",
+          "body": "Say the job you were trying to finish. Requests that name a real task shape what gets built next."
         },
         {
-          "title": "Billing or a plan question",
-          "body": "Include the email address you paid with and the plan in question, so the charge can be found."
+          "title": "A plan or billing question",
+          "body": "Name the plan and roughly when you bought it. Cancellation and refunds follow the refund policy."
         },
         {
-          "title": "Privacy or deletion",
-          "body": "Say what data you are asking about. Requests are answered from the site's own records and handled per the privacy policy."
+          "title": "A privacy or deletion request",
+          "body": "Say what you want removed and the email you used. Your notes are never stored, so there is usually little to delete."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help",
+      "id": "what-we-cant-help",
       "title": "What this site cannot help with",
-      "body": "A few things fall outside what the owner can act on, said once here.",
-      "items": [
-        {
-          "title": "Your study material itself",
-          "body": "The owner cannot teach your course, write your cards by hand or judge whether your notes are exam-ready. The tool drafts from what you give it."
-        },
-        {
-          "title": "Other flashcard apps",
-          "body": "Questions about Anki's own settings, syncing or add-ons belong to Anki's support, not here. Export questions about this site's own files are welcome."
-        },
-        {
-          "title": "Copyright claims about your sources",
-          "body": "You remain responsible for having the right to use the material you feed in. Claims between you and a rights holder are not something this site can settle."
-        }
-      ]
+      "body": "The tool makes cards from your material; it does not answer the material. Study advice, course content and homework answers are outside what anyone here can give."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "Article",
+    "headline": "Contact AI Flashcard Maker From Notes",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Flashcard Maker From Notes"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Flashcard Maker From Notes"
+    },
+    "url": "https://aiflashcardmakerfromnotes.com/contact/"
   }
 }

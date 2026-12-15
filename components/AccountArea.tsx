@@ -69,7 +69,9 @@ async function readAccount(): Promise<void> {
       const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
       const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
       if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
-      if (response.status === 401) clearSessionHint();
+      // The Worker answers an anonymous /api/auth/me with 200 user_signed_out,
+      // so a stale hint cookie is cleared on any not-signed-in answer.
+      clearSessionHint();
     } catch { /* read as signed out */ }
   }
   publish({ status: "signed-out", signInReady: await readiness });

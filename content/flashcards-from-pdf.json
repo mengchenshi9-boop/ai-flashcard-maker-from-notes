@@ -1,135 +1,104 @@
 {
-  "title": "Flashcard Maker From PDF – Free PDF To Flashcards",
-  "description": "Make flashcards from a PDF free — lecture slides, papers or scanned chapters. Edit the cards, export to Anki or CSV, or print cut-out sheets. In your browser, no sign-up.",
-  "h1": "Flashcard Maker From PDF",
-  "heroText": "This flashcard maker from PDF is the same tool as the home page, set up for PDFs: lecture slides, papers, textbook chapters and scanned or photographed pages. You get question, definition and fill-in-the-blank cards, each with an anchor back to the page it came from, ready to edit, export to CSV or Anki, or print as cut-out sheets. It is free, needs no account, and your file never leaves your device.",
+  "title": "Flashcards from PDF – Free Tool | AI Flashcard Maker From Notes",
+  "description": "Turn a PDF into flashcards in your browser: load lecture slides or notes and get question, definition and cloze cards, ready to export or print. Free, no sign-up.",
+  "h1": "Flashcards from PDF",
+  "heroText": "This page sets the tool up for PDF to flashcards: load a text-based PDF and it pulls the questions, definitions and fill-in-the-blank cards out of it, each anchored to the page it came from. Everything is read on your own device, so the file is never uploaded, and no sign up is needed. Have a photo or scan instead of a text PDF? Load it as an image and the tool reads the text on your device the same way.",
   "ctas": [
     {
-      "label": "Make flashcards from my PDF",
-      "href": "/",
+      "label": "Make flashcards from your PDF",
+      "href": "/flashcards-from-pdf/",
       "primary": true
-    },
-    {
-      "label": "How the cards are drafted",
-      "href": "/how-it-works/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "steps",
-      "title": "From PDF to deck in four steps",
-      "body": "The working tool sits above; here is what it does with your file.",
+      "id": "from-pdf-steps",
+      "title": "From PDF to a deck you can study",
+      "body": "Three steps, all of them on your machine.",
       "steps": [
         {
-          "title": "Add the PDF",
-          "body": "Drop in the file or pick it from your device. Text PDFs — most lecture slides and papers — are read directly. Scanned or photographed pages are read on your device too, no upload."
+          "title": "Load your PDF",
+          "body": "Lecture slides, exported notes, a chapter scan — drop the file in. PPTX decks and photos of pages work the same way."
         },
         {
-          "title": "Look over the draft",
-          "body": "The tool turns the text into question, definition and fill-in-the-blank cards. Weak or duplicated cards are normal in a first draft; delete them, reword the rest, add cards the tool missed."
+          "title": "Check the cards it found",
+          "body": "Every card keeps its anchor back to the page it came from. Rewrite, merge or delete until the deck matches what your exam actually asks."
         },
         {
-          "title": "Study or export",
-          "body": "Review the deck on this site with spaced repetition, or download it as CSV or an Anki-compatible .apkg."
-        },
-        {
-          "title": "Print it",
-          "body": "Send the edited deck to the print dialog as cut-out sheets — the print dialog's own Save-as-PDF is your file to print later."
+          "title": "Export it",
+          "body": "CSV or an Anki-compatible .apkg for on-screen study, or printable flashcards on cut-out sheets with mirrored backs for double-sided printing."
         }
       ]
     },
     {
-      "id": "card-types",
-      "title": "What comes out of a PDF",
-      "body": "Three card types, all editable.",
+      "id": "which-pdfs",
+      "title": "Which PDFs work best",
+      "body": "The tool reads what is written in the file, not what a professor meant by it.",
       "items": [
         {
-          "title": "Question cards",
-          "body": "A fact from the PDF becomes a question with a short answer, the shape most revision questions take."
+          "title": "Text-based PDFs",
+          "body": "Slides and notes that carry real text give the cleanest cards, because the questions come straight from the wording."
         },
         {
-          "title": "Definition cards",
-          "body": "Terms and their explanations are paired front and back, ready for quick recall drills."
+          "title": "Scans and photos",
+          "body": "The tool recognises printed and handwritten text on your device. Neat handwriting reads well; cramped notes may need a quick edit afterwards."
         },
         {
-          "title": "Fill-in-the-blank cards",
-          "body": "Key sentences from the PDF become cloze cards, so you recall the exact word in context. Every card carries the anchor, so a doubtful card is one click from its source."
+          "title": "Big decks",
+          "body": "A long slideshow simply produces more cards. Review the list before you export so the deck stays worth studying."
         }
       ]
     },
     {
-      "id": "print-sheets",
-      "title": "Print and cut",
-      "body": "Every deck prints as a physical sheet you cut into cards.",
-      "table": {
-        "caption": "What the print sheet does",
-        "labelHeader": "Setting",
-        "columns": ["What it does"],
-        "rows": [
-          { "cells": ["A4 or US Letter", "Choose the paper size you actually have; the layout fits it."] },
-          { "cells": ["Cut guides", "Thin lines mark where to cut, so scissors or a paper trimmer both work."] },
-          { "cells": ["Mirrored back pages", "Print double-sided and each answer lands behind its own question, in the right order."] },
-          { "cells": ["Print dialog or PDF", "Print straight from the browser; the print dialog's Save-as-PDF gives you the same sheets as a file."] }
-        ]
-      }
-    },
-    {
-      "id": "when-cloud",
-      "title": "When the stronger cloud model helps",
-      "body": "Most typed PDFs read fine on your device. Dense scans and messy handwriting are where Pro's stronger cloud model drafts cleaner questions — see [ai flashcard maker pricing](/pricing/). The free result is always complete either way: edit, export and print are never held back."
+      "id": "start",
+      "title": "Try it with a real file",
+      "body": "Load the PDF you were going to reread and see what comes out."
     }
   ],
   "faq": [
     {
-      "question": "Do scanned or photographed PDFs work?",
-      "answer": "Yes. Scanned pages are read on your device in the browser. Typed PDFs give the cleanest cards; for handwriting, sharp photos beat faint scans, and the paid cloud model handles messy pages better. For typed notes instead of PDFs, the guide to [making flashcards from notes](/how-to-make-flashcards-from-notes/) covers the same method."
+      "question": "Do I need Anki installed to use this?",
+      "answer": "No. The tool works in your browser on its own. If you do use Anki, the .apkg export drops the deck straight in; if you use any other study app, the CSV export carries the same cards. And if you prefer paper, the printable sheets need nothing but a printer and scissors."
     },
     {
-      "question": "Is my PDF uploaded?",
-      "answer": "No: parsing, card drafting and export run on your device, and the file never leaves it. If you run the paid stronger cloud model, the extracted text is sent to our server to draft the cards, and that is the only step that leaves your device."
+      "question": "Does it work with scanned or handwritten notes?",
+      "answer": "Yes, through recognition that runs on your own device. Printed scans read cleanly; handwriting depends on how neat it is, so expect to fix a card or two. All of it happens in your browser, and the file is never uploaded."
     },
     {
-      "question": "Can I get the cards into Anki or Quizlet?",
-      "answer": "Yes. Export the deck as an Anki-compatible .apkg for Anki, or as CSV — the format Quizlet import and most study apps take."
+      "question": "Will a slideshow work as well as a text document?",
+      "answer": "A PPTX deck works the same way as a PDF: the tool reads the text and writes cards from it. Slide decks often repeat headings and bullet fragments, so a short review pass before export pays off more than it does with prose notes."
     },
     {
-      "question": "Why is this free when other apps charge for it?",
-      "answer": "Because the whole conversion runs on your device, it costs this site nothing to serve. Apps whose card generation runs on their servers charge for it: [Knowt](https://knowt.com/pricing) keeps its AI features in a paid tier and [RemNote](https://www.remnote.com/pricing) caps its free tier at three annotated PDFs (both read 28 Nov 2026). If a card ever looks wrong, [tell us](/contact/) and it gets fixed."
+      "question": "Does the PDF tool cost anything?",
+      "answer": "Reading a PDF, making the cards and exporting them is free and runs on your own device, with no account. The paid plans buy something different: a cloud model that writes the cards for you, from $4.99 a month. See the plans for what each one includes."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "SoftwareApplication",
+    "name": "AI Flashcard Maker From Notes",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "url": "https://aiflashcardmakerfromnotes.com/flashcards-from-pdf/",
+    "description": "Turn a PDF into flashcards in your browser and export to CSV, Anki or printable sheets.",
+    "offers": [
       {
-        "@type": "SoftwareApplication",
-        "name": "AI Flashcard Maker From Notes — PDF",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "Web browser",
-        "url": "https://aiflashcardmakerfromnotes.com/flashcards-from-pdf/",
-        "description": "Make flashcards from a PDF in your browser, free: edit the cards, export to CSV or Anki, or print cut-out sheets.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+        "@type": "Offer",
+        "name": "Free",
+        "price": "0",
+        "priceCurrency": "USD"
       },
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://aiflashcardmakerfromnotes.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Flashcard Maker From PDF",
-            "item": "https://aiflashcardmakerfromnotes.com/flashcards-from-pdf/"
-          }
-        ]
+        "@type": "Offer",
+        "name": "Pro",
+        "price": "4.99",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio",
+        "price": "7.99",
+        "priceCurrency": "USD"
       }
     ]
   }

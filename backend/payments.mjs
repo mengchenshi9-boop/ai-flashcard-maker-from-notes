@@ -1,7 +1,8 @@
 // PayPal selling for AI Flashcard Maker From Notes.
 //
 // The owner's payment platform is PayPal. Each paid tier on the pricing page
-// (pro $6/mo, pro-annual $59/yr, exam-pass $4.99 once for 30 days) maps to
+// (pro $4.99/mo, pro-annual $47.99/yr, studio $7.99/mo, studio-annual $79.99/yr;
+// the retired exam-pass one-time pass is still recognised) maps to
 // PayPal: the two subscriptions are plans on one product per tier, and the
 // Exam Pass is a one-time PayPal order charged at the contract's $4.99 with
 // no renewal agreement. Legacy plans (pro $8, studio) are no longer sold; a
@@ -16,20 +17,20 @@
 // picks its keys, API base and plan ids by SHIPSITE_ENVIRONMENT, never by
 // which key it happens to find.
 
-import { currentSession } from "./api.mjs";
+import { currentSession, rateLimit, ipKey } from "./api.mjs";
 
 const PLAN_PERIODS = {
   pro: { tier: "pro", period: "monthly" },
-  "pro-annual": { tier: "pro", period: "annual" },
-  "exam-pass": { tier: "exam-pass", period: "one-time" },
+  "pro-annual": { tier: "pro-annual", period: "annual" },
+  studio: { tier: "studio", period: "monthly" },
+  "studio-annual": { tier: "studio-annual", period: "annual" },
 };
 // Plans the site no longer sells. A buyer who still has one keeps their
-// granted tier (subscription_status rows keep saying studio and its renewals
-// keep extending), so the webhook still recognises these keys; checkout
-// never offers them.
+// granted tier (subscription_status rows keep saying exam-pass and their
+// allowances keep working through limitsFor's legacy table), so the webhook
+// still recognises these keys; checkout never offers them.
 const LEGACY_PLAN_PERIODS = {
-  studio: { tier: "studio", period: "monthly" },
-  "studio-annual": { tier: "studio", period: "annual" },
+  "exam-pass": { tier: "exam-pass", period: "one-time" },
 };
 
 const PAYPAL_EVENT_TYPES = [
@@ -81,7 +82,11 @@ function payPlanIds(env) {
 }
 
 function payProducts(env) {
-  return { pro: env.PAYMENT_PRODUCT_PRO ?? "", "exam-pass": env.PAYMENT_PRODUCT_EXAM_PASS ?? "" };
+  return {
+    pro: env.PAYMENT_PRODUCT_PRO ?? "",
+    studio: env.PAYMENT_PRODUCT_STUDIO ?? "",
+    "exam-pass": env.PAYMENT_PRODUCT_EXAM_PASS ?? "",
+  };
 }
 
 function planKeyForPlanId(env, planId) {
@@ -102,7 +107,7 @@ function payBrowser(request, what) {
       headers: { location: new URL(request.url).origin + "/pricing/", "cache-control": "no-store" },
     });
   }
-  return json({ error: "payments_not_ready", detail: `${what} opens once the paid plans are registered with the payment platform.` }, 503);
+  return json({ error: "payment_not_connected", detail: `${what} opens once the paid plans are registered with the payment platform.` }, 503);
 }
 
 // Checkout, the portal and the PayPal approve page are for people, not for
@@ -190,17 +195,18 @@ async function recordCheckoutCompleted(env, plan, period, email, periodEnd = nul
   }
 }
 
-async function recordProviderPurchase(env, ref, email, tier, period, status, periodEnd) {
+async function recordProviderPurchase(env, ref, email, tier, period, status, periodEnd = null, contract = "1.3", amountUsd = null) {
   if (!env.DB || !ref) return;
   try {
     await env.DB.prepare(
-      `INSERT INTO provider_purchases (provider_ref, provider, account_email, tier, period, status, period_end, updated_at)
-       VALUES (?, 'paypal', ?, ?, ?, ?, ?, ?)
+      `INSERT INTO provider_purchases (provider_ref, provider, account_email, tier, period, status, period_end, contract, amount_usd, updated_at)
+       VALUES (?, 'paypal', ?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT(provider_ref) DO UPDATE SET
          account_email = excluded.account_email, tier = excluded.tier, period = excluded.period,
-         status = excluded.status, period_end = excluded.period_end, updated_at = excluded.updated_at`,
+         status = excluded.status, period_end = excluded.period_end, contract = excluded.contract,
+         amount_usd = excluded.amount_usd, updated_at = excluded.updated_at`,
     )
-      .bind(ref, email, tier, period, status, periodEnd ?? null, new Date().toISOString())
+      .bind(ref, email, tier, period, status, periodEnd ?? null, contract, amountUsd, new Date().toISOString())
       .run();
   } catch (err) {
     console.error("provider_purchase_record_failed", err instanceof Error ? err.message : String(err));
@@ -224,17 +230,25 @@ async function handlePayCheckout(request, env) {
     return json({ error: "checkout_unavailable", detail: "Checkout is for human visitors." }, 403);
   }
   if (!payReady(env) || !env.DB) return payBrowser(request, "Checkout");
-  const planKey = (url.searchParams.get("plan") ?? "").toLowerCase();
+  // The contract's rate limit: 10 checkout attempts a minute per visitor.
+  if (!rateLimit(`checkout:${ipKey(request)}`, 10, 60_000)) {
+    return json({ error: "rate_limited", detail: "Too many checkout attempts in a minute." }, 429);
+  }
+  const rawPlan = (url.searchParams.get("plan") ?? "").toLowerCase();
+  const period = (url.searchParams.get("period") ?? "").toLowerCase();
+  // The contract's checkout query is plan=pro|studio with period=monthly|yearly;
+  // the tier ids themselves (pro, pro-annual, studio, studio-annual) also work.
+  const planKey = period === "yearly" && (rawPlan === "pro" || rawPlan === "studio") ? `${rawPlan}-annual` : rawPlan;
   const chosen = PLAN_PERIODS[planKey];
   if (!chosen) {
     if (browser) {
       return new Response(null, { status: 307, headers: { location: `${origin}/pricing/`, "cache-control": "no-store" } });
     }
-    return json({ ok: false, error: "unknown_plan" }, 404);
+    return json({ ok: false, error: "unknown_plan" }, 400);
   }
   const session = await currentSession(request, env);
   if (!session) {
-    if (!browser) return json({ ok: false, error: "auth_required", detail: "Sign in to buy a plan." }, 401);
+    if (!browser) return json({ ok: false, error: "sign_in_required", detail: "Sign in to buy a plan." }, 401);
     return new Response(null, {
       status: 302,
       headers: {
@@ -243,12 +257,9 @@ async function handlePayCheckout(request, env) {
       },
     });
   }
-  if (planKey === "exam-pass") {
-    return await startExamPassCheckout(request, env, origin, session);
-  }
   const planId = payPlanIds(env)[planKey];
   if (!planId) {
-    return json({ error: "payments_not_ready", detail: "The paid plans are not registered with the payment platform yet." }, 503);
+    return json({ error: "payment_not_connected", detail: "The paid plans are not registered with the payment platform yet." }, 503);
   }
   // PayPal's own subscription create: the buyer approves on PayPal's hosted
   // page and PayPal returns them to /api/pay/return; the webhook grants.
@@ -398,7 +409,7 @@ async function grantExamPassFromCapture(env, order) {
   const ref = String(capture?.id ?? order?.id ?? "");
   if (!email || !ref) return;
   const periodEnd = Date.now() + 30 * 86_400_000;
-  await recordProviderPurchase(env, ref, email, "exam-pass", "one-time", "captured", periodEnd);
+  await recordProviderPurchase(env, ref, email, "exam-pass", "one-time", "captured", periodEnd, "pre-1.3", capture?.amount?.value ?? null);
   await recordCheckoutCompleted(env, "exam-pass", "one-time", email, periodEnd, { provider: "paypal" });
 }
 
@@ -416,7 +427,7 @@ async function handlePayPortal(request, env) {
   if (!payReady(env)) return payBrowser(request, "Billing");
   const session = await currentSession(request, env);
   if (!session) {
-    if (!browser) return json({ ok: false, error: "auth_required", detail: "Sign in to manage your plan." }, 401);
+    if (!browser) return json({ ok: false, error: "sign_in_required", detail: "Sign in to manage your plan." }, 401);
     return new Response(null, {
       status: 302,
       headers: {
@@ -433,7 +444,7 @@ async function handlePayPortal(request, env) {
 /** GET /api/pay/status — what QA and the owner's Studio read: are the payment
  * keys bound, which mode do they charge in, which project and which ids
  * checkout charges with. products lists exactly what checkout charges: the
- * two subscription plans and the Exam Pass one-time order (no plan id). */
+ * four subscription plans and the Exam Pass one-time order (no plan id). */
 function handlePayStatus(env) {
   const ready = payReady(env);
   return json({
@@ -445,6 +456,8 @@ function handlePayStatus(env) {
       ? {
           pro: env.PAYMENT_PLAN_PRO ?? "",
           "pro-annual": env.PAYMENT_PLAN_PRO_ANNUAL ?? "",
+          studio: env.PAYMENT_PLAN_STUDIO ?? "",
+          "studio-annual": env.PAYMENT_PLAN_STUDIO_ANNUAL ?? "",
           "exam-pass": "order",
         }
       : {},
@@ -458,7 +471,7 @@ function tierFromCustom(custom, projectId) {
   // custom_id = "<project id>:<tier id>:<email>"
   const parts = String(custom ?? "").split(":");
   if (parts.length < 3 || parts[0] !== projectId) return null;
-  // Legacy plan keys (studio) still resolve so an existing buyer's granted
+  // Legacy plan keys (exam-pass) still resolve so an existing buyer's granted
   // tier keeps working; checkout only ever writes the current ladder's keys.
   const chosen = PLAN_PERIODS[parts[1]] ?? LEGACY_PLAN_PERIODS[parts[1]];
   if (!chosen) return null;
@@ -505,7 +518,7 @@ async function handlePayWebhook(request, env) {
     const nextBilling = Date.parse(String(resource?.billing_info?.next_billing_time ?? "")) || 0;
     const periodEnd = nextBilling || periodEndFromNow(chosen.period);
     await recordCheckoutCompleted(env, chosen.tier, chosen.period, email, periodEnd);
-    await recordProviderPurchase(env, ref || String(resource?.id ?? ""), email, chosen.tier, chosen.period, "active", periodEnd);
+    await recordProviderPurchase(env, ref || String(resource?.id ?? ""), email, chosen.tier, chosen.period, "active", periodEnd, "1.3", resource?.billing_info?.last_payment?.amount?.value ?? null);
     return json({ ok: true });
   }
 
@@ -528,7 +541,7 @@ async function handlePayWebhook(request, env) {
     // paid period forward and record the payment for the owner's revenue.
     let row = null;
     if (env.DB && ref) {
-      row = await env.DB.prepare("SELECT account_email, tier, period FROM provider_purchases WHERE provider_ref = ?")
+      row = await env.DB.prepare("SELECT account_email, tier, period, contract FROM provider_purchases WHERE provider_ref = ?")
         .bind(ref)
         .first()
         .catch(() => null);
@@ -539,7 +552,7 @@ async function handlePayWebhook(request, env) {
       renewal: true,
       amount_usd: resource?.amount?.value ?? null,
     });
-    await recordProviderPurchase(env, ref, String(row.account_email), String(row.tier), String(row.period), "active", periodEnd);
+    await recordProviderPurchase(env, ref, String(row.account_email), String(row.tier), String(row.period), "active", periodEnd, String(row.contract ?? "pre-1.3"), resource?.amount?.value ?? null);
     return json({ ok: true });
   }
 
@@ -561,7 +574,7 @@ async function handlePayWebhook(request, env) {
           .catch(() => null)
       : null;
     if (existing) return json({ ok: true, ignored: "already_granted" });
-    await recordProviderPurchase(env, captureId, chosen.email, "exam-pass", "one-time", "captured", end);
+    await recordProviderPurchase(env, captureId, chosen.email, "exam-pass", "one-time", "captured", end, "pre-1.3", resource?.amount?.value ?? null);
     await recordCheckoutCompleted(env, "exam-pass", "one-time", chosen.email, end, {
       amount_usd: resource?.amount?.value ?? null,
     });

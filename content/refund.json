@@ -1,54 +1,25 @@
 {
-  "title": "Refund Policy – AI Flashcard Maker From Notes",
-  "description": "Refund and cancellation terms for AI Flashcard Maker From Notes: cancel anytime, refunds on request within 15 days when a plan was barely used.",
-  "h1": "Refund policy",
-  "heroText": "Plans on AI Flashcard Maker From Notes are simple: Pro at $6 a month or $59 a year, and the Exam Pass at $4.99 for 30 days. You can cancel any subscription yourself at any time, and this page explains when money comes back.",
+  "title": "Refund Policy — AI Flashcard Maker From Notes",
+  "description": "Refund Policy for AI Flashcard Maker From Notes: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for AI Flashcard Maker From Notes. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "cancel-anytime",
-      "title": "Cancel any time",
-      "body": "A Pro subscription can be cancelled whenever you like, from your account's billing page or by writing to us through the [contact page](/contact/). Cancelling stops the next charge; the plan you already paid for keeps working until the end of that billing period, and unused cloud generations remain available through that same date."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "when-we-refund",
-      "title": "When we refund",
-      "body": "Ask for a refund within 15 days of a charge and we refund it in full when the plan was barely used — roughly a quarter or less of its cloud generations. Past that, we still consider a refund if the tool did not work for you; tell us what happened and we will make it right.",
-      "items": [
-        {
-          "title": "Pro monthly ($6)",
-          "body": "Refundable within 15 days of purchase if 50 or fewer of the 200 monthly cloud generations were used."
-        },
-        {
-          "title": "Pro yearly ($59)",
-          "body": "Refundable within 15 days of purchase on the same usage basis; after 15 days, we refund the unused whole months remaining on the year."
-        },
-        {
-          "title": "Exam Pass ($4.99, 30 days)",
-          "body": "A one-time pass that never renews. Refundable in full within 15 days of purchase if no cloud generation was used with it."
-        }
-      ]
-    },
-    {
-      "id": "how-to-ask",
-      "title": "How to ask for a refund",
-      "body": "Use the message form on the [contact page](/contact/) and include the email address you paid with and the date of the charge, so we can find the receipt. We answer within two business days and refunds go back to the original payment method, usually within a week of approval. Plan details and prices are on the [pricing page](/pricing/), and the [terms of service](/terms/) cover the rest of the agreement."
-    },
-    {
-      "id": "what-refunds-dont-cover",
-      "title": "What this does not cover",
-      "body": "The free tool costs nothing and needs no refund. If a cloud result looked wrong, tell us with the input you used and what you expected — a refund is the last step, not the first; we would rather fix the result."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund policy",
-    "url": "https://aiflashcardmakerfromnotes.com/refund/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Flashcard Maker From Notes",
-      "url": "https://aiflashcardmakerfromnotes.com/"
-    }
+    "name": "Refund Policy",
+    "dateModified": "2026-12-15"
   }
 }

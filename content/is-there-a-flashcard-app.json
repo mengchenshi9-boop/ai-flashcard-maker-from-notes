@@ -1,120 +1,105 @@
 {
-  "title": "Is There a Flashcard App That Makes Cards for You?",
-  "description": "Yes — Knowt and RemNote generate cards from your material, both behind paid tiers. Here is what each free tier really gives, and the free browser alternative.",
-  "h1": "Is There a Flashcard App That Makes Cards for You?",
-  "heroText": "Yes. Several flashcard apps now draft the cards for you from your own notes, PDFs or slides. Knowt and RemNote both do it, and both keep their AI features behind a paid tier: Knowt's free tier leaves them out entirely, and RemNote's free tier caps annotated PDFs at three ([Knowt pricing](https://knowt.com/pricing), [RemNote pricing](https://www.remnote.com/pricing), both read 28 Nov 2026). There is also a free way: [this site's maker](/) runs the whole conversion in your browser, no account needed.",
+  "title": "Is There a Flashcard App? Free & No Sign-Up | AI Flashcard Maker",
+  "description": "Yes — free flashcard apps exist, and the free ones run in your browser. See what's out there, what free really gets you, and make your first deck today.",
+  "h1": "Is There a Flashcard App?",
+  "heroText": "Yes, there is — and more than one kind. Apps like Knowt and Flashka generate decks from your files in the cloud, while free flashcard maker tools like AI Flashcard Maker From Notes run the whole job in your browser: paste notes, get question and answer cards, export the deck, no sign-up. The sections below sort out which kind fits you.",
   "ctas": [
     {
-      "label": "Try it on your notes",
+      "label": "Make flashcards from my notes",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "See the step-by-step method",
+      "href": "/how-to-make-flashcards-from-notes/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "apps",
-      "title": "The apps that make cards for you",
-      "body": "What each one does with your material, and what its free tier really gives.",
-      "table": {
-        "caption": "Flashcard apps that generate cards",
-        "columns": [
-          "App",
-          "Makes cards from your material",
-          "Free tier",
-          "Paid"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "AI Flashcard Maker From Notes",
-              "Notes, PDFs, slides and photos, in your browser",
-              "The whole conversion, editing, export and print",
-              "$6 a month for a stronger cloud model"
-            ],
-            "status": "working",
-            "recordKey": "this-site"
-          },
-          {
-            "cells": [
-              "Knowt",
-              "Notes and uploads, on their servers",
-              "Study tools, but AI features are in paid tiers only",
-              "Ultra, $7.99 a month billed yearly ($24.99 monthly)"
-            ],
-            "status": "working",
-            "recordKey": "knowt",
-            "sourceUrl": "https://knowt.com/pricing"
-          },
-          {
-            "cells": [
-              "RemNote",
-              "Notes and PDFs",
-              "Capped at 3 annotated PDFs",
-              "Pro $8 a month; its AI tier $18 a month"
-            ],
-            "status": "working",
-            "recordKey": "remnote",
-            "sourceUrl": "https://www.remnote.com/pricing"
-          },
-          {
-            "cells": [
-              "Anki",
-              "No — you write the cards yourself",
-              "The app and the web version are free",
-              "Free; shared decks are made by other users"
-            ],
-            "status": "working",
-            "recordKey": "anki"
-          }
-        ],
-        "lastCheckedAt": "2026-12-05"
-      }
-    },
-    {
-      "id": "what-to-look-for",
-      "title": "What to look for",
-      "body": "Four things separate an app you keep from one you delete after a week.",
+      "id": "what-exists",
+      "title": "What's out there",
+      "body": "The apps you will find fall into three groups, and they differ in one thing that matters: where your notes go and what you pay. Here is each group, as of 15 December 2026.",
       "items": [
         {
-          "title": "A free tier that finishes the job",
-          "body": "A free tier that only previews the result wastes your time. Check that making, editing and getting the cards out costs nothing."
+          "title": "Cloud AI study apps",
+          "body": "[Knowt](https://knowt.com/ai-flashcard-maker) and [Flashka](https://flashka.ai/) take uploads — PDFs, decks, images — and generate flashcards, summaries and quizzes for you. Knowt markets its flashcard creation and learn mode as free; Flashka reports 2.0M+ students and sells paid plans. Reading them, they are strong all-in-one study suites, and you work inside their accounts."
         },
         {
-          "title": "Cards you can fix",
-          "body": "Auto-drafted cards are drafts. An anchor back to the source line, and inline editing, matter more than raw generation quality."
+          "title": "Desktop converters for Anki",
+          "body": "[NotesAnkify](https://notesankify.com/) is a free, open-source desktop program that turns PDF notes into Anki decks on your own computer. It needs the Anki desktop app and an add-on installed first, so it suits people already committed to Anki."
         },
         {
-          "title": "Export you own",
-          "body": "Anki export and CSV mean your deck outlives any app. A deck locked inside one app is a subscription you cannot leave."
-        },
-        {
-          "title": "Paper, when you want it",
-          "body": "Printed cut-out sheets are hard to beat the night before an exam with a dying phone battery."
+          "title": "Browser tools that run on your device",
+          "body": "AI Flashcard Maker From Notes belongs here. Nothing to install and no account: the reading, the card extraction and the export happen on your own machine, so your notes are never uploaded. Apps in the first two groups send your file to a server."
         }
       ]
     },
     {
-      "id": "spaced-repetition",
-      "title": "Why spaced repetition is the point",
-      "body": "However the cards are made, the method is what makes them work. Spaced repetition reviews each card at growing intervals — today, in three days, in a week — which is the schedule memory research says actually sticks. An app worth keeping either schedules reviews for you, like the review mode on [this site](/), or lets you export to Anki, which does."
+      "id": "closure-risk",
+      "title": "One lesson from 2026",
+      "body": "Pick a tool that keeps your deck portable. [Monic.ai](https://monic.ai/), an AI study app with a reported 100,000+ learners, told its users in 2026 that it would close on March 7 and asked them to export their data first. A deck stored only inside someone else's app disappears with the app; a CSV export or an Anki .apkg file is yours wherever you keep it."
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "What free gets you here",
+      "body": "On this site the device path is the free path. You paste notes or load a file, the tool drafts question and answer cards with the source line they came from, you edit them, and you export the deck as CSV or an Anki-compatible .apkg. There is no daily count and no sign-up before your first deck.",
+      "items": [
+        {
+          "title": "The paid part, in one line",
+          "body": "Cloud generation — a stronger model drafting the cards for you — is sold, never given free. The paid plans start at $4.99 a month for 30 generations; the [pricing page](/pricing/) lists them, and you only meet that choice after the free tool has already worked."
+        }
+      ]
+    },
+    {
+      "id": "how-to-choose",
+      "title": "How to choose",
+      "body": "Match the app to how you study, not to the longest feature list. Four checks settle it in a minute.",
+      "steps": [
+        {
+          "title": "Check where your notes go",
+          "body": "If your notes are private, prefer a tool that processes them on your device. On this site the free path never uploads them; the paid cloud generation is the one case where your input is sent to our server."
+        },
+        {
+          "title": "Check the export",
+          "body": "A deck you cannot take with you is a deck you rent. CSV export opens your cards to any spreadsheet and most study apps; an Anki-compatible file moves the whole deck across in one go."
+        },
+        {
+          "title": "Check the editing",
+          "body": "No generator drafts perfect cards. You want to fix a question, tighten an answer or drop a card before you study, on the page, without starting over."
+        },
+        {
+          "title": "Check printing if you study on paper",
+          "body": "If you revise on paper, choose a tool that prints proper cut-out sheets — this one renders your edited deck as A4 or US Letter sheets with cut guides and aligned double-sided backs."
+        }
+      ]
+    },
+    {
+      "id": "try-it",
+      "title": "Try one now",
+      "body": "The shortest way to answer \"is there a flashcard app\" for yourself is to make a deck. The tool on the [home page](/) is free and asks for nothing first."
     }
   ],
   "faq": [
     {
-      "question": "Are AI-made flashcards good enough to study from?",
-      "answer": "As drafts, yes — good enough to save hours of card-writing, never good enough to skip checking. The cards to distrust are the ones with no visible source; anchor-backed cards take minutes to verify. Edit the deck once, then study it with spaced repetition."
+      "question": "Do flashcard apps work with handwritten notes?",
+      "answer": "If the app can read images, yes. This site's tool reads images in your browser with on-device text recognition, so a photo or scan of handwritten pages becomes editable cards. Neat handwriting works far better than rushed scribbles, and the source anchor on each card tells you where a card came from."
     },
     {
-      "question": "Do I have to pay to try one?",
-      "answer": "Not here: the full conversion, editing and export are free in your browser, no account. At Knowt and RemNote the card generation itself sits in paid tiers (as of 28 Nov 2026), so their free tiers let you study but not generate."
+      "question": "Can I use the deck in Anki afterwards?",
+      "answer": "Yes. Export the deck as an Anki-compatible .apkg file and open it in Anki, or export CSV and import it. Your cards, their answers and their source lines come across; the deck is a plain file on your device, not a link to this site."
     },
     {
-      "question": "Can these apps read handwritten notes?",
-      "answer": "Handwritten pages work when the photo is sharp: the page is read on your device and comes back as typed cards. Faint scans and cursive are the weak spot — that is where a stronger cloud model earns its price."
+      "question": "Is there really no sign-up to use it?",
+      "answer": "Really none. The free path runs on your device, so there is no account to create, nothing to install and no usage counter before your first deck. Sign-in only ever enters at checkout, if you choose to buy cloud generations."
     },
     {
-      "question": "Which one should I pick for exam week?",
-      "answer": "If you want cards today without signing up, [use this site's tool](/) — the Exam Pass at $4.99 covers exactly exam week and ends by itself. For a longer honest look at the field, read the [best online flashcard maker](/best-online-flashcard-maker/) comparison; for writing cards by hand, the guide to [making flashcards from notes](/how-to-make-flashcards-from-notes/) teaches the method."
+      "question": "What's the difference between a card and a note?",
+      "answer": "A note holds information; a card tests it. A good question and answer card asks one thing on the front and answers it in one line on the back, which is what makes it stick on review. The tool's job is turning the first kind into the second."
+    },
+    {
+      "question": "Can I print the cards instead of studying on screen?",
+      "answer": "Yes. The tool lays your edited deck out as printable cut-out sheets in A4 or US Letter, with cut guides and mirrored back pages so each printed answer sits behind its question when you fold or double-side print."
     }
   ],
   "schema": {
@@ -122,31 +107,61 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "Is There a Flashcard App That Makes Cards for You?",
-        "description": "What flashcard apps really do for free, what Knowt and RemNote charge, and the free browser alternative.",
+        "headline": "Is There a Flashcard App?",
+        "description": "The kinds of flashcard app that exist, what free really gets you, and how to choose one for your notes.",
         "author": {
           "@type": "Organization",
           "name": "AI Flashcard Maker From Notes"
         },
         "publisher": {
-          "@id": "https://aiflashcardmakerfromnotes.com/#org"
+          "@type": "Organization",
+          "name": "AI Flashcard Maker From Notes",
+          "url": "https://aiflashcardmakerfromnotes.com/"
         },
         "mainEntityOfPage": "https://aiflashcardmakerfromnotes.com/is-there-a-flashcard-app/"
       },
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
+        "@type": "FAQPage",
+        "mainEntity": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://aiflashcardmakerfromnotes.com/"
+            "@type": "Question",
+            "name": "Do flashcard apps work with handwritten notes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If the app can read images, yes. This site's tool reads images in your browser with on-device text recognition, so a photo or scan of handwritten pages becomes editable cards."
+            }
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Is There a Flashcard App That Makes Cards for You?",
-            "item": "https://aiflashcardmakerfromnotes.com/is-there-a-flashcard-app/"
+            "@type": "Question",
+            "name": "Can I use the deck in Anki afterwards?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Export the deck as an Anki-compatible .apkg file and open it in Anki, or export CSV and import it. The deck is a plain file on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there really no sign-up to use it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Really none. The free path runs on your device, so there is no account to create. Sign-in only enters at checkout, if you buy cloud generations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What's the difference between a card and a note?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A note holds information; a card tests it. A good question and answer card asks one thing on the front and answers it in one line on the back."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I print the cards instead of studying on screen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The tool lays your edited deck out as printable cut-out sheets in A4 or US Letter, with cut guides and mirrored back pages."
+            }
           }
         ]
       }

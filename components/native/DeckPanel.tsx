@@ -226,7 +226,7 @@ export function DeckPanel({
         ? crypto.randomUUID()
         : `ai-${Date.now()}`;
     try {
-      const res = await fetch("/api/generate", {
+      const res = await fetch("/api/generate/cloud", {
         method: "POST",
         headers: { "content-type": "application/json", "idempotency-key": key },
         body: JSON.stringify({
@@ -243,11 +243,11 @@ export function DeckPanel({
       if (!res.ok) {
         const code = data?.error ?? "";
         setAiMessage(
-          code === "GEMINI_API_KEY_not_connected" || code === "api_key_missing"
+          code === "GEMINI_API_KEY_not_connected" || code === "api_key_missing" || code === "gemini_not_connected"
             ? strings.aiErrorNotConnected
-            : code === "quota_exceeded"
+            : code === "quota_exhausted" || code === "quota_exceeded"
               ? strings.aiErrorQuota
-              : code === "not_signed_in" || code === "plan_required"
+              : code === "sign_in_required" || code === "not_signed_in" || code === "plan_required"
                 ? strings.aiErrorSignIn
                 : strings.aiErrorFail
         );
@@ -260,10 +260,14 @@ export function DeckPanel({
         const front = (raw.question ?? "").trim();
         const back = (raw.answer ?? "").trim();
         if (!front || !back) continue;
-        const anchor = (raw.source_anchor ?? "").trim();
+        const anchor = (raw.source_anchor ?? raw.anchor ?? "").trim();
         made.push({
           type:
-            raw.kind === "definition" ? "Definition" : raw.kind === "fill-in-blank" ? "Cloze" : "Question",
+            raw.kind === "definition" || raw.type === "definition"
+              ? "Definition"
+              : raw.kind === "fill-in-blank" || raw.kind === "cloze" || raw.type === "fill-in-blank" || raw.type === "cloze"
+                ? "Cloze"
+                : "Question",
           front,
           back,
           line: 0,

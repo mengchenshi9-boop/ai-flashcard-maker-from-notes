@@ -1,82 +1,48 @@
 {
   "title": "Privacy Policy – AI Flashcard Maker From Notes",
-  "description": "How AI Flashcard Maker From Notes handles your data: files parsed on your device never upload; a paid cloud pass sends your input to the site's server for generation only.",
+  "description": "What AI Flashcard Maker From Notes handles: your files stay on your device in the free tool, cloud generations are kept only for the request, and there are no tracking cookies.",
   "h1": "Privacy Policy",
-  "heroText": "",
+  "heroText": "This site handles two things you give it: the material you turn into flashcards, and the account details that come with a purchase. Here is what happens to each.",
   "ctas": [],
   "sections": [
     {
-      "id": "free-path",
-      "title": "The free path stays on your device",
-      "body": "Parsing, card drafting, editing, export and the print sheets run entirely in your browser. The file you open is never uploaded, and no copy of it is kept anywhere by this site.",
-      "items": [
-        {
-          "title": "No account required",
-          "body": "The free path works with no sign-up, so there is no account record tied to your use of it."
-        },
-        {
-          "title": "Local processing only",
-          "body": "Text extraction, recognition of photos of handwritten notes and deck building happen on your device. Nothing about the content is transmitted on this path."
-        }
-      ]
+      "id": "your-material",
+      "title": "Your study material",
+      "body": "The free tool reads your files and pasted notes in your own browser, and nothing is uploaded. A paid cloud generation sends your input to this site's server so a cloud model can write the cards; it is kept only for that request and not stored afterwards."
     },
     {
-      "id": "cloud-path",
-      "title": "What a cloud pass sends",
-      "body": "A paid cloud pass sends the input you chose to the site's server so a stronger cloud model can draft the cards. The input is used to produce your result and is not sold or shared with advertisers.",
-      "items": [
-        {
-          "title": "Only the input you chose",
-          "body": "The request carries the material you selected for that pass and nothing else from your device."
-        },
-        {
-          "title": "Billing data",
-          "body": "Payments are handled by the payment provider. The site keeps the records it needs to confirm a plan is active, and no card number is stored on this site."
-        }
-      ]
+      "id": "account-and-payment",
+      "title": "Account and payment",
+      "body": "Buying a plan creates an account with the email you give at checkout, used for receipts and billing messages, and kept while the account is open. Delete it on request and it is removed. Payments are taken by the payment provider; this site never sees your card details."
     },
     {
-      "id": "requests",
-      "title": "Your requests",
-      "body": "For a question about data, a copy of what a paid use stored, or a deletion request, write through the form on the contact page and say what you are asking about. Requests are answered from the site's own records."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "Only what signing in and checking out need. No advertising or tracking cookies are used."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights",
+      "body": "Write through the contact form to ask what is held about you, to correct it or to have it deleted."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage.",
-      "items": [
-        {
-          "title": "The retention switch is on by default",
-          "body": "While the switch beside the upload control is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked."
-        },
-        {
-          "title": "The switch off",
-          "body": "With the switch off, the file is deleted as soon as the job finishes."
-        },
-        {
-          "title": "Processing on your device",
-          "body": "Processing that runs on your device uploads no file."
-        },
-        {
-          "title": "What the site records",
-          "body": "The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
-        }
-      ]
-    }
-  ],
-  "faq": [
-    {
-      "question": "Are my notes stored after a cloud pass?",
-      "answer": "The input is used to produce your result. For anything beyond that, such as how long records are kept or a deletion request, write through the contact form and the owner will answer from the site's own records."
-    },
-    {
-      "question": "Does the site use cookies to track me?",
-      "answer": "The free path needs no account and sends nothing about your material. The cookie notice in the footer covers the site's own functional cookies."
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "dateModified": "2026-12-13"
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Flashcard Maker From Notes"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Flashcard Maker From Notes"
+    },
+    "url": "https://aiflashcardmakerfromnotes.com/privacy/"
   }
 }
