@@ -195,7 +195,7 @@ main .container { inline-size: 100%; }
 .field-error { color: #9b2c1c; font-size: 14px; margin: 0; }
 .field input, .field select, .field textarea, .contact-form input, .contact-form select, .contact-form textarea,
 .tool-card input[type="text"], .tool-card textarea, .tool-card select {
-  width: 100%; min-height: 48px; border: 2px solid #b9c6bd; border-radius: 10px; background: #ffffff;
+  width: 100%; min-height: 48px; border: 2px solid #75837a; border-radius: 10px; background: #ffffff;
   padding: 12px 14px; font: inherit; font-size: 16px; color: #1c2b25;
 }
 .field input:focus, .field select:focus, .field textarea:focus, .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus,
@@ -205,7 +205,7 @@ main .container { inline-size: 100%; }
 .field-invalid input, .field-invalid textarea, .field-invalid select { border-color: #9b2c1c; }
 .field input:hover:not(:focus), .field select:hover:not(:focus), .field textarea:hover:not(:focus),
 .contact-form input:hover:not(:focus), .contact-form select:hover:not(:focus), .contact-form textarea:hover:not(:focus),
-.tool-card input[type="text"]:hover:not(:focus), .tool-card textarea:hover:not(:focus), .tool-card select:hover:not(:focus) { border-color: #8fa69a; }
+.tool-card input[type="text"]:hover:not(:focus), .tool-card textarea:hover:not(:focus), .tool-card select:hover:not(:focus) { border-color: #4b5c54; }
 .field select:disabled, .contact-form select:disabled { background: #f7f9f5; color: #4b5c54; }
 
 .select-wrap { position: relative; }
