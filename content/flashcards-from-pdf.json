@@ -2,7 +2,7 @@
   "title": "Flashcards from PDF – Free Tool | AI Flashcard Maker From Notes",
   "description": "Turn a PDF into flashcards in your browser: load lecture slides or notes and get question, definition and cloze cards, ready to export or print. Free, no sign-up.",
   "h1": "Flashcards from PDF",
-  "heroText": "The tool set up for PDF to flashcards: load a text-based PDF and it pulls the questions, definitions and fill-in-the-blank cards out of it, each anchored to the page it came from. The button below opens it on its own page. Everything is read on your own device, so the file is never uploaded, and no sign up is needed. Have a photo or scan instead of a text PDF? Load it as an image and the tool reads the text on your device the same way.",
+  "heroText": "The tool set up for PDF to flashcards: load a text-based PDF and it pulls the questions, definitions and fill-in-the-blank cards out of it, each anchored to the page it came from. The button below opens it on its own page. Files go to a server only on the paid tier, when AI generation reads your text in the cloud — this PDF preset reads your file right in the browser, and no sign up is needed. Have a photo or scan instead of a text PDF? Load it as an image and the tool reads the text on your device the same way.",
   "ctas": [
     {
       "label": "Make flashcards from your PDF",
@@ -10,11 +10,12 @@
       "primary": true
     }
   ],
+  "toolNote": "The same flashcard maker as on the home page, set to its PDF preset: upload or paste a PDF, get question, definition and fill-in-the-blank cards, edit them, export to CSV or Anki, print and cut — scanned pages are read on your device.",
   "sections": [
     {
       "id": "from-pdf-steps",
-      "title": "From PDF to a deck you can study",
-      "body": "Three steps, all of them on your machine.",
+      "title": "From PDF to deck in four steps",
+      "body": "Four steps, all of them in your browser.",
       "steps": [
         {
           "title": "Load your PDF",
@@ -22,7 +23,11 @@
         },
         {
           "title": "Check the cards it found",
-          "body": "Every card keeps its anchor back to the page it came from. Rewrite, merge or delete until the deck matches what your exam actually asks."
+          "body": "Every card keeps its anchor back to the page it came from."
+        },
+        {
+          "title": "Edit the deck",
+          "body": "Rewrite, merge or delete until the deck matches what your exam actually asks."
         },
         {
           "title": "Export it",
@@ -32,7 +37,7 @@
     },
     {
       "id": "which-pdfs",
-      "title": "Which PDFs work best",
+      "title": "Do scanned or photographed PDFs work?",
       "body": "The tool reads what is written in the file, not what a professor meant by it.",
       "items": [
         {
@@ -52,7 +57,7 @@
     {
       "id": "start",
       "title": "Try it with a real file",
-      "body": "Load the PDF you were going to reread and see what comes out."
+      "body": "Load the PDF you were going to reread and see what comes out. Want the same flow for pasted notes? The [How it works](/how-it-works/) page walks through it step by step."
     }
   ],
   "faq": [
@@ -62,7 +67,15 @@
     },
     {
       "question": "Does it work with scanned or handwritten notes?",
-      "answer": "Yes, through recognition that runs on your own device. Printed scans read cleanly; handwriting depends on how neat it is, so expect to fix a card or two. All of it happens in your browser, and the file is never uploaded."
+      "answer": "Yes, through recognition that runs in your browser. Printed scans read cleanly; handwriting depends on how neat it is, so expect to fix a card or two."
+    },
+    {
+      "question": "Is my PDF uploaded to a server?",
+      "answer": "Files go to a server only on the paid tier, when AI generation reads your text in the cloud. Loading a PDF, pulling the cards out of it and exporting them all run in your browser, so this page's preset has nothing to upload."
+    },
+    {
+      "question": "Can I take the deck into Quizlet?",
+      "answer": "Yes. Export the deck as CSV and open it in any spreadsheet: each row holds one question and its answer, ready to paste into Quizlet's import box. Anki users can take the .apkg instead, and the printable sheets cover paper."
     },
     {
       "question": "Will a slideshow work as well as a text document?",

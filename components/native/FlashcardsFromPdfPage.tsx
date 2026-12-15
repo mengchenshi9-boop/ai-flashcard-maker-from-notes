@@ -15,7 +15,7 @@ type Props = {
   route: Route;
 };
 
-// The guide around the PDF job: it teaches the three steps and hands the
+// The guide around the PDF job: it teaches the four steps and hands the
 // reader to the tool on its own page, already set up for PDFs.
 export default function FlashcardsFromPdfPage({ content, config, route }: Props) {
   const strings = uiStringsFor(config.language);
@@ -51,10 +51,11 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
                   </a>
                 )}
               </div>
+              {content.toolNote && <p className="tool-note">{renderCopy(content.toolNote)}</p>}
             </div>
           </div>
           <article className="page-body">
-            {/* The drawing's row: the three steps beside which PDFs read well. */}
+            {/* The drawing's row: the four steps beside which PDFs read well. */}
             {(stepsSection || whichSection) && (
               <div className="container row-7-5">
                 {stepsSection && (
@@ -69,7 +70,7 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
                         </li>
                       ))}
                     </ol>
-                    {/* A code-drawn flow of the three steps: the page's own
+                    {/* A code-drawn flow of the four steps: the page's own
                         pipeline, nothing external, every node a fact the
                         steps above state. */}
                     <figure className="flow-figure">
