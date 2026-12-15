@@ -75,6 +75,8 @@ export type PageContent = {
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string; table?: PageTable }[];
+  /** One-line description of the tool this page hands off to, shown under the call to action. */
+  toolNote?: string;
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];
@@ -194,6 +196,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
         : section.table,
     })),
     faq: page.faq?.map((item) => ({ question: sanitizeHeading(item.question), answer: sanitizeProse(item.answer), table: item.table })),
+    toolNote: page.toolNote ? sanitizeProse(page.toolNote) : page.toolNote,
   };
 }
 
