@@ -125,7 +125,7 @@ export default function PricingPage({
               <p className="page-updated">
                 <a className="link-quiet link-quiet--ink" href="/flashcards-from-pdf/">
                   {strings.pricingRelatedPdf}
-                </a>
+                </a>{" "}
                 <a className="link-quiet link-quiet--ink" href="/">
                   {strings.planUseFree}
                 </a>
