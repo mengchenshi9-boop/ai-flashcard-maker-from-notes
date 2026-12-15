@@ -19,6 +19,8 @@ const STUDIO_MONTHLY_USD = 7.99;
 const STUDIO_YEARLY_USD = 79.99;
 const PRO_SAVE_USD = `$${(PRO_MONTHLY_USD * 12 - PRO_YEARLY_USD).toFixed(2)}`;
 const STUDIO_SAVE_USD = `$${(STUDIO_MONTHLY_USD * 12 - STUDIO_YEARLY_USD).toFixed(2)}`;
+const PRO_YEARLY_LABEL = `$${PRO_YEARLY_USD.toFixed(2)}`;
+const STUDIO_YEARLY_LABEL = `$${STUDIO_YEARLY_USD.toFixed(2)}`;
 const SAVE_PERCENT_MAX = 20;
 
 type PlanItem = { title: string; body: string };
@@ -127,7 +129,7 @@ export function PricingPlans({ items, ctas, strings }: { items: PlanItem[]; ctas
             rec
             strings={strings}
             hidden={yearly}
-            save={formatMessage(strings.planYearlyHint, { amount: PRO_SAVE_USD })}
+            save={formatMessage(strings.planYearlyHint, { amount: PRO_YEARLY_LABEL })}
           />
         ) : null}
         {studio && ctaStudio ? (
@@ -136,7 +138,7 @@ export function PricingPlans({ items, ctas, strings }: { items: PlanItem[]; ctas
             cta={ctaStudio}
             strings={strings}
             hidden={yearly}
-            save={formatMessage(strings.planYearlyHint, { amount: STUDIO_SAVE_USD })}
+            save={formatMessage(strings.planYearlyHint, { amount: STUDIO_YEARLY_LABEL })}
           />
         ) : null}
         {proYearly && ctaYearly ? (
