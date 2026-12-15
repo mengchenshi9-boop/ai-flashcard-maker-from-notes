@@ -1,7 +1,7 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { CopyDataTable } from "../site/CopyDataTable";
 import { renderCopy } from "../../lib/copy-render";
 import { formatDateLong, SITE_LAST_UPDATED } from "../../lib/dates";
+import { NotesToDeckTool } from "./NotesToDeckTool";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
@@ -10,134 +10,26 @@ type Section = PageContent["sections"][number];
 type Step = NonNullable<Section["steps"]>[number];
 type SectionItem = NonNullable<Section["items"]>[number];
 
-// The one photograph this page carries: the lecture hall the page's PDFs come
-// from (the composition intent sets it beside the steps, caption at its left
-// edge). Derived sizes are prebuilt from public/images/lecture-hall.png.
-function LectureHallPhoto() {
-  return (
-    <figure className="page-photo">
-      <picture>
-        <source
-          type="image/avif"
-          srcSet="/images/derived/lecture-hall.w480.avif 480w, /images/derived/lecture-hall.w960.avif 960w, /images/derived/lecture-hall.w1440.avif 1440w"
-          sizes="(min-width: 1080px) 400px, 92vw"
-        />
-        <source
-          type="image/webp"
-          srcSet="/images/derived/lecture-hall.w480.webp 480w, /images/derived/lecture-hall.w960.webp 960w, /images/derived/lecture-hall.w1440.webp 1440w"
-          sizes="(min-width: 1080px) 400px, 92vw"
-        />
-        <img
-          src="/images/lecture-hall.png"
-          alt="Students taking notes in a lecture hall"
-          width={1880}
-          height={1253}
-          loading="lazy"
-          decoding="async"
-        />
-      </picture>
-      <figcaption>Students in a lecture hall — the notes this page turns into a deck start here.</figcaption>
-    </figure>
-  );
-}
-
 type Props = {
   content: PageContent;
   config: SiteConfig;
   route: Route;
 };
 
+// The same tool as the home page, set up for PDFs: the file well leads, the
+// paste field waits below it. The page is the article around that one change.
 export default function FlashcardsFromPdfPage({ content, config, route }: Props) {
   const strings = uiStringsFor(config.language);
-  const primaryCta = content.ctas.find((cta) => cta.primary) ?? content.ctas[0];
-  const quietCtas = content.ctas.filter((cta) => cta !== primaryCta);
+  const sections = content.sections ?? [];
+  const faq = content.faq ?? [];
+  const byId = (id: string) => sections.find((s) => s.id === id);
+  const stepsSection = byId("from-pdf-steps");
+  const whichSection = byId("which-pdfs");
+  const startSection = byId("start");
+  const others = sections.filter(
+    (s) => s.id !== "from-pdf-steps" && s.id !== "which-pdfs" && s.id !== "start",
+  );
   const updated = route.lastModified ?? SITE_LAST_UPDATED;
-
-  const renderSection = (section: Section) => {
-    if (section.id === "steps") {
-      const steps: Step[] = section.steps ?? [];
-      return (
-        <section className="section" id="steps" key={section.id}>
-          <div className="container">
-            <div className="split-row">
-              <div className="section-copy">
-                <h2>{renderCopy(section.title)}</h2>
-                {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
-                <ol className="steps">
-                  {steps.map((step) => (
-                    <li key={step.title}>
-                      <h3>{renderCopy(step.title)}</h3>
-                      <p>{renderCopy(step.body)}</p>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-              <LectureHallPhoto />
-            </div>
-          </div>
-        </section>
-      );
-    }
-    // The three card types are drawn as the product's own object: index cards
-    // with a magenta tab and a cut corner, not a row of generic feature cards.
-    if (section.id === "card-types") {
-      return (
-        <section className="section" id="card-types" key={section.id}>
-          <div className="container">
-            <div className="section-copy">
-              <h2>{renderCopy(section.title)}</h2>
-              {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
-              <div className="flashcard-tabs">
-                {(section.items ?? []).map((item: SectionItem) => (
-                  <div className="card-tab" key={item.title}>
-                    <h3>{renderCopy(item.title)}</h3>
-                    <p>{renderCopy(item.body)}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-      );
-    }
-    // Print sheets: prose and a two-column table — the live preview of
-    // these sheets already sits in the tool's result, so this section only
-    // explains, and the table gives the settings a shape a visitor can scan.
-    if (section.id === "print-sheets") {
-      return (
-        <section className="section" id="print-sheets" key={section.id}>
-          <div className="container">
-            <div className="section-copy">
-              <h2>{renderCopy(section.title)}</h2>
-              {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
-              {section.table ? (
-                <CopyDataTable table={section.table} fallbackLabel={strings.compareFeatureLabel} strings={strings} />
-              ) : (
-                <div className="prose-items">
-                  {(section.items ?? []).map((item: SectionItem) => (
-                    <div key={item.title}>
-                      <h3>{renderCopy(item.title)}</h3>
-                      <p>{renderCopy(item.body)}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
-      );
-    }
-    return (
-      <section className="section" id={section.id} key={section.id}>
-        <div className="container">
-          <div className="section-copy">
-            <h2>{renderCopy(section.title)}</h2>
-            {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
-          </div>
-        </div>
-      </section>
-    );
-  };
 
   return (
     <>
@@ -150,59 +42,110 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
               <h1 className="hero-h1">{renderCopy(content.h1)}</h1>
             </div>
             <div className="container hero-after">
-              <p className="lede">{renderCopy(content.heroText)}</p>
-              <div className="cta-row">
-                {primaryCta && (
-                  <a
-                    className="btn btn--primary"
-                    href={primaryCta.href}
-                    data-jtbd-action={primaryCta.href.startsWith("#") ? "" : undefined}
-                  >
-                    {renderCopy(primaryCta.label)}
-                  </a>
-                )}
-                {quietCtas.map((cta) => (
-                  <a className="link-quiet" href={cta.href} key={cta.href}>
-                    {renderCopy(cta.label)}
-                  </a>
-                ))}
+              <div className="hero-tool" id="tool">
+                <NotesToDeckTool strings={strings} preset="pdf" />
               </div>
+              <p className="lede">{renderCopy(content.heroText)}</p>
             </div>
           </div>
           <article className="page-body">
-            {content.sections.map(renderSection)}
-            {content.faq && content.faq.length > 0 && (
+            {/* The drawing's row: the three steps beside which PDFs read well. */}
+            {(stepsSection || whichSection) && (
+              <div className="container row-7-5">
+                {stepsSection && (
+                  <section className="section" id="from-pdf-steps">
+                    <h2>{renderCopy(stepsSection.title)}</h2>
+                    {stepsSection.body && <p className="section-lead">{renderCopy(stepsSection.body)}</p>}
+                    <ol className="steps">
+                      {(stepsSection.steps ?? []).map((step: Step) => (
+                        <li key={step.title}>
+                          <strong>{renderCopy(step.title)}</strong>{" "}
+                          <span className="steps__body">{renderCopy(step.body)}</span>
+                        </li>
+                      ))}
+                    </ol>
+                    {/* A code-drawn flow of the three steps: the page's own
+                        pipeline, nothing external, every node a fact the
+                        steps above state. */}
+                    <figure className="flow-figure">
+                      <div className="flow-row">
+                        <span className="flow-node">PDF or PPTX loaded</span>
+                        <span className="flow-arrow" aria-hidden="true">→</span>
+                        <span className="flow-node">Text read on your device</span>
+                        <span className="flow-arrow" aria-hidden="true">→</span>
+                        <span className="flow-node">Cards with page anchors</span>
+                        <span className="flow-arrow" aria-hidden="true">→</span>
+                        <span className="flow-node">CSV · Anki · Print</span>
+                      </div>
+                    </figure>
+                  </section>
+                )}
+                {whichSection && (
+                  <section className="section" id="which-pdfs">
+                    <h2>{renderCopy(whichSection.title)}</h2>
+                    {whichSection.body && <p className="section-lead">{renderCopy(whichSection.body)}</p>}
+                    <div className="fold-cards">
+                      {(whichSection.items ?? []).map((item: SectionItem) => (
+                        <div className="fold-card" key={item.title}>
+                          <h3>{renderCopy(item.title)}</h3>
+                          <p>{renderCopy(item.body)}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                )}
+              </div>
+            )}
+            {others.map((section) => (
+              <section className="section" id={section.id} key={section.id}>
+                <div className="container">
+                  <div className="section-copy">
+                    <h2>{renderCopy(section.title)}</h2>
+                    {section.body && <p className="section-body">{renderCopy(section.body)}</p>}
+                  </div>
+                </div>
+              </section>
+            ))}
+            {faq.length > 0 && (
               <section className="section" id="faq">
                 <div className="container">
                   <div className="section-copy">
-                    <h2>{strings.faqHeading}</h2>
+                    <h2>{renderCopy(strings.faqHeading)}</h2>
                     <div className="faq">
-                      {content.faq.map((item) => (
-                        <div className="faq-item" key={item.question}>
-                          <h3>{renderCopy(item.question)}</h3>
+                      {faq.map((item) => (
+                        <details className="faq-item" key={item.question}>
+                          <summary>{renderCopy(item.question)}</summary>
                           <p>{renderCopy(item.answer)}</p>
-                        </div>
+                        </details>
                       ))}
                     </div>
                   </div>
                 </div>
               </section>
             )}
+            {startSection && (
+              <section className="section" id="start">
+                <div className="container">
+                  <div className="closing-card">
+                    <h2>{renderCopy(startSection.title)}</h2>
+                    {startSection.body && <p className="section-body">{renderCopy(startSection.body)}</p>}
+                  </div>
+                </div>
+              </section>
+            )}
             {/* The page ends back at the tool: one action, the tool's own
                 verb, scrolled to the instrument at the top. */}
-            <section className="section" id="back-to-tool">
-              <div className="container">
-                <p className="closing-action">
-                  <a className="link-quiet" href="/">
-                    Extract cards from your PDF now
-                  </a>
-                </p>
-                <p className="page-updated">
+            <div className="container page-end">
+              <p className="page-updated">
+                <a className="link-quiet link-quiet--ink" href="#tool">
+                  Load your PDF and extract the cards
+                </a>
+                <span className="page-updated__date">
                   {strings.pageUpdatedLabel}{" "}
                   <time dateTime={updated}>{formatDateLong(updated)}</time>
-                </p>
-              </div>
-            </section>
+                </span>
+              </p>
+            </div>
           </article>
         </main>
       </div>

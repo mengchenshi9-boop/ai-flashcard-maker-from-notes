@@ -23,16 +23,24 @@ import {
 } from "../../lib/ai-usage";
 import { LimitCard } from "../Paywall";
 
-// The tool's own opening example: the first acceptance sample's notes value,
-// so the page opens ready for one press (the DOM hook contract requires every
-// input to open filled with the first sample's value).
+// The tool's own opening example: exactly the first acceptance sample's notes
+// value, so the page opens ready for one press with the text the tool is
+// accepted on.
 const OPENING_NOTES =
-  "Mitochondria are the powerhouse of the cell. Photosynthesis converts " +
-  "carbon dioxide and water into glucose using light energy.";
+  "Photosynthesis is the process plants use sunlight to make glucose.\n" +
+  "Mitochondria: the powerhouse of the cell.\n" +
+  "Chlorophyll ___ is the green pigment that absorbs light.";
 
 type ToolState = "idle" | "working" | "success" | "error";
 
-export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
+export function NotesToDeckTool({
+  strings,
+  preset = "notes",
+}: {
+  strings: UiStrings;
+  preset?: "notes" | "pdf";
+}) {
+  const pdf = preset === "pdf";
   const [notes, setNotes] = useState(OPENING_NOTES);
   const [files, setFiles] = useState<File[]>([]);
   const [limitFile, setLimitFile] = useState<File | null>(null);
@@ -89,7 +97,9 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
   const errorMessage = () => {
     switch (errorCode) {
       case "empty":
-        return strings.toolErrorEmpty;
+        return pdf ? strings.toolErrorEmptyPdf : strings.toolErrorEmpty;
+      case "empty":
+        return pdf ? strings.toolNotReadyPdf : strings.toolNotReady;
       case "none":
         return strings.toolErrorNone;
       case "unsupported":
@@ -296,7 +306,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
   return (
     <section
       id="tool"
-      className="tool-card"
+      className={`tool-card${pdf ? " tool-card--pdf" : ""}`}
       data-tool="notes-to-deck"
       data-capability="notes-to-deck"
       data-operation="tool-spec"
@@ -335,7 +345,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
               ? files[0].name
               : files.length > 1
                 ? formatMessage(strings.toolFilesCount, { count: files.length })
-                : strings.toolUploadLine1}
+                : pdf ? strings.toolUploadLine1Pdf : strings.toolUploadLine1}
           </span>
           {files.length > 0 && (
             <span className="dropzone-line2">
@@ -386,8 +396,9 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
         />
       )}
 
+      <div className="tool-notes-group">
       <label className="field field--notes">
-        <span className="field-label">{strings.toolNotesField}</span>
+        <span className="field-label">{pdf ? strings.toolNotesFieldPdf : strings.toolNotesField}</span>
         <textarea
           data-tool-input="notes"
           rows={2}
@@ -419,24 +430,26 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
             {strings.toolExampleNotesCredit}
           </span>
         </div>
+      </div>
       <div className="capability-actions">
         <button
           type="button"
           className={`btn btn--primary primary${!hasInput && state !== "working" ? " btn--notready" : ""}`}
+          aria-disabled={!hasInput && state !== "working" ? true : undefined}
           data-jtbd-action
           onClick={run}
         >
           {state === "working"
             ? strings.toolExtractWorking
             : !hasInput
-              ? strings.toolNotReady
+              ? pdf ? strings.toolNotReadyPdf : strings.toolNotReady
               : strings.toolExtract}
         </button>
       </div>
         {errorCode === "docs_limit" && (
           /* The limit card sits directly under the control that met the
              free allowance (the 11th document). The entry offer leads:
-             Pro, $6 a month — 60 documents and 50 MB files a month, per
+             Pro, $4.99 a month — 60 documents and 50 MB files a month, per
              the pricing contract's limit moment (tier "pro"). */
           <LimitCard
             offer={paywallOffer(strings.paywallCtaPro, strings.paywallTermsPro)}

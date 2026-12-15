@@ -7,16 +7,13 @@
     "/images/plan-choice.png",
     "/images/study-night.png",
     "/images/vision-manifest.json",
-    "/images/entities/free.svg",
-    "/images/entities/pro.svg",
-    "/images/entities/pro-annual.svg",
-    "/images/entities/exam-pass.svg",
-    "/images/entities/ai-generation.svg",
-    "/images/entities/print-sheets.svg",
-    "/images/entities/this-site.svg",
-    "/images/entities/knowt.svg",
-    "/images/entities/remnote.svg",
-    "/images/entities/anki.svg"
+    "/images/entities/cloud-model-generations.svg",
+    "/images/entities/card-writing.svg",
+    "/images/entities/afmfn-self.svg",
+    "/images/entities/anki-official.svg",
+    "/images/entities/notesankify.svg",
+    "/images/entities/knowt-home.svg",
+    "/images/entities/flashka-home.svg"
   ],
   "missing": []
 }

@@ -1,171 +1,119 @@
 {
   "title": "How It Works – AI Flashcard Maker From Notes",
-  "description": "See how AI Flashcard Maker From Notes turns your notes, PDFs and slides into flashcards: local parsing, editing, CSV and Anki export, and print-ready sheets.",
-  "h1": "How AI Flashcard Maker From Notes Works",
-  "heroText": "This page walks through the whole path, from a messy page of lecture notes to a deck you can export, review or print. Parsing and card drafting run on your own device, so your file never leaves the browser on the free path. When you want the AI to read harder material, a paid cloud pass does that part.",
+  "description": "From notes to study cards in three steps: parse in your browser, draft and edit flashcards, then export to Anki, CSV or printable sheets. Free, no sign-up.",
+  "h1": "How It Works: From Notes to Study Cards",
+  "heroText": "AI Flashcard Maker From Notes turns the notes you already have into a deck you can study today. You paste notes or drop in a PDF, slides or photos; the tool reads them on your device, drafts question, definition and cloze cards with source anchors, and hands you the finished deck as a CSV, an Anki-compatible .apkg or printable cut-out sheets. The free path needs no account and nothing is uploaded.",
   "ctas": [
     {
-      "label": "Make flashcards now",
+      "label": "Make your first deck",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See the plans",
+      "label": "See the pricing",
       "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "from-notes-to-deck",
-      "title": "From notes to deck",
-      "body": "The tool reads four kinds of input, and each one turns into question cards, definition cards and fill-in-the-blank cards. Every card keeps a source anchor, so you can jump back to the line it came from and check the wording against your own material.",
-      "items": [
-        {
-          "title": "Typed notes",
-          "body": "Paste lecture notes, a study summary or your own outline. The parser splits headings, bullets and numbered lists into candidate cards, then drafts a question and answer for each."
-        },
-        {
-          "title": "PDF to flashcards",
-          "body": "A text-based PDF, such as a journal article or slide handout, is read page by page in your browser. Cards carry the page they came from, so pdf to flashcards stays traceable even on a long paper. The PDF route has its own page with a worked example at [flashcards from PDF](/flashcards-from-pdf/)."
-        },
-        {
-          "title": "Slides",
-          "body": "A PowerPoint deck is unpacked locally, one card per slide's core claim, with the slide number as its anchor."
-        },
-        {
-          "title": "Photos",
-          "body": "A picture of handwritten notes is read on your device by an on-board text recognition model before cards are drafted, so the image itself is never uploaded on the free path."
-        }
-      ]
+      "id": "parse",
+      "title": "1. Read your notes where they are",
+      "body": "The first step happens in your browser, on your device. Text PDFs, PPTX decks, photos of handwritten pages and pasted notes are all parsed locally, so your file never leaves your computer — that is what \"nothing is uploaded\" means on this site. The parse pulls out the sentences, headings and lists that could become study cards.",
+      "image": {
+        "src": "/images/lecture-hall.png",
+        "alt": "A student taking notes at a table",
+        "credit": "Yan Krukau via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/a-man-in-red-jacket-sitting-at-the-table-8199161/"
+      }
     },
     {
-      "id": "editing",
-      "title": "Edit before you trust it",
-      "body": "No generated deck is final. Each card opens in place, so you can rewrite the question, tighten the answer, merge two near-duplicates or delete a card that does not earn its place.",
-      "table": {
-        "caption": "The edits you can make before you trust a deck",
-        "labelHeader": "Edit",
-        "columns": ["What it does"],
-        "rows": [
-          { "cells": ["Rewrite a card", "Edit the front and back inline; the source anchor stays attached while you edit."] },
-          { "cells": ["Check a source anchor", "Click it and the page shows the exact source text — the fastest way to catch a card the drafting got subtly wrong."] }
-        ]
-      },
+      "id": "draft",
+      "title": "2. Draft, check and edit flashcards",
+      "body": "The AI flashcard generator turns the parsed notes into three kinds of cards: a question and answer card for each testable fact, a definition card for each term, and a cloze card where one blank in a sentence says it best. Every card carries a source anchor — a pointer back to the line in your notes it came from — so checking a doubtful answer takes one click. You edit flashcards on the card itself before anything is exported: reword, shorten, delete.",
       "items": [
         {
-          "title": "Fix in one click",
-          "body": "Edit the front and back of any card inline. The source anchor stays attached while you edit, so your rewording still points at the original line."
+          "title": "Question cards",
+          "body": "\"Which treaty ended the Thirty Years' War? — Westphalia, 1648.\" The question comes before the answer, always."
         },
         {
-          "title": "Check the anchors",
-          "body": "Cards that drifted from your notes are easy to spot: click an anchor and the page shows the exact source text. This is the fastest way to catch a card the drafting got subtly wrong. If you would rather draft cards by hand from your notes first, the guide at [how to make flashcards from notes](/how-to-make-flashcards-from-notes/) compares both ways."
+          "title": "Definition cards",
+          "body": "The term as prompt, the meaning as a one-line answer, in the wording your notes use."
+        },
+        {
+          "title": "Cloze cards",
+          "body": "One sentence, one blank. Best for formulas, dates and lists with a single gap."
         }
       ]
     },
     {
       "id": "export",
-      "title": "Export to your study stack",
-      "body": "When the deck reads well, take it where you already study. The site supports csv export for spreadsheets and most flashcard apps, and Anki-compatible .apkg for Anki users who study with spaced repetition.",
-      "table": {
-        "caption": "Where an edited deck can go",
-        "labelHeader": "Export",
-        "columns": ["What you get", "Opens in"],
-        "rows": [
-          { "cells": ["CSV", "Front, back and tags columns any spreadsheet opens", "Most flashcard apps import it directly"] },
-          { "cells": ["Anki package (.apkg)", "Your edits and source anchors, kept", "Anki — drop it into an existing deck"] },
-          { "cells": ["Practice quiz", "The same deck, as questions to answer", "The browser, on the spot"] }
-        ]
-      },
+      "title": "3. Take the deck where you study",
+      "body": "The finished deck leaves in whichever form your revision uses, and this step also runs on your device.",
       "items": [
         {
-          "title": "CSV export",
-          "body": "csv export gives you front, back and tags columns that any spreadsheet opens, and most apps import directly."
+          "title": "CSV",
+          "body": "A plain spreadsheet of question and answer pairs that opens in any app."
         },
         {
-          "title": "Anki package",
-          "body": "The .apkg download keeps your edits and source anchors, ready to drop into an existing deck."
+          "title": "Anki-compatible .apkg",
+          "body": "Imports into Anki so its scheduler spaces each review for you."
         },
         {
-          "title": "Practice quiz",
-          "body": "Turn the same deck into a practice quiz in the browser and answer on the spot, which is a quick way to find the cards that still need work before an exam."
+          "title": "Printable cut-out sheets",
+          "body": "A4 or US Letter with cut guides and mirrored back pages, so double-sided printing lands each answer behind its question."
         }
-      ]
-    },
-    {
-      "id": "print-sheets",
-      "title": "Print and cut a real deck",
-      "body": "If you study better on paper, the edited deck renders as cut-out sheets in A4 or US Letter. Cut guides mark every card boundary, and the back pages are mirrored so double-sided printing lands each answer behind its question.",
-      "steps": [
-        {
-          "title": "Choose a paper size",
-          "body": "Pick A4 or US Letter to match your printer. The sheet layout adjusts to the size you chose."
-        },
-        {
-          "title": "Print double-sided",
-          "body": "Turn on your printer's double-sided setting. The mirrored back pages align answers with questions automatically."
-        },
-        {
-          "title": "Cut along the guides",
-          "body": "Thin cut guides show where to trim. Scissors or a paper trimmer both follow them, and the finished cards match the deck you edited on screen."
-        }
-      ]
+      ],
+      "image": {
+        "src": "/images/notes-hero.png",
+        "alt": "A blue pen beside a blue sticky note on paper notes",
+        "credit": "Tara Winstead via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/blue-pen-beside-blue-sticky-note-8850711/"
+      }
     },
     {
       "id": "free-vs-cloud",
-      "title": "Free on your device, cloud when you need it",
-      "body": "Everything above runs in your browser: parsing, drafting, editing, export and the print sheets. No sign-up, no install, and your file is never uploaded on this path. Some dense material, like a scanned textbook chapter, drafts better with a stronger cloud model; that pass sends your input to the site's server and is part of the paid plans.",
+      "title": "The free path and the cloud generation",
+      "body": "Both lanes produce the same deck formats; they differ in where the drafting happens.",
       "items": [
         {
-          "title": "The free path",
-          "body": "Runs on your device, costs nothing, needs no account, and the file you open stays on it."
+          "title": "Free path",
+          "body": "Runs on your device in the browser, with no sign-in and no count of uses. Your notes are parsed and your deck is built locally."
         },
         {
-          "title": "The cloud pass",
-          "body": "Sold on the plans, not given free. See the pricing page for what it costs and how many passes each plan includes. The [FAQ page](/is-there-a-flashcard-app/) answers more questions about apps that make cards for you, and anything about a charge goes through the [contact form](/contact/)."
+          "title": "Cloud generation",
+          "body": "Drafts cards on the site's server, which suits very long documents or a device struggling with the parse. Your input is sent to the server for that one generation. Generations are sold on the paid plans only — the [pricing page](/pricing/) lists the plans."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/plan-choice.png",
+        "alt": "A person deciding between options on a phone",
+        "credit": "RDNE Stock project via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/person-holding-black-mobile-phone-while-reading-a-book-8500276/"
+      }
     },
     {
-      "id": "limits",
-      "title": "What it does not do",
-      "body": "Stated plainly, so you can decide before you start.",
-      "items": [
-        {
-          "title": "Scanned PDFs",
-          "body": "A PDF made of page images without a text layer falls back to on-device recognition, which is slower and less accurate on low-quality scans than on clean handwriting."
-        },
-        {
-          "title": "Fact-checking",
-          "body": "The tool drafts cards from your material, so a wrong line in your notes becomes a wrong card. Read the anchors before an exam."
-        },
-        {
-          "title": "Audio and video",
-          "body": "Lecture recordings are not an input. Transcribe first, then paste the text."
-        }
-      ]
+      "id": "closing",
+      "title": "See it on your own notes",
+      "body": "You can see the finished deck's journey in [how to make flashcards from notes](/how-to-make-flashcards-from-notes/), and weigh the alternatives in [our comparison of online flashcard makers](/best-online-flashcard-maker/). The whole flow runs on the home page. Open it, paste a page of notes, and read the cards it drafts."
     }
   ],
   "faq": [
     {
-      "question": "Do my notes or PDF leave my computer?",
-      "answer": "On the free path, no. Parsing, drafting and export all run in your browser, and the file you open is never uploaded. Only a paid cloud pass sends your input to the site's server, and that is stated again on the pricing page so you know what you are buying."
+      "question": "Does the tool need an account?",
+      "answer": "No. The free path works straight from the first screen: paste notes, drop a file, and read the drafted cards. An account only enters when you buy a cloud generation plan, and buying is where it is created."
     },
     {
-      "question": "Can I use the cards in Anki?",
-      "answer": "Yes. Export the deck as an Anki-compatible .apkg file and import it like any other package. Your edits and the source anchors survive the export, so you can keep checking cards against your notes inside Anki."
+      "question": "What file types does it accept?",
+      "answer": "Text-based PDFs, PowerPoint decks, images of notes or slides, and notes pasted as plain text. Scanned PDFs whose pages are images are read through the same image path as photos. Encrypted PDFs that ask for a password cannot be opened."
     },
     {
-      "question": "What if the cards are wrong?",
-      "answer": "Every card carries a link back to the line it came from. Click it, compare the wording with your notes and rewrite anything that drifted. The tool drafts from what you give it, so it inherits your material's mistakes."
+      "question": "What is a source anchor?",
+      "answer": "A pointer from a card back to the exact line of your notes the card was drawn from. When an answer looks wrong, one click shows the original sentence, so checking a deck does not mean reopening the whole document."
     },
     {
-      "question": "Is there a card limit?",
-      "answer": "The on-device path has no card count to watch: it runs in your browser with no sign-in. The paid cloud passes are counted per plan, and each plan's number is on its pricing card."
-    },
-    {
-      "question": "Does it work on a phone?",
-      "answer": "Pasting typed notes and reviewing cards works well on a phone. Photo recognition and double-sided print sheets are most reliable on a desktop browser such as Chrome or Edge."
+      "question": "Where should I send a result that looks wrong?",
+      "answer": "Use the form on the contact page and include the input you gave the tool and the result you expected. Wrong drafts are the most useful reports there are; they say exactly which note types the card drafting still handles badly."
     }
   ],
   "schema": {
@@ -173,7 +121,9 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "How AI Flashcard Maker From Notes Works",
+        "@id": "https://aiflashcardmakerfromnotes.com/how-it-works/#article",
+        "headline": "How It Works: From Notes to Study Cards",
+        "description": "The three steps of AI Flashcard Maker From Notes: local parsing, drafted and editable cards with source anchors, and CSV, Anki or print export.",
         "author": {
           "@type": "Organization",
           "name": "AI Flashcard Maker From Notes"
@@ -185,19 +135,40 @@
         "url": "https://aiflashcardmakerfromnotes.com/how-it-works/"
       },
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
+        "@type": "FAQPage",
+        "@id": "https://aiflashcardmakerfromnotes.com/how-it-works/#faq",
+        "mainEntity": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://aiflashcardmakerfromnotes.com/"
+            "@type": "Question",
+            "name": "Does the tool need an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The free path works from the first screen. An account only enters when you buy a cloud generation plan."
+            }
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "How it works",
-            "item": "https://aiflashcardmakerfromnotes.com/how-it-works/"
+            "@type": "Question",
+            "name": "What file types does it accept?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Text-based PDFs, PowerPoint decks, images of notes or slides, and pasted text. Password-protected PDFs cannot be opened."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a source anchor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A pointer from a card back to the exact line of your notes it was drawn from, so a doubtful answer can be checked in one click."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where should I send a result that looks wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the form on the contact page with the input you gave the tool and the result you expected."
+            }
           }
         ]
       }

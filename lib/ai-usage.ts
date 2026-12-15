@@ -1,11 +1,12 @@
 // The tool's plan state (GET /api/pay/plan; the backend reads the signed-in
 // visitor's tier) and the free plan's monthly document allowance.
-// Approved pricing contract: Free — 10 documents a month, 10 MB per file, 0
-// stronger-AI generations. Pro $6/month — 60 documents, 50 MB, 200
-// generations; Pro yearly $59; Exam Pass $4.99 once for 30 days — 100
-// generations. Decks made in the browser never leave it, so the monthly
-// document count lives only in this browser; the server meters the paid
-// cloud generations it serves (backend/api.mjs).
+// Pricing contract 1.3: Free — 10 documents a month, 10 MB per file, 0
+// cloud generations. Pro $4.99/month or $47.99/year — 60 documents, 50 MB
+// files, 30 cloud generations a month; Studio $7.99/month or $79.99/year —
+// 100 documents, 50 MB files, 100 cloud generations a month. Decks made in
+// the browser never leave it, so the monthly document count lives only in
+// this browser; the server meters the paid cloud generations it serves
+// (backend/api.mjs).
 import { trackOnce } from "./events";
 
 export const FREE_DOCS_CAP = 10;
@@ -103,10 +104,10 @@ export async function fetchPlanState(): Promise<PlanState> {
 }
 
 /** The entry offer the pricing contract gives for the tool's paywall
- * moments (limit, result): Pro, the tier those moments target — $6 a
- * month, cancel anytime. The contract's one-time Exam Pass ($4.99, 30
- * days) stays the second card on the pricing page, not a paywall
- * moment. The words come from lib/ui-strings, never a literal here. */
+ * moments (limit, result): Pro, the tier those moments target — $4.99
+ * a month, cancel anytime. Studio ($7.99 a month) is the comparison
+ * tier on the pricing page, not a paywall moment. The words come from
+ * lib/ui-strings, never a literal here. */
 export function paywallOffer(button: string, terms: string) {
   return { id: "pro", tierId: "pro", button, terms, href: "/api/pay/checkout?plan=pro" };
 }

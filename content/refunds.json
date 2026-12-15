@@ -1,35 +1,33 @@
 {
-  "title": "Refund Policy – AI Flashcard Maker From Notes",
-  "description": "How refunds and cancellations work on AI Flashcard Maker From Notes: write through the contact form with the email you paid with, and the owner reviews each request directly.",
-  "h1": "Refund Policy",
-  "heroText": "",
+  "title": "Refund and Cancellation Policy – AI Flashcard Maker From Notes",
+  "description": "How to cancel a paid plan and when a refund is due on AI Flashcard Maker From Notes. Cancelling takes effect at the end of the paid period.",
+  "h1": "Refund and Cancellation Policy",
+  "heroText": "Paid plans here buy monthly generations of cloud card generation. You can cancel at any time, and this page says exactly what cancelling does, when a refund is due and how to ask for one.",
   "ctas": [],
   "sections": [
     {
       "id": "cancelling",
       "title": "Cancelling a plan",
-      "body": "You can stop a plan's renewal at any time by writing through the contact form with the email you paid with. Cancellation stops the next charge; the plan you already paid for runs to the end of its period, and its remaining allowance stays usable until then."
+      "body": "Cancel any time, from the [contact page](/contact/) or by replying to your payment receipt. Your plan stays active until the end of the period you have already paid for, so a plan cancelled mid-month keeps its generations until the month closes and does not renew afterwards."
     },
     {
-      "id": "requesting",
-      "title": "Requesting a refund",
-      "body": "If a plan does not work for you, write through the contact form with the email you paid with, the plan and roughly when you bought it. Every request is reviewed by the owner directly rather than by a rule that fires automatically, and the reply states what was decided and why.",
-      "items": [
-        {
-          "title": "What helps a request",
-          "body": "A short note on what went wrong, with the payment date. Requests made soon after a charge, before heavy use of the cloud passes, are the easiest to approve."
-        }
-      ]
+      "id": "when-refund",
+      "title": "When a refund is due",
+      "body": "Two cases get a refund. First, you ask within 14 days of a charge that you made in error — a doubled payment or a plan bought by mistake. Second, the paid service failed to deliver what this site describes: a generation that never returns a usable result. In both cases we refund the charge; payments are handled by Stripe, so a refund arrives on the card you paid with."
     },
     {
-      "id": "exam-pass",
-      "title": "The short-term pass",
-      "body": "The short-term pass lasts 30 days from purchase and is meant for one exam period. Because it expires on its own, it does not renew, and there is no renewal to cancel; a refund request for it is reviewed the same way as any other."
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "Write through the message form on the [contact page](/contact/) with the email the payment was made from and the date of the charge. We answer refund and billing questions before anything else. The general terms of use live on the [terms page](/terms/); this page is the part of them that covers money."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "dateModified": "2026-12-13"
+    "name": "Refund and Cancellation Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Flashcard Maker From Notes"
+    }
   }
 }

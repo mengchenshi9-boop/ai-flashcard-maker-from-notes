@@ -1,52 +1,48 @@
 {
-  "title": "Terms of Service – AI Flashcard Maker From Notes",
-  "description": "The terms of use for AI Flashcard Maker From Notes: the free on-device tool, the paid cloud passes, acceptable input, and the limits of the service.",
-  "h1": "Terms of Service",
-  "heroText": "",
+  "title": "Terms of Use – AI Flashcard Maker From Notes",
+  "description": "The terms of use for AI Flashcard Maker From Notes: what you may load into the tool, what the service promises and does not, and how plans end.",
+  "h1": "Terms of Use",
+  "heroText": "Plain terms for a study tool: use it on material you have the right to use, and do not expect it to be more than a card maker.",
   "ctas": [],
   "sections": [
     {
-      "id": "the-service",
-      "title": "What the service is",
-      "body": "AI Flashcard Maker From Notes is an independent site that turns notes, PDFs, slides and photos into flashcards in your browser, with export to CSV and Anki-compatible files and print-ready cut-out sheets. The free path runs on your device; cloud drafting passes are sold on the plans listed on the pricing page.",
-      "items": [
-        {
-          "title": "Independent site",
-          "body": "This site is run independently by its owner and is not affiliated with Anki, Quizlet, Knowt, RemNote or any other study product named in its comparison pages."
-        }
-      ]
+      "id": "using-the-site",
+      "title": "Using the site",
+      "body": "Load only material you have the right to use, and do not use the tool to break the law or anyone's rights. The tool and its exports are for studying, not for redistribution."
     },
     {
-      "id": "your-input",
-      "title": "Your material",
-      "body": "You keep the rights to whatever you feed in, and the cards it produces are yours to use. You confirm you have the right to use the material you upload or paste, and you do not use the service to process material you are not allowed to copy or share.",
-      "items": [
-        {
-          "title": "Accuracy is your check",
-          "body": "Cards are drafted from your material automatically. They can be wrong, and the source anchors exist so you can verify them before you rely on them in an exam."
-        }
-      ]
-    },
-    {
-      "id": "paid-plans",
-      "title": "Paid plans",
-      "body": "Cloud drafting passes are sold as monthly, yearly and short-term plans, each with the generation count stated on its pricing card. A plan lasts for the period you paid for; allowances reset as the pricing page states and unused allowance does not carry over unless the plan says so.",
-      "items": [
-        {
-          "title": "Prices and changes",
-          "body": "Prices are those shown on the pricing page when you buy. Renewal continues at the then-current price until you cancel."
-        }
-      ]
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The tool is provided as it is. It turns your notes into cards, and cards made from notes are only as good as the notes; no particular result, accuracy or exam outcome is promised."
     },
     {
       "id": "liability",
-      "title": "Limits of liability",
-      "body": "The service is provided as is. The owner is not liable for exam results, lost study time or decisions made from generated cards. Nothing in these terms takes away rights you have under consumer law that cannot be waived."
+      "title": "Liability",
+      "body": "To the extent the law allows, this site is not liable for losses that come from using the tool or trusting its output."
+    },
+    {
+      "id": "accounts-and-ending",
+      "title": "Accounts and ending",
+      "body": "A paid plan begins with sign-in and can be cancelled in account settings; refunds follow the refund policy. This site may end access for misuse. You can stop using it at any time."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "This is an independent site run by its owner. It is not affiliated with, endorsed by or connected to Anki, Quizlet or any other study tool or brand named on these pages."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "dateModified": "2026-12-13"
+    "@type": "Article",
+    "headline": "Terms of Use",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Flashcard Maker From Notes"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Flashcard Maker From Notes"
+    },
+    "url": "https://aiflashcardmakerfromnotes.com/terms/"
   }
 }

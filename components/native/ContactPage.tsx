@@ -25,7 +25,7 @@ export default function ContactPage({ content, config, route }: { content: PageC
         <SiteHeader config={config} route={{ path: "/contact/" }} />
         <main id="main">
           <div className="stage-pad">
-            <div className="container doc-head">
+            <div className="container contact-head">
               <h1 className="doc-h1">{renderCopy(content.h1)}</h1>
               <p className="lede lede--doc">{renderCopy(content.heroText)}</p>
             </div>

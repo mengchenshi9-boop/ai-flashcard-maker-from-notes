@@ -1,22 +1,23 @@
 #!/usr/bin/env node
-// Sets up this site's PayPal catalog: one product per paid tier (Pro,
-// Exam Pass), one plan per subscription tier id on the pricing page (pro
-// $6/mo, pro-annual $59/yr — the page's amounts, never repriced here), tagged
-// with the site's project id and tier id so later runs and QA can find and
-// reuse them. The Exam Pass ($4.99 once) is a product record only: the
-// Worker charges it as a one-time PayPal order, so it has no plan and no
-// renewal agreement. A price change makes a new plan and retires the stale
-// one; a buyer's own subscription keeps renewing on their plan either way.
-// Optionally registers the site's webhook (--webhook-url), adding the
-// order-capture event type when it is missing. Credentials come from the
+// Sets up this site's PayPal catalog: one product per paid tier family
+// (Pro, Studio), one plan per subscription tier id on the pricing page
+// (pro $4.99/mo, pro-annual $47.99/yr, studio $7.99/mo, studio-annual
+// $79.99/yr — pricing contract 1.3, the page's amounts, never repriced
+// here), tagged with the site's project id and tier id so later runs and
+// QA can find and reuse them. No intro offers: the contract states none.
+// The retired Exam Pass product is left as it is (legacy buyers keep their
+// granted tier; nothing charges it again). A price change makes a new plan
+// and retires the stale one; a buyer's own subscription keeps renewing on
+// their plan either way. Optionally registers the site's webhook
+// (--webhook-url), adding missing event types. Credentials come from the
 // environment (the owner's saved values), never from this file.
 //
 //   node scripts/paypal-setup.mjs --mode sandbox
 //   node scripts/paypal-setup.mjs --mode live
 //   node scripts/paypal-setup.mjs --mode live --webhook-url https://aiflashcardmakerfromnotes.com/api/pay/webhook
 //
-// Prints JSON: { mode, products: {pro, exam-pass}, plans: {pro, pro-annual},
-//   retired: [stale plan ids], webhook? }
+// Prints JSON: { mode, products: {pro, studio}, plans: {pro, pro-annual,
+//   studio, studio-annual}, retired: [stale plan ids], webhook? }
 
 const mode = process.argv.includes("--mode") ? process.argv[process.argv.indexOf("--mode") + 1] : "sandbox";
 const webhookUrlIdx = process.argv.indexOf("--webhook-url");
@@ -37,17 +38,18 @@ if (!projectId) {
   process.exit(1);
 }
 
-// The subscription tiers the pricing page sells, exactly what each page
-// states. No intro offers: the page states none.
+// The subscription tiers the pricing page sells, exactly what the pricing
+// contract (1.3) states. No intro offers: the contract states none.
 const TIERS = [
-  { id: "pro", product: "pro", name: "Pro", period: "monthly", amount: "6.00", unit: "MONTH", count: 1, cycles: 0 },
-  { id: "pro-annual", product: "pro", name: "Pro", period: "annual", amount: "59.00", unit: "YEAR", count: 1, cycles: 0 },
+  { id: "pro", product: "pro", name: "Pro", period: "monthly", amount: "4.99", unit: "MONTH", count: 1, cycles: 0 },
+  { id: "pro-annual", product: "pro", name: "Pro", period: "annual", amount: "47.99", unit: "YEAR", count: 1, cycles: 0 },
+  { id: "studio", product: "studio", name: "Studio", period: "monthly", amount: "7.99", unit: "MONTH", count: 1, cycles: 0 },
+  { id: "studio-annual", product: "studio", name: "Studio", period: "annual", amount: "79.99", unit: "YEAR", count: 1, cycles: 0 },
 ];
-// Exam Pass is a one-time $4.99 payment: a product record only — the Worker
-// charges it as a PayPal order, so it has no plan.
+// One product per tier family; the annual tier rides its family's product.
 const PRODUCT_FAMILIES = [
-  { id: "pro", name: "AI Flashcard Maker From Notes — Pro", description: "Pro subscriptions: $6 a month or $59 a year." },
-  { id: "exam-pass", name: "AI Flashcard Maker From Notes — Exam Pass", description: "One-time Exam Pass: $4.99, 30 days, no renewal." },
+  { id: "pro", name: "AI Flashcard Maker From Notes — Pro", description: "Pro tier subscriptions for AI Flashcard Maker From Notes." },
+  { id: "studio", name: "AI Flashcard Maker From Notes — Studio", description: "Studio tier subscriptions for AI Flashcard Maker From Notes." },
 ];
 const WEBHOOK_EVENTS = [
   "BILLING.SUBSCRIPTION.ACTIVATED",
@@ -97,6 +99,20 @@ for (const family of PRODUCT_FAMILIES) {
   );
   if (existing) {
     result.products[family.id] = existing.id;
+    // Older products carry a description naming a since-changed price; the
+    // plan amounts are the truth, so the product text stays price-neutral
+    // and keeps the lookup tags.
+    const wantDescription = `${family.description} ${tag(family.id)}`;
+    if (String(existing.description ?? "") !== wantDescription) {
+      try {
+        await api("PATCH", `/v1/catalogs/products/${encodeURIComponent(existing.id)}`, [
+          { op: "replace", path: "/description", value: wantDescription },
+        ]);
+        result.products[`${family.id}_description_updated`] = true;
+      } catch (err) {
+        result.products[`${family.id}_description_update_failed`] = String(err.message).slice(0, 140);
+      }
+    }
     continue;
   }
   const created = await api("POST", "/v1/catalogs/products", {

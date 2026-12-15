@@ -56,7 +56,8 @@ export function SiteHeader({ config, route }: { config: SiteConfig; route?: { pa
     free: strings.planNameFree,
     pro: strings.planNamePro,
     "pro-annual": strings.planNameProYearly,
-    "exam-pass": strings.planNameExamPass,
+    studio: strings.planNameStudio,
+    "studio-annual": strings.planNameStudioYearly,
   };
   const accountLabels = {
     signIn: strings.signIn,

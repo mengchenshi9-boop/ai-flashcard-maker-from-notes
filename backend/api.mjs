@@ -18,27 +18,52 @@ const STATE_COOKIE = "shipsite_oauth_state";
 const RETURN_COOKIE = "shipsite_return_to";
 const SESSION_DAYS = 30;
 
-// The ladder the pricing contract sells: Free does the whole job in the
-// browser (10 documents a month, 10 MB each, no cloud generations); Pro
-// ($6 a month) and Pro yearly ($59 a year) add the stronger cloud model;
-// Exam Pass ($4.99 once) is all of Pro for 30 days and then ends by itself.
-// Legacy tiers keep reading so every buyer's granted plan keeps working
-// (a studio subscription maps to Pro's allowances).
+// The ladder the pricing contract sells (pricing contract 1.3): Free does
+// the whole job in the browser (no cloud generations); Pro ($4.99 a month,
+// $47.99 a year) adds 30 cloud generations a month and 60 source pages per
+// file; Studio ($7.99 a month, $79.99 a year) raises that to 100 a month
+// and 150 pages per file.
 const TIER_LIMITS = {
-  free: { documents_per_month: 10, max_file_mb: 10, cloud_generations_per_month: 0 },
-  pro: { documents_per_month: 60, max_file_mb: 50, cloud_generations_per_month: 200 },
-  "pro-annual": { documents_per_month: 60, max_file_mb: 50, cloud_generations_per_month: 200 },
-  "exam-pass": { documents_per_month: 60, max_file_mb: 50, cloud_generations_per_month: 100 },
+  free: { documents_per_month: 10, max_file_mb: 10, cloud_generations_per_month: 0, max_source_pages_per_file: 0 },
+  pro: { documents_per_month: 60, max_file_mb: 50, cloud_generations_per_month: 30, max_source_pages_per_file: 60 },
+  "pro-annual": { documents_per_month: 60, max_file_mb: 50, cloud_generations_per_month: 30, max_source_pages_per_file: 60 },
+  studio: { documents_per_month: 100, max_file_mb: 50, cloud_generations_per_month: 100, max_source_pages_per_file: 150 },
+  "studio-annual": { documents_per_month: 100, max_file_mb: 50, cloud_generations_per_month: 100, max_source_pages_per_file: 150 },
 };
-const PRICES = { pro: { month: 6 }, "pro-annual": { year: 59 }, "exam-pass": { once: 4.99, days: 30 } };
-const LEGACY_TIER_LIMITS = {
-  studio: TIER_LIMITS.pro,
-  "studio-annual": TIER_LIMITS.pro,
+const PRICES = {
+  pro: { monthly: 4.99 },
+  "pro-annual": { yearly: 47.99 },
+  studio: { monthly: 7.99 },
+  "studio-annual": { yearly: 79.99 },
 };
-function limitsFor(tier) {
-  return TIER_LIMITS[tier] ?? LEGACY_TIER_LIMITS[tier] ?? TIER_LIMITS.free;
+// Grants bought before this contract keep their old allowances: every
+// provider_purchases row written before the 0005 migration reads contract
+// 'pre-1.3' (pre-contract Pro sold at $6/$59 with 200 cloud generations a
+// month; the Exam Pass was a one-time 30-day Pro; a retired studio
+// subscription kept Pro's 200 too). The Exam Pass tier is no longer sold.
+const LEGACY_LIMITS = {
+  pro: { documents_per_month: 60, max_file_mb: 50, cloud_generations_per_month: 200, max_source_pages_per_file: 60 },
+  "pro-annual": { documents_per_month: 60, max_file_mb: 50, cloud_generations_per_month: 200, max_source_pages_per_file: 60 },
+  studio: { documents_per_month: 60, max_file_mb: 50, cloud_generations_per_month: 200, max_source_pages_per_file: 60 },
+  "studio-annual": { documents_per_month: 60, max_file_mb: 50, cloud_generations_per_month: 200, max_source_pages_per_file: 60 },
+  "exam-pass": { documents_per_month: 60, max_file_mb: 50, cloud_generations_per_month: 100, max_source_pages_per_file: 60 },
+};
+const CURRENT_CONTRACT = "1.3";
+function limitsFor(tier, contract = CURRENT_CONTRACT) {
+  if (contract === "pre-1.3" && LEGACY_LIMITS[tier]) return LEGACY_LIMITS[tier];
+  return TIER_LIMITS[tier] ?? TIER_LIMITS.free;
 }
-
+// The contract a visitor bought under, from their latest provider_purchases
+// row (the 0005 migration stamps it; rows pre-dating it default to pre-1.3).
+async function grantedContract(env, email) {
+  if (!env.DB || !email) return CURRENT_CONTRACT;
+  const row = await env.DB
+    .prepare("SELECT contract FROM provider_purchases WHERE account_email = ? ORDER BY updated_at DESC LIMIT 1")
+    .bind(email)
+    .first()
+    .catch(() => null);
+  return row?.contract ?? CURRENT_CONTRACT;
+}
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
     status,
@@ -70,7 +95,7 @@ function htmlPage(title, body, status = 200) {
 
 // --- rate limiting (per isolate; generous, cheap backstop) -------------------
 const rateBuckets = new Map();
-function rateLimit(key, limit, windowMs) {
+export function rateLimit(key, limit, windowMs) {
   const now = Date.now();
   const entry = rateBuckets.get(key);
   if (!entry || now > entry.reset) {
@@ -80,7 +105,7 @@ function rateLimit(key, limit, windowMs) {
   entry.count += 1;
   return entry.count <= limit;
 }
-function ipKey(request) {
+export function ipKey(request) {
   return request.headers.get("cf-connecting-ip") ?? "unknown";
 }
 
@@ -234,9 +259,12 @@ async function handleAuthConfig(request, env) {
 async function handleAuthMe(request, env) {
   if (!rateLimit(`me:${ipKey(request)}`, 60, 60_000)) return json({ error: "rate_limited" }, 429);
   const session = await currentSession(request, env);
+  // The contract's anonymous answer is 401 not_signed_in (backend-manifest.json):
+  // browsers only call /api/auth/me while a session cookie exists, so a tokenless
+  // call is an unauthorized request, not a normal signed-out state.
   if (!session) return json({ signed_in: false, error: "not_signed_in" }, 401);
   const tier = await tierFor(env, session.account_email);
-  const limits = limitsFor(tier);
+  const limits = limitsFor(tier, await grantedContract(env, session.account_email));
   return json({
     signed_in: true,
     email: session.account_email,
@@ -280,12 +308,13 @@ async function handlePayPlan(request, env) {
   const session = await currentSession(request, env);
   const email = session?.account_email ?? "";
   const tier = email ? await tierFor(env, email) : "free";
-  const limits = limitsFor(tier);
+  const limits = limitsFor(tier, await grantedContract(env, email));
   const plans = {
     free: { tier: "free", price_usd: 0, period: "free", limits: limitsFor("free") },
-    pro: { tier: "pro", price_usd: 6, period: "monthly", limits: limitsFor("pro") },
-    "pro-annual": { tier: "pro-annual", price_usd: 59, period: "annual", limits: limitsFor("pro-annual") },
-    "exam-pass": { tier: "exam-pass", price_usd: 4.99, period: "one-time", days: 30, limits: limitsFor("exam-pass") },
+    pro: { tier: "pro", price_usd: 4.99, period: "monthly", limits: limitsFor("pro") },
+    "pro-annual": { tier: "pro-annual", price_usd: 47.99, period: "annual", limits: limitsFor("pro-annual") },
+    studio: { tier: "studio", price_usd: 7.99, period: "monthly", limits: limitsFor("studio") },
+    "studio-annual": { tier: "studio-annual", price_usd: 79.99, period: "annual", limits: limitsFor("studio-annual") },
   };
   let used = { generations: 0 };
   if (email && env.DB) {
@@ -322,15 +351,19 @@ async function metered(request, env, route, fn) {
   const tier = session ? await tierFor(env, session.account_email) : "free";
   if (!session) {
     return json({
-      error: "not_signed_in",
+      error: "sign_in_required",
       detail: "Sign in with Google to use the stronger cloud model. The free tools on this site already work without an account.",
     }, 401);
   }
   if (tier === "free") {
     return json({
       error: "plan_required",
-      detail: "AI card writing is part of the paid plans: Pro ($6 a month), Pro yearly ($59 a year) or the Exam Pass ($4.99 once). The free tools on this site already work without an account.",
-    }, 403);
+      detail: "Cloud card writing is part of the paid plans: Pro ($4.99 a month) or Studio ($7.99 a month). The free tools on this site already work without an account.",
+    }, 402);
+  }
+  // The contract's rate limit: 10 cloud generations a minute per account.
+  if (!rateLimit(`generate-acct:${session.account_email}`, 10, 60_000)) {
+    return json({ error: "rate_limited", detail: "Too many cloud passes in a minute. Try again in a moment." }, 429);
   }
   const limits = limitsFor(tier);
   const allowance = limits.cloud_generations_per_month;
@@ -339,14 +372,14 @@ async function metered(request, env, route, fn) {
   const meterId = key ? `${session.account_email}:${route}:${period}:${key}` : `${session.account_email}:${route}:${period}`;
   if (env.DB) {
     const row = await env.DB.prepare("SELECT used FROM usage_counts WHERE id = ?").bind(meterId).first();
-    if (row && row.used >= allowance) return json({ error: "quota_exceeded", detail: "This period's allowance is used up." }, 429);
+    if (row && row.used >= allowance) return json({ error: "quota_exhausted", detail: "This month's cloud generations are used up. The allowance resets with the new billing month." }, 402);
     if (key && row) {
       return json({ ok: true, replay: true, used: row.used, remaining: Math.max(0, allowance - row.used) });
     }
   }
   const modelKey = env.GEMINI_API_KEY ?? env.LLM_API_KEY;
   if (!modelKey) {
-    return json({ error: "GEMINI_API_KEY_not_connected", detail: "The site owner has not added the model key yet." }, 503);
+    return json({ error: "gemini_not_connected", detail: "The site owner has not connected the model key yet." }, 503);
   }
   const result = await fn({ env, email: session.account_email, tier, modelKey });
   if (result.ok && env.DB) {
@@ -365,15 +398,18 @@ function parseCards(text) {
   try {
     const raw = JSON.parse(text.slice(start, end + 1));
     if (!Array.isArray(raw)) return [];
-    const kinds = new Set(["question", "definition", "fill-in-blank"]);
+    const types = new Set(["question", "definition", "cloze", "fill-in-blank"]);
     const cards = [];
     for (const item of raw) {
-      const question = typeof item?.front === "string" ? item.front.trim() : "";
-      const answer = typeof item?.back === "string" ? item.back.trim() : "";
+      const question = (typeof item?.question === "string" ? item.question : typeof item?.front === "string" ? item.front : "").trim();
+      const answer = (typeof item?.answer === "string" ? item.answer : typeof item?.back === "string" ? item.back : "").trim();
       if (!question || !answer) continue;
-      const kind = kinds.has(item?.kind) ? item.kind : "question";
-      const anchor = typeof item?.source_line === "string" ? item.source_line.trim().slice(0, 300) : "";
-      cards.push({ kind, question, answer, source_anchor: anchor });
+      const typeRaw = types.has(item?.type) ? item.type : types.has(item?.kind) ? item.kind : "question";
+      const type = typeRaw === "fill-in-blank" ? "cloze" : typeRaw;
+      const anchor = (typeof item?.anchor === "string" ? item.anchor : typeof item?.source_line === "string" ? item.source_line : "")
+        .trim()
+        .slice(0, 300);
+      cards.push({ type, question, answer, anchor });
     }
     return cards.slice(0, 40);
   } catch {
@@ -403,7 +439,7 @@ async function handleGenerate(request, env) {
     }
     const notes = typeof body?.notes === "string" ? body.notes.slice(0, 20_000) : "";
     if (!notes.trim()) return { ok: false, response: json({ error: "notes_required" }, 400) };
-    const mode = body?.mode === "definitions" || body?.mode === "fill-in-blank" ? body.mode : "mixed";
+    const mode = body?.mode === "definitions" || body?.mode === "fill-in-blank" || body?.mode === "cloze" ? body.mode : "mixed";
     const maxCards = Math.min(Math.max(Number(body?.max_cards) || 20, 1), 40);
     // The privacy policy's "Your Files" section: the switch beside the
     // upload control is on by default — with it on, the input is kept at
@@ -412,13 +448,21 @@ async function handleGenerate(request, env) {
     // record of the job is an anonymous summary (length, kind, success),
     // never the notes' content or a file's name.
     const retain = body?.retain !== false;
+    // The browser lane's own draft cards, when the tool sends them: the cloud
+    // pass rewrites and sharpens each one against the notes (the request
+    // schema's cards: [{question, answer, type, anchor}]).
+    const draftCards = Array.isArray(body?.cards) ? body.cards.slice(0, 40) : [];
     const prompt =
       `Turn the student notes below into flashcards. Answer ONLY with a valid JSON array — no markdown fences, no commentary. ` +
-      `Each item is {"kind","front","back","source_line"}: kind is "question", "definition" or "fill-in-blank"; front is the question or term; ` +
-      `back is the answer or definition; source_line quotes the exact sentence from the notes the card came from. ` +
-      `At most ${maxCards} cards${mode === "mixed" ? ", mixing question, definition and fill-in-the-blank forms" : mode === "definitions" ? ", all definition cards" : ", all fill-in-the-blank cards"}.` +
+      `Each item is {"type","question","answer","anchor"}: type is "question", "definition" or "cloze"; question is the question or term; ` +
+      `answer is the answer or definition; anchor quotes the exact sentence from the notes the card came from. ` +
+      `At most ${maxCards} cards${mode === "mixed" ? ", mixing question, definition and cloze forms" : mode === "definitions" ? ", all definition cards" : ", all cloze cards"}.` +
+      (draftCards.length
+        ? ` The notes come with draft cards the browser made; check each against the notes and return the corrected, sharper set in the same shape (fix wording and answers, merge near-duplicates, drop cards the notes do not support, keep at most ${maxCards}).\nDraft cards:\n${JSON.stringify(draftCards.map(({ type, question, answer, anchor }) => ({ type, question, answer, anchor })))}`
+        : "") +
       `\nNotes:\n${notes}`;
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(modelKey)}`, {
+    const model = typeof e.LLM_MODEL === "string" && e.LLM_MODEL.trim() ? e.LLM_MODEL.trim() : "gemini-flash-latest";
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(modelKey)}`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
@@ -448,7 +492,7 @@ async function handleGenerate(request, env) {
           .bind(
             "evt_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16),
             "cloud_generation",
-            "/api/generate",
+            "/api/generate/cloud",
             JSON.stringify({ chars: notes.length, mode, cards: cards.length, ok: true, retained: Boolean(retain) }),
             new Date().toISOString(),
           )
@@ -458,7 +502,7 @@ async function handleGenerate(request, env) {
       }
     }
     const used = (await usedGenerations(e, email)) + 1;
-    const remaining = Math.max(0, limitsFor(tier).cloud_generations_per_month - used);
+    const remaining = Math.max(0, limitsFor(tier, await grantedContract(e, email)).cloud_generations_per_month - used);
     return { ok: true, response: json({ generation_id: generationId, cards, remaining }) };
   });
 }
@@ -627,6 +671,20 @@ export async function purgeExpiredGenerations(env) {
   return deleted;
 }
 
+// The pricing contract's data store list keeps usage counters for 13 months,
+// then deletes them. Runs nightly from worker.mjs's scheduled(); each row is
+// one (period, visitor/account) counter, and `period` is written as "YYYY-MM".
+export async function purgeExpiredUsageCounts(env) {
+  if (!env.DB) return 0;
+  const cutoff = new Date();
+  cutoff.setUTCMonth(cutoff.getUTCMonth() - 13);
+  const periodCutoff = cutoff.toISOString().slice(0, 7);
+  const result = await env.DB.prepare("DELETE FROM usage_counts WHERE period < ?")
+    .bind(periodCutoff)
+    .run();
+  return Number(result?.meta?.changes ?? 0);
+}
+
 export async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || url.pathname;
@@ -647,7 +705,7 @@ export async function handleApi(request, env) {
     if (path === "/api/pay/return" && method === "GET") return await handlePayReturn(request, env);
     if (path === "/api/pay/portal" && method === "GET") return await handlePayPortal(request, env);
     if (path === "/api/pay/webhook" && method === "POST") return await handlePayWebhook(request, env);
-    if (path === "/api/generate" && method === "POST") return await handleGenerate(request, env);
+    if ((path === "/api/generate" || path === "/api/generate/cloud") && method === "POST") return await handleGenerate(request, env);
     return json({ error: "not_found" }, 404);
   } catch (err) {
     return json({ error: "internal_error", detail: String(err?.message ?? err) }, 500);

@@ -21,7 +21,7 @@
 // observable.
 const cspManifestCache = new WeakMap();
 
-import { handleApi, purgeExpiredContactMessages, purgeExpiredGenerations } from "./backend/api.mjs";
+import { handleApi, purgeExpiredContactMessages, purgeExpiredGenerations, purgeExpiredUsageCounts } from "./backend/api.mjs";
 
 function loadCspManifest(env, requestUrl) {
   let cached = cspManifestCache.get(env.ASSETS);
@@ -263,6 +263,11 @@ export default {
       purgeExpiredGenerations(env)
         .then((deleted) => { if (deleted > 0) console.log(`generations-retention-purge: deleted ${deleted}`); })
         .catch((error) => console.error(`generations-retention-purge-failed: ${error?.message ?? error}`)),
+    );
+    ctx.waitUntil(
+      purgeExpiredUsageCounts(env)
+        .then((deleted) => { if (deleted > 0) console.log(`usage-counts-retention-purge: deleted ${deleted}`); })
+        .catch((error) => console.error(`usage-counts-retention-purge-failed: ${error?.message ?? error}`)),
     );
   },
 };

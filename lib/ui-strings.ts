@@ -24,12 +24,18 @@ const primary = {
   planNameFree: "Free",
   planNamePro: "Pro",
   planNameProYearly: "Pro yearly",
-  planNameExamPass: "Exam Pass",
+  planNameStudio: "Studio",
+  planNameStudioYearly: "Studio yearly",
 
   // notes-to-deck
   toolNotesField: "Your notes",
   toolNotesPlaceholder: "Paste a lecture handout, a summary, or a set of definitions and dates…",
   toolUploadLine1: "Drop a PDF, PPTX, TXT, MD or a photo of the board",
+  toolUploadLine1Pdf: "Load your PDF — lecture slides, notes or a photo of a page",
+  toolNotesFieldPdf: "Or paste notes instead",
+  toolNotReadyPdf: "Choose a PDF or paste notes first",
+  toolErrorEmptyPdf: "Choose a PDF or paste notes first, then press Extract cards.",
+  toolResultIdlePdf: "Load your PDF and press Extract cards — your deck appears here.",
   toolFilesCount: "{n} files",
   toolUploadLine2: "or press Choose file",
   toolChooseFile: "Choose file",
@@ -119,7 +125,7 @@ const primary = {
   // Pricing
   pricingMonthly: "Monthly",
   pricingAnnual: "Annual",
-  pricingAnnualSave: "Yearly — save {percent}%",
+  pricingAnnualSave: "Yearly — save up to {percent}%",
   pricingLegend: "Billing period",
   planPerMonth: "per month",
   planBilledYearly: "billed {amount} yearly",
@@ -128,7 +134,10 @@ const primary = {
   planFreeForever: "forever",
   planRecommended: "Best value",
   planSaveCompared: "Save {amount} compared to monthly",
+      planCycleCaption: "The same plans, monthly or yearly",
+      planCycleTier: "Plan",
   planYearlyHint: "Yearly billing saves {amount} a year",
+      planCyclePerMonthNote: "about {amount} a month",
   pricingTrust: "Checkout and card details run on PayPal's hosted page. Prices in USD.",
   planUseFree: "Use it now",
   pricingRelatedPdf: "Make flashcards from a PDF",
@@ -200,23 +209,24 @@ const primary = {
 
   // Upgrade offers (limit + result moments). Every card leads with the
   // entry offer the pricing contract gives — Pro, the subscription those
-  // moments target ($6 a month, cancel anytime; the contract's price
-  // band is $5–9). Its CTA names the entry price and its bullets are
-  // Pro's contract entitlements word for word. Exam Pass ($4.99 once,
-  // 30 days) stays the pricing page's second card. The free-workaround
-  // line states the free plan's real limits.
+  // moments target ($4.99 a month, cancel anytime). Its CTA names the
+  // entry price and its bullets are Pro's contract entitlements word
+  // for word: 30 cloud-model generations, 60 documents and 50 MB files
+  // every month. Studio ($7.99) is the comparison tier on the pricing
+  // page, never a paywall moment. The free-workaround line states the
+  // free plan's real limits.
   paywallBulletFree: "The free tool keeps working in this browser — 10 documents a month, and nothing uploads.",
   paywallDismiss: "Not now",
-  paywallCtaPro: "Get Pro — $6 a month",
-  paywallTermsPro: "$6 a month, cancel anytime — 200 stronger-AI generations, 60 documents and 50 MB files every month.",
+  paywallCtaPro: "Get Pro — $4.99 a month",
+  paywallTermsPro: "$4.99 a month, cancel anytime — 30 cloud-model generations, 60 documents and 50 MB files every month.",
   paywallResultTitle: "Sharper questions, fewer fixes — from a stronger AI model",
   paywallBulletSharper: "The stronger cloud AI model drafts cleaner questions, fewer fixes",
-  paywallBulletGenerations: "200 stronger-AI generations every month",
+  paywallBulletGenerations: "30 cloud-model generations every month",
   paywallBulletDocs: "60 documents a month, files up to 50 MB",
   paywallBulletCancel: "Cancel anytime",
 
   // Legal pages
-  backToTool: "Back to the flashcard maker",
+  backToTool: "Back to the flashcard maker — extract cards",
   legalLastUpdated: "Last updated {date}",
 } satisfies Record<string, string>;
 
