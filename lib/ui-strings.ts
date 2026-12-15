@@ -134,7 +134,10 @@ const primary = {
   planFreeForever: "forever",
   planRecommended: "Best value",
   planSaveCompared: "Save {amount} compared to monthly",
+      planCycleCaption: "The same plans, monthly or yearly",
+      planCycleTier: "Plan",
   planYearlyHint: "Yearly billing saves {amount} a year",
+      planCyclePerMonthNote: "about {amount} a month",
   pricingTrust: "Checkout and card details run on PayPal's hosted page. Prices in USD.",
   planUseFree: "Use it now",
   pricingRelatedPdf: "Make flashcards from a PDF",
@@ -223,7 +226,7 @@ const primary = {
   paywallBulletCancel: "Cancel anytime",
 
   // Legal pages
-  backToTool: "Back to the flashcard maker",
+  backToTool: "Back to the flashcard maker — extract cards",
   legalLastUpdated: "Last updated {date}",
 } satisfies Record<string, string>;
 

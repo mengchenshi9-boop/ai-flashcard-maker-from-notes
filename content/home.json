@@ -61,7 +61,29 @@
     {
       "id": "faq",
       "title": "Questions people ask first",
-      "body": "The four things people want to know before their first deck."
+      "body": "The four things people want to know before their first deck.",
+      "table": {
+        "caption": "The four questions at a glance",
+        "columns": ["In short"],
+        "rows": [
+          {
+            "label": "How should I study with these cards?",
+            "cells": ["Review often at first, then stretch the gaps; .apkg for Anki, CSV for other apps, or print."]
+          },
+          {
+            "label": "Are my notes uploaded to a server?",
+            "cells": ["No — the free tool reads everything in your browser; nothing is uploaded."]
+          },
+          {
+            "label": "What counts as a paid generation?",
+            "cells": ["One cloud-model run that writes a deck; on-device reading and exporting use none."]
+          },
+          {
+            "label": "Can I edit the cards before I export them?",
+            "cells": ["Yes — rewrite, merge, delete; each card keeps its anchor to the source line."]
+          }
+        ]
+      }
     },
     {
       "id": "start",

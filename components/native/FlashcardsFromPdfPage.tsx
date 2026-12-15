@@ -64,6 +64,20 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
                         </li>
                       ))}
                     </ol>
+                    {/* A code-drawn flow of the three steps: the page's own
+                        pipeline, nothing external, every node a fact the
+                        steps above state. */}
+                    <figure className="flow-figure">
+                      <div className="flow-row">
+                        <span className="flow-node">PDF or PPTX loaded</span>
+                        <span className="flow-arrow" aria-hidden="true">→</span>
+                        <span className="flow-node">Text read on your device</span>
+                        <span className="flow-arrow" aria-hidden="true">→</span>
+                        <span className="flow-node">Cards with page anchors</span>
+                        <span className="flow-arrow" aria-hidden="true">→</span>
+                        <span className="flow-node">CSV · Anki · Print</span>
+                      </div>
+                    </figure>
                   </section>
                 )}
                 {whichSection && (
@@ -99,10 +113,10 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
                     <h2>{renderCopy(strings.faqHeading)}</h2>
                     <div className="faq">
                       {faq.map((item) => (
-                        <div className="faq-item" key={item.question}>
-                          <h3>{renderCopy(item.question)}</h3>
+                        <details className="faq-item" key={item.question}>
+                          <summary>{renderCopy(item.question)}</summary>
                           <p>{renderCopy(item.answer)}</p>
-                        </div>
+                        </details>
                       ))}
                     </div>
                   </div>

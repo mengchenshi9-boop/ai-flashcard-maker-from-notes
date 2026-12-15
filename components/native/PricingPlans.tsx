@@ -10,6 +10,8 @@
 import { useState } from "react";
 import { renderCopy } from "../../lib/copy-render";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+import { CopyDataTable } from "../site/CopyDataTable";
+import type { PageTable } from "../../lib/content";
 
 const PRO_MONTHLY_USD = 4.99;
 const PRO_YEARLY_USD = 47.99;
@@ -156,6 +158,33 @@ export function PricingPlans({ items, ctas, strings }: { items: PlanItem[]; ctas
           />
         ) : null}
       </div>
+      {/* Monthly-vs-yearly beside the save line: the billing decision gets a
+          scannable landing element, every figure the same the cards state. */}
+      <CopyDataTable
+        table={{
+          caption: strings.planCycleCaption,
+          labelHeader: strings.planCycleTier,
+          columns: [strings.pricingMonthly, strings.pricingAnnual],
+          rows: [
+            {
+              label: pro ? pro.title.split(" — ")[0] : "",
+              cells: [
+                `$${PRO_MONTHLY_USD.toFixed(2)}`,
+                `$${PRO_YEARLY_USD.toFixed(2)} (${formatMessage(strings.planCyclePerMonthNote, { amount: `$${(PRO_YEARLY_USD / 12).toFixed(2)}` })})`,
+              ],
+            },
+            {
+              label: studio ? studio.title.split(" — ")[0] : "",
+              cells: [
+                `$${STUDIO_MONTHLY_USD.toFixed(2)}`,
+                `$${STUDIO_YEARLY_USD.toFixed(2)} (${formatMessage(strings.planCyclePerMonthNote, { amount: `$${(STUDIO_YEARLY_USD / 12).toFixed(2)}` })})`,
+              ],
+            },
+          ],
+        }}
+        fallbackLabel={strings.planCycleTier}
+        strings={strings}
+      />
       <p className="plans-trust">{strings.pricingTrust}</p>
     </div>
   );

@@ -3,6 +3,7 @@ import { renderCopy } from "../../lib/copy-render";
 import { formatDateLong, SITE_LAST_UPDATED } from "../../lib/dates";
 import { NotesToDeckTool } from "./NotesToDeckTool";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { CopyDataTable } from "../site/CopyDataTable";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 
@@ -106,12 +107,15 @@ export default function HomePage({ content, config }: { content: PageContent; co
                       <div className="section-copy">
                         <h2>{renderCopy(section.title)}</h2>
                         {section.body && <p className="section-body">{renderCopy(section.body)}</p>}
+                        {section.table ? (
+                          <CopyDataTable table={section.table} fallbackLabel={strings.compareFeatureLabel} strings={strings} />
+                        ) : null}
                         <div className="faq">
                           {faq.map((item) => (
-                            <div className="faq-item" key={item.question}>
-                              <h3>{renderCopy(item.question)}</h3>
+                            <details className="faq-item" key={item.question}>
+                              <summary>{renderCopy(item.question)}</summary>
                               <p>{renderCopy(item.answer)}</p>
-                            </div>
+                            </details>
                           ))}
                         </div>
                       </div>

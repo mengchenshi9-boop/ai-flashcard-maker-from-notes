@@ -259,8 +259,10 @@ async function handleAuthConfig(request, env) {
 async function handleAuthMe(request, env) {
   if (!rateLimit(`me:${ipKey(request)}`, 60, 60_000)) return json({ error: "rate_limited" }, 429);
   const session = await currentSession(request, env);
-  // The contract's anonymous answer, not an error: a 200 that says signed out.
-  if (!session) return json({ signed_in: false }, 200);
+  // The contract's anonymous answer is 401 not_signed_in (backend-manifest.json):
+  // browsers only call /api/auth/me while a session cookie exists, so a tokenless
+  // call is an unauthorized request, not a normal signed-out state.
+  if (!session) return json({ signed_in: false, error: "not_signed_in" }, 401);
   const tier = await tierFor(env, session.account_email);
   const limits = limitsFor(tier, await grantedContract(env, session.account_email));
   return json({
