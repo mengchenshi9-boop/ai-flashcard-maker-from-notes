@@ -98,8 +98,9 @@ function planKeyForPlanId(env, planId) {
 }
 
 // The browser answer for a payments page a browser opens directly (no raw
-// JSON or stack traces for visitors). 503 while the platform's plans are not
-// registered; the router only calls it on those paths.
+// JSON or stack traces for visitors). Browsers go to /pricing/ while the
+// platform's plans are not registered; scripts get a client error, never a
+// 5xx on a contract sample. The router only calls it on those paths.
 function payBrowser(request, what) {
   if (wantsHtml(request)) {
     return new Response(null, {
@@ -107,7 +108,7 @@ function payBrowser(request, what) {
       headers: { location: new URL(request.url).origin + "/pricing/", "cache-control": "no-store" },
     });
   }
-  return json({ error: "payment_not_connected", detail: `${what} opens once the paid plans are registered with the payment platform.` }, 503);
+  return json({ error: "payment_not_connected", detail: `${what} opens once the paid plans are registered with the payment platform.` }, 400);
 }
 
 // Checkout, the portal and the PayPal approve page are for people, not for
@@ -259,7 +260,10 @@ async function handlePayCheckout(request, env) {
   }
   const planId = payPlanIds(env)[planKey];
   if (!planId) {
-    return json({ error: "payment_not_connected", detail: "The paid plans are not registered with the payment platform yet." }, 503);
+    if (browser) {
+      return new Response(null, { status: 307, headers: { location: `${origin}/pricing/?payments=pending`, "cache-control": "no-store" } });
+    }
+    return json({ error: "payment_not_connected", detail: "The paid plans are not registered with the payment platform yet." }, 400);
   }
   // PayPal's own subscription create: the buyer approves on PayPal's hosted
   // page and PayPal returns them to /api/pay/return; the webhook grants.

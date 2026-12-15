@@ -86,7 +86,7 @@
   "faq": [
     {
       "question": "Do my notes get uploaded to a server?",
-      "answer": "No. The free path parses your notes on your own device in the browser, so the file never leaves it. Only the paid cloud generation sends your input to the site's server, and the pricing page states exactly what that costs. If keeping notes private matters to you, use the free path."
+      "answer": "No. The free path parses your notes on your own device in the browser, so the file never leaves it. Only the paid cloud generation sends your input to the site's server, and the [ai flashcard maker pricing](/pricing/) page states exactly what that costs. If keeping notes private matters to you, use the free path."
     },
     {
       "question": "Can it read handwritten or scanned notes?",

@@ -76,7 +76,7 @@
     },
     {
       "question": "Are my notes uploaded to a server?",
-      "answer": "In the free tool, no. Your files and pasted notes are read by your own browser, and the deck stays on your device until you export it. A paid cloud generation is different: it sends your input to this site's server so a cloud model can write the cards, and the input is kept only for that request. The pricing page explains what each way costs."
+      "answer": "In the free tool, no. Your files and pasted notes are read by your own browser, and the deck stays on your device until you export it. A paid cloud generation is different: it sends your input to this site's server so a cloud model can write the cards, and the input is kept only for that request. The [ai flashcard maker pricing](/pricing/) page explains what each way costs."
     },
     {
       "question": "What counts as a paid generation?",

@@ -32,7 +32,14 @@ const OPENING_NOTES =
 
 type ToolState = "idle" | "working" | "success" | "error";
 
-export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
+export function NotesToDeckTool({
+  strings,
+  preset = "notes",
+}: {
+  strings: UiStrings;
+  preset?: "notes" | "pdf";
+}) {
+  const pdf = preset === "pdf";
   const [notes, setNotes] = useState(OPENING_NOTES);
   const [files, setFiles] = useState<File[]>([]);
   const [limitFile, setLimitFile] = useState<File | null>(null);
@@ -89,7 +96,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
   const errorMessage = () => {
     switch (errorCode) {
       case "empty":
-        return strings.toolErrorEmpty;
+        return pdf ? strings.toolErrorEmptyPdf : strings.toolErrorEmpty;
       case "none":
         return strings.toolErrorNone;
       case "unsupported":
@@ -296,7 +303,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
   return (
     <section
       id="tool"
-      className="tool-card"
+      className={`tool-card${pdf ? " tool-card--pdf" : ""}`}
       data-tool="notes-to-deck"
       data-capability="notes-to-deck"
       data-operation="tool-spec"
@@ -335,7 +342,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
               ? files[0].name
               : files.length > 1
                 ? formatMessage(strings.toolFilesCount, { count: files.length })
-                : strings.toolUploadLine1}
+                : pdf ? strings.toolUploadLine1Pdf : strings.toolUploadLine1}
           </span>
           {files.length > 0 && (
             <span className="dropzone-line2">
@@ -386,8 +393,9 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
         />
       )}
 
+      <div className="tool-notes-group">
       <label className="field field--notes">
-        <span className="field-label">{strings.toolNotesField}</span>
+        <span className="field-label">{pdf ? strings.toolNotesFieldPdf : strings.toolNotesField}</span>
         <textarea
           data-tool-input="notes"
           rows={2}
@@ -419,6 +427,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
             {strings.toolExampleNotesCredit}
           </span>
         </div>
+      </div>
       <div className="capability-actions">
         <button
           type="button"
@@ -429,7 +438,7 @@ export function NotesToDeckTool({ strings }: { strings: UiStrings }) {
           {state === "working"
             ? strings.toolExtractWorking
             : !hasInput
-              ? strings.toolNotReady
+              ? pdf ? strings.toolNotReadyPdf : strings.toolNotReady
               : strings.toolExtract}
         </button>
       </div>

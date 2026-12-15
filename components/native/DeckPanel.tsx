@@ -237,7 +237,8 @@ export function DeckPanel({
         }),
       });
       const data = (await res.json().catch(() => null)) as {
-        cards?: { kind?: string; question?: string; answer?: string; source_anchor?: string }[];
+        cards?: { kind?: string; type?: string; question?: string; answer?: string; source_anchor?: string; anchor?: string }[];
+        remaining?: number;
         error?: string;
       } | null;
       if (!res.ok) {

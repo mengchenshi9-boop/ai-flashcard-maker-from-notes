@@ -260,13 +260,11 @@ async function handleAuthMe(request, env) {
   if (!rateLimit(`me:${ipKey(request)}`, 60, 60_000)) return json({ error: "rate_limited" }, 429);
   const session = await currentSession(request, env);
   // The contract's anonymous answer, not an error: a 200 that says signed out.
-  if (!session) return json({ user_signed_out: true, signed_in: false }, 200);
+  if (!session) return json({ signed_in: false }, 200);
   const tier = await tierFor(env, session.account_email);
   const limits = limitsFor(tier, await grantedContract(env, session.account_email));
   return json({
     signed_in: true,
-    user_signed_out: false,
-    user: { id: session.account_email, email: session.account_email },
     email: session.account_email,
     account: { email: session.account_email, tier },
     tier,
@@ -335,9 +333,7 @@ async function handlePayPlan(request, env) {
     used,
     remaining_cloud_generations: remaining,
     generations: { allowance: limits.cloud_generations_per_month, used: used.generations, remaining },
-    cloud_generations: { used: used.generations, limit: limits.cloud_generations_per_month },
     documents: { per_month: limits.documents_per_month, max_file_mb: limits.max_file_mb },
-    file_pages: { limit: limits.max_source_pages_per_file },
     plans,
   });
 }

@@ -24,12 +24,18 @@ const primary = {
   planNameFree: "Free",
   planNamePro: "Pro",
   planNameProYearly: "Pro yearly",
-  planNameExamPass: "Exam Pass",
+  planNameStudio: "Studio",
+  planNameStudioYearly: "Studio yearly",
 
   // notes-to-deck
   toolNotesField: "Your notes",
   toolNotesPlaceholder: "Paste a lecture handout, a summary, or a set of definitions and dates…",
   toolUploadLine1: "Drop a PDF, PPTX, TXT, MD or a photo of the board",
+  toolUploadLine1Pdf: "Load your PDF — lecture slides, notes or a photo of a page",
+  toolNotesFieldPdf: "Or paste notes instead",
+  toolNotReadyPdf: "Choose a PDF or paste notes first",
+  toolErrorEmptyPdf: "Choose a PDF or paste notes first, then press Extract cards.",
+  toolResultIdlePdf: "Load your PDF and press Extract cards — your deck appears here.",
   toolFilesCount: "{n} files",
   toolUploadLine2: "or press Choose file",
   toolChooseFile: "Choose file",
@@ -119,7 +125,7 @@ const primary = {
   // Pricing
   pricingMonthly: "Monthly",
   pricingAnnual: "Annual",
-  pricingAnnualSave: "Yearly — save {percent}%",
+  pricingAnnualSave: "Yearly — save up to {percent}%",
   pricingLegend: "Billing period",
   planPerMonth: "per month",
   planBilledYearly: "billed {amount} yearly",

@@ -1,19 +1,23 @@
 "use client";
 
-// The pricing ladder exactly as the contract sells it: Free on the device,
-// Pro at $6 a month, Pro yearly at $59 a year (about $4.92 a month), Exam
-// Pass at $4.99 once. The billing toggle switches which Pro card shows —
-// both stay in the page's HTML, so every tier's checkout link is present in
-// either state. Every price word comes from the approved copy: the card
-// splits the body into the big figure and the rest, changing no word.
+// The pricing ladder exactly as the contract sells it: Free on the device;
+// Pro at $4.99 a month, Pro yearly at $47.99 a year (about $4.00 a month,
+// save 20%); Studio at $7.99 a month, Studio yearly at $79.99 a year (about
+// $6.67 a month, save 17%). The billing toggle switches which paid set
+// shows — both sets stay in the page's HTML, so every tier's checkout link
+// is present in either state. Every price word comes from the approved copy:
+// the card splits the body into the big figure and the rest, changing no word.
 import { useState } from "react";
 import { renderCopy } from "../../lib/copy-render";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 
-const MONTHLY_USD = 6;
-const YEARLY_USD = 59;
-const SAVE_USD = `$${MONTHLY_USD * 12 - YEARLY_USD}`;
-const SAVE_PERCENT = Math.round(((MONTHLY_USD * 12 - YEARLY_USD) / (MONTHLY_USD * 12)) * 100);
+const PRO_MONTHLY_USD = 4.99;
+const PRO_YEARLY_USD = 47.99;
+const STUDIO_MONTHLY_USD = 7.99;
+const STUDIO_YEARLY_USD = 79.99;
+const PRO_SAVE_USD = `$${(PRO_MONTHLY_USD * 12 - PRO_YEARLY_USD).toFixed(2)}`;
+const STUDIO_SAVE_USD = `$${(STUDIO_MONTHLY_USD * 12 - STUDIO_YEARLY_USD).toFixed(2)}`;
+const SAVE_PERCENT_MAX = 20;
 
 type PlanItem = { title: string; body: string };
 type PlanCta = { label: string; href: string; primary?: boolean; action?: string; product?: string };
@@ -88,12 +92,14 @@ export function PricingPlans({ items, ctas, strings }: { items: PlanItem[]; ctas
     items.find((i) => i.title === prefix) ?? items.find((i) => i.title.startsWith(`${prefix} —`));
   const free = item("Free");
   const pro = items.find((i) => i.title.startsWith("Pro —"));
-  const proYearly = items.find((i) => i.title.startsWith("Pro yearly"));
-  const exam = item("Exam Pass");
+  const proYearly = items.find((i) => i.title.startsWith("Pro, billed yearly"));
+  const studio = items.find((i) => i.title.startsWith("Studio —"));
+  const studioYearly = items.find((i) => i.title.startsWith("Studio, billed yearly"));
   const ctaFree = ctas.find((cta) => cta.action !== "checkout") ?? ctas[0];
   const ctaPro = ctas.find((cta) => cta.product === "pro");
   const ctaYearly = ctas.find((cta) => cta.product === "pro-annual");
-  const ctaExam = ctas.find((cta) => cta.product === "exam-pass");
+  const ctaStudio = ctas.find((cta) => cta.product === "studio");
+  const ctaStudioYearly = ctas.find((cta) => cta.product === "studio-annual");
 
   return (
     <div className="plans-block">
@@ -103,7 +109,7 @@ export function PricingPlans({ items, ctas, strings }: { items: PlanItem[]; ctas
             {strings.pricingMonthly}
           </button>
           <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>
-            {formatMessage(strings.pricingAnnualSave, { percent: String(SAVE_PERCENT) })}
+            {formatMessage(strings.pricingAnnualSave, { percent: String(SAVE_PERCENT_MAX) })}
           </button>
         </div>
         <p className="plan-portal">
@@ -119,7 +125,16 @@ export function PricingPlans({ items, ctas, strings }: { items: PlanItem[]; ctas
             rec
             strings={strings}
             hidden={yearly}
-            save={formatMessage(strings.planYearlyHint, { amount: SAVE_USD })}
+            save={formatMessage(strings.planYearlyHint, { amount: PRO_SAVE_USD })}
+          />
+        ) : null}
+        {studio && ctaStudio ? (
+          <PlanCard
+            item={studio}
+            cta={ctaStudio}
+            strings={strings}
+            hidden={yearly}
+            save={formatMessage(strings.planYearlyHint, { amount: STUDIO_SAVE_USD })}
           />
         ) : null}
         {proYearly && ctaYearly ? (
@@ -128,10 +143,18 @@ export function PricingPlans({ items, ctas, strings }: { items: PlanItem[]; ctas
             cta={ctaYearly}
             strings={strings}
             hidden={!yearly}
-            save={formatMessage(strings.planSaveCompared, { amount: SAVE_USD })}
+            save={formatMessage(strings.planSaveCompared, { amount: PRO_SAVE_USD })}
           />
         ) : null}
-        {exam && ctaExam ? <PlanCard item={exam} cta={ctaExam} strings={strings} /> : null}
+        {studioYearly && ctaStudioYearly ? (
+          <PlanCard
+            item={studioYearly}
+            cta={ctaStudioYearly}
+            strings={strings}
+            hidden={!yearly}
+            save={formatMessage(strings.planSaveCompared, { amount: STUDIO_SAVE_USD })}
+          />
+        ) : null}
       </div>
       <p className="plans-trust">{strings.pricingTrust}</p>
     </div>

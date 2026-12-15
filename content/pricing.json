@@ -101,7 +101,7 @@
     {
       "id": "trust",
       "title": "Trust",
-      "body": "Secure checkout hosted by Stripe. Cancel anytime."
+      "body": "Secure checkout hosted by PayPal. Cancel anytime."
     },
     {
       "id": "faq",
@@ -124,7 +124,7 @@
     },
     {
       "question": "Who handles the payment?",
-      "answer": "Checkout is hosted by Stripe, and this site never sees your card details. Stripe states any applicable tax before you confirm the payment."
+      "answer": "Checkout is hosted by PayPal, and this site never sees your card details. PayPal states any applicable tax before you confirm the payment."
     }
   ],
   "schema": {

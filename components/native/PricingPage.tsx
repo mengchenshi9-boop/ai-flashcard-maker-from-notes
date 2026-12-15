@@ -16,6 +16,7 @@ export default function PricingPage({ content, config }: { content: PageContent;
   const strings = uiStringsFor(config.language);
   const plans = (content.sections ?? []).find((section: Section) => section.id === "plans");
   const comparison = (content.sections ?? []).find((section: Section) => section.id === "comparison");
+  const trust = (content.sections ?? []).find((section: Section) => section.id === "trust");
   const faq = content.faq ?? [];
   const table = plans?.table;
   const checkedAt = table?.lastCheckedAt ?? "";
@@ -83,6 +84,16 @@ export default function PricingPage({ content, config }: { content: PageContent;
                     <h2>{renderCopy(comparison.title)}</h2>
                     {comparison.body ? <p className="section-body">{renderCopy(comparison.body)}</p> : null}
                   </div>
+                </div>
+              </section>
+            ) : null}
+            {trust ? (
+              <section className="section" id="trust">
+                <div className="container">
+                  <p className="section-body">
+                    <strong>{renderCopy(trust.title)}. </strong>
+                    {renderCopy(trust.body)}
+                  </p>
                 </div>
               </section>
             ) : null}
