@@ -20,8 +20,8 @@ function StepList({ items }: { items: SectionItem[] }) {
     <ol className="steps">
       {items.map((item) => (
         <li key={item.title}>
-          <strong>{renderCopy(item.title)}</strong>
-          <span className="steps__body">{renderCopy(item.body)}</span>
+          <strong>{renderCopy(item.title)}</strong>{" "}
+<span className="steps__body">{renderCopy(item.body)}</span>
         </li>
       ))}
     </ol>

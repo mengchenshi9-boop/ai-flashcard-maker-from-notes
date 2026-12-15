@@ -350,11 +350,12 @@ button.link-quiet, button.link-quiet--ink { cursor: pointer; min-height: 44px; d
 /* ---- steps, FAQ, docs -------------------------------------------------------- */
 
 .steps { margin: 16px 0 0; padding-left: 24px; display: grid; gap: 12px; }
-/* Each step's title sits on its own line above its body: strong and the body
-   span are adjacent inline elements, so without a block break their words run
-   straight into each other ("Add your materialPaste notes…"). */
-.steps li strong { display: block; }
-.steps__body { display: block; margin-top: 4px; }
+/* Each step reads as one paragraph: the strong lead-in runs into the body
+   inline, separated by one space so their words never run straight into each
+   other ("Add your materialPaste notes…"), and every line keeps the same
+   paragraph leading instead of drifting apart across two blocks. */
+.steps li strong { display: inline; }
+.steps__body { display: inline; }
 
 .faq { max-width: 68ch; margin-inline: auto; display: grid; gap: 8px; }
 .faq-item { background: #ffffff; border-radius: 10px; padding: 14px 16px; }
