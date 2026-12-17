@@ -2,7 +2,7 @@
   "title": "AI Flashcard Maker From Notes – Free, No Sign-Up",
   "description": "Turn notes into flashcards in your browser: paste text or load a PDF, get question, definition and cloze cards, and export to CSV, Anki or print. Free, no sign-up.",
   "h1": "AI Flashcard Maker From Notes",
-  "heroText": "Paste your notes and get study-ready cards in seconds: question, definition and cloze flashcards from notes you already have, each one anchored to the line it came from. The free tool runs entirely on your own device, so nothing is uploaded and there is no sign up and no limit on the decks you build. Export the result as CSV, an Anki-compatible file or printable sheets. If you would rather a cloud model write the cards, that starts at $4.99 a month — see the plans.",
+  "heroText": "Paste your notes and get study-ready cards in seconds: question, definition and cloze flashcards from notes you already have, each one anchored to the line it came from. The free tool runs entirely on your own device, so nothing is uploaded and there is no sign up and no limit on the decks you build. Export the result as CSV, an Anki-compatible file or printable sheets. If you would rather a cloud model write the cards, that starts at $4.99 a month — see the plans. The [how it works](/how-it-works/) page walks through the flow step by step.",
   "ctas": [
     {
       "label": "Make flashcards now",
@@ -16,29 +16,6 @@
     }
   ],
   "sections": [
-    {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "Three steps and a deck. Everything before the export happens in your browser, on your machine.",
-      "steps": [
-        {
-          "title": "Paste or drop your material",
-          "body": "Paste lecture notes straight from your editor, or load a text PDF, a PPTX deck or a photo of a page. The tool reads them on your device, so your files never leave it."
-        },
-        {
-          "title": "Cards come out with their sources",
-          "body": "Each question, definition and fill-in-the-blank card keeps an anchor back to the exact line it came from, so a doubtful answer is one glance away from your own notes."
-        },
-        {
-          "title": "Edit anything",
-          "body": "Rewrite a question, tighten a definition, merge near-duplicates or delete cards that add nothing. The export always reflects the deck as you corrected it."
-        },
-        {
-          "title": "Export or print",
-          "body": "Download the deck as CSV or an Anki-compatible .apkg file, or turn it into printable flashcards on cut-out sheets."
-        }
-      ]
-    },
     {
       "id": "print",
       "title": "Printable flashcards, no watermark",
