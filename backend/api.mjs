@@ -5,6 +5,7 @@ import {
   handlePayStatus,
   handlePayWebhook,
 } from "./payments.mjs";
+import { settleTrialTask, trialTaskStableJobId } from "./trial-task.mjs";
 
 // AI Flashcard Maker From Notes — the site's own backend routes.
 //
@@ -381,7 +382,29 @@ async function metered(request, env, route, fn) {
   if (!modelKey) {
     return json({ error: "gemini_not_connected", detail: "The site owner has not connected the model key yet." }, 503);
   }
-  const result = await fn({ env, email: session.account_email, tier, modelKey });
+  // trial_task measurement (backend/trial-task.mjs): the allowance here is the
+  // entitlement actually reserved for this job (contract-aware, packs
+  // included); the quota gate above keeps its own behavior untouched, and no
+  // browser route can ever settle this event.
+  const entitlementAllowance = limitsFor(tier, await grantedContract(env, session.account_email)).cloud_generations_per_month;
+  const usedBefore = env.DB ? await usedGenerations(env, session.account_email).catch(() => 0) : 0;
+  const settleTrial = async (outcome, usedAfter) => {
+    await settleTrialTask(env, {
+      stableJobId: await trialTaskStableJobId(session.account_email, period, key),
+      access: tier === "free" ? "free" : "paid",
+      outcome,
+      allowance: entitlementAllowance,
+      hit: entitlementAllowance > 0 && usedBefore < entitlementAllowance && usedAfter >= entitlementAllowance ? 1 : 0,
+    });
+  };
+  let result;
+  try {
+    result = await fn({ env, email: session.account_email, tier, modelKey });
+  } catch (err) {
+    await settleTrial("error", usedBefore);
+    throw err;
+  }
+  await settleTrial(result.ok ? "ok" : "error", result.ok ? usedBefore + 1 : usedBefore);
   if (result.ok && env.DB) {
     await env.DB.prepare(
       "INSERT INTO usage_counts (id, account_email, visitor_id, route, period, used) VALUES (?, ?, NULL, ?, ?, 1) ON CONFLICT(id) DO UPDATE SET used = used + 1"
@@ -462,7 +485,12 @@ async function handleGenerate(request, env) {
         : "") +
       `\nNotes:\n${notes}`;
     const model = typeof e.LLM_MODEL === "string" && e.LLM_MODEL.trim() ? e.LLM_MODEL.trim() : "gemini-flash-latest";
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(modelKey)}`, {
+    // LLM_BASE_URL is a local-test override only (never set as a Worker var):
+    // the isolated preview points it at a mock so tests make no live calls.
+    const modelBase = typeof e.LLM_BASE_URL === "string" && e.LLM_BASE_URL.trim()
+      ? e.LLM_BASE_URL.trim().replace(/\/+$/, "")
+      : "https://generativelanguage.googleapis.com/v1beta";
+    const res = await fetch(`${modelBase}/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(modelKey)}`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
@@ -610,6 +638,9 @@ async function handleEvent(request, env) {
   }
   const name = typeof body?.name === "string" ? body.name : "";
   if (!EVENT_NAME.test(name)) return json({ ok: false, error: "invalid_name" }, 400);
+  // trial_task rows are server-only production measurement (backend/trial-task.mjs):
+  // no browser may write, forge or replay one.
+  if (name === "trial_task") return json({ ok: false, error: "reserved_name" }, 403);
   const path = typeof body?.path === "string" && body.path ? body.path.slice(0, 300) : "/";
   const props =
     body?.props && typeof body.props === "object" && !Array.isArray(body.props)
