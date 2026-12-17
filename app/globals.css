@@ -57,7 +57,7 @@ h1 + p, h2 + p, h3 + p { margin-top: 0; }
 /* One reading measure for every page: 68ch resolves to different pixel
    widths per font and size (Gabarito headings ran wider than the body), so
    the shared column is one fixed width and every block's right edge aligns. */
-:root { --measure: 656px; }
+:root { --measure: 600px; }
 
 h2, h3 { max-width: var(--measure); }
 p, li { max-width: var(--measure); }
@@ -374,7 +374,7 @@ button.link-quiet, button.link-quiet--ink { cursor: pointer; min-height: 44px; d
 
 /* ---- formats, figures, video ------------------------------------------------ */
 
-.format-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.format-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
 .format-panel { background: #f7f9f5; border-radius: 10px; padding: 16px; display: grid; gap: 8px; align-content: start; }
 .formats-side { font-size: 14px; color: #4b5c54; }
 
@@ -397,7 +397,7 @@ button.link-quiet, button.link-quiet--ink { cursor: pointer; min-height: 44px; d
 .steps li strong { display: block; grid-column: 2; }
 .steps__body { display: block; grid-column: 2; line-height: 1.5; }
 /* The quiet line under a page's call to action describing the tool it opens. */
-.tool-note { margin: 10px 0 0; font-size: 13px; color: #4b5c54; max-width: var(--measure); }
+.tool-note { margin: 10px 0 0; font-size: 13px; color: #4b5c54; max-width: var(--measure); text-align: left; }
 
 /* A code-drawn flow strip (PDF → on-device read → cards → exports): gives a
    long prose run a landing element without a photograph. */

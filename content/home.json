@@ -17,6 +17,11 @@
   ],
   "sections": [
     {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "This AI flashcard maker from notes runs three moves on any source you give it: it reads the text, drafts question, definition and cloze cards, and hands you an editable deck. The [walkthrough](/how-it-works/) shows each move on a real page of notes."
+    },
+    {
       "id": "print",
       "title": "Printable flashcards, no watermark",
       "body": "A deck does not have to live on a screen. Export it as sheets you can cut apart and carry.",
@@ -65,13 +70,13 @@
     {
       "id": "start",
       "title": "Make your first deck",
-      "body": "Paste a page of notes above and watch the cards appear."
+      "body": "Paste a page of notes above and watch this AI flashcard maker from notes turn them into a deck you can edit, export and print."
     }
   ],
   "faq": [
     {
       "question": "How should I study with these cards?",
-      "answer": "Use them the way spaced repetition intends: review a deck often at first, then stretch the gaps as answers come easily. The .apkg export carries your deck into [Anki](https://apps.ankiweb.net/), which schedules the reviews for you, and the CSV export works with any study app that reads a spreadsheet. You can also print a deck and quiz yourself away from a screen. The tool makes and edits the cards; the review schedule is whatever app or routine you already use."
+      "answer": "Use them the way spaced repetition intends: review a deck often at first, then stretch the gaps as answers come easily. The .apkg export carries your deck into [Anki](https://apps.ankiweb.net/), which schedules the reviews for you, and the CSV export works with any study app that reads a spreadsheet. You can also print a deck and quiz yourself away from a screen. The AI flashcard maker from notes makes and edits the cards; the review schedule is whatever app or routine you already use."
     },
     {
       "question": "Are my notes uploaded to a server?",
