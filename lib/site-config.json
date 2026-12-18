@@ -380,6 +380,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/printable-flashcard-maker/",
+      "contentKey": "printable-flashcard-maker",
+      "role": "tool_adjacent",
+      "title": "Printable Flashcard Maker – Print Flashcards Free",
+      "description": "Turn your notes into printable flashcards free, no sign-in. Print A4 or US Letter sheets with cut lines and mirrored double-sided backs, or export a PDF.",
+      "index": true,
+      "navLabel": "Printable",
+      "lastModified": "2026-12-18",
+      "canonical": "/printable-flashcard-maker/"
     }
   ],
   "nav": [
@@ -403,6 +414,10 @@
         {
           "label": "How It Works",
           "href": "/how-it-works/"
+        },
+        {
+          "label": "Printable",
+          "href": "/printable-flashcard-maker/"
         }
       ]
     }
