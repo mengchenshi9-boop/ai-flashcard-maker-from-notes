@@ -43,7 +43,7 @@
     {
       "id": "faq",
       "title": "Questions people ask first",
-      "body": "The four things people want to know before their first deck.",
+      "body": "Four questions cover most of what people ask this AI flashcard maker from notes before their first deck.",
       "table": {
         "caption": "The four questions at a glance",
         "columns": ["In short"],
