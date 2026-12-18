@@ -57,7 +57,7 @@ h1 + p, h2 + p, h3 + p { margin-top: 0; }
 /* One reading measure for every page: 68ch resolves to different pixel
    widths per font and size (Gabarito headings ran wider than the body), so
    the shared column is one fixed width and every block's right edge aligns. */
-:root { --measure: 600px; }
+:root { --measure: 560px; }
 
 h2, h3 { max-width: var(--measure); }
 p, li { max-width: var(--measure); }
@@ -105,7 +105,7 @@ a:hover { text-decoration-thickness: 2px; }
 .nav-menu[open] summary { background: #e2eae3; color: #0f5a3e; }
 .nav-caret { width: 10px; height: 7px; }
 .nav-menu[open] .nav-caret { transform: rotate(180deg); }
-.nav-menu-panel { position: absolute; left: 0; top: calc(100% + 6px); z-index: 60; background: #ffffff; border-radius: 10px; box-shadow: 0 8px 24px rgba(28, 43, 37, 0.16); padding: 8px; display: grid; min-width: 230px; }
+.nav-menu-panel { position: absolute; left: 0; top: calc(100% + 6px); z-index: 60; background: #ffffff; border: 1px solid #d8dfd6; border-radius: 10px; padding: 8px; display: grid; min-width: 230px; }
 .nav-menu-panel a { color: #1c2b25; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 14px; min-height: 44px; display: flex; align-items: center; border-radius: 8px; }
 .nav-menu-panel a:hover { background: #e2eae3; }
 .nav-menu-panel a[aria-current="page"] { color: #0f5a3e; }
@@ -145,7 +145,7 @@ main .container { inline-size: 100%; }
   margin-block-start: 0;
 }
 .section-copy { max-width: 68ch; }
-.section-lead { font-size: 17px; color: #4b5c54; margin: 8px 0 0; max-width: 62ch; }
+.section-lead { font-size: 17px; color: #4b5c54; margin: 8px 0 0; max-width: 880px; text-wrap: balance; }
 .section-body { margin-top: 14px; }
 .section--cta { background: #e2eae3; border-radius: 16px; padding: clamp(32px, 5vw, 56px) 0; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; align-items: center; }
@@ -170,8 +170,8 @@ main .container { inline-size: 100%; }
 .hero-after { margin: 16px 0 0; font-size: 14px; color: #4b5c54; }
 .hero-figure { margin: 0; }
 .hero-figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.lead { font-size: 17px; color: #4b5c54; max-width: 62ch; margin: 0 auto; }
-.lede { font-size: 17px; color: #4b5c54; max-width: 62ch; margin: 0 auto; }
+.lead { font-size: 17px; color: #4b5c54; max-width: 880px; margin: 0 auto; text-wrap: balance; }
+.lede { font-size: 17px; color: #4b5c54; max-width: 880px; margin: 0 auto; text-wrap: balance; }
 .lede--doc { text-align: left; margin: 0; }
 .mark { background: #f2b21b; padding: 0 0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
@@ -314,8 +314,8 @@ button.link-quiet, button.link-quiet--ink { cursor: pointer; min-height: 44px; d
 .fold-mark::after { content: ""; position: absolute; left: 46px; top: -7px; width: 13px; height: 3px; background: #f2b21b; transform: rotate(45deg); transform-origin: left center; border-radius: 2px; }
 .fold-cards { display: grid; gap: 12px; margin-top: 16px; }
 .fold-card { background: #ffffff; border-radius: 16px; padding: 14px 16px; }
-.fold-card h3 { margin: 0; font-size: 15px; padding-bottom: 10px; border-bottom: 3px solid #f2b21b; }
-.fold-card p { margin: 10px 0 0; font-size: 14px; color: #4b5c54; }
+.fold-card h3 { margin: 0; font-size: 15px; padding-bottom: 4px; border-bottom: 3px solid #f2b21b; }
+.fold-card p { margin: 4px 0 0; font-size: 14px; color: #4b5c54; }
 
 /* PDF preset of the tool (the file well leads; the paste field is demoted). */
 .tool-card--pdf .tool-notes-group { margin-top: 18px; }
