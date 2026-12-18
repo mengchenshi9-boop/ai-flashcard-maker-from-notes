@@ -63,7 +63,7 @@
   "faq": [
     {
       "question": "Do I need Anki installed to use this?",
-      "answer": "No. The tool works in your browser on its own. If you do use Anki, the .apkg export drops the deck straight in; if you use any other study app, the CSV export carries the same cards. And if you prefer paper, the printable sheets need nothing but a printer and scissors."
+      "answer": "No. The tool works in your browser on its own. If you do use Anki, the .apkg export drops the deck straight in; if you use any other study app, the CSV export carries the same cards. And if you prefer paper, the printable sheets need nothing but a printer and scissors — the [Printable Flashcard Maker](/printable-flashcard-maker/) page shows how the print layout works."
     },
     {
       "question": "Does it work with scanned or handwritten notes?",
