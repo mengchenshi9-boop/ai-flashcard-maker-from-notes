@@ -171,7 +171,7 @@ main .container { inline-size: 100%; }
 .hero-figure { margin: 0; }
 .hero-figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .lead { font-size: 17px; color: #4b5c54; max-width: 880px; margin: 0 auto; text-wrap: balance; }
-.lede { font-size: 17px; color: #4b5c54; max-width: 880px; margin: 0 auto; text-wrap: balance; }
+.lede { font-size: 17px; color: #4b5c54; max-width: 72ch; margin: 0 auto; text-wrap: balance; }
 .lede--doc { text-align: left; margin: 0; }
 .mark { background: #f2b21b; padding: 0 0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
