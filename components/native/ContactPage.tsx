@@ -16,7 +16,7 @@ export default function ContactPage({ content, config, route }: { content: PageC
   const strings = uiStringsFor(config.language);
   const updated = route.lastModified ?? SITE_LAST_UPDATED;
   const topics = content.sections.find((section) => section.id === "what-to-write");
-  const cannot = content.sections.find((section) => section.id === "what-we-cannot-help");
+  const cannot = content.sections.find((section) => section.id === "what-we-cant-help");
 
   return (
     <>
