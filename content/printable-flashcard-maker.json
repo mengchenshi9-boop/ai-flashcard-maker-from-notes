@@ -44,6 +44,39 @@
       "id": "pdf-or-browser",
       "title": "Print now or take a PDF with you",
       "body": "You have two ways to finish. Print directly from the browser when the deck is ready, or export a print-ready PDF — with no watermark — and print it later on another machine, at the library, or anywhere else. The PDF is a plain file on your device, so it works wherever you take it. Starting from a PDF you already have? The [flashcard maker from PDF](/flashcards-from-pdf/) pulls the cards out of it first, then hands the deck to this page for printing."
+    },
+    {
+      "id": "steps",
+      "title": "From notes to printed cards in four steps",
+      "body": "The whole route is short, and every step happens on this page.",
+      "items": [
+        {
+          "title": "1. Paste your notes or upload a PDF",
+          "body": "Drop your notes into the box, or load a text-based PDF. If your notes live as a PDF and you want more on that route first, the [page on making flashcards from PDFs](/flashcards-from-pdf/) walks through it."
+        },
+        {
+          "title": "2. Generate the cards",
+          "body": "The tool reads your material on your device and drafts question and answer cards from it, each anchored to the line it came from."
+        },
+        {
+          "title": "3. Edit the cards",
+          "body": "Fix a question, tighten an answer or delete a card that isn't earning its place. The print layout is built from your edited deck, not the first draft."
+        },
+        {
+          "title": "4. Print or export the PDF",
+          "body": "Print the A4 or US Letter sheets straight away, or export the PDF and print it when you're ready."
+        }
+      ]
+    },
+    {
+      "id": "text-based-only",
+      "title": "One honest boundary",
+      "body": "This maker works from text. Scanned pages and photographs of handwritten notes are not recognised here — a PDF whose pages are really images will come back empty. If your notes are typed, pasted text or a PDF with selectable text, it works as promised; for handwriting, look for a tool with on-device image recognition instead of promising yourself a result this route can't give."
+    },
+    {
+      "id": "make-yours",
+      "title": "Make your printable deck now",
+      "body": "The maker is on this page, free and without sign-in — paste your notes and print your first sheet today."
     }
   ],
   "faq": [

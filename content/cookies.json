@@ -30,6 +30,7 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
+    "dateModified": "2026-12-19",
     "publisher": {
       "@type": "Organization",
       "name": "AI Flashcard Maker From Notes"
