@@ -86,6 +86,16 @@ export default function PrintableFlashcardMakerPage({ content, config, route }: 
                   <div className="section-copy">
                     <h2>{renderCopy(section.title)}</h2>
                     {section.body && <p className="section-body">{renderCopy(section.body)}</p>}
+                    {section.items && (
+                      <div className="fold-cards">
+                        {section.items.map((item: SectionItem) => (
+                          <div className="fold-card" key={item.title}>
+                            <h3>{renderCopy(item.title)}</h3>
+                            <p>{renderCopy(item.body)}</p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               </section>
