@@ -78,6 +78,25 @@
       }
     },
     {
+      "id": "anki-route",
+      "title": "From notes to Anki flashcards",
+      "body": "If you review in Anki, the notes to Anki flashcards route is a single export. On the finished deck, choose the Anki download and the tool writes an Anki-compatible .apkg file — a real Anki deck, not a CSV you have to reshape. Then in Anki, open File > Import, pick the .apkg, and the whole deck arrives in one step: cards, note type and deck name included. Anki's scheduler then spaces each card by how well you answer it.",
+      "items": [
+        {
+          "title": "Name the deck before you export",
+          "body": "The .apkg carries the deck name you set at export, so give it a shelf label — course and lecture, like \"Biology 201 — Week 4: the kidney\" — not \"export\". Clear deck names are what make a review session in week twelve possible."
+        },
+        {
+          "title": "Every card keeps its source line",
+          "body": "Each exported card is tagged with the line of your notes it came from. When an answer reads oddly weeks later, the tag takes you straight back to the source note instead of leaving you to guess what you meant."
+        },
+        {
+          "title": "When Anki wins, and when paper does",
+          "body": "Prefer Anki when you will review the deck for weeks, because the scheduler shows each card right before you would forget it. Prefer printed sheets when you revise away from a screen: the [Printable Flashcard Maker](/printable-flashcard-maker/) prints the same deck as cut-out cards with mirrored backs. Many students export both from one deck."
+        }
+      ]
+    },
+    {
       "id": "answer-side",
       "title": "Handwritten notes",
       "body": "Photos of handwritten pages go through the same image path as scans; legible writing drafts well, messy writing needs heavier editing."

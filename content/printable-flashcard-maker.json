@@ -2,23 +2,19 @@
   "title": "Printable Flashcard Maker – Print Flashcards Free",
   "description": "Turn your notes into printable flashcards free, no sign-in. Print A4 or US Letter sheets with cut lines and mirrored double-sided backs, or export a PDF.",
   "h1": "Printable Flashcard Maker – Turn Your Notes into Printable Flashcards Free",
-  "heroText": "Paste your notes into the maker on this page — or load a text-based PDF — and it turns them into question and answer cards you can print. No account, nothing to install, and your notes never leave your device: the whole job, including the printing layout, runs in your browser.",
+  "heroText": "Paste your notes into the printable flashcard maker above — or load a text-based PDF — and it turns them into question and answer cards you can print on A4 or US Letter. No account, nothing to install, and your notes never leave your device: the whole job, including the printing layout, runs in your browser.",
   "ctas": [
     {
       "label": "Make printable flashcards",
       "href": "/printable-flashcard-maker/",
       "primary": true
-    },
-    {
-      "label": "See the full step-by-step guide",
-      "href": "/how-to-make-flashcards-from-notes/"
     }
   ],
   "sections": [
     {
       "id": "print-straight-from-the-deck",
       "title": "Print straight from the finished deck",
-      "body": "Once your cards are generated and edited, the print layout is built from the deck itself — no copying cards into a template or a word processor. Choose A4 or US Letter and the sheet is sized to that standard paper, so what leaves your printer matches what you saw on screen."
+      "body": "The printable flashcard maker builds the print layout from the deck itself — no copying cards into a template or a word processor. Choose A4 or US Letter and the sheet is sized to that standard paper, so what leaves your printer matches what you saw on screen."
     },
     {
       "id": "double-sided",
@@ -47,40 +43,7 @@
     {
       "id": "pdf-or-browser",
       "title": "Print now or take a PDF with you",
-      "body": "You have two ways to finish. Print directly from the browser when the deck is ready, or export a print-ready PDF — with no watermark — and print it later on another machine, at the library, or anywhere else. The PDF is a plain file on your device, so it works wherever you take it."
-    },
-    {
-      "id": "steps",
-      "title": "From notes to printed cards in four steps",
-      "body": "The whole route is short, and every step happens on this page.",
-      "items": [
-        {
-          "title": "1. Paste your notes or upload a PDF",
-          "body": "Drop your notes into the box, or load a text-based PDF. If your notes live as a PDF and you want more on that route first, the page on making flashcards from PDFs](/flashcards-from-pdf/) walks through it."
-        },
-        {
-          "title": "2. Generate the cards",
-          "body": "The tool reads your material on your device and drafts question and answer cards from it, each anchored to the line it came from."
-        },
-        {
-          "title": "3. Edit the cards",
-          "body": "Fix a question, tighten an answer or delete a card that isn't earning its place. The print layout is built from your edited deck, not the first draft."
-        },
-        {
-          "title": "4. Print or export the PDF",
-          "body": "Print the A4 or US Letter sheets straight away, or export the PDF and print it when you're ready."
-        }
-      ]
-    },
-    {
-      "id": "text-based-only",
-      "title": "One honest boundary",
-      "body": "This maker works from text. Scanned pages and photographs of handwritten notes are not recognised here — a PDF whose pages are really images will come back empty. If your notes are typed, pasted text or a PDF with selectable text, it works as promised; for handwriting, look for a tool with on-device image recognition instead of promising yourself a result this route can't give."
-    },
-    {
-      "id": "make-yours",
-      "title": "Make your printable deck now",
-      "body": "The maker is on this page, free and without sign-in — paste your notes and print your first sheet today."
+      "body": "You have two ways to finish. Print directly from the browser when the deck is ready, or export a print-ready PDF — with no watermark — and print it later on another machine, at the library, or anywhere else. The PDF is a plain file on your device, so it works wherever you take it. Starting from a PDF you already have? The [flashcard maker from PDF](/flashcards-from-pdf/) pulls the cards out of it first, then hands the deck to this page for printing."
     }
   ],
   "faq": [

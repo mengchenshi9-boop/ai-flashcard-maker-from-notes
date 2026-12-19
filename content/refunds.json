@@ -13,7 +13,7 @@
     {
       "id": "when-refund",
       "title": "When a refund is due",
-      "body": "Two cases get a refund. First, you ask within 14 days of a charge that you made in error — a doubled payment or a plan bought by mistake. Second, the paid service failed to deliver what this site describes: a generation that never returns a usable result. In both cases we refund the charge; payments are handled by Stripe, so a refund arrives on the card you paid with."
+      "body": "Two cases get a refund. First, you ask within 14 days of a charge that you made in error — a doubled payment or a plan bought by mistake. Second, the paid service failed to deliver what this site describes: a generation that never returns a usable result. In both cases we refund the charge; payments are handled by PayPal, so a refund arrives on the payment method you paid with."
     },
     {
       "id": "how-to-ask",
@@ -25,6 +25,7 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Refund and Cancellation Policy",
+    "dateModified": "2026-12-19",
     "publisher": {
       "@type": "Organization",
       "name": "AI Flashcard Maker From Notes"

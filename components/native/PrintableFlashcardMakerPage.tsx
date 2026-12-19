@@ -17,8 +17,8 @@ type Props = {
 
 // The printable page: the same notes-to-deck engine as the home tool (it
 // already prints A4/Letter sheets with cut lines and mirrored backs), with
-// copy that teaches what comes off the printer. The four steps sit beside
-// the sheet's fold-cards in the family's row; every word comes from
+// copy that teaches what comes off the printer. The sheet's fold-cards sit
+// in their own full-width section; every word comes from
 // content/printable-flashcard-maker.json and renders as it is, inline links
 // included.
 export default function PrintableFlashcardMakerPage({ content, config, route }: Props) {
@@ -26,15 +26,10 @@ export default function PrintableFlashcardMakerPage({ content, config, route }: 
   const sections = content.sections ?? [];
   const faq = content.faq ?? [];
   const byId = (id: string) => sections.find((s) => s.id === id);
-  const stepsSection = byId("steps");
   const sheetSection = byId("how-the-sheet-works");
-  const closingSection = byId("make-yours");
-  const others = sections.filter(
-    (s) => s.id !== "steps" && s.id !== "how-the-sheet-works" && s.id !== "make-yours",
-  );
+  const others = sections.filter((s) => s.id !== "how-the-sheet-works");
   const updated = route.lastModified ?? SITE_LAST_UPDATED;
   const primaryCta = content.ctas?.[0];
-  const quietCta = content.ctas?.find((cta) => !cta.primary);
 
   return (
     <>
@@ -63,28 +58,12 @@ export default function PrintableFlashcardMakerPage({ content, config, route }: 
             </div>
           </div>
           <article className="page-body">
-            {/* The drawing's row: the four steps beside how the printed sheet
-                is laid out. */}
-            {(stepsSection || sheetSection) && (
-              <div className="container row-7-5">
-                {stepsSection && (
-                  <section className="section" id={stepsSection.id}>
-                    <h2>{renderCopy(stepsSection.title)}</h2>
-                    {stepsSection.body && (
-                      <p className="section-lead">{renderCopy(stepsSection.body)}</p>
-                    )}
-                    {/* Self-numbered titles ("1."–"4.") read as stacked
-                        items; an ol.steps badge would double-number them. */}
-                    {(stepsSection.items ?? []).map((item: SectionItem) => (
-                      <div key={item.title}>
-                        <h3>{renderCopy(item.title)}</h3>
-                        <p className="section-body">{renderCopy(item.body)}</p>
-                      </div>
-                    ))}
-                  </section>
-                )}
-                {sheetSection && (
-                  <section className="section" id={sheetSection.id}>
+            {/* How the printed sheet is laid out, full width: its fold-cards
+                are a three-across grid that wants the container. */}
+            {sheetSection && (
+              <section className="section" id={sheetSection.id}>
+                <div className="container">
+                  <div className="section-copy">
                     <h2>{renderCopy(sheetSection.title)}</h2>
                     {sheetSection.body && (
                       <p className="section-lead">{renderCopy(sheetSection.body)}</p>
@@ -97,9 +76,9 @@ export default function PrintableFlashcardMakerPage({ content, config, route }: 
                         </div>
                       ))}
                     </div>
-                  </section>
-                )}
-              </div>
+                  </div>
+                </div>
+              </section>
             )}
             {others.map((section) => (
               <section className="section" id={section.id} key={section.id}>
@@ -124,25 +103,6 @@ export default function PrintableFlashcardMakerPage({ content, config, route }: 
                         </details>
                       ))}
                     </div>
-                  </div>
-                </div>
-              </section>
-            )}
-            {closingSection && (
-              <section className="section" id={closingSection.id}>
-                <div className="container">
-                  <div className="closing-card">
-                    <h2>{renderCopy(closingSection.title)}</h2>
-                    {closingSection.body && (
-                      <p className="section-body">{renderCopy(closingSection.body)}</p>
-                    )}
-                    {quietCta && (
-                      <p className="cta-row">
-                        <a className="link-quiet" href={quietCta.href}>
-                          {renderCopy(quietCta.label)}
-                        </a>
-                      </p>
-                    )}
                   </div>
                 </div>
               </section>

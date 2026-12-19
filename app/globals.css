@@ -530,6 +530,7 @@ td a, .figure-caption a, .legal-doc a {
 .closing-card h2, .closing-card p { margin: 0; }
 .page-end { margin-top: 8px; }
 .page-updated__date { display: inline-block; margin-left: 16px; color: #4b5c54; }
+.page-updated a + a { margin-left: 16px; }
 .lede--start { max-width: 62ch; margin: 0; text-align: left; }
 
 /* ---- v2: pricing cards ---- */
