@@ -63,7 +63,7 @@
         },
         {
           "title": "6. Export to where you study",
-          "body": "Have a scanned PDF instead? The same steps work in [Flashcards from PDF](/flashcards-from-pdf/). Otherwise, download the deck as a CSV for any app, or as an Anki-compatible .apkg file for [Anki's spaced repetition scheduler](https://apps.ankiweb.net/), which shows each card again right before you would forget it. Prefer paper? The tool also renders the deck as printable cut-out sheets with mirrored back pages, so double-sided printing keeps each answer behind its question."
+          "body": "Have a scanned PDF instead? The same steps work in [Flashcards from PDF](/flashcards-from-pdf/). Otherwise, download the deck as a CSV for any app, or as an Anki-compatible .apkg file for [Anki's spaced repetition scheduler](https://apps.ankiweb.net/), which shows each card again right before you would forget it. Prefer paper? The tool also renders the deck as printable cut-out sheets with mirrored back pages, so double-sided printing keeps each answer behind its question — the [Printable Flashcard Maker](/printable-flashcard-maker/) page shows the layout and what prints free."
         },
         {
           "title": "7. Review on a schedule",

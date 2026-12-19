@@ -163,6 +163,9 @@ export default function HowToMakeFlashcardsFromNotesPage({
                   <a className="link-quiet" href="/is-there-a-flashcard-app/">
                     Related: Is there a flashcard app? Pick the kind that fits your notes
                   </a>
+                  <a className="link-quiet" href="/printable-flashcard-maker/">
+                    Related: Printable Flashcard Maker — print your deck free
+                  </a>
                 </div>
                 <p className="page-updated">
                   {strings.pageUpdatedLabel}{" "}

@@ -143,6 +143,9 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
                 verb, on the tool's own page. */}
             <div className="container page-end">
               <p className="page-updated">
+                <a className="link-quiet link-quiet--ink" href="/printable-flashcard-maker/">
+                  Want the deck on paper? Print it with the printable flashcard maker
+                </a>
                 <a className="link-quiet link-quiet--ink" href="/#tool">
                   Load your PDF and extract the cards
                 </a>
