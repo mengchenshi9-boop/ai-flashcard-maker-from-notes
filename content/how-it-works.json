@@ -1,8 +1,8 @@
 {
   "title": "How It Works – AI Flashcard Maker From Notes",
-  "description": "From notes to study cards in three steps: parse in your browser, draft and edit flashcards, then export to Anki, CSV or printable sheets. Free, no sign-up.",
+  "description": "How it works: from notes to study cards in three steps, read on your device, then exported to Anki, CSV or printable sheets. Free, no sign-up.",
   "h1": "How It Works: From Notes to Study Cards",
-  "heroText": "AI Flashcard Maker From Notes turns the notes you already have into a deck you can study today. You paste notes or drop in a PDF, slides or photos; the tool reads them on your device, drafts question, definition and cloze cards with source anchors, and hands you the finished deck as a CSV, an Anki-compatible .apkg or printable cut-out sheets. The free path needs no account and nothing is uploaded.",
+  "heroText": "AI Flashcard Maker From Notes turns the notes you already have into a deck you can study today. You paste notes or drop in a PDF, slides or photos; the tool reads them on your device, drafts question, definition and cloze cards with source anchors, and hands you the finished deck as a CSV, an Anki-compatible .apkg or printable cut-out sheets. The free path needs no account and nothing is uploaded. Here is how it works, step by step.",
   "ctas": [
     {
       "label": "Make your first deck",
@@ -19,7 +19,7 @@
     {
       "id": "parse",
       "title": "1. Read your notes where they are",
-      "body": "The first step happens in your browser, on your device. Text PDFs, PPTX decks, photos of handwritten pages and pasted notes are all parsed locally, so your file never leaves your computer — that is what \"nothing is uploaded\" means on this site. The parse pulls out the sentences, headings and lists that could become study cards.",
+      "body": "This is how the AI flashcard maker works, step by step. It reads notes, PDFs, slides and photos on your own device: text PDFs, PPTX decks, photos of handwritten pages and pasted notes are all parsed locally, so your file never leaves your computer — that is what \"nothing is uploaded\" means on this site. The parse pulls out the sentences, headings and lists that could become study cards.",
       "image": {
         "src": "/images/lecture-hall.png",
         "alt": "A student taking notes at a table",
@@ -29,27 +29,13 @@
     },
     {
       "id": "draft",
-      "title": "2. Draft, check and edit flashcards",
-      "body": "The AI flashcard generator turns the parsed notes into three kinds of cards: a question and answer card for each testable fact, a definition card for each term, and a cloze card where one blank in a sentence says it best. Every card carries a source anchor — a pointer back to the line in your notes it came from — so checking a doubtful answer takes one click. You edit flashcards on the card itself before anything is exported: reword, shorten, delete.",
-      "items": [
-        {
-          "title": "Question cards",
-          "body": "\"Which treaty ended the Thirty Years' War? — Westphalia, 1648.\" The question comes before the answer, always."
-        },
-        {
-          "title": "Definition cards",
-          "body": "The term as prompt, the meaning as a one-line answer, in the wording your notes use."
-        },
-        {
-          "title": "Cloze cards",
-          "body": "One sentence, one blank. Best for formulas, dates and lists with a single gap."
-        }
-      ]
+      "title": "2. What the draft step produces",
+      "body": "From what it read, the tool generates question, definition and cloze cards: a question and answer card for each testable fact, a definition card for each term, and a cloze card where one blank in a sentence says it best. Every card carries a source anchor — a pointer back to the line in your notes it came from — and you edit flashcards on the card itself before anything is exported: reword, shorten, delete. The [guide to making flashcards from notes](/how-to-make-flashcards-from-notes/) covers how to write each card kind and check a draft, one step at a time."
     },
     {
       "id": "export",
       "title": "3. Take the deck where you study",
-      "body": "The finished deck leaves in whichever form your revision uses, and this step also runs on your device.",
+      "body": "The finished deck leaves in whichever form your revision uses, and this step also runs on your device: the tool exports CSV, Anki .apkg and a printable page.",
       "items": [
         {
           "title": "CSV",
