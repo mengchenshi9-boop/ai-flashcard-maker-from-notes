@@ -60,48 +60,60 @@
       "table": {
         "caption": "Real engine output: six lines of pasted notes become six cards",
         "labelHeader": "Your note",
-        "headers": [
+        "rows": [
+          {
+            "label": "Photosynthesis is the process plants use sunlight to make glucose.",
+            "cells": [
+              "Definition",
+              "What is Photosynthesis?",
+              "the process plants use sunlight to make glucose."
+            ]
+          },
+          {
+            "label": "Mitochondria are the organelles that produce most of a cell's ATP.",
+            "cells": [
+              "Definition",
+              "What are Mitochondria?",
+              "the organelles that produce most of a cell's ATP."
+            ]
+          },
+          {
+            "label": "Chlorophyll: the green pigment in leaves that absorbs red and blue light.",
+            "cells": [
+              "Definition",
+              "What is Chlorophyll?",
+              "the green pigment in leaves that absorbs red and blue light."
+            ]
+          },
+          {
+            "label": "Q: Why do leaves look green? A: Chlorophyll reflects green light.",
+            "cells": [
+              "Question",
+              "Why do leaves look green?",
+              "Chlorophyll reflects green light."
+            ]
+          },
+          {
+            "label": "The Krebs cycle takes place in the mitochondrial matrix.",
+            "cells": [
+              "Cloze",
+              "The […] cycle takes place in the mitochondrial matrix.",
+              "Krebs"
+            ]
+          },
+          {
+            "label": "Paris is the capital of France.",
+            "cells": [
+              "Definition",
+              "What is Paris?",
+              "the capital of France."
+            ]
+          }
+        ],
+        "columns": [
           "Card type",
           "Front of the card",
           "Back of the card"
-        ],
-        "rows": [
-          [
-            "Photosynthesis is the process plants use sunlight to make glucose.",
-            "Definition",
-            "What is Photosynthesis?",
-            "the process plants use sunlight to make glucose."
-          ],
-          [
-            "Mitochondria are the organelles that produce most of a cell's ATP.",
-            "Definition",
-            "What are Mitochondria?",
-            "the organelles that produce most of a cell's ATP."
-          ],
-          [
-            "Chlorophyll: the green pigment in leaves that absorbs red and blue light.",
-            "Definition",
-            "What is Chlorophyll?",
-            "the green pigment in leaves that absorbs red and blue light."
-          ],
-          [
-            "Q: Why do leaves look green? A: Chlorophyll reflects green light.",
-            "Question",
-            "Why do leaves look green?",
-            "Chlorophyll reflects green light."
-          ],
-          [
-            "The Krebs cycle takes place in the mitochondrial matrix.",
-            "Cloze",
-            "The […] cycle takes place in the mitochondrial matrix.",
-            "Krebs"
-          ],
-          [
-            "Paris is the capital of France.",
-            "Definition",
-            "What is Paris?",
-            "the capital of France."
-          ]
         ]
       }
     },
@@ -137,6 +149,35 @@
           "body": "Prefer Anki when you will review the deck for weeks, because the scheduler shows each card right before you would forget it. Prefer printed sheets when you revise away from a screen: the Printable Flashcard Maker prints the same deck as cut-out cards with mirrored backs. Many students export both from one deck."
         }
       ]
+    },
+    {
+      "id": "good-anki-cards",
+      "title": "Three marks of a good card: one question, traceable, short",
+      "body": "Anki cannot rescue a bad card — it will only show it to you more often. Judge every draft card on these three before you import it.",
+      "items": [
+        {
+          "title": "One card, one question",
+          "body": "Each card asks exactly one thing. \"List the four stages of mitosis\" is four cards, one per stage, because a card with four answers cannot tell you which one you forgot."
+        },
+        {
+          "title": "Traceable to the note",
+          "body": "Every card keeps the line of your notes it came from. When an answer reads oddly weeks later, that reference takes you back to the source instead of leaving you guessing. If a card has no source you recognise, delete it."
+        },
+        {
+          "title": "Short enough to answer in seconds",
+          "body": "A question you read once and an answer under about 15 words. If the answer needs a paragraph, the note has not been understood yet — fix the note, then the card."
+        }
+      ]
+    },
+    {
+      "id": "anki-faq",
+      "title": "Common questions: scans, handwritten notes and upload safety",
+      "body": "The three things people ask before they put their notes into a tool."
+    },
+    {
+      "id": "make-your-anki-deck",
+      "title": "Turn your notes into an Anki deck now",
+      "body": "Paste one lecture's notes into the tool at the top of this page, press Extract cards, read the draft, then download the .apkg and import it into Anki. The first deck takes about two minutes."
     },
     {
       "id": "answer",
@@ -208,35 +249,6 @@
       "id": "answer-side",
       "title": "Handwritten notes",
       "body": "Photos of handwritten pages go through the same image path as scans; legible writing drafts well, messy writing needs heavier editing."
-    },
-    {
-      "id": "good-anki-cards",
-      "title": "Three marks of a good card: one question, traceable, short",
-      "body": "Anki cannot rescue a bad card — it will only show it to you more often. Judge every draft card on these three before you import it.",
-      "items": [
-        {
-          "title": "One card, one question",
-          "body": "Each card asks exactly one thing. \"List the four stages of mitosis\" is four cards, one per stage, because a card with four answers cannot tell you which one you forgot."
-        },
-        {
-          "title": "Traceable to the note",
-          "body": "Every card keeps the line of your notes it came from. When an answer reads oddly weeks later, that reference takes you back to the source instead of leaving you guessing. If a card has no source you recognise, delete it."
-        },
-        {
-          "title": "Short enough to answer in seconds",
-          "body": "A question you read once and an answer under about 15 words. If the answer needs a paragraph, the note has not been understood yet — fix the note, then the card."
-        }
-      ]
-    },
-    {
-      "id": "anki-faq",
-      "title": "Common questions: scans, handwritten notes and upload safety",
-      "body": "The three things people ask before they put their notes into a tool."
-    },
-    {
-      "id": "make-your-anki-deck",
-      "title": "Turn your notes into an Anki deck now",
-      "body": "Paste one lecture's notes into the tool at the top of this page, press Extract cards, read the draft, then download the .apkg and import it into Anki. The first deck takes about two minutes."
     }
   ],
   "faq": [
