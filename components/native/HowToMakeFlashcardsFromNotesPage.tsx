@@ -1,10 +1,15 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { NotesToDeckTool } from "./NotesToDeckTool";
 import { renderCopy } from "../../lib/copy-render";
 import { CopyDataTable } from "../site/CopyDataTable";
 import { formatDateLong, SITE_LAST_UPDATED } from "../../lib/dates";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
+
+// The closing section ("turn your notes into an Anki deck now") reads after the
+// FAQ, where a finished reader is ready to scroll back up to the tool.
+const CLOSING_ID = "make-your-anki-deck";
 
 type Section = PageContent["sections"][number];
 type SectionItem = NonNullable<Section["items"]>[number];
@@ -110,6 +115,7 @@ export default function HowToMakeFlashcardsFromNotesPage({
   const quietCtas = content.ctas.filter((cta) => cta !== primaryCta);
   const faq = content.faq && content.faq.length > 0 ? content.faq : faqFromSchema(content.schema);
   const updated = route.lastModified ?? SITE_LAST_UPDATED;
+  const closing = content.sections.find((section) => section.id === CLOSING_ID);
 
   return (
     <>
@@ -117,14 +123,23 @@ export default function HowToMakeFlashcardsFromNotesPage({
       <div className="stage-wrap">
         <SiteHeader config={config} route={{ path: "/how-to-make-flashcards-from-notes/" }} />
         <main id="main">
-          <div className="stage-pad">
+          {/* The guide's own tool: the same engine as the home page, right under
+              the H1 and its one-line hint, so step 2 is something to do, not read. */}
+          <div className="stage">
             <div className="container doc-head">
               <h1 className="doc-h1">{renderCopy(content.h1)}</h1>
               <p className="lede lede--doc">{renderCopy(content.heroText)}</p>
             </div>
+            <div className="container">
+              <div className="hero-tool">
+                <NotesToDeckTool strings={strings} />
+              </div>
+            </div>
           </div>
           <div className="page-body">
-            {content.sections.map((section) => (
+            {content.sections
+              .filter((section) => section.id !== CLOSING_ID)
+              .map((section) => (
               <CopySection section={section} strings={strings} faq={faq} key={section.id} />
             ))}
             {content.faq && content.faq.length > 0 && (
@@ -139,6 +154,21 @@ export default function HowToMakeFlashcardsFromNotesPage({
                           <p>{renderCopy(item.answer)}</p>
                         </div>
                       ))}
+                    </div>
+                  </div>
+                </div>
+              </section>
+            )}
+            {closing && (
+              <section className="section" id={closing.id}>
+                <div className="container">
+                  <div className="section-copy">
+                    <h2>{renderCopy(closing.title)}</h2>
+                    <p className="section-body">{renderCopy(closing.body)}</p>
+                    <div className="cta-row">
+                      <a className="btn btn--primary" href="#tool">
+                        {strings.toolExtract}
+                      </a>
                     </div>
                   </div>
                 </div>
