@@ -1,8 +1,8 @@
 {
   "title": "How to Make Flashcards from Notes (Step by Step)",
-  "description": "Turn lecture notes into study cards in seven steps: pick the questions worth asking, write one-line answers, then export to Anki or print cut-out sheets.",
+  "description": "How to turn notes to Anki flashcards: tidy one topic's notes, let the free in-page tool draft question, definition and fill-in-the-blank cards (real example), then export an Anki-compatible .apkg file and import it into Anki.",
   "h1": "How to Make Flashcards from Notes",
-  "heroText": "Good flashcards are questions, not paragraphs of notes. This guide shows how to make flashcards from notes in seven steps: choose what is worth testing, write the cards, then export them to Anki or print them as cut-out sheets. Step 5 uses AI Flashcard Maker From Notes, a free flashcard maker that runs in your browser with no sign-up — or you can follow the steps by hand.",
+  "heroText": "Paste notes into the tool below and get question, definition and fill-in-the-blank cards you can export as an Anki-compatible .apkg file — free, in your browser, no sign-up.",
   "ctas": [
     {
       "label": "Make flashcards from your notes",
@@ -11,6 +11,174 @@
     }
   ],
   "sections": [
+    {
+      "id": "notes-to-anki-options",
+      "title": "The short answer first: three ways to turn notes into Anki cards, and who each suits",
+      "body": "There is more than one way to get from notes to Anki flashcards. Pick the one that fits how much time you have and how tidy your notes are; the rest of this guide walks through the first one step by step.",
+      "items": [
+        {
+          "title": "1. Paste the notes into the tool on this page",
+          "body": "The fastest way to make Anki cards from notes: paste one lecture's notes into the tool above, press Extract cards, and get question, definition and fill-in-the-blank cards with a line reference back to your notes. Export the deck as an Anki-compatible .apkg file and import it. Free, runs in your browser, no sign-up. Best when the notes are typed and you want a first draft in seconds."
+        },
+        {
+          "title": "2. Write the cards by hand in Anki",
+          "body": "Open Anki, click Add and type each question and answer. Slowest, but every card is exactly as you want it. Best for a small deck, under about 20 cards, or for points the tool missed."
+        },
+        {
+          "title": "3. Let the cloud AI draft the deck",
+          "body": "When the notes are long, messy or spread over several documents, the paid cloud AI path rewrites the cards for you on the server. The ai flashcard maker pricing page statess and what it includes. Best when a clean deck matters more than a few minutes of editing."
+        }
+      ]
+    },
+    {
+      "id": "anki-step-1",
+      "title": "Step 1: Gather the notes for one topic and mark what is testable",
+      "body": "Turn notes into Anki cards one topic at a time. A deck called \"Biology 201 — Week 4\" is easy to review in week twelve; a deck called \"Everything\" never is.",
+      "steps": [
+        {
+          "title": "Collect one lecture or chapter",
+          "body": "Bring the typed notes for a single lecture or chapter together — one text, not five files. If your notes are a scanned PDF, start at Flashcards from PDF instead."
+        },
+        {
+          "title": "Paste them into the tool",
+          "body": "Paste the text into the box above, or drop a text file on it. The free path reads the notes on your own device: nothing is uploaded."
+        },
+        {
+          "title": "Mark what could be asked",
+          "body": "Before you press the button, skim for the points an exam could ask about: definitions, cause and effect, named structures, formulas, numbered lists. Those become cards; worked examples and asides do not."
+        },
+        {
+          "title": "Clean the obvious slips",
+          "body": "A line with two ideas makes a muddled card. Split it in two before you extract — it takes a second now and saves an edit on every card later."
+        }
+      ]
+    },
+    {
+      "id": "anki-step-2",
+      "title": "Step 2: The in-page tool drafts question, definition and fill-in-the-blank cards (with a real example)",
+      "body": "Press Extract cards and the tool turns notes into Anki cards in your browser. This is its real output for six lines of biology notes — the same engine as the home page, not a mock-up:",
+      "table": {
+        "caption": "Real engine output: six lines of pasted notes become six cards",
+        "labelHeader": "Your note",
+        "rows": [
+          {
+            "label": "Photosynthesis is the process plants use sunlight to make glucose.",
+            "cells": [
+              "Definition",
+              "What is Photosynthesis?",
+              "the process plants use sunlight to make glucose."
+            ]
+          },
+          {
+            "label": "Mitochondria are the organelles that produce most of a cell's ATP.",
+            "cells": [
+              "Definition",
+              "What are Mitochondria?",
+              "the organelles that produce most of a cell's ATP."
+            ]
+          },
+          {
+            "label": "Chlorophyll: the green pigment in leaves that absorbs red and blue light.",
+            "cells": [
+              "Definition",
+              "What is Chlorophyll?",
+              "the green pigment in leaves that absorbs red and blue light."
+            ]
+          },
+          {
+            "label": "Q: Why do leaves look green? A: Chlorophyll reflects green light.",
+            "cells": [
+              "Question",
+              "Why do leaves look green?",
+              "Chlorophyll reflects green light."
+            ]
+          },
+          {
+            "label": "The Krebs cycle takes place in the mitochondrial matrix.",
+            "cells": [
+              "Cloze",
+              "The […] cycle takes place in the mitochondrial matrix.",
+              "Krebs"
+            ]
+          },
+          {
+            "label": "Paris is the capital of France.",
+            "cells": [
+              "Definition",
+              "What is Paris?",
+              "the capital of France."
+            ]
+          }
+        ],
+        "columns": [
+          "Card type",
+          "Front of the card",
+          "Back of the card"
+        ]
+      }
+    },
+    {
+      "id": "anki-step-3",
+      "title": "Step 3: Export an Anki-compatible file and import it into Anki",
+      "body": "If you review in Anki, the notes to Anki flashcards route is a single export. On the finished deck, choose the Anki download and the tool writes an Anki-compatible .apkg file — a real Anki deck, not a CSV you have to reshape. Then in Anki, open File > Import, pick the .apkg, and the whole deck arrives in one step: cards and note types included. Import it into a new Anki profile first if you want to try it safely; nothing on your notes changes. Anki's scheduler then spaces each card by how well you answer it.",
+      "steps": [
+        {
+          "title": "Check the draft",
+          "body": "Read the cards once. Delete the ones you would never be asked, split any answer that runs past one line, and fix a question that could have two answers."
+        },
+        {
+          "title": "Name the deck",
+          "body": "Give the deck a shelf label before you export — course and lecture, like \"Biology 201 — Week 4: the kidney\" — because the .apkg carries that deck name into Anki."
+        },
+        {
+          "title": "Download the .apkg",
+          "body": "Choose the Anki download. The tool writes an Anki-compatible .apkg file in your browser: a real Anki deck with its cards and note type, not a CSV you have to reshape. A CSV download is there too for any other app."
+        },
+        {
+          "title": "Import in Anki",
+          "body": "In Anki, open File > Import, pick the .apkg and confirm. The whole deck arrives in one step: cards, note type and deck name included. Anki's scheduler then shows each card again right before you would forget it."
+        }
+      ],
+      "items": [
+        {
+          "title": "Every card keeps its source line",
+          "body": "Each exported card is tagged with the line of your notes it came from. When an answer reads oddly weeks later, the tag takes you straight back to the source note instead of leaving you to guess what you meant."
+        },
+        {
+          "title": "When Anki wins, and when paper does",
+          "body": "Prefer Anki when you will review the deck for weeks, because the scheduler shows each card right before you would forget it. Prefer printed sheets when you revise away from a screen: the Printable Flashcard Maker prints the same deck as cut-out cards with mirrored backs. Many students export both from one deck."
+        }
+      ]
+    },
+    {
+      "id": "good-anki-cards",
+      "title": "Three marks of a good card: one question, traceable, short",
+      "body": "Anki cannot rescue a bad card — it will only show it to you more often. Judge every draft card on these three before you import it.",
+      "items": [
+        {
+          "title": "One card, one question",
+          "body": "Each card asks exactly one thing. \"List the four stages of mitosis\" is four cards, one per stage, because a card with four answers cannot tell you which one you forgot."
+        },
+        {
+          "title": "Traceable to the note",
+          "body": "Every card keeps the line of your notes it came from. When an answer reads oddly weeks later, that reference takes you back to the source instead of leaving you guessing. If a card has no source you recognise, delete it."
+        },
+        {
+          "title": "Short enough to answer in seconds",
+          "body": "A question you read once and an answer under about 15 words. If the answer needs a paragraph, the note has not been understood yet — fix the note, then the card."
+        }
+      ]
+    },
+    {
+      "id": "anki-faq",
+      "title": "Common questions: scans, handwritten notes and upload safety",
+      "body": "The three things people ask before they put their notes into a tool."
+    },
+    {
+      "id": "make-your-anki-deck",
+      "title": "Turn your notes into an Anki deck now",
+      "body": "Paste one lecture's notes into the tool at the top of this page, press Extract cards, read the draft, then download the .apkg and import it into Anki. The first deck takes about two minutes."
+    },
     {
       "id": "answer",
       "title": "What makes a note into a good flashcard",
@@ -78,25 +246,6 @@
       }
     },
     {
-      "id": "anki-route",
-      "title": "From notes to Anki flashcards",
-      "body": "If you review in Anki, the notes to Anki flashcards route is a single export. On the finished deck, choose the Anki download and the tool writes an Anki-compatible .apkg file — a real Anki deck, not a CSV you have to reshape. Then in Anki, open File > Import, pick the .apkg, and the whole deck arrives in one step: cards, note type and deck name included. Anki's scheduler then spaces each card by how well you answer it.",
-      "items": [
-        {
-          "title": "Name the deck before you export",
-          "body": "The .apkg carries the deck name you set at export, so give it a shelf label — course and lecture, like \"Biology 201 — Week 4: the kidney\" — not \"export\". Clear deck names are what make a review session in week twelve possible."
-        },
-        {
-          "title": "Every card keeps its source line",
-          "body": "Each exported card is tagged with the line of your notes it came from. When an answer reads oddly weeks later, the tag takes you straight back to the source note instead of leaving you to guess what you meant."
-        },
-        {
-          "title": "When Anki wins, and when paper does",
-          "body": "Prefer Anki when you will review the deck for weeks, because the scheduler shows each card right before you would forget it. Prefer printed sheets when you revise away from a screen: the [Printable Flashcard Maker](/printable-flashcard-maker/) prints the same deck as cut-out cards with mirrored backs. Many students export both from one deck."
-        }
-      ]
-    },
-    {
       "id": "answer-side",
       "title": "Handwritten notes",
       "body": "Photos of handwritten pages go through the same image path as scans; legible writing drafts well, messy writing needs heavier editing."
@@ -116,6 +265,10 @@
       "answer": "For a single lecture, 15 to 40 cards is a useful range: enough to cover every testable point, few enough to finish a review session in minutes. If a chapter produces more than about 50, split it into two decks so no single session feels endless."
     },
     {
+      "question": "How do I get a scanned PDF or slides into Anki?",
+      "answer": "Start at [Flashcards from PDF](/flashcards-from-pdf/): it reads the text out of the PDF in your browser, drafts the cards, and the same .apkg export imports into Anki. For slides, paste the text of each slide as its own line first."
+    },
+    {
       "question": "Should I use Anki or printed cards?",
       "answer": "Use Anki export when you will review for weeks, because its scheduler spaces each study card by how well you know it. Print cut-out sheets when you revise away from a screen or want a deck you can shuffle in your hands. Many students export both from the same deck."
     }
@@ -127,7 +280,7 @@
         "@type": "Article",
         "@id": "https://aiflashcardmakerfromnotes.com/how-to-make-flashcards-from-notes/#article",
         "headline": "How to Make Flashcards from Notes",
-        "description": "A seven-step method for turning lecture notes into question, definition and cloze flashcards, with export to Anki, CSV or printable sheets.",
+        "description": "How to turn notes to Anki flashcards: tidy one topic's notes, let the free in-page tool draft question, definition and fill-in-the-blank cards (real example), then export an Anki-compatible .apkg file and import it into Anki.",
         "author": {
           "@type": "Organization",
           "name": "AI Flashcard Maker From Notes"

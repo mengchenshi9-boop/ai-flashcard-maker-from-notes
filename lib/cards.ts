@@ -59,7 +59,9 @@ function usable(line: string): boolean {
 
 function questionCard(text: string, line: SourceLine, anchor: AnchorFn): Flashcard | null {
   // A question asked and answered in one line: "What does X do? It unwinds…"
-  const inline = text.match(/^(.{10,240}?\?)\s+(.{2,300})$/);
+  // A "Q: … A: …" line is handled by the sheet rule below, so the question
+  // and the answer come out without their labels.
+  const inline = /^q(?:uestion)?\s*[:.]/i.test(text) ? null : text.match(/^(.{10,240}?\?)\s+(.{2,300})$/);
   if (inline) {
     return { type: "Question", front: inline[1], back: inline[2].trim(), line: line.number, anchor: anchor(line) };
   }
@@ -93,7 +95,9 @@ function definitionCard(text: string, line: SourceLine, anchor: AnchorFn): Flash
   if (verbal) {
     const term = verbal[1].trim();
     if (term && /\p{L}/u.test(term) && term.split(" ").length <= 8) {
-      const plural = /s$/i.test(term) && !/ss$/i.test(term);
+      // "Mitochondria are …" asks "What are"; a word that merely ends in s
+      // ("Photosynthesis is …") is not plural: the sentence's own verb decides.
+      const plural = /\bare\b/i.test(verbal[0]);
       return {
         type: "Definition",
         front: `What ${plural ? "are" : "is"} ${term}?`,
