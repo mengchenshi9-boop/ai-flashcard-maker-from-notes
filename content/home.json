@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "This AI flashcard maker from notes runs three moves on any source you give it: it reads the text, drafts question, definition and cloze cards, and hands you an editable deck. The [walkthrough](/how-it-works/) shows each move on a real page of notes."
+      "body": "This AI flashcard maker from notes runs three moves on any source you give it: it reads the text, drafts question, definition and cloze cards, and hands you an editable deck. The [walkthrough](/how-it-works/) shows each move on a real page of notes, and for Anki users the guide to [notes to Anki flashcards](/how-to-make-flashcards-from-notes/) covers the export step by step."
     },
     {
       "id": "print",
@@ -46,23 +46,33 @@
       "body": "Four questions cover most of what people ask this AI flashcard maker from notes before their first deck; if you are still at the [is there a flashcard app](/is-there-a-flashcard-app/) stage, that page sorts the kinds of app first.",
       "table": {
         "caption": "The four questions at a glance",
-        "columns": ["In short"],
+        "columns": [
+          "In short"
+        ],
         "rows": [
           {
             "label": "How should I study with these cards?",
-            "cells": ["Review often at first, then stretch the gaps; .apkg for Anki, CSV for other apps, or print."]
+            "cells": [
+              "Review often at first, then stretch the gaps; .apkg for Anki, CSV for other apps, or print."
+            ]
           },
           {
             "label": "Are my notes uploaded to a server?",
-            "cells": ["No — the free tool reads everything in your browser; nothing is uploaded."]
+            "cells": [
+              "No — the free tool reads everything in your browser; nothing is uploaded."
+            ]
           },
           {
             "label": "What counts as a paid generation?",
-            "cells": ["One cloud-model run that writes a deck; on-device reading and exporting use none."]
+            "cells": [
+              "One cloud-model run that writes a deck; on-device reading and exporting use none."
+            ]
           },
           {
             "label": "Can I edit the cards before I export them?",
-            "cells": ["Yes — rewrite, merge, delete; each card keeps its anchor to the source line."]
+            "cells": [
+              "Yes — rewrite, merge, delete; each card keeps its anchor to the source line."
+            ]
           }
         ]
       }

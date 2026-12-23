@@ -42,7 +42,7 @@
       "copyContractRef": "copy:d966ede199d9b58278bd28e91319bcd0dfbdbd15ab00f2a3491f761038e4e518",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-15"
+      "lastModified": "2026-12-21"
     },
     {
       "path": "/flashcards-from-pdf/",
@@ -1265,6 +1265,7 @@
     }
   ],
   "footerNote": "AI Flashcard Maker From Notes is an independent site and is not affiliated with Anki, Quizlet, GoodNotes, Notability or Knowt. The free tool runs in your browser; cloud generations are kept only for the request.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-ZMVHF3DRX5",
     "clarity": "zsvig11w3g",
