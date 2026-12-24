@@ -1,8 +1,8 @@
 {
-  "title": "Best Online Flashcard Maker – What to Look For",
-  "description": "How to judge an online flashcard maker: where your notes go, card quality, editing, Anki and print export. A comparison of today's tools against those criteria.",
+  "title": "Best Online Flashcard Maker: How to Choose",
+  "description": "How to judge an online flashcard maker: where your notes go, editable cards, traceable answers, free vs paid, and what each tool states about itself with the date it was read.",
   "h1": "Best Online Flashcard Maker: What to Look For",
-  "heroText": "Most flashcard tools look the same on a landing page: upload, generate, study. What separates a good one is quieter — where your notes travel, whether the cards are worth keeping, and whether you can get them out again. This page gives you five checks to run on any best online flashcard maker claim, then compares the tools we could verify against them, including our own.",
+  "heroText": "The best online flashcard maker is the one that turns your own notes into cards you can edit, check against the source and take with you. Below are the criteria to judge by, how this site's free browser tool does on each one, and what other tools state about themselves, with the date each was read.",
   "ctas": [
     {
       "label": "Try the flashcard maker free",
@@ -13,43 +13,45 @@
   "sections": [
     {
       "id": "checks",
-      "title": "Five checks before you trust a tool",
-      "body": "Still at the [is there a flashcard app](/is-there-a-flashcard-app/) question? That page settles it first, free and no sign-up included. Once you have picked one, [how to make flashcards from notes](/how-to-make-flashcards-from-notes/) shows the card-writing craft these tools only assist. Run these checks against any tool you are considering. The first one decides more than every feature list combined.",
-      "items": [
-        {
-          "title": "1. Where do your notes go?",
-          "body": "Read what happens to your file before you click upload. Tools that parse notes in your browser keep the file on your device; tools that upload it send your lecture notes to their servers. Both are legitimate, but you should know which one you chose."
-        },
-        {
-          "title": "2. Are the cards testable?",
-          "body": "A good generated card asks a question with a one-line answer. If a tool returns sentence-long summaries split at random, you will spend more time fixing cards than studying them."
-        },
-        {
-          "title": "3. Can you trace a card to its source?",
-          "body": "Cards drafted from your notes should point back to the line they came from, so you can check a doubtful answer in seconds instead of hunting through the original PDF."
-        },
-        {
-          "title": "4. Can you edit flashcards easily?",
-          "body": "No AI draft is perfect. Look for editing on the card itself — reword the question, shorten the answer, delete a dud — before the deck is exported."
-        },
-        {
-          "title": "5. Does it export where you study?",
-          "body": "CSV and Anki-compatible export mean the deck outlives the tool. If cards live only inside one app, switching later means remaking them."
-        }
-      ],
+      "title": "Selection criteria: where notes go, editable cards, traceable answers",
+      "body": "Judge any tool on three things rather than on its feature list. **Notes:** does the file stay in your browser or go to a server? Both are normal, but you should know which you picked. **Editable:** can you reword a question or delete a weak card before export? **Traceable:** does each card point back to the line it came from, so you can check a doubtful answer? Export to CSV, Anki or print is the fourth test: a deck you can take out survives the tool. Still at the [is there a flashcard app](/is-there-a-flashcard-app/) question? That page answers it first. Once you have picked one, [how to make flashcards from notes](/how-to-make-flashcards-from-notes/) covers the card-writing craft these tools only assist.",
       "image": {
         "src": "/images/plan-choice.png",
         "alt": "A person comparing options on a phone while reading a book",
         "credit": "RDNE Stock project via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/person-holding-black-mobile-phone-while-reading-a-book-8500276/"
+        "sourceUrl": "https://www.pexels.com/photo/person-holding-black-mobile-phone-while-reading-book-8500276/"
       }
+    },
+    {
+      "id": "own-tool",
+      "title": "This site's tool against the criteria (only what we tested)",
+      "body": "Checked on 24 December 2026 on the free path.",
+      "items": [
+        {
+          "title": "Where your notes go",
+          "body": "On the free path, pasted text and text PDFs are read in your browser. The file is not uploaded for card drafting. The paid path sends text to a cloud model; that is a different route and is described on the [pricing](/pricing/) page."
+        },
+        {
+          "title": "Cards you get",
+          "body": "Question, definition and cloze cards. Each card shows the line number and page it was drafted from, so a doubtful answer takes seconds to check. That is a position marker, not the quoted sentence."
+        },
+        {
+          "title": "Editing and export",
+          "body": "Edit the question or answer on the card and delete cards you do not want, then export CSV, an Anki-compatible .apkg file or printable A4 and Letter sheets. Scanned and handwritten pages are not guaranteed: typed notes are the reliable input."
+        }
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "Make a deck with this tool",
+      "body": "Try it with an editable example. Paste this into the tool on the [home page](/#tool):\n\n> The mitochondrion is the organelle where most of the cell's ATP is produced. ATP is the energy currency of the cell.\n\nYou should get a question such as \"Which organelle produces most of a cell's ATP?\" with a one-line answer, and a line and page marker, so you can check the card against the line it came from."
     },
     {
       "id": "comparison",
       "title": "How the main options compare",
       "body": "We read each tool's own pages and record what they state about themselves. Check the date on every row before you rely on it; pricing and limits change often in this market. This site's own prices live on its [ai flashcard maker pricing](/pricing/) page.",
       "table": {
-        "caption": "Flashcard makers compared on the five checks, as stated on their own pages",
+        "caption": "Flashcard makers compared on these checks, as stated on their own pages",
         "columns": [
           "Tool",
           "Parses your notes where",
@@ -174,7 +176,7 @@
     {
       "id": "closing",
       "title": "Run the checks on us",
-      "body": "Compare AI Flashcard Maker From Notes against the five checks and see whether it earns your notes."
+      "body": "Compare AI Flashcard Maker From Notes against the criteria and see whether it earns your notes."
     }
   ],
   "faq": [

@@ -164,13 +164,21 @@ function stripEvidenceMarkers(value: string): string {
 }
 
 function sanitizeProse(value: string): string {
-  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
+  // A blank line separates paragraphs (a quoted sample followed by prose):
+  // the sentence pass below joins on spaces, so it is parked in a token and
+  // restored afterwards for renderCopy to set as a block.
+  const normalized = stripEvidenceMarkers(String(value ?? ""))
+    .replace(VISITOR_HEADING_PREFIX, "")
+    .replace(/\bthis shard\b/gi, "this page")
+    .replace(/\s*\n\s*\n[\s\n]*/g, " ¶¶ ")
+    .trim();
   if (!normalized) return "";
   return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
     .map((sentence) => sentence.trim())
     .filter(Boolean)
     .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
     .join(" ")
+    .replace(/\s*¶¶\s*/g, "\n\n")
     .trim();
 }
 
