@@ -142,7 +142,7 @@
       "items": [
         {
           "title": "Every card keeps its source line",
-          "body": "Each exported card is tagged with the line of your notes it came from. When an answer reads oddly weeks later, the tag takes you straight back to the source note instead of leaving you to guess what you meant."
+          "body": "Each exported card is tagged with the line of your notes it came from, so a card you doubt can be checked against the note before you study it. The tag survives the import: it is written into the card's own source field in Anki, where you can show it while reviewing or hide it with a card template."
         },
         {
           "title": "When Anki wins, and when paper does",

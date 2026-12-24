@@ -2,7 +2,7 @@
   "title": "PDF to Flashcards – Free Tool | AI Flashcard Maker From Notes",
   "description": "Turn a PDF into flashcards in your browser: load lecture slides or notes and get question, definition and cloze cards, ready to export or print. Free, no sign-up.",
   "h1": "PDF to Flashcards",
-  "heroText": "Turn a PDF into flashcards in the tool on the home page: load a text-based PDF and it writes question, definition and fill-in-the-blank cards from the text it reads there. Each card is labelled with its line number and the page it came from. No sign up is needed, and a file up to 10 MB — the free plan's cap — reads fine; paid plans raise the limit to 50 MB. Text PDFs are the dependable input; for scans, see the notes below.",
+  "heroText": "Turn a PDF into flashcards in the tool on the home page: load a text-based PDF and it writes question, definition and fill-in-the-blank cards from the text it reads there. No sign up is needed, and a file up to 10 MB — the free plan's cap — reads fine; paid plans raise the limit to 50 MB. Text PDFs are the dependable input; for scans, see the notes below.",
   "ctas": [
     {
       "label": "Make flashcards from your PDF",
