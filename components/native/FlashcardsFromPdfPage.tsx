@@ -16,7 +16,7 @@ type Props = {
 };
 
 // The guide around the PDF job: it teaches the four steps and hands the
-// reader to the tool on its own page, already set up for PDFs.
+// reader to the same tool on the home page (#tool).
 export default function FlashcardsFromPdfPage({ content, config, route }: Props) {
   const strings = uiStringsFor(config.language);
   const sections = content.sections ?? [];
@@ -79,7 +79,7 @@ export default function FlashcardsFromPdfPage({ content, config, route }: Props)
                         <span className="flow-arrow" aria-hidden="true">→</span>
                         <span className="flow-node">Text read on your device</span>
                         <span className="flow-arrow" aria-hidden="true">→</span>
-                        <span className="flow-node">Cards with page anchors</span>
+                        <span className="flow-node">Cards labelled with line and page</span>
                         <span className="flow-arrow" aria-hidden="true">→</span>
                         <span className="flow-node">CSV · Anki · Print</span>
                       </div>

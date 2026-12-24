@@ -588,7 +588,7 @@
             "children": [
               {
                 "type": "hero",
-                "variant": "one compact h1 naming the PDF variant; the same tool, preset",
+                "variant": "one compact h1 naming the PDF variant; the same tool as the home page, not a separate PDF mode",
                 "emphasis": "lead"
               },
               {
@@ -625,7 +625,7 @@
           },
           {
             "type": "actions",
-            "variant": "one closing line and one marker-green button back to this pa",
+            "variant": "one closing line and one marker-green button to the home page tool",
             "source": "start"
           },
           {
