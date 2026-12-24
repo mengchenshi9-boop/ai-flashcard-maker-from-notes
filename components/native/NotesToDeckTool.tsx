@@ -417,11 +417,12 @@ export function NotesToDeckTool({
         />
       </label>
 
-        <div className="tool-example">
+        <div className="tool-example" data-product-demo="public-sample">
           <button
             type="button"
             className="link-quiet link-quiet--ink"
             data-shipsite-example
+            data-demo-sample
             onClick={runExample}
           >
             {strings.toolExampleNotesLabel}
@@ -464,7 +465,7 @@ export function NotesToDeckTool({
           />
         )}
 
-      <div data-tool-output>
+      <div data-tool-output data-demo-result>
         {state === "working" && (
           <div className="progress-block" role="status">
             <p className="progress-line">{stageLabel}</p>
