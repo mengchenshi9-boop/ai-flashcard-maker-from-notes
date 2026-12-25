@@ -67,6 +67,11 @@ export function NotesToDeckTool({
   const jobInput = useRef<{ files: File[]; notes: string } | null>(null);
 
   useEffect(() => job.listen(), []);
+  useEffect(() => {
+    if (!exampleRun.current || state === "working" || state === "idle") return;
+    exampleRun.current = false;
+    outputRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  }, [state]);
 
   // The deck stays in this browser, so a returning visitor finds the deck they
   // made again (the results panel says so). Restore happens after mount — a
@@ -136,6 +141,8 @@ export function NotesToDeckTool({
 
   // One click on the example line pastes a real, credited public-domain excerpt
   // and runs the tool on it, exactly as the visitor's own notes would run.
+  const outputRef = useRef<HTMLDivElement>(null);
+  const exampleRun = useRef(false);
   const runExample = async () => {
     if (state === "working") return;
     if (job.hasPending()) job.next("another");
@@ -144,6 +151,9 @@ export function NotesToDeckTool({
     if (fileRef.current) fileRef.current.value = "";
     setNotes(GIFT_OF_THE_MAGI_EXCERPT);
     setErrorCode(null);
+    // The example is a demo: its answer must land in view, so the result
+    // (not the inputs) is scrolled to once the deck is ready.
+    exampleRun.current = true;
     void runWith([], GIFT_OF_THE_MAGI_EXCERPT);
   };
 
@@ -465,7 +475,7 @@ export function NotesToDeckTool({
           />
         )}
 
-      <div data-tool-output data-demo-result>
+      <div ref={outputRef} data-tool-output data-demo-result>
         {state === "working" && (
           <div className="progress-block" role="status">
             <p className="progress-line">{stageLabel}</p>

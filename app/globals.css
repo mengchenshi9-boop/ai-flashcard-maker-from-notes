@@ -147,7 +147,9 @@ main .container { inline-size: 100%; }
 .section-copy { max-width: 68ch; }
 .section-lead { font-size: 17px; color: #4b5c54; margin: 8px 0 0; max-width: 880px; text-wrap: balance; }
 .section-body { margin-top: 14px; }
-.section-body .copy-quote { display: block; margin: 16px 0; padding: 12px 16px; border-inline-start: 3px solid #2f6b4f; background: #f3f6f2; border-radius: 8px; font-style: italic; }
+/* A quoted example stays inline: a block quote with its own margins and padding
+   loosens the paragraph's line rhythm past 2.2. */
+.section-body .copy-quote { padding: 2px 8px; background: #f3f6f2; border-radius: 8px; font-style: italic; }
 .section--cta { background: #e2eae3; border-radius: 16px; padding: clamp(32px, 5vw, 56px) 0; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; align-items: center; }
 .row-7-5 { display: grid; grid-template-columns: 7fr 5fr; gap: 28px; align-items: start; }
@@ -397,8 +399,10 @@ button.link-quiet, button.link-quiet--ink { cursor: pointer; min-height: 44px; d
    hangs in the gutter and the bold lead-in runs straight into its body. */
 .steps li { counter-increment: afm-step; position: relative; background: #ffffff; border-radius: 10px; padding: 6px 16px 6px 52px; line-height: 1.5; }
 .steps li::before { content: counter(afm-step); position: absolute; left: 14px; top: 5px; display: grid; place-items: center; inline-size: 28px; block-size: 28px; border-radius: 999px; background: #ddf0e6; color: #0f5a3e; font-weight: 700; font-size: 14px; font-family: "Gabarito", sans-serif; }
-.steps li strong { display: inline; }
-.steps__body { display: inline; line-height: 1.5; }
+/* Each step scans on its own: the bold phrase is the item's heading line and
+   the explanation sits under it, not run on after it. */
+.steps li strong { display: block; line-height: 1.4; }
+.steps__body { display: block; line-height: 1.5; margin-top: 2px; }
 /* The quiet line under a page's call to action describing the tool it opens. */
 .tool-note { margin: 10px 0 0; font-size: 13px; color: #4b5c54; max-width: var(--measure); text-align: left; }
 
