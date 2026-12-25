@@ -399,10 +399,10 @@ button.link-quiet, button.link-quiet--ink { cursor: pointer; min-height: 44px; d
    hangs in the gutter and the bold lead-in runs straight into its body. */
 .steps li { counter-increment: afm-step; position: relative; background: #ffffff; border-radius: 10px; padding: 6px 16px 6px 52px; line-height: 1.5; }
 .steps li::before { content: counter(afm-step); position: absolute; left: 14px; top: 5px; display: grid; place-items: center; inline-size: 28px; block-size: 28px; border-radius: 999px; background: #ddf0e6; color: #0f5a3e; font-weight: 700; font-size: 14px; font-family: "Gabarito", sans-serif; }
-/* Each step scans on its own: the bold phrase is the item's heading line and
-   the explanation sits under it, not run on after it. */
-.steps li strong { display: block; line-height: 1.4; }
-.steps__body { display: block; line-height: 1.5; margin-top: 2px; }
+/* The bold lead-in runs straight into its body at the item's one line height,
+   so a step reads as one paragraph whose lines keep an even pitch. */
+.steps li strong { display: inline; line-height: inherit; }
+.steps__body { display: inline; line-height: inherit; }
 /* The quiet line under a page's call to action describing the tool it opens. */
 .tool-note { margin: 10px 0 0; font-size: 13px; color: #4b5c54; max-width: var(--measure); text-align: left; }
 
